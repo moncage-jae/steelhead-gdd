@@ -2,10 +2,9 @@
 """스틸헤드 기획서 사이트 만들기와 검사.
 
 하는 일
-  1. data/qa.json 으로 문답 대조 페이지(site/qa.html)를 만든다.
-     각 문답이 어느 기획서 어느 절에 쓰였는지는 본문의 Q번호 링크를 읽어 자동으로 채운다.
+  1. data/assets.json 으로 에셋 리스트 페이지(site/assets.html)를 만든다.
   2. 검색용 목록(site/assets/search-index.js)을 만든다.
-  3. 깨진 링크, 빠진 문답, 중복된 주소(id)를 찾는다. 하나라도 있으면 실패로 끝난다.
+  3. 깨진 링크, 없는 그림, 중복된 주소(id), 잘못 적은 제작 상태를 찾는다. 하나라도 있으면 실패로 끝난다.
 
 쓰는 법 (추가 설치 필요 없음)
   python tools/build.py          만들고 검사
@@ -22,6 +21,15 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 DOCS = [('content', '콘텐츠'), ('combat', '전투'), ('skill', '스킬'), ('blacksmith', '대장장이'), ('blessing', '축복')]
+# 제작 상태: 이름 -> (표시 색, 표의 줄 색, 설명)
+STATES = {
+    '적용 완료': ('st-done', '', '게임에서 불러 쓰고 있다'),
+    '제작 완료 · 미적용': ('st-wait', '', '파일은 있지만 게임에서 쓰지 않는다'),
+    '대체 에셋 사용 중': ('st-sub', 'sub', '전용 에셋이 없어 다른 에셋을 빌려 쓴다'),
+    '미제작': ('st-none', 'none', '파일이 없다'),
+    '참고 · 이전 버전': ('st-ref', '', '시안이거나 더는 쓰지 않는 파일이다'),
+}
+MISSING = ('미제작', '대체 에셋 사용 중')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
@@ -35,7 +43,7 @@ class Doc(HTMLParser):
 
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
-        self.ids, self.links, self.sections, self.qrefs, self.errors = [], [], [], [], []
+        self.ids, self.links, self.sections, self.errors = [], [], [], []
         self.version = ''
         self._stack, self._skip, self._main, self._head = [], 0, False, None
         self._ver = False
@@ -58,10 +66,7 @@ class Doc(HTMLParser):
         if self._main and tag in ('h2', 'h3', 'h4') and a.get('id'):
             self.sections.append({'id': a['id'], 'title': '', 'text': ''})
             self._head = tag
-        m = re.match(r'qa\.html#q(\d+)$', a.get('href') or '')
-        if m and self.sections:
-            self.qrefs.append((int(m[1]), self.sections[-1]))
-        if tag in ('script', 'style', 'svg') or a.get('class') in ('mermaid', 'qrefs'):
+        if tag in ('script', 'style', 'svg') or a.get('class') == 'mermaid':
             self._skip += 1
             self._stack.append(tag + '!')
         elif tag not in VOID:
@@ -100,56 +105,55 @@ class Doc(HTMLParser):
         self.sections[-1]['title' if self._head else 'text'] += data if self._head else data + ' '
 
 
-def answer_html(text):
-    out, items = [], []
-
-    def flush():
-        if items:
-            out.append('<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>')
-            items.clear()
-    for line in text.splitlines():
-        line = line.strip()
-        if line.startswith('- '):
-            items.append(html.escape(line[2:]))
-        elif line:
-            flush()
-            out.append(f'<p>{html.escape(line)}</p>')
-    flush()
-    return ''.join(out)
+def badge(state, count=None):
+    return f'<span class="st {STATES[state][0]}">{state}{"" if count is None else f" {count}"}</span>'
 
 
-def build_qa(qa, docs):
-    where = {}
-    for key, name in DOCS:
-        for no, sec in docs[key].qrefs:
-            entry = (key, name, sec['id'], clean(sec['title']))
-            if entry not in where.setdefault(no, []):
-                where[no].append(entry)
-    parts, section = [], None
-    for item in qa['items']:
-        if item['section'] != section:
-            if section is not None:
-                parts.append('</section>')
-            section = item['section']
-            sid = 'sec-' + re.sub(r'[^0-9A-Za-z가-힣]+', '-', section).strip('-')
-            parts.append(f'<section><h2 id="{sid}">{html.escape(section)}</h2>')
-        links = ''.join(f'<a href="{k}.html#{i}">{n}: {html.escape(t)}</a>' for k, n, i, t in where.get(item['no'], []))
-        group = html.escape(item['group'] + ' · ') if item['group'] else ''
-        parts.append(f'<article class="qa-item" id="q{item["no"]}"><h3><span>Q{item["no"]}</span>{group}{html.escape(item["title"])}</h3>'
-                     f'{answer_html(item["answer"])}<p class="qa-to">반영한 곳: {links}</p></article>')
-    parts.append('</section>')
-    template = (ROOT / 'tools' / 'qa-template.html').read_text(encoding='utf-8')
-    page = template.replace('{{COUNT}}', str(len(qa['items']))).replace('{{DATE}}', qa['date']).replace('{{BODY}}', '\n'.join(parts))
-    return page, [i['no'] for i in qa['items'] if i['no'] not in where]
+def build_assets(data, home):
+    """폴더마다 펼치는 목록과 표를 만든다. 위쪽 메뉴는 첫 화면의 것을 그대로 쓴다."""
+    problems, total, body = [], dict.fromkeys(STATES, 0), []
+    for group in data['groups']:
+        body.append(f'<section><h2 id="{group["id"]}">{html.escape(group["title"])}</h2>')
+        for folder in group['folders']:
+            count, rows = dict.fromkeys(STATES, 0), []
+            for file, what, state, *note in folder['files']:
+                if state not in STATES:
+                    problems.append(f'assets.json: {folder["path"]}/{file}의 제작 상태 "{state}"는 없는 이름')
+                    continue
+                count[state] += 1
+                total[state] += 1
+                cls = f' class="{STATES[state][1]}"' if STATES[state][1] else ''
+                memo = f' <small>{html.escape(note[0])}</small>' if note else ''
+                rows.append(f'<tr{cls} data-state="{state}"><td><code>{html.escape(file)}</code></td><td>{html.escape(what)}</td><td>{badge(state)}{memo}</td></tr>')
+            marks = ''.join(badge(s, count[s]) for s in MISSING if count[s])
+            body.append(f'<details class="asset-dir" id="{folder["path"].replace("/", "-")}"><summary><code>{html.escape(folder["path"])}</code><small>{html.escape(folder["name"])} · {len(rows)}항목</small>{marks}</summary>'
+                        '<div class="table-wrapper"><table><thead><tr><th>파일명</th><th>내용</th><th>제작 상태</th></tr></thead><tbody>'
+                        + '\n'.join(rows) + '</tbody></table></div></details>')
+        body.append('</section>')
+    top = home[:home.index('<main')]
+    top = top.replace('<title>스틸헤드 기획서</title>', '<title>스틸헤드 에셋 리스트</title>').replace('data-page="home"', 'data-page="assets"')
+    top = re.sub(r'(<meta name="description" content=")[^"]*', r'\1스틸헤드의 그림, 소리, 글꼴 파일명과 제작 상태입니다.', top)
+    top = top.replace('<a href="assets.html">', '<a href="assets.html" aria-current=page>')
+    legend = ''.join(f'<tr><td>{badge(s)}</td><td>{STATES[s][2]}</td><td>{total[s]}</td></tr>' for s in STATES)
+    page = (top + '<div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>\n<main id="main"><header class="doc-head"><h1>에셋 리스트</h1>'
+            '<p class="lede">개발 폴더의 순서대로 정리했다. 폴더를 누르면 파일 표가 펼쳐진다. 아직 없는 파일의 이름은 임시로 정한 것이다.</p>'
+            f'<div class="doc-meta"><span>{data["date"]}</span></div></header>\n'
+            f'<section><h2 id="state">제작 상태</h2><div class="table-wrapper"><table><thead><tr><th>표시</th><th>뜻</th><th>항목 수</th></tr></thead><tbody>{legend}</tbody></table></div>'
+            '<div class="asset-tools"><button type="button" data-assets="open">모두 펼치기</button><button type="button" data-assets="close">모두 접기</button>'
+            '<button type="button" data-assets="missing" aria-pressed="false">만들어야 할 것만 보기</button></div></section>\n'
+            + '\n'.join(body) + '\n</main></div>\n<script src="assets/search-index.js" defer></script>\n<script src="assets/site.js" defer></script>\n</body>\n</html>\n')
+    return page, problems
 
 
-def build_index(docs, qa):
+def build_index(docs, assets):
     rows = []
     for key, name in DOCS:
         for s in docs[key].sections:
             rows.append({'u': f'{key}.html#{s["id"]}', 'd': name, 'h': clean(s['title']), 't': clean(s['text'])})
-    for i in qa['items']:
-        rows.append({'u': f'qa.html#q{i["no"]}', 'd': '문답', 'h': f'Q{i["no"]} {i["title"]}', 't': clean(i['answer'])})
+    for group in assets['groups']:
+        for f in group['folders']:
+            text = ' · '.join(f'{r[0]} {r[1]} ({r[2]})' for r in f['files'])
+            rows.append({'u': f'assets.html#{f["path"].replace("/", "-")}', 'd': '에셋', 'h': f'{f["name"]} {f["path"]}', 't': text})
     body = ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows)
     return '// tools/build.py 가 만든 파일이다. 직접 고치지 않는다.\nwindow.GDD_INDEX = [\n' + body + '\n];\n'
 
@@ -190,15 +194,15 @@ def check(pages):
 
 def main():
     check_only = '--check' in sys.argv
-    qa = json.loads((ROOT / 'data' / 'qa.json').read_text(encoding='utf-8'))
+    assets = json.loads((ROOT / 'data' / 'assets.json').read_text(encoding='utf-8'))
     docs = {k: Doc((SITE / f'{k}.html').read_text(encoding='utf-8')) for k, _ in DOCS}
-    qa_page, unused = build_qa(qa, docs)
+    home = build_home((SITE / 'index.html').read_text(encoding='utf-8'), docs)
+    assets_page, problems = build_assets(assets, home)
     made = {
-        SITE / 'qa.html': qa_page,
-        SITE / 'assets' / 'search-index.js': build_index(docs, qa),
-        SITE / 'index.html': build_home((SITE / 'index.html').read_text(encoding='utf-8'), docs),
+        SITE / 'assets.html': assets_page,
+        SITE / 'assets' / 'search-index.js': build_index(docs, assets),
+        SITE / 'index.html': home,
     }
-    problems = []
     for path, text in made.items():
         if path.is_file() and path.read_text(encoding='utf-8') == text:
             continue
@@ -208,14 +212,10 @@ def main():
             path.write_text(text, encoding='utf-8', newline='\n')
     pages = {p: Doc(p.read_text(encoding='utf-8')) for p in sorted(SITE.rglob('*.html'))}
     problems += check(pages)
-    if unused:
-        problems.append(f'기획서에 연결되지 않은 문답: {unused}')
-    known = {i['no'] for i in qa['items']}
-    problems += [f'{k}.html: 없는 문답 번호 Q{n}' for k in docs for n, _ in docs[k].qrefs if n not in known]
     for p in problems:
         print('문제:', p)
     links = sum(len(d.links) for d in pages.values())
-    print(f'페이지 {len(pages)}개, 링크 {links}개, 문답 {len(known) - len(unused)}/{len(known)}개 연결, 문제 {len(problems)}건')
+    print(f'페이지 {len(pages)}개, 링크와 그림 {links}개, 문제 {len(problems)}건')
     return 1 if problems else 0
 
 

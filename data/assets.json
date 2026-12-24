@@ -1,0 +1,970 @@
+{
+"date": "2026-12-24",
+"groups": [
+{"id": "background", "title": "배경", "folders": [
+  {"path": "assets/sprite/background", "name": "배경 공통", "files": [
+    ["door.png", "문", "적용 완료"],
+    ["generated_cave_tileset.png", "동굴 타일", "적용 완료"],
+    ["map.png", "맵 그림", "적용 완료"],
+    ["new_tileset.png", "타일 (신규)", "적용 완료"],
+    ["tileset.png", "타일", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/background", "name": "던전 원경 · 중경", "files": [
+    ["ceiling.png", "천장", "적용 완료"],
+    ["debris1~3.png", "잔해", "적용 완료"],
+    ["example_all.png", "배치 예시", "참고 · 이전 버전"],
+    ["example_ceiling_walls.png", "배치 예시", "참고 · 이전 버전"],
+    ["example_debris.png", "배치 예시", "참고 · 이전 버전"],
+    ["example_far.png", "배치 예시", "참고 · 이전 버전"],
+    ["example_mid1~2.png", "배치 예시", "참고 · 이전 버전"],
+    ["far1~3.png", "원경", "적용 완료"],
+    ["mid1_1~3.png", "중경 1", "적용 완료"],
+    ["mid2_1~4.png", "중경 2", "적용 완료"],
+    ["wall_left.png", "왼쪽 벽", "적용 완료"],
+    ["wall_right.png", "오른쪽 벽", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/blacksmith", "name": "대장장이방", "files": [
+    ["example.png", "배치 예시", "참고 · 이전 버전"],
+    ["structure_a.png", "구조물 A", "적용 완료"],
+    ["structure_b.png", "구조물 B", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/corridor", "name": "로비 통로", "files": [
+    ["name_blacksmith.png", "대장간 이름판", "적용 완료"],
+    ["name_wizard.png", "마법사 방 이름판", "적용 완료"],
+    ["structure_a.png", "구조물 A", "적용 완료"],
+    ["structure_b.png", "구조물 B", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/dungeongate", "name": "던전 입구", "files": [
+    ["structure_a.png", "구조물 A", "적용 완료"],
+    ["structure_a_light.png", "구조물 A 불빛", "적용 완료"],
+    ["structure_b.png", "구조물 B", "제작 완료 · 미적용"],
+    ["structure_b_2.png", "구조물 B", "적용 완료"],
+    ["structure_b_light1.png", "구조물 B 불빛", "제작 완료 · 미적용"],
+    ["structure_b_light1_2.png", "구조물 B 불빛", "적용 완료"],
+    ["structure_b_light2_off.png", "구조물 B 불빛", "제작 완료 · 미적용"],
+    ["structure_b_light2_on.png", "구조물 B 불빛", "제작 완료 · 미적용"]
+  ]},
+  {"path": "assets/sprite/background/ground", "name": "지형 · 발판", "files": [
+    ["ceiling1~3.png", "천장", "적용 완료"],
+    ["platform1·3·4·6·7·9·10.png", "발판", "적용 완료"],
+    ["platform2·5·8.png", "발판", "제작 완료 · 미적용"]
+  ]},
+  {"path": "assets/sprite/background/hall", "name": "메인로비", "files": [
+    ["example2~3.png", "배치 예시", "참고 · 이전 버전"],
+    ["example.jpg", "배치 예시", "참고 · 이전 버전"],
+    ["structure_a.png", "구조물 A", "적용 완료"],
+    ["structure_b.png", "구조물 B", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/respawnpoint", "name": "부활 지점", "files": [
+    ["door_1~3.png", "문", "적용 완료"],
+    ["door_3_legacy.png", "문", "참고 · 이전 버전"],
+    ["elevator.png", "승강기", "제작 완료 · 미적용"],
+    ["example.jpg", "배치 예시", "참고 · 이전 버전"],
+    ["spawn_ceiling.png", "부활 지점 천장", "적용 완료"],
+    ["structure_a.png", "구조물 A", "참고 · 이전 버전"],
+    ["structure_a_new.png", "구조물 A (신규)", "적용 완료"],
+    ["structure_b.png", "구조물 B", "참고 · 이전 버전"],
+    ["structure_b_new.png", "구조물 B (신규)", "적용 완료"],
+    ["structure_c.png", "구조물 C", "제작 완료 · 미적용"],
+    ["structure_d.png", "구조물 D", "제작 완료 · 미적용"],
+    ["structure_e.png", "구조물 E", "제작 완료 · 미적용"],
+    ["structure_f.png", "구조물 F", "제작 완료 · 미적용"],
+    ["structure_g.png", "구조물 G", "적용 완료"],
+    ["valve.png", "밸브", "제작 완료 · 미적용"]
+  ]},
+  {"path": "assets/sprite/background/shop", "name": "로비 상점", "files": [
+    ["example.png", "배치 예시", "참고 · 이전 버전"],
+    ["structure_a.png", "구조물 A", "적용 완료"],
+    ["structure_b.png", "구조물 B", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/start_area", "name": "마법사 방", "files": [
+    ["all.png", "전체 합본", "적용 완료"],
+    ["background.png", "배경", "제작 완료 · 미적용"],
+    ["central_gate.png", "가운데 문", "적용 완료"],
+    ["example.jpg", "배치 예시", "참고 · 이전 버전"],
+    ["lake_animated.png", "호수 (움직임)", "적용 완료"],
+    ["left1_structure.png", "왼쪽 구조물", "적용 완료"],
+    ["left2_structure.png", "왼쪽 구조물", "적용 완료"],
+    ["left3_structure.png", "왼쪽 구조물", "적용 완료"],
+    ["left4_structure_animated.png", "왼쪽 구조물 (움직임)", "적용 완료"],
+    ["light.png", "빛", "적용 완료"],
+    ["right1_structure_animated.png", "오른쪽 구조물 (움직임)", "적용 완료"],
+    ["right2_structure_animated.png", "오른쪽 구조물 (움직임)", "적용 완료"],
+    ["right3_structure.png", "오른쪽 구조물", "적용 완료"],
+    ["right4_structure.png", "오른쪽 구조물", "적용 완료"],
+    ["right5_structure_animated.png", "오른쪽 구조물 (움직임)", "적용 완료"],
+    ["screen_frame.png", "화면 테두리", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/background/test_map1", "name": "시험용 맵", "files": [
+    ["big_block1.png", "큰 블록", "참고 · 이전 버전"],
+    ["block1~18.png", "블록", "참고 · 이전 버전"],
+    ["slab1~4.png", "얇은 발판", "참고 · 이전 버전"]
+  ]}
+]},
+{"id": "character", "title": "캐릭터", "folders": [
+  {"path": "assets/sprite/character/boss/gargoyle", "name": "에스카톤 (중간보스)", "files": [
+    ["effect_1.png", "공통 이펙트", "적용 완료"],
+    ["effect_brick.png", "벽돌", "적용 완료"],
+    ["effect_gunpowderexplosion.png", "폭발", "적용 완료"],
+    ["effect_laser_body.png", "광선", "적용 완료"],
+    ["effect_laser_start.png", "광선 시작", "적용 완료"],
+    ["effect_rock.png", "낙석", "적용 완료"],
+    ["effect_sanderuption.png", "모래 기둥", "적용 완료"],
+    ["gargoyle_attack1.png", "공격 동작", "적용 완료"],
+    ["gargoyle_idle.png", "대기 동작", "적용 완료"],
+    ["gargoylestone_idle.png", "석상 상태", "적용 완료"],
+    ["lamplight_1.png", "등불 1", "적용 완료"],
+    ["lamplight_2.png", "등불 2", "적용 완료"],
+    ["lamplight_light1.png", "등불 불꽃 1", "적용 완료"],
+    ["lamplight_light2.png", "등불 불꽃 2", "적용 완료"],
+    ["tex_eschaton_crack_mask.png", "균열 무늬", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/boss/golem", "name": "골렘 (챕터 1)", "files": [
+    ["golem_idle.png", "대기 동작", "미제작"],
+    ["golem_move.png", "이동 동작", "미제작"],
+    ["golem_attack1.png", "공격 동작 (패턴 확정 뒤 추가)", "미제작"],
+    ["golem_groggy.png", "무력화 동작", "미제작"],
+    ["golem_die.png", "사망 동작", "미제작"],
+    ["golem_effect_1.png", "공격 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/character/boss/knight", "name": "기사 (챕터 4 · 최종)", "files": [
+    ["knight_idle.png", "대기 동작", "미제작"],
+    ["knight_move.png", "이동 동작", "미제작"],
+    ["knight_attack1.png", "공격 동작 (패턴 확정 뒤 추가)", "미제작"],
+    ["knight_groggy.png", "무력화 동작", "미제작"],
+    ["knight_die.png", "사망 동작", "미제작"],
+    ["knight_effect_1.png", "공격 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/character/boss/samurai", "name": "사무라이 (챕터 2)", "files": [
+    ["samurai_idle.png", "대기 동작", "미제작"],
+    ["samurai_move.png", "이동 동작", "미제작"],
+    ["samurai_attack1.png", "공격 동작 (패턴 확정 뒤 추가)", "미제작"],
+    ["samurai_groggy.png", "무력화 동작", "미제작"],
+    ["samurai_die.png", "사망 동작", "미제작"],
+    ["samurai_effect_1.png", "공격 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/character/boss/warmonger", "name": "전쟁광 (챕터 3)", "files": [
+    ["warmonger_idle.png", "대기 동작", "미제작"],
+    ["warmonger_move.png", "이동 동작", "미제작"],
+    ["warmonger_attack1.png", "공격 동작 (패턴 확정 뒤 추가)", "미제작"],
+    ["warmonger_groggy.png", "무력화 동작", "미제작"],
+    ["warmonger_die.png", "사망 동작", "미제작"],
+    ["warmonger_effect_1.png", "공격 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/character/monster/batty", "name": "박쥐", "files": [
+    ["attack.png", "공격", "적용 완료"],
+    ["die.png", "사망", "적용 완료"],
+    ["fly.png", "비행", "적용 완료"],
+    ["hurt.png", "피격", "적용 완료"],
+    ["projectile.png", "투사체", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/monster/cock", "name": "닭", "files": [
+    ["alert.png", "감지", "적용 완료"],
+    ["die.png", "사망", "적용 완료"],
+    ["hurt.png", "피격", "적용 완료"],
+    ["idle.png", "대기", "적용 완료"],
+    ["ready.png", "돌진 준비", "적용 완료"],
+    ["rush.png", "돌진", "적용 완료"],
+    ["walk.png", "이동", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/monster/crab", "name": "소라게", "files": [
+    ["die.png", "사망", "적용 완료"],
+    ["hide.png", "웅크리기", "적용 완료"],
+    ["hiding.png", "웅크림 유지", "적용 완료"],
+    ["idle.png", "대기", "적용 완료"],
+    ["unhide.png", "풀기", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/monster/doggo", "name": "개", "files": [
+    ["die.png", "사망", "적용 완료"],
+    ["hurt.png", "피격", "적용 완료"],
+    ["stand.png", "대기", "적용 완료"],
+    ["walk.png", "이동", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/monster/lamp", "name": "램프", "files": [
+    ["die.png", "사망", "적용 완료"],
+    ["hurt.png", "피격", "적용 완료"],
+    ["idle.png", "대기", "적용 완료"],
+    ["dead.png", "폭발 없이 쓰러지는 동작", "대체 에셋 사용 중", "폭발(die.png) 사용"]
+  ]},
+  {"path": "assets/sprite/character/monster/stonebug", "name": "돌벌레", "files": [
+    ["activate.png", "활성화", "적용 완료"],
+    ["die.png", "사망", "적용 완료"],
+    ["fly.png", "비행", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/monster/stump", "name": "나무", "files": [
+    ["attack.png", "공격", "적용 완료"],
+    ["die.png", "사망", "적용 완료"],
+    ["hurt.png", "피격", "적용 완료"],
+    ["stand.png", "대기", "적용 완료"],
+    ["walk.png", "이동", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/npc/archpriest", "name": "사제장 (이전 폴더)", "files": [
+    ["archpriest.png", "게임 내 모습", "참고 · 이전 버전"],
+    ["potrait.png", "대화 초상", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/character/npc/blacksmith", "name": "대장장이", "files": [
+    ["blacksmith.png", "게임 내 모습", "적용 완료"],
+    ["portrait.png", "대화 초상", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/npc/bubble", "name": "말풍선", "files": [
+    ["bubble_body1.png", "말풍선 몸통", "적용 완료"],
+    ["bubble_body2.png", "말풍선 몸통", "제작 완료 · 미적용"],
+    ["bubble_tail1.png", "말풍선 꼬리", "적용 완료"],
+    ["bubble_tail2.png", "말풍선 꼬리", "제작 완료 · 미적용"]
+  ]},
+  {"path": "assets/sprite/character/npc/dungeon_merchant", "name": "던전 상인", "files": [
+    ["dungeon_merchant.png", "게임 내 모습", "미제작"],
+    ["portrait.png", "대화 초상", "미제작"]
+  ]},
+  {"path": "assets/sprite/character/npc/priest", "name": "사제장", "files": [
+    ["potrait.png", "대화 초상", "적용 완료"],
+    ["priest.png", "게임 내 모습", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/npc/shop_keeper", "name": "로비 상인", "files": [
+    ["potrait.png", "대화 초상", "적용 완료"],
+    ["shop_keeper.png", "게임 내 모습", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/npc/trait_wizard", "name": "마법사", "files": [
+    ["potrait.png", "대화 초상", "적용 완료"],
+    ["trait_wizard.png", "게임 내 모습", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/character/npc/village", "name": "마을 주민", "files": [
+    ["farmer.png", "농부 모습", "적용 완료"],
+    ["farmer_potrait.png", "농부 대화 초상", "적용 완료"]
+  ]}
+]},
+{"id": "effects", "title": "이펙트", "folders": [
+  {"path": "assets/sprite/effects", "name": "이전 검 이펙트", "files": [
+    ["swordman1_slash.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman1_smash1~2.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman2_slash.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman2_smash1~2.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman_splash.png", "검 베기 이펙트", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/effects/blacksmith", "name": "대장간 이펙트", "files": [
+    ["upgrade_try.png", "강화 시도", "미제작"],
+    ["upgrade_success.png", "강화 성공", "미제작"],
+    ["upgrade_fail.png", "강화 실패", "미제작"],
+    ["upgrade_slot_unlock.png", "효과 칸 해금", "미제작"]
+  ]},
+  {"path": "assets/sprite/effects/blessing", "name": "축복 이펙트", "files": [
+    ["blessing_focus.png", "신 포커스", "미제작"],
+    ["blessing_trial_select.png", "시련 선택", "미제작"],
+    ["blessing_trial_complete.png", "시련 완료", "미제작"]
+  ]},
+  {"path": "assets/sprite/effects/skill_tree", "name": "스킬트리 이펙트", "files": [
+    ["skill_tree_unlock.png", "노드 해금", "미제작"],
+    ["skill_tree_branch.png", "분화 선택", "미제작"],
+    ["skill_tree_reset.png", "초기화", "미제작"]
+  ]}
+]},
+{"id": "player", "title": "주인공", "folders": [
+  {"path": "assets/sprite/player", "name": "시험 이미지", "files": [
+    ["test_image2.png", "시험 이미지", "참고 · 이전 버전"],
+    ["test_image.png", "시험 이미지", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/player/bo", "name": "봉 (창 분화)", "files": [
+    ["atk_bo1~3.png", "봉 공격 동작", "대체 에셋 사용 중", "창 동작 사용"],
+    ["atk_bo_effect1~3.png", "봉 공격 이펙트", "대체 에셋 사용 중", "창 이펙트 사용"],
+    ["spc_bo.png", "대시 3회 타격 동작", "미제작"],
+    ["spc_bo_effect.png", "대시 3회 타격 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/claw", "name": "발톱 (도 분화)", "files": [
+    ["atk_claw1.png", "발톱 공격 동작", "대체 에셋 사용 중", "도 동작 사용"],
+    ["atk_claw_effect1.png", "발톱 공격 이펙트", "대체 에셋 사용 중", "도 이펙트 사용"],
+    ["spc_claw.png", "일섬 동작", "미제작"],
+    ["spc_claw_effect.png", "일섬 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/default", "name": "주인공 공통 동작", "files": [
+    ["dash.png", "대시", "적용 완료"],
+    ["dash_effect.png", "대시 효과", "적용 완료"],
+    ["dash_effect_on_ground.png", "지상 대시 효과", "적용 완료"],
+    ["die.png", "사망", "적용 완료"],
+    ["double_jump.png", "더블 점프", "적용 완료"],
+    ["hurt.png", "피격", "적용 완료"],
+    ["jump.png", "점프", "적용 완료"],
+    ["run.png", "달리기", "적용 완료"],
+    ["stand.png", "대기", "적용 완료"],
+    ["stick.png", "벽 슬라이드", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/egosword", "name": "에고소드 (대검 분화)", "files": [
+    ["atk_egosword1~3.png", "에고소드 공격 동작", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_egosword_effect1~3.png", "에고소드 공격 이펙트", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["spc_egosword.png", "포식 동작", "미제작"],
+    ["spc_egosword_effect.png", "포식 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/greatsword", "name": "대검 (이전 시트)", "files": [
+    ["atk_greatsword1.png", "공격 1", "참고 · 이전 버전"],
+    ["atk_greatsword1_air.png", "공격 1 공중", "참고 · 이전 버전"],
+    ["atk_greatsword2.png", "공격 2", "참고 · 이전 버전"],
+    ["atk_greatsword2_air.png", "공격 2 공중", "참고 · 이전 버전"],
+    ["atk_greatsword2_cut.png", "공격 2 분리 조각", "참고 · 이전 버전"],
+    ["atk_greatsword3.png", "공격 3", "참고 · 이전 버전"],
+    ["atk_greatsword3_air.png", "공격 3 공중", "참고 · 이전 버전"],
+    ["atk_greatsword3_cut.png", "공격 3 분리 조각", "참고 · 이전 버전"],
+    ["greatsword_dash.png", "대시", "참고 · 이전 버전"],
+    ["greatsword_die.png", "사망", "참고 · 이전 버전"],
+    ["greatsword_double_jump.png", "더블 점프", "참고 · 이전 버전"],
+    ["greatsword_hurt.png", "피격", "참고 · 이전 버전"],
+    ["greatsword_jump.png", "점프", "참고 · 이전 버전"],
+    ["greatsword_run.png", "달리기", "참고 · 이전 버전"],
+    ["greatsword_stand.png", "대기", "참고 · 이전 버전"],
+    ["greatsword_stick.png", "벽 슬라이드", "참고 · 이전 버전"],
+    ["spc_greatsword.png", "특수 공격", "참고 · 이전 버전"],
+    ["spc_greatsword_air.png", "특수 공격 공중", "참고 · 이전 버전"],
+    ["spc_greatsword_projectile.png", "특수 공격 투사체 (이전)", "참고 · 이전 버전"],
+    ["ultimate_cutin.png", "필살기 컷인", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/normal/all", "name": "대검 공격 합본", "files": [
+    ["atk_greatsword1.png", "공격 1", "적용 완료"],
+    ["atk_greatsword2.png", "공격 2", "적용 완료"],
+    ["atk_greatsword3.png", "공격 3", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/normal/body", "name": "대검 지상 공격 몸", "files": [
+    ["atk_greatsword1.png", "공격 1", "적용 완료"],
+    ["atk_greatsword2.png", "공격 2", "적용 완료"],
+    ["atk_greatsword3.png", "공격 3", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/normal/body_air", "name": "대검 공중 공격 몸", "files": [
+    ["atk_greatsword1.png", "공격 1", "적용 완료"],
+    ["atk_greatsword2.png", "공격 2", "적용 완료"],
+    ["atk_greatsword3.png", "공격 3", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/normal/effect", "name": "대검 공격 이펙트", "files": [
+    ["atk_greatsword_effect1.png", "공격 1 이펙트", "적용 완료"],
+    ["atk_greatsword_effect2.png", "공격 2 이펙트", "적용 완료"],
+    ["atk_greatsword_effect3.png", "공격 3 이펙트", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/normal/head_cut", "name": "대검 공격 머리 분리", "files": [
+    ["atk_greatsword_head_cut1.png", "공격 1 분리 조각", "제작 완료 · 미적용"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/spc/all", "name": "대검 특수 공격 합본", "files": [
+    ["spc_greatsword_diag.png", "특수 공격 대각선", "적용 완료"],
+    ["spc_greatsword_down.png", "특수 공격 아래", "적용 완료"],
+    ["spc_greatsword_side.png", "특수 공격 옆", "적용 완료"],
+    ["spc_greatsword_up.png", "특수 공격 위", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/spc/body", "name": "대검 특수 공격 몸", "files": [
+    ["spc_greatsword_diag.png", "특수 공격 대각선", "적용 완료"],
+    ["spc_greatsword_down.png", "특수 공격 아래", "적용 완료"],
+    ["spc_greatsword_side.png", "특수 공격 옆", "적용 완료"],
+    ["spc_greatsword_up.png", "특수 공격 위", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/player/greatsword/spc/effect", "name": "대검 특수 공격 이펙트", "files": [
+    ["spc_greatsword_effect.png", "특수 공격 이펙트", "적용 완료"],
+    ["spc_greatsword_projectile2.png", "특수 공격 투사체", "적용 완료"],
+    ["spc_greatsword_projectile.png", "특수 공격 투사체 (이전)", "참고 · 이전 버전"],
+    ["spc_greatsword_berserker.png", "스킬 「버서커 모드」 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/hammer", "name": "망치 공격", "files": [
+    ["atk_hammer1.png", "공격 1", "적용 완료"],
+    ["atk_hammer2.png", "공격 2", "적용 완료"],
+    ["atk_hammer3.png", "공격 3", "적용 완료"],
+    ["atk_hammer_effect1.png", "공격 1 이펙트", "적용 완료"],
+    ["atk_hammer_effect2.png", "공격 2 이펙트", "적용 완료"],
+    ["atk_hammer_effect3.png", "공격 3 이펙트", "적용 완료"],
+    ["spc_hammer.png", "스킬 「패링」 동작", "미제작"],
+    ["spc_hammer_effect.png", "패링 · 반격 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/katana", "name": "도 공격", "files": [
+    ["atk_katana1.png", "공격 1", "적용 완료"],
+    ["atk_katana2.png", "공격 2", "적용 완료"],
+    ["atk_katana3.png", "공격 3", "적용 완료"],
+    ["atk_katana_effect1.png", "공격 1 이펙트", "적용 완료"],
+    ["atk_katana_effect2.png", "공격 2 이펙트", "적용 완료"],
+    ["atk_katana_effect3.png", "공격 3 이펙트", "적용 완료"],
+    ["spc_katana.png", "스킬 「대쉬」 동작", "미제작"],
+    ["spc_katana_effect.png", "대쉬 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/knuckle", "name": "너클 (대검 분화)", "files": [
+    ["atk_knuckle1~3.png", "너클 공격 동작", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_knuckle_effect1~3.png", "너클 공격 이펙트", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["spc_knuckle.png", "지면 폭발 동작", "미제작"],
+    ["spc_knuckle_effect.png", "지면 폭발 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/legacy", "name": "초기 주인공", "files": [
+    ["lattack1.png", "왼쪽 공격 1", "참고 · 이전 버전"],
+    ["lattack2.png", "왼쪽 공격 2", "참고 · 이전 버전"],
+    ["lattack_hand2.png", "왼쪽 공격 2 손", "참고 · 이전 버전"],
+    ["ldash.png", "왼쪽 대시", "참고 · 이전 버전"],
+    ["ldie.png", "왼쪽 사망", "참고 · 이전 버전"],
+    ["ldouble_jump.png", "왼쪽 더블 점프", "참고 · 이전 버전"],
+    ["lhurt.png", "왼쪽 피격", "참고 · 이전 버전"],
+    ["ljump.png", "왼쪽 점프", "참고 · 이전 버전"],
+    ["lrun.png", "왼쪽 달리기", "참고 · 이전 버전"],
+    ["lstand.png", "왼쪽 대기", "참고 · 이전 버전"],
+    ["lstick.png", "왼쪽 벽 슬라이드", "참고 · 이전 버전"],
+    ["rattack1.png", "오른쪽 공격 1", "참고 · 이전 버전"],
+    ["rattack2.png", "오른쪽 공격 2", "참고 · 이전 버전"],
+    ["rattack_hand2.png", "오른쪽 공격 2 손", "참고 · 이전 버전"],
+    ["rdash.png", "오른쪽 대시", "참고 · 이전 버전"],
+    ["rdie.png", "오른쪽 사망", "참고 · 이전 버전"],
+    ["rdouble_jump.png", "오른쪽 더블 점프", "참고 · 이전 버전"],
+    ["rhurt.png", "오른쪽 피격", "참고 · 이전 버전"],
+    ["rjump.png", "오른쪽 점프", "참고 · 이전 버전"],
+    ["rrun.png", "오른쪽 달리기", "참고 · 이전 버전"],
+    ["rstand.png", "오른쪽 대기", "참고 · 이전 버전"],
+    ["rstick.png", "오른쪽 벽 슬라이드", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/player/longsword", "name": "롱소드 (도 분화)", "files": [
+    ["atk_longsword1~3.png", "롱소드 공격 동작", "대체 에셋 사용 중", "도 동작 사용"],
+    ["atk_longsword_effect1~3.png", "롱소드 공격 이펙트", "대체 에셋 사용 중", "도 이펙트 사용"],
+    ["spc_longsword.png", "받아치기 동작", "미제작"],
+    ["spc_longsword_effect.png", "받아치기 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/morningstar", "name": "모닝스타 (망치 분화)", "files": [
+    ["atk_morningstar1~3.png", "모닝스타 공격 동작", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_morningstar_effect1~3.png", "모닝스타 공격 이펙트", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["spc_morningstar.png", "내려찍기 동작", "미제작"],
+    ["spc_morningstar_effect.png", "내려찍기 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/shield", "name": "방패 (망치 분화)", "files": [
+    ["atk_shield1~2.png", "방패 공격 동작", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_shield_effect1~2.png", "방패 공격 이펙트", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["atk_shield_projectile.png", "망치 투사체", "미제작"],
+    ["spc_shield.png", "패링 동작", "미제작"],
+    ["spc_shield_effect.png", "패링 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/spear", "name": "창 공격", "files": [
+    ["atk_spear1.png", "공격 1", "적용 완료"],
+    ["atk_spear2.png", "공격 2", "적용 완료"],
+    ["atk_spear_effect1.png", "공격 1 이펙트", "적용 완료"],
+    ["atk_spear_effect2.png", "공격 2 이펙트", "적용 완료"],
+    ["spc_spear.png", "스킬 「투사체」 동작", "미제작"],
+    ["spc_spear_projectile.png", "스킬 투사체", "대체 에셋 사용 중", "대검 특수 공격 투사체 사용"]
+  ]},
+  {"path": "assets/sprite/player/staff", "name": "스태프 (창 분화)", "files": [
+    ["atk_staff1.png", "스태프 공격 동작", "대체 에셋 사용 중", "창 동작 사용"],
+    ["atk_staff_effect1.png", "스태프 공격 이펙트", "대체 에셋 사용 중", "창 이펙트 사용"],
+    ["atk_staff_projectile.png", "마력탄", "미제작"],
+    ["spc_staff.png", "마력 폭발 동작", "미제작"],
+    ["spc_staff_effect.png", "마력 폭발 이펙트", "미제작"]
+  ]},
+  {"path": "assets/sprite/player/sword", "name": "이전 무기 검", "files": [
+    ["atk_sword.png", "공격", "참고 · 이전 버전"],
+    ["atk_sword_air.png", "공격 공중", "참고 · 이전 버전"],
+    ["sword_dash.png", "대시", "참고 · 이전 버전"],
+    ["sword_die.png", "사망", "참고 · 이전 버전"],
+    ["sword_double_jump.png", "더블 점프", "참고 · 이전 버전"],
+    ["sword_hurt.png", "피격", "참고 · 이전 버전"],
+    ["sword_jump.png", "점프", "참고 · 이전 버전"],
+    ["sword_run.png", "달리기", "참고 · 이전 버전"],
+    ["sword_stand.png", "대기", "참고 · 이전 버전"],
+    ["sword_stick.png", "벽 슬라이드", "참고 · 이전 버전"]
+  ]}
+]},
+{"id": "ui", "title": "화면 (UI)", "folders": [
+  {"path": "assets/sprite/ui/blacksmith/common", "name": "대장간 공통 부품", "files": [
+    ["uitex_button_main_panel.png", "버튼 바탕", "적용 완료"],
+    ["uitex_button_panel02.png", "버튼 바탕 2", "적용 완료"],
+    ["uitex_common_frame_main_panel.png", "창 테두리", "적용 완료"],
+    ["uitex_deco_weapon_enchange_panel.png", "강화 창 장식", "적용 완료"],
+    ["uitex_icon_back.png", "뒤로 아이콘", "제작 완료 · 미적용"],
+    ["uitex_icon_check.png", "체크 아이콘", "적용 완료"],
+    ["uitex_icon_close.png", "닫기 아이콘", "제작 완료 · 미적용"],
+    ["uitex_popup_title_panel.png", "창 제목판", "적용 완료"],
+    ["uitex_round_outline_r4_3px.png", "둥근 테두리", "적용 완료"],
+    ["uitex_round_panel_r4.png", "둥근 바탕", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree", "name": "효과 미리보기 창", "files": [
+    ["uitex_deco_back_panel.png", "뒤쪽 장식판", "적용 완료"],
+    ["uitex_panel_skill_tree.png", "효과 목록 바탕", "적용 완료"],
+    ["uitex_skill_info_bottom_frame.png", "효과 설명 테두리", "적용 완료"],
+    ["uitex_skill_info_main_panel_frame.png", "효과 설명 바탕", "적용 완료"],
+    ["uitex_skill_popup_node_line.png", "효과 칸 연결선", "적용 완료"],
+    ["uitex_skill_popup_node_panel.png", "효과 칸 바탕", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/greatsword/ban", "name": "대검 효과 아이콘 (꺼짐)", "files": [
+    ["greatsword_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/greatsword/unban", "name": "대검 효과 아이콘 (켜짐)", "files": [
+    ["greatsword_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/hammer/ban", "name": "망치 효과 아이콘 (꺼짐)", "files": [
+    ["hammer_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/hammer/unban", "name": "망치 효과 아이콘 (켜짐)", "files": [
+    ["hammer_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/katana/ban", "name": "도 효과 아이콘 (꺼짐)", "files": [
+    ["katana_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/katana/unban", "name": "도 효과 아이콘 (켜짐)", "files": [
+    ["katana_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/spear/ban", "name": "창 효과 아이콘 (꺼짐)", "files": [
+    ["spear_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/skill_tree/spear/unban", "name": "창 효과 아이콘 (켜짐)", "files": [
+    ["spear_1~10.png", "효과 아이콘", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/weapon", "name": "무기 그림", "files": [
+    ["greatsword.png", "대검 강화 화면", "적용 완료"],
+    ["greatsword_new.png", "대검 선택 화면", "적용 완료"],
+    ["hammer.png", "망치 강화 화면", "적용 완료"],
+    ["hammer_new.png", "망치 선택 화면", "적용 완료"],
+    ["katana_new.png", "도 선택 화면", "적용 완료"],
+    ["spear.png", "창 강화 화면", "적용 완료"],
+    ["spear_new.png", "창 선택 화면", "적용 완료"],
+    ["sword.png", "도 강화 화면", "적용 완료"],
+    ["staff_new.png", "스태프 선택 화면", "대체 에셋 사용 중", "창 그림 사용"],
+    ["staff.png", "스태프 강화 화면", "대체 에셋 사용 중", "창 그림 사용"],
+    ["bo_new.png", "봉 선택 화면", "대체 에셋 사용 중", "창 그림 사용"],
+    ["bo.png", "봉 강화 화면", "대체 에셋 사용 중", "창 그림 사용"],
+    ["longsword_new.png", "롱소드 선택 화면", "대체 에셋 사용 중", "도 그림 사용"],
+    ["longsword.png", "롱소드 강화 화면", "대체 에셋 사용 중", "도 그림 사용"],
+    ["claw_new.png", "발톱 선택 화면", "대체 에셋 사용 중", "도 그림 사용"],
+    ["claw.png", "발톱 강화 화면", "대체 에셋 사용 중", "도 그림 사용"],
+    ["egosword_new.png", "에고소드 선택 화면", "대체 에셋 사용 중", "대검 그림 사용"],
+    ["egosword.png", "에고소드 강화 화면", "대체 에셋 사용 중", "대검 그림 사용"],
+    ["knuckle_new.png", "너클 선택 화면", "대체 에셋 사용 중", "대검 그림 사용"],
+    ["knuckle.png", "너클 강화 화면", "대체 에셋 사용 중", "대검 그림 사용"],
+    ["morningstar_new.png", "모닝스타 선택 화면", "대체 에셋 사용 중", "망치 그림 사용"],
+    ["morningstar.png", "모닝스타 강화 화면", "대체 에셋 사용 중", "망치 그림 사용"],
+    ["shield_new.png", "방패 선택 화면", "대체 에셋 사용 중", "망치 그림 사용"],
+    ["shield.png", "방패 강화 화면", "대체 에셋 사용 중", "망치 그림 사용"]
+  ]},
+  {"path": "assets/sprite/ui/blacksmith/weapon_choose", "name": "무기 선택 화면", "files": [
+    ["uitex_deco_bottom.png", "아래 장식", "적용 완료"],
+    ["uitex_deco_frame_button_texture.png", "버튼 질감", "제작 완료 · 미적용"],
+    ["uitex_illustration_black_smith_character.png", "대장장이 일러스트", "적용 완료"],
+    ["uitex_weapon_frame_fire.png", "무기 카드 불꽃", "제작 완료 · 미적용"],
+    ["uitex_weapon_frame_main_panel.png", "무기 카드 바탕", "적용 완료"],
+    ["uitex_weapon_frame_outline.png", "무기 카드 테두리", "적용 완료"],
+    ["uitex_weapon_frame_texture.png", "무기 카드 질감", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/blessing", "name": "축복", "files": [
+    ["uitex_bless_back.svg", "뒤로 아이콘", "적용 완료"],
+    ["uitex_bless_drombo_banner.png", "DROMBO 배너", "적용 완료"],
+    ["uitex_bless_drombo_portrait.png", "DROMBO 초상", "적용 완료"],
+    ["uitex_bless_emblem.svg", "축복 문양", "적용 완료"],
+    ["uitex_bless_grolm_banner.png", "GROLM 배너", "적용 완료"],
+    ["uitex_bless_grolm_portrait.png", "GROLM 초상", "적용 완료"],
+    ["uitex_bless_halo.svg", "포커스 후광", "적용 완료"],
+    ["uitex_bless_priestess.png", "사제장 일러스트", "적용 완료"],
+    ["uitex_bless_ravok_banner.png", "RAVOK 배너", "적용 완료"],
+    ["uitex_bless_ravok_portrait.png", "RAVOK 초상", "적용 완료"],
+    ["uitex_bless_veyra_banner.png", "VEYRA 배너", "적용 완료"],
+    ["uitex_bless_veyra_portrait.png", "VEYRA 초상", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/demo_ending", "name": "데모 엔딩", "files": [
+    ["demo_ending_background.png", "감사 화면 그림", "미제작"]
+  ]},
+  {"path": "assets/sprite/ui/dialogue", "name": "대화창", "files": [
+    ["background_filter.png", "배경 필터", "참고 · 이전 버전"],
+    ["character_name_tags.png", "이름표", "적용 완료"],
+    ["dialogue.png", "대화창 합본", "제작 완료 · 미적용"],
+    ["dialogue_box.png", "대화 상자", "적용 완료"],
+    ["down_arrow.png", "다음 표시", "적용 완료"],
+    ["gradient.png", "그라데이션", "제작 완료 · 미적용"],
+    ["pick_focus.png", "선택지 (포커스)", "적용 완료"],
+    ["pick_normal.png", "선택지", "적용 완료"],
+    ["ui1~2.jpg", "대화창 시안", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/ui/digits/black", "name": "숫자 (검정)", "files": [
+    ["0~9.png", "숫자", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/digits/grey", "name": "숫자 (회색)", "files": [
+    ["0~9.png", "숫자", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/digits/white", "name": "숫자 (흰색)", "files": [
+    ["0~9.png", "숫자", "적용 완료"],
+    ["slash.png", "빗금", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/goods", "name": "재화", "files": [
+    ["gold1~2.png", "골드", "적용 완료"],
+    ["gold_icon.png", "골드 아이콘 (움직임)", "적용 완료"],
+    ["skill_pointer_icon.png", "프리즘 조각 (움직임)", "적용 완료"],
+    ["soul.png", "소울", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/hud", "name": "전투 화면 표시 (이전)", "files": [
+    ["healthbar_border.png", "체력 바 테두리", "적용 완료"],
+    ["healthbar_inside.png", "체력 바 안쪽", "적용 완료"],
+    ["hud_healthbar_target.jpg", "체력 바 시안", "참고 · 이전 버전"],
+    ["q.png", "Q 키 표시", "적용 완료"],
+    ["skill_bar_bright.png", "스킬 칸 (밝음)", "적용 완료"],
+    ["skill_bar_dark.png", "스킬 칸 (어두움)", "적용 완료"],
+    ["skill_bar_grey.png", "스킬 칸 (회색)", "제작 완료 · 미적용"],
+    ["skillbar_border.png", "스킬 바 테두리", "적용 완료"],
+    ["skillbar_inside.png", "스킬 바 안쪽", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/hud/minimap", "name": "미니맵", "files": [
+    ["minimap_border.png", "테두리", "적용 완료"],
+    ["minimap_boss.png", "보스방", "적용 완료"],
+    ["minimap_current_position.png", "현재 위치", "적용 완료"],
+    ["minimap_fog.png", "안 가 본 방", "적용 완료"],
+    ["minimap_grid.png", "격자", "제작 완료 · 미적용"],
+    ["minimap_no_fog.png", "가 본 방", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/new_hud", "name": "전투 화면 표시", "files": [
+    ["bgor_b.png", "파랑 문양", "적용 완료"],
+    ["bgor_g.png", "초록 문양", "적용 완료"],
+    ["bgor_o.png", "오렌지 문양", "적용 완료"],
+    ["bgor_r.png", "레드 문양", "적용 완료"],
+    ["hud_background.png", "바탕", "적용 완료"],
+    ["hud_bgor_icon.png", "BGOR 아이콘", "제작 완료 · 미적용"],
+    ["hud_example.jpg", "시안", "참고 · 이전 버전"],
+    ["hud_flame.png", "불꽃 (움직임)", "적용 완료"],
+    ["hud_gold.png", "골드 아이콘", "적용 완료"],
+    ["hud_hpbar_background.png", "체력 바 바탕", "적용 완료"],
+    ["hud_hpbar_top.png", "체력 바", "적용 완료"],
+    ["hud_player_icon.png", "주인공 얼굴", "적용 완료"],
+    ["hud_soul.png", "소울 아이콘", "적용 완료"],
+    ["hud_stamina.png", "스태미너 칸", "적용 완료"],
+    ["hud_status_opening.png", "적 머리 위 빈틈 표시", "미제작"],
+    ["hud_status_stun.png", "적 머리 위 기절 표시", "미제작"],
+    ["hud_status_silence.png", "적 머리 위 침묵 표시", "미제작"],
+    ["hud_status_slow.png", "적 머리 위 둔화 표시", "미제작"],
+    ["hud_buff_icon.png", "버프 아이콘", "미제작"]
+  ]},
+  {"path": "assets/sprite/ui/store", "name": "상점", "files": [
+    ["buy_hover.png", "구매 버튼 (포커스)", "제작 완료 · 미적용"],
+    ["buy_normal.png", "구매 버튼", "제작 완료 · 미적용"],
+    ["change_hover.png", "교체 버튼 (포커스)", "제작 완료 · 미적용"],
+    ["change_normal.png", "교체 버튼", "제작 완료 · 미적용"],
+    ["goods_display.png", "이전 진열 칸", "참고 · 이전 버전"],
+    ["goods_display_selection.png", "이전 진열 칸 (선택)", "참고 · 이전 버전"],
+    ["uitex_npc_sanchi.png", "로비 상인 산치 일러스트", "적용 완료"],
+    ["uitex_store_bg_blob_a.png", "배경 무늬", "적용 완료"],
+    ["uitex_store_bg_blob_b.png", "배경 무늬", "적용 완료"],
+    ["uitex_store_bg_blob_c.png", "배경 무늬", "적용 완료"],
+    ["uitex_store_bubble_tail.png", "말풍선 꼬리", "적용 완료"],
+    ["uitex_store_floor.png", "바닥", "적용 완료"],
+    ["uitex_store_price_tag.png", "가격표", "적용 완료"],
+    ["uitex_store_reroll_icon.png", "새로고침 아이콘", "적용 완료"],
+    ["uitex_store_shelf_back.png", "선반 뒤판", "적용 완료"],
+    ["uitex_store_shelf_crate.png", "선반 상자", "적용 완료"],
+    ["uitex_store_shelf_plank_0~2.png", "선반 판", "적용 완료"],
+    ["uitex_store_shelf_plank_broken.png", "부러진 선반", "적용 완료"],
+    ["uitex_store_shelf_post_left.png", "선반 왼쪽 기둥", "적용 완료"],
+    ["uitex_store_shelf_post_right.png", "선반 오른쪽 기둥", "적용 완료"],
+    ["uitex_store_slot_selection.png", "칸 선택 표시", "제작 완료 · 미적용"]
+  ]},
+  {"path": "assets/sprite/ui/store/item", "name": "상점 아이템", "files": [
+    ["big_recovery_potions.png", "큰 회복 물약", "적용 완료"],
+    ["carrot.png", "당근", "적용 완료"],
+    ["chicken.png", "닭고기", "적용 완료"],
+    ["fishdish.png", "생선 요리", "적용 완료"],
+    ["pastry.png", "페이스트리", "적용 완료"],
+    ["small_recovery_potions.png", "작은 회복 물약", "적용 완료"],
+    ["turkey.png", "칠면조", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/title", "name": "시작 화면", "files": [
+    ["background.png", "배경", "적용 완료"],
+    ["character.png", "주인공 그림", "적용 완료"],
+    ["example.jpg", "배치 예시", "참고 · 이전 버전"],
+    ["title.png", "제목 글자", "적용 완료"]
+  ]},
+  {"path": "assets/sprite/ui/trait_tree", "name": "이전 특성 화면", "files": [
+    ["exit_hover.png", "나가기 버튼 (포커스)", "참고 · 이전 버전"],
+    ["exit_normal.png", "나가기 버튼", "참고 · 이전 버전"],
+    ["icon_background.png", "아이콘 바탕", "참고 · 이전 버전"],
+    ["icon_border.png", "아이콘 테두리", "참고 · 이전 버전"],
+    ["icon_border_hovering.png", "아이콘 테두리 (포커스)", "참고 · 이전 버전"],
+    ["icon_border_locked.png", "아이콘 테두리 (잠김)", "참고 · 이전 버전"],
+    ["icon_border_on_unlocked.png", "아이콘 테두리 (해금 연출)", "참고 · 이전 버전"],
+    ["icon_border_unlocked.png", "아이콘 테두리 (해금)", "참고 · 이전 버전"],
+    ["save_hover.png", "저장 버튼 (포커스)", "참고 · 이전 버전"],
+    ["save_normal.png", "저장 버튼", "참고 · 이전 버전"],
+    ["top_edge.png", "위쪽 테두리", "적용 완료"],
+    ["trait_tree_example_active.jpg", "시안 (켜짐)", "참고 · 이전 버전"],
+    ["trait_tree_example_inactive.jpg", "시안 (꺼짐)", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/ui/trait_tree/active_trait_icon", "name": "이전 특성 아이콘 (켜짐)", "files": [
+    ["2_1.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["awakening.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["back_to_life.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["champion.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["combat_experience.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["combo.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["die_twice.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["difficult_customer.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["frozen_heart.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["glutton.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["investment.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["ouch.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["quickness.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["recycle.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["regular_customer.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["skilled_soldier.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["strength_improvement.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["tetanus.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["vampire.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["vitality.png", "특성 아이콘", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/ui/trait_tree/core_progress", "name": "이전 특성 진행도", "files": [
+    ["progress5·20·50·70·90·100.png", "진행도", "참고 · 이전 버전"],
+    ["progress_background.png", "진행도 바탕", "참고 · 이전 버전"],
+    ["progress_border.png", "진행도 테두리", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/ui/trait_tree/inactive_trait_icon", "name": "이전 특성 아이콘 (꺼짐)", "files": [
+    ["2_1.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["awakening.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["back_to_life.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["champion.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["combat_experience.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["combo.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["die_twice.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["difficult_customer.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["frozen_heart.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["glutton.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["investment.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["ouch.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["quickness.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["recycle.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["regular_customer.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["skilled_soldier.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["strength_improvement.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["tetanus.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["vampire.png", "특성 아이콘", "참고 · 이전 버전"],
+    ["vitality.png", "특성 아이콘", "참고 · 이전 버전"]
+  ]},
+  {"path": "assets/sprite/ui/village", "name": "의뢰 · 가방", "files": [
+    ["bag_placeholder.png", "가방 칸", "제작 완료 · 미적용"],
+    ["bag_placeholder_outside.png", "가방 바깥 틀", "제작 완료 · 미적용"],
+    ["bag_tab.png", "가방 탭", "제작 완료 · 미적용"],
+    ["bag_tab_selected.png", "가방 탭 (선택)", "제작 완료 · 미적용"],
+    ["example.png", "배치 예시", "참고 · 이전 버전"],
+    ["icon_place.png", "아이콘 자리", "제작 완료 · 미적용"],
+    ["item_example.png", "아이템 예시", "참고 · 이전 버전"],
+    ["ok_no_button.png", "수락 · 거절 버튼", "제작 완료 · 미적용"],
+    ["on_going_quest.png", "진행 중 의뢰", "제작 완료 · 미적용"],
+    ["quest_ok_placeholder.png", "의뢰 수락 칸", "제작 완료 · 미적용"],
+    ["quest_placeholder.png", "의뢰 칸", "제작 완료 · 미적용"],
+    ["quest_reject_demerit.png", "거절 불이익 표시", "제작 완료 · 미적용"],
+    ["scroll_bar.png", "스크롤 막대", "제작 완료 · 미적용"],
+    ["scroll_bar_background.png", "스크롤 바탕", "제작 완료 · 미적용"]
+  ]}
+]},
+{"id": "etc", "title": "그림 공통", "folders": [
+  {"path": "assets/sprite", "name": "공통", "files": [
+    ["doggo.png", "개 (초기 시트)", "적용 완료"],
+    ["pixel.png", "단색 점", "제작 완료 · 미적용"]
+  ]}
+]},
+{"id": "audio", "title": "소리", "folders": [
+  {"path": "assets/audio/background_musics", "name": "배경 음악", "files": [
+    ["lobby.mp3", "로비 배경 음악", "적용 완료"],
+    ["title.mp3", "시작 화면 배경 음악", "적용 완료"]
+  ]},
+  {"path": "assets/audio/background_musics/blacksmith", "name": "대장장이방", "files": [
+    ["blacksmith.mp3", "대장장이방 배경 음악", "적용 완료"]
+  ]},
+  {"path": "assets/audio/background_musics/dungeon", "name": "던전", "files": [
+    ["dungeon.mp3", "던전 배경 음악", "적용 완료"],
+    ["chapter1~4.mp3", "챕터별 던전 배경 음악", "미제작"]
+  ]},
+  {"path": "assets/audio/background_musics/gargoyle", "name": "에스카톤", "files": [
+    ["gargoyle.mp3", "에스카톤 보스전 배경 음악", "적용 완료"]
+  ]},
+  {"path": "assets/audio/background_musics/golem", "name": "골렘", "files": [
+    ["golem.mp3", "골렘 보스전 배경 음악", "미제작"]
+  ]},
+  {"path": "assets/audio/background_musics/in_fight", "name": "전투", "files": [
+    ["in_fight.mp3", "전투 배경 음악", "적용 완료"]
+  ]},
+  {"path": "assets/audio/background_musics/knight", "name": "기사", "files": [
+    ["knight.mp3", "기사 보스전 배경 음악", "미제작"]
+  ]},
+  {"path": "assets/audio/background_musics/priest", "name": "사제장", "files": [
+    ["priest.mp3", "사제장 배경 음악", "적용 완료"]
+  ]},
+  {"path": "assets/audio/background_musics/samurai", "name": "사무라이", "files": [
+    ["samurai.mp3", "사무라이 보스전 배경 음악", "미제작"]
+  ]},
+  {"path": "assets/audio/background_musics/warmonger", "name": "전쟁광", "files": [
+    ["warmonger.mp3", "전쟁광 보스전 배경 음악", "미제작"]
+  ]},
+  {"path": "assets/audio/background_musics/wizard", "name": "마법사 방", "files": [
+    ["wizard.mp3", "마법사 방 배경 음악", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/boss/gargoyle", "name": "에스카톤", "files": [
+    ["boss_hit_1~2.wav", "피격", "적용 완료"],
+    ["boss_telegraph.wav", "공격 예고", "적용 완료"],
+    ["die.wav", "사망", "적용 완료"],
+    ["form_change.wav", "형태 변화", "적용 완료"],
+    ["groggy.wav", "무력화", "적용 완료"],
+    ["p1_quake.wav", "지면 충격", "적용 완료"],
+    ["p2_sand.wav", "모래 기둥", "적용 완료"],
+    ["p3_brick_break.wav", "벽돌 파괴", "적용 완료"],
+    ["p3_brick_fly.wav", "벽돌 비행", "적용 완료"],
+    ["p3_brick_spawn.wav", "벽돌 생성", "적용 완료"],
+    ["p4_rock_fall.wav", "낙석", "적용 완료"],
+    ["p5_leap.wav", "도약", "적용 완료"],
+    ["p6_beam.wav", "광선", "적용 완료"],
+    ["p6_charge.wav", "광선 충전", "적용 완료"],
+    ["p7_spin.wav", "회전", "적용 완료"],
+    ["p8_1_claw.wav", "할퀴기", "적용 완료"],
+    ["p8_darkness_in.wav", "암전", "적용 완료"],
+    ["p8_lamp_hit.wav", "등불 타격", "적용 완료"],
+    ["p8_lamp_lit.wav", "등불 점화", "적용 완료"],
+    ["phase1_act.wav", "1단계 행동", "적용 완료"],
+    ["roar.wav", "포효", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/boss/golem", "name": "골렘", "files": [
+    ["golem_hit.wav", "피격", "미제작"],
+    ["golem_telegraph.wav", "공격 예고", "미제작"],
+    ["golem_attack1.wav", "공격 (패턴 확정 뒤 추가)", "미제작"],
+    ["golem_groggy.wav", "무력화", "미제작"],
+    ["golem_die.wav", "사망", "미제작"]
+  ]},
+  {"path": "assets/audio/character/boss/knight", "name": "기사", "files": [
+    ["knight_hit.wav", "피격", "미제작"],
+    ["knight_telegraph.wav", "공격 예고", "미제작"],
+    ["knight_attack1.wav", "공격 (패턴 확정 뒤 추가)", "미제작"],
+    ["knight_groggy.wav", "무력화", "미제작"],
+    ["knight_die.wav", "사망", "미제작"]
+  ]},
+  {"path": "assets/audio/character/boss/samurai", "name": "사무라이", "files": [
+    ["samurai_hit.wav", "피격", "미제작"],
+    ["samurai_telegraph.wav", "공격 예고", "미제작"],
+    ["samurai_attack1.wav", "공격 (패턴 확정 뒤 추가)", "미제작"],
+    ["samurai_groggy.wav", "무력화", "미제작"],
+    ["samurai_die.wav", "사망", "미제작"]
+  ]},
+  {"path": "assets/audio/character/boss/warmonger", "name": "전쟁광", "files": [
+    ["warmonger_hit.wav", "피격", "미제작"],
+    ["warmonger_telegraph.wav", "공격 예고", "미제작"],
+    ["warmonger_attack1.wav", "공격 (패턴 확정 뒤 추가)", "미제작"],
+    ["warmonger_groggy.wav", "무력화", "미제작"],
+    ["warmonger_die.wav", "사망", "미제작"]
+  ]},
+  {"path": "assets/audio/character/monster/batty", "name": "박쥐", "files": [
+    ["batty_attack.wav", "공격", "적용 완료"],
+    ["batty_chase.wav", "추격", "적용 완료"],
+    ["batty_die.wav", "사망", "적용 완료"],
+    ["batty_hurt.wav", "피격", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/monster/cock", "name": "닭", "files": [
+    ["cock_attack.wav", "공격", "적용 완료"],
+    ["cock_die.wav", "사망", "적용 완료"],
+    ["cock_dizzy.wav", "어지러움", "적용 완료"],
+    ["cock_ready.wav", "돌진 준비", "적용 완료"],
+    ["cock_hurt.wav", "피격", "미제작"]
+  ]},
+  {"path": "assets/audio/character/monster/crab", "name": "소라게", "files": [
+    ["crab_die.wav", "사망", "적용 완료"],
+    ["crab_hide.wav", "웅크리기", "적용 완료"],
+    ["crab_idle.wav", "대기", "적용 완료"],
+    ["crab_unhide.wav", "풀기", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/monster/doggo", "name": "개", "files": [
+    ["doggo_attack.wav", "공격", "적용 완료"],
+    ["doggo_chase.wav", "추격", "적용 완료"],
+    ["doggo_die.wav", "사망", "적용 완료"],
+    ["doggo_hurt.wav", "피격", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/monster/lamp", "name": "램프", "files": [
+    ["lamp_charge.wav", "자폭 준비", "적용 완료"],
+    ["lamp_explode.wav", "폭발", "적용 완료"],
+    ["lamp_hurt.wav", "피격", "미제작"]
+  ]},
+  {"path": "assets/audio/character/monster/stonebug", "name": "돌벌레", "files": [
+    ["stone_bug_activate.wav", "활성화", "적용 완료"],
+    ["stone_bug_attack.wav", "공격", "적용 완료"],
+    ["stone_bug_die.wav", "사망", "적용 완료"],
+    ["stone_bug_hurt.wav", "피격", "적용 완료"],
+    ["stone_bug_return.wav", "귀환", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/monster/stump", "name": "나무", "files": [
+    ["stump_attack.wav", "공격", "적용 완료"],
+    ["stump_chase.wav", "추격", "적용 완료"],
+    ["stump_die.wav", "사망", "적용 완료"],
+    ["stump_hurt.wav", "피격", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/player/bo", "name": "봉", "files": [
+    ["bo_combo1~3.wav", "공격", "대체 에셋 사용 중", "창 효과음 사용"],
+    ["bo_skill.wav", "스킬 「대시 3회 타격」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/claw", "name": "발톱", "files": [
+    ["claw_combo1.wav", "공격", "대체 에셋 사용 중", "도 효과음 사용"],
+    ["claw_skill.wav", "스킬 「일섬」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/default", "name": "주인공 공통", "files": [
+    ["player_fall.wav", "착지", "적용 완료"],
+    ["player_hurt.wav", "피격", "적용 완료"],
+    ["player_plunge_attack.wav", "낙하 공격", "적용 완료"],
+    ["player_wall_slide_loop.wav", "벽 슬라이드 반복", "적용 완료"],
+    ["player_wall_slide_start.wav", "벽 슬라이드 시작", "적용 완료"]
+  ]},
+  {"path": "assets/audio/character/player/egosword", "name": "에고소드", "files": [
+    ["egosword_combo1~3.wav", "공격", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["egosword_skill.wav", "스킬 「포식」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/greatsword", "name": "대검", "files": [
+    ["greatsword_combo1.wav", "공격 1", "적용 완료"],
+    ["greatsword_combo2.wav", "공격 2", "적용 완료"],
+    ["greatsword_combo3_1.wav", "공격 3 - 1", "적용 완료"],
+    ["greatsword_combo3_2.wav", "공격 3 - 2", "적용 완료"],
+    ["greatsword_skill.wav", "스킬 「버서커 모드」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/hammer", "name": "망치", "files": [
+    ["hammer_combo1.wav", "공격 1", "적용 완료"],
+    ["hammer_combo2.wav", "공격 2", "적용 완료"],
+    ["hammer_combo3.wav", "공격 3", "적용 완료"],
+    ["hammer_skill.wav", "스킬 「패링」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/katana", "name": "도", "files": [
+    ["katana_combo1.wav", "공격 1", "적용 완료"],
+    ["katana_combo2.wav", "공격 2", "적용 완료"],
+    ["katana_combo3.wav", "공격 3", "적용 완료"],
+    ["katana_skill.wav", "스킬 「대쉬」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/knuckle", "name": "너클", "files": [
+    ["knuckle_combo1~3.wav", "공격", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["knuckle_skill.wav", "스킬 「지면 폭발」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/longsword", "name": "롱소드", "files": [
+    ["longsword_combo1~3.wav", "공격", "대체 에셋 사용 중", "도 효과음 사용"],
+    ["longsword_skill.wav", "스킬 「받아치기」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/morningstar", "name": "모닝스타", "files": [
+    ["morningstar_combo1~3.wav", "공격", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["morningstar_skill.wav", "스킬 「내려찍기」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/shield", "name": "방패", "files": [
+    ["shield_combo1~2.wav", "공격", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["shield_skill.wav", "스킬 「패링」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/spear", "name": "창", "files": [
+    ["spear_combo1.wav", "공격 1", "적용 완료"],
+    ["spear_combo2_1.wav", "공격 2 - 1", "적용 완료"],
+    ["spear_combo2_2.wav", "공격 2 - 2", "적용 완료"],
+    ["spear_skill.wav", "스킬 「투사체」", "미제작"]
+  ]},
+  {"path": "assets/audio/character/player/staff", "name": "스태프", "files": [
+    ["staff_combo1.wav", "공격", "대체 에셋 사용 중", "창 효과음 사용"],
+    ["staff_skill.wav", "스킬 「마력 폭발」", "미제작"]
+  ]},
+  {"path": "assets/audio/ui/blacksmith", "name": "대장간", "files": [
+    ["upgrade_try.wav", "강화 시도", "미제작"],
+    ["upgrade_success.wav", "강화 성공", "미제작"],
+    ["upgrade_fail.wav", "강화 실패", "미제작"],
+    ["upgrade_slot_unlock.wav", "효과 칸 해금", "미제작"]
+  ]},
+  {"path": "assets/audio/ui/blessing", "name": "축복", "files": [
+    ["blessing_focus.wav", "신 포커스", "미제작"],
+    ["blessing_trial_select.wav", "시련 선택", "미제작"],
+    ["blessing_trial_complete.wav", "시련 완료", "미제작"]
+  ]},
+  {"path": "assets/audio/ui/skill_tree", "name": "스킬트리", "files": [
+    ["skill_tree_unlock.wav", "노드 해금", "미제작"],
+    ["skill_tree_branch.wav", "분화 선택", "미제작"],
+    ["skill_tree_reset.wav", "초기화", "미제작"]
+  ]}
+]},
+{"id": "font", "title": "글꼴", "folders": [
+  {"path": "assets/font", "name": "글꼴", "files": [
+    ["archivo_black.ttf", "축복 화면 제목 (영문)", "적용 완료"],
+    ["ibm_plex_sans_variable.ttf", "축복 화면 본문 (영문)", "적용 완료"],
+    ["nanum_square_bold.ttf", "본문", "적용 완료"],
+    ["nanum_square_extrabold.ttf", "강조", "적용 완료"],
+    ["nanum_square_light.ttf", "얇은 본문", "제작 완료 · 미적용"],
+    ["nanum_square_regular.ttf", "본문", "적용 완료"],
+    ["oswald_variable.ttf", "축복 화면 버튼 (영문)", "적용 완료"],
+    ["sb_aggro_bold.ttf", "제목", "적용 완료"],
+    ["sb_aggro_light.ttf", "제목 (얇음)", "적용 완료"],
+    ["sb_aggro_medium.ttf", "제목 (중간)", "적용 완료"]
+  ]}
+]}
+]}

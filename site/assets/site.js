@@ -77,8 +77,6 @@
     const parts = [['정하지 않음', n('status-tbd') + n('status-wip')], ['검토 필요', n('status-review')], ['임의 제안값', n('arb')]];
     summary.textContent = parts.filter((p) => p[1]).map((p) => `${p[0]} ${p[1]}`).join(' · ') || '미완성 항목 없음';
   }
-  const upd = $('#showUpd');
-  if (upd) upd.addEventListener('change', () => document.body.classList.toggle('show-upd', upd.checked));
 
   // 3) 다이어그램
   const diagrams = $$('.mermaid');
@@ -169,10 +167,21 @@
     if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); open(); }
   });
 
-  // 6) 문답 대조 거르기
-  const filter = $('.qa-filter');
-  if (filter) filter.addEventListener('input', () => {
-    const w = filter.value.trim().toLowerCase();
-    $$('.qa-item').forEach((el) => { el.hidden = !!w && !el.textContent.toLowerCase().includes(w); });
-  });
+  // 6) 에셋 리스트: 모두 펼치기, 접기, 만들어야 할 것만 보기
+  const dirs = $$('.asset-dir');
+  const openTarget = () => { const d = dirs.find((x) => x.id === location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } };
+  openTarget();
+  addEventListener('hashchange', openTarget);
+  $$('[data-assets]').forEach((b) => b.addEventListener('click', () => {
+    const act = b.dataset.assets;
+    if (act !== 'missing') { dirs.forEach((d) => { d.open = act === 'open'; }); return; }
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    dirs.forEach((d) => {
+      const rows = $$('tbody tr', d);
+      rows.forEach((r) => { r.hidden = on && !r.matches('.none, .sub'); });
+      d.hidden = on && rows.every((r) => r.hidden);
+      d.open = on && !d.hidden;
+    });
+  }));
 })();

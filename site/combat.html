@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.16.0</title>
+<title>버킷헤드 전투 기획서 v2.17.0</title>
 <meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서. 프로그래머와 합의된 항목과 데미지 연산 설계를 AI 구현 요청까지 이어질 수 있는 형태로 정리한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -13,21 +13,21 @@
 </head>
 <body data-root="" data-page="combat">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="qa.html">문답 대조</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
+<header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.16.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서. 프로그래머와 합의된 항목과 데미지 연산 설계를 AI 구현 요청까지 이어질 수 있는 형태로 정리한다.</p>
-<div class="doc-meta"><span class="version">v2.16.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
-<div class="doc-tools"><label><input type="checkbox" id="showUpd"> 이번에 바뀐 줄 강조</label><a href="#changes">변경 이력</a></div></header>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.17.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서. 프로그래머와 합의된 항목과 데미지 연산 설계를 AI 구현 요청까지 이어질 수 있는 형태로 정리한다.</p>
+<div class="doc-meta"><span class="version">v2.17.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
         <h2 id="s0">0. 문서 개요</h2>
-        <p>본 문서는 현재 게임 버전에서 사용할 전투 데이터와 그 위에서 동작하는 데미지 연산을 정의한다. <a class="xref" href="content.html#s4">콘텐츠 기획서 4장</a>(무기)과 연결되는 데이터·밸런스 문서이며, 문서 말미의 테스트 기준·검토 체크리스트로 구현 요청 전 완성도를 점검한다.</p>
+        <p>본 문서는 현재 게임 버전에서 사용할 전투 데이터와 그 위에서 동작하는 데미지 연산을 정의한다. <a class="xref" href="content.html#s4">콘텐츠 기획서 4장</a>(무기)과 연결되는 데이터·밸런스 문서다.</p>
         <ul>
           <li><span class="status status-tbd">[TBD]</span> 미정 — 추후 결정 필요 (주로 튜닝 수치)</li>
           <li><span class="status status-wip">[WIP]</span> 작업 중</li>
           <li><span class="status status-review">[검토필요]</span> 확인·주의 필요</li>
         </ul>
-        <p class="ref">관련 문서: <a class="xref" href="content.html">콘텐츠 기획서</a>(4장 무기 · 5장 몬스터 · 9장 스킬트리) / <a class="xref" href="skill.html">스킬 기획서</a>(스킬 규칙과 수치의 정본) / <a class="xref" href="blacksmith.html">대장장이 기획서</a>(무기 효과 10종) / <a class="xref" href="blessing.html">축복 기획서</a>(3.1 축복 연동 변수) / 밸런싱시트 v1.6(콤보모션 시트 = 6.5 모션 구간 수치의 정본). BGOR 시스템 정의서 v0.1은 <a class="xref" href="content.html#s3">콘텐츠 기획서 3장</a>으로 흡수했고, 시스템 기획서 v2.00과 작업계획서 v1.01은 보관 문서다.</p>
+        <p class="ref">관련 문서: <a class="xref" href="content.html">콘텐츠 기획서</a>(4장 무기 · 5장 몬스터 · 9장 스킬트리) / <a class="xref" href="skill.html">스킬 기획서</a>(스킬 규칙과 수치의 정본) / <a class="xref" href="blacksmith.html">대장장이 기획서</a>(무기 효과 10종) / <a class="xref" href="blessing.html">축복 기획서</a>(3.1 축복 연동 변수) / 밸런싱시트 v1.6(콤보모션 시트 = 6.5 모션 구간 수치의 정본).</p>
       </section>
 
       <!-- ════════ 1. 컨셉 / 기획 의도 ════════ -->
@@ -39,15 +39,15 @@
         </div>
 
         <h3 id="s1-1">1.1 기준 스케일 (100×)</h3>
-        <p>플레이어 기본 체력을 1000으로 확정한다(기존 10에서 100배 상향). 평면 차감 방어와 흡혈·치명타 같은 스탯이 정밀하게 조절되려면 수치 자릿수의 여유가 필요하기 때문이다. 아래는 연산식이 의도대로 도는지 확인하기 위한 참고 밴드이며, 정식 값은 1-F에서 확정한다.</p>
+        <p>플레이어 기본 체력은 1000이다. 평면 차감 방어와 흡혈·치명타 같은 스탯이 정밀하게 조절되려면 수치 자릿수의 여유가 필요하기 때문이다. 아래는 연산식이 의도대로 도는지 확인하기 위한 참고 밴드다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>수치</th><th>참고 범위 (1000 스케일)</th><th>비고</th></tr></thead>
             <tbody>
               <tr><td>플레이어 기본 체력</td><td>1000</td><td>확정</td></tr>
-              <tr class="upd"><td>공격력 (타당)</td><td>다타 모션 약 50~100 / 단타 모션 약 100~340</td><td>모션마다 계수가 다르다. 1주기 총 피해는 1랩 DPS가 같도록 맞춘다 (6.3) <span class="qrefs"><a class="q" href="qa.html#q46" title="문답 46번에서 확정">Q46</a></span></td></tr>
-              <tr class="upd"><td>방어력</td><td>0~30 (챕터 0 기준)</td><td>현재 게임의 몬스터 방어력은 0 · 10 · 15 · 30 네 가지다. 챕터 배율(1.3)로 최대 약 44까지 오른다</td></tr>
-              <tr class="upd"><td>적 체력</td><td>잡몹 75~500 / 소라게 1000 / 에스카톤 42000</td><td>현재 게임 값 (8.1)</td></tr>
+              <tr><td>공격력 (타당)</td><td>다타 모션 약 50~100 / 단타 모션 약 100~340</td><td>모션마다 계수가 다르다. 1주기 총 피해는 1랩 DPS가 같도록 맞춘다 (6.3)</td></tr>
+              <tr><td>방어력</td><td>0~30 (챕터 0 기준)</td><td>현재 게임의 몬스터 방어력은 0 · 10 · 15 · 30 네 가지다. 챕터 배율(1.3)로 최대 약 44까지 오른다</td></tr>
+              <tr><td>적 체력</td><td>잡몹 75~500 / 소라게 1000 / 에스카톤 42000</td><td>현재 게임 값 (8.1)</td></tr>
             </tbody>
           </table>
         </div>
@@ -66,11 +66,11 @@
           </table>
         </div>
         <p>즉 최소 보장(15%)과 방어 무시 채널(독·방어무시)이 색 밸런스를 지키는 두 레버다. 이 값들을 잘못 잡으면 색 다양성이 무너지므로 밸런스의 최우선 감시 대상이다.</p>
-        <p class="ref">v2.12.0: 스킬(6.6)은 한 번에 크게 들어가 평면 방어의 손해가 작아, 창 · 도에게 방어 대응 수단이 하나 더 생긴다 (<a class="xref" href="skill.html#s7">스킬 기획서 7장</a>).</p>
+        <p class="ref">스킬(6.6)은 한 번에 크게 들어가 평면 방어의 손해가 작아, 창 · 도에게 방어 대응 수단이 하나 더 생긴다 (<a class="xref" href="skill.html#s7">스킬 기획서 7장</a>).</p>
 
-        <h3 id="s1-3">1.3 챕터 난이도 배율 (v2.13.0 신규)</h3>
-        <p>게임은 챕터 0(에스카톤 클리어까지)부터 챕터 4까지 5개 챕터다. 챕터 1~4는 <strong>초록 → 오렌지 → 파랑 → 레드</strong> 보스 순서다(v2.14.0, <a class="xref" href="content.html#s6">콘텐츠 기획서 6장</a>). 챕터 n의 적 스탯 = 기준 스탯 × 배율<sup>n</sup>.</p>
-        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td>×1</td><td>×1</td><td>×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td>×1.4</td><td>×1.4</td><td>×1.1</td><td>초록 보스</td></tr><tr><td>챕터 2</td><td>×1.96</td><td>×1.96</td><td>×1.21</td><td>오렌지 보스</td></tr><tr><td>챕터 3</td><td>×2.74</td><td>×2.74</td><td>×1.33</td><td>파랑 보스</td></tr><tr><td>챕터 4</td><td>×3.84</td><td>×3.84</td><td>×1.46</td><td>레드 보스(최종). 보스 4종 순서 확정에 따라 v2.14.0에서 추가 <span class="status status-review">[검토필요]</span></td></tr></tbody></table></div>
+        <h3 id="s1-3">1.3 챕터 난이도 배율</h3>
+        <p>게임은 챕터 0(에스카톤 클리어까지)부터 챕터 4까지 5개 챕터다. 챕터 1~4는 <strong>초록 → 오렌지 → 파랑 → 레드</strong> 보스 순서다(콘텐츠 기획서 6장). 챕터 n의 적 스탯 = 기준 스탯 × 배율<sup>n</sup>.</p>
+        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td>×1</td><td>×1</td><td>×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td>×1.4</td><td>×1.4</td><td>×1.1</td><td>초록 보스</td></tr><tr><td>챕터 2</td><td>×1.96</td><td>×1.96</td><td>×1.21</td><td>오렌지 보스</td></tr><tr><td>챕터 3</td><td>×2.74</td><td>×2.74</td><td>×1.33</td><td>파랑 보스</td></tr><tr><td>챕터 4</td><td>×3.84</td><td>×3.84</td><td>×1.46</td><td>레드 보스(최종) <span class="status status-review">[검토필요]</span><span class="status status-review"></span></td></tr></tbody></table></div>
         <ul>
           <li><strong>체력 · 공격력 ×1.4</strong> (등비). 난이도는 이 두 값으로만 조절한다.</li>
           <li><strong>방어력 ×1.1</strong>. 평면 차감 방어(2장)는 타격당 빠지므로 1.4배씩 올리면 다타 무기의 피해가 15% 최소 보장까지 급격히 무너진다 (1.2).</li>
@@ -95,9 +95,9 @@ flowchart TD
     C --> D["치명타 발동 시 1.5배"]
     D --> E["적 체력 차감 + 흡혈 + 독 중첩"]
         </div>
-        <p>구조는 곱셈·뺄셈·max·조건부 곱셈으로 단순하다. 치명타는 방어 차감 뒤에 곱하는 업계 표준 순서를 따른다. 치명타 기본배율은 <strong>1.5</strong>로 확정하며, 오렌지 무기·스킬트리가 이 값을 끌어올린다.</p>
+        <p>구조는 곱셈·뺄셈·max·조건부 곱셈으로 단순하다. 치명타는 방어 차감 뒤에 곱하는 업계 표준 순서를 따른다. 치명타 기본배율은 1.5이며, 오렌지 무기·스킬트리가 이 값을 끌어올린다.</p>
         <div class="rule">최소 보장: 타격당 원본(보정값)의 15%는 반드시 들어간다. 순수 뺄셈만 쓰면 방어력이 공격력 이상일 때 데미지가 0이 되어 적이 무적이 되기 때문이다. (15%는 튜닝 변수)</div>
-        <p class="ref">v2.12.0: ①의 계수는 일반 공격이면 무기 계수(6.3), 스킬이면 <strong>스킬 계수</strong>다. 스킬 계수는 무기 계수가 아니라 공격력에 바로 곱한다 (<a class="xref" href="skill.html#s2-4">스킬 기획서 2.4</a>). ②~⑤는 같다.</p>
+        <p class="ref">①의 계수는 일반 공격이면 무기 계수(6.3), 스킬이면 <strong>스킬 계수</strong>다. 스킬 계수는 무기 계수가 아니라 공격력에 바로 곱한다 (<a class="xref" href="skill.html#s2-4">스킬 기획서 2.4</a>). ②~⑤는 같다.</p>
 
         <h3 id="s2-2">2.2 BGOR 보정</h3>
         <p>데미지에 BGOR 수치에 따른 보정을 곱한다. 보정 계수는 <strong>해당 색 수치의 0.1%</strong>다.</p>
@@ -111,36 +111,35 @@ flowchart TD
 
 독 피해(별도) = 현재 중첩수 × 중첩당 독 피해   (방어·치명타 무시)</pre>
         <p class="ref">축복이 적용 중이면 위 결과에 축복 배율 항이 얹힌다(플레이어 저체력 피해 배율 · 적 피해 배율). 적용 위치는 3.1 표를 따른다. 축복이 없으면 모든 항이 0이라 위 식과 같다.</p>
-      <h3 id="s2-4">2.4 증가 · 감소 효과의 계산 순서 (v2.15.0 신규)</h3>
+      <h3 id="s2-4">2.4 증가 · 감소 효과의 계산 순서</h3>
 <p>스킬트리 · 대장간 · 축복 · 버서커가 주는 증가 효과를 어디에 어떻게 곱하는지 정한다. 이 절이 모든 문서의 공통 기준이다.</p>
-<div class="table-wrapper"><table><thead><tr><th>효과</th><th>계산</th><th>적용 위치</th></tr></thead><tbody><tr><td>같은 종류의 +%</td><td>출처와 관계없이 <strong>모두 더한 뒤 한 번 곱한다</strong>. 예: 스킬트리 +10% · 대장간 +5% · 버서커 +30% = ×1.45</td><td>— <span class="qrefs"><a class="q" href="qa.html#q1" title="문답 1번에서 확정">Q1</a></span></td></tr><tr><td>공격력 +%</td><td>기본 공격력 200에 곱한다. "창 공격력 +%"처럼 무기를 지정한 것과 일반 "공격력 +%"는 같은 합에 넣는다</td><td>① 기본값 <span class="qrefs"><a class="q" href="qa.html#q1" title="문답 1번에서 확정">Q1</a><a class="q" href="qa.html#q2" title="문답 2번에서 확정">Q2</a></span></td></tr><tr><td>피해 +% · 주는 피해 +% · 모든 피해 +%</td><td>② 단계에 곱한다. "모든 피해"는 독 · 출혈의 틱 피해에도 적용한다</td><td>② BGOR 보정과 같은 단계 <span class="qrefs"><a class="q" href="qa.html#q1" title="문답 1번에서 확정">Q1</a></span></td></tr><tr><td>받는 피해 −%</td><td>방어력을 뺀 뒤 남은 피해에 곱한다</td><td>③ 뒤 <span class="qrefs"><a class="q" href="qa.html#q1" title="문답 1번에서 확정">Q1</a></span></td></tr><tr><td>치명타 확률 · 흡혈 +N%</td><td>%p로 더한다. 예: 5% + 1% = 6%</td><td>④ · ⑤ <span class="qrefs"><a class="q" href="qa.html#q3" title="문답 3번에서 확정">Q3</a></span></td></tr><tr><td>치명타 피해 +N%</td><td>기본 배율에 곱한다. 예: 1.5 × 1.04 = 1.56</td><td>④ <span class="qrefs"><a class="q" href="qa.html#q3" title="문답 3번에서 확정">Q3</a></span></td></tr><tr><td>공격 속도 +N%</td><td>선딜 · 판정 · 후딜을 같은 비율로 줄인다. <strong>실제 길이 = 기본 길이 ÷ (1 + 합)</strong>, 상한 없음. 콤보 유지 1초는 줄지 않는다 <span class="status status-review">[검토필요]</span></td><td>6.5 모션 길이 <span class="qrefs"><a class="q" href="qa.html#q4" title="문답 4번에서 확정">Q4</a></span></td></tr><tr><td>공격 범위 · 크기 +N%</td><td>넓이 기준이다. 가로 · 세로는 각각 √(1+N%)배. 판정 위치(오프셋)도 함께 이동한다 <span class="status status-review">[검토필요]</span></td><td>판정 상자 <span class="qrefs"><a class="q" href="qa.html#q5" title="문답 5번에서 확정">Q5</a></span></td></tr><tr><td>넉백 +N칸 · +N%</td><td><strong>(기본 + 더하는 칸) × (1 + %)</strong>. 기본 넉백이 0인 모션 · 스킬 · 투사체에도 적용한다</td><td>7.1 <span class="qrefs"><a class="q" href="qa.html#q6" title="문답 6번에서 확정">Q6</a></span></td></tr><tr><td>회복 +N%</td><td>"회복 · 모든 회복 · 모든 체력 회복 효과"는 같은 스탯 하나다. 초당 재생 · 흡혈 · 처치 회복 · 스킬 회복 · 회복 아이템 전부에 적용한다. "체력 N% 회복"은 최대 체력 기준</td><td>⑤ <span class="qrefs"><a class="q" href="qa.html#q7" title="문답 7번에서 확정">Q7</a></span></td></tr><tr><td>초당 체력 재생</td><td>"초당 체력 회복"과 같은 스탯이다. 스킬트리 노드 값은 정수로 통일한다</td><td>3장 player_hp_regen <span class="qrefs"><a class="q" href="qa.html#q8" title="문답 8번에서 확정">Q8</a></span></td></tr></tbody></table></div>
-<div class="note"><span class="label">확인 필요 — 공격 속도 공식</span>문답 4번에는 "길이 × (1 − 합) + 최대 상한"과 "상한 없음, 길이 ÷ (1 + 합)" 두 답이 함께 있다. 앞의 식은 합이 100%가 되면 공격 시간이 0이 되므로 뒤의 식을 채택했다. 현재 게임은 대장간 분을 1에서 빼고 열기 분만 나눗셈으로 계산한다. <span class="status status-review">[검토필요]</span></div>
+<div class="table-wrapper"><table><thead><tr><th>효과</th><th>계산</th><th>적용 위치</th></tr></thead><tbody><tr><td>같은 종류의 +%</td><td>출처와 관계없이 <strong>모두 더한 뒤 한 번 곱한다</strong>. 예: 스킬트리 +10% · 대장간 +5% · 버서커 +30% = ×1.45</td><td>—</td></tr><tr><td>공격력 +%</td><td>기본 공격력 200에 곱한다. "창 공격력 +%"처럼 무기를 지정한 것과 일반 "공격력 +%"는 같은 합에 넣는다</td><td>① 기본값</td></tr><tr><td>피해 +% · 주는 피해 +% · 모든 피해 +%</td><td>② 단계에 곱한다. "모든 피해"는 독 · 출혈의 틱 피해에도 적용한다</td><td>② BGOR 보정과 같은 단계</td></tr><tr><td>받는 피해 −%</td><td>방어력을 뺀 뒤 남은 피해에 곱한다</td><td>③ 뒤</td></tr><tr><td>치명타 확률 · 흡혈 +N%</td><td>%p로 더한다. 예: 5% + 1% = 6%</td><td>④ · ⑤</td></tr><tr><td>치명타 피해 +N%</td><td>기본 배율에 곱한다. 예: 1.5 × 1.04 = 1.56</td><td>④</td></tr><tr><td>공격 속도 +N%</td><td>선딜 · 판정 · 후딜을 같은 비율로 줄인다. <strong>실제 길이 = 기본 길이 ÷ (1 + 합)</strong>, 상한 없음. 콤보 유지 1초는 줄지 않는다<span class="status status-review"></span></td><td>6.5 모션 길이</td></tr><tr><td>공격 범위 · 크기 +N%</td><td>넓이 기준이다. 가로 · 세로는 각각 √(1+N%)배. 판정 위치(오프셋)도 함께 이동한다 <span class="status status-review">[검토필요]</span></td><td>판정 상자</td></tr><tr><td>넉백 +N칸 · +N%</td><td><strong>(기본 + 더하는 칸) × (1 + %)</strong>. 기본 넉백이 0인 모션 · 스킬 · 투사체에도 적용한다</td><td>7.1</td></tr><tr><td>회복 +N%</td><td>"회복 · 모든 회복 · 모든 체력 회복 효과"는 같은 스탯 하나다. 초당 재생 · 흡혈 · 처치 회복 · 스킬 회복 · 회복 아이템 전부에 적용한다. "체력 N% 회복"은 최대 체력 기준</td><td>⑤</td></tr><tr><td>초당 체력 재생</td><td>"초당 체력 회복"과 같은 스탯이다. 스킬트리 노드 값은 정수로 통일한다</td><td>3장 player_hp_regen</td></tr></tbody></table></div>
 </section>
 
       <!-- ════════ 3. 스탯 정의 ════════ -->
       <section>
         <h2 id="s3">3. 스탯 정의 (전투 데이터)</h2>
-        <p>현재 버전에서 사용할 스탯과 전투 데이터 필드. 변수명은 기존 코드 규칙(<code>player_</code> 접두)을 따른다.</p>
+        <p>현재 버전에서 사용할 스탯과 전투 데이터 필드. 변수명은 코드 규칙(<code>player_</code> 접두)을 따른다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>변수명</th><th>항목</th><th>설명 · 연산 역할</th><th>단위 · 범위</th></tr></thead>
             <tbody>
               <tr><td><code>player_health</code> / <code>player_max_health</code></td><td>생명력</td><td>0이 되면 사망. 피격 시 최종 데미지만큼 차감</td><td>정수 / 기본 1000</td></tr>
               <tr><td><code>player_atk</code></td><td>공격력</td><td>연산 ① 기본값의 근원</td><td>정수</td></tr>
-              <tr class="upd"><td><code>player_hp_regen</code></td><td>생명력 재생</td><td>주기적 체력 회복량. 회복불가로 봉쇄</td><td>정수 / 초당 <span class="qrefs"><a class="q" href="qa.html#q8" title="문답 8번에서 확정">Q8</a></span></td></tr>
+              <tr><td><code>player_hp_regen</code></td><td>생명력 재생</td><td>주기적 체력 회복량. 회복불가로 봉쇄</td><td>정수 / 초당</td></tr>
               <tr><td><code>player_lifesteal</code></td><td>흡혈</td><td>회복량 = 최종 데미지 × 값. 회복불가로 봉쇄</td><td>비율 % </td></tr>
               <tr><td><code>player_crit_chance</code></td><td>치명타 확률</td><td>연산 ④ 굴림. 실명 시 0</td><td>비율 %</td></tr>
               <tr><td><code>player_crit_mult</code></td><td>치명타 배율</td><td>연산 ④ 곱연산. 기본 1.5</td><td>배수 / 기본 1.5</td></tr>
               <tr><td><code>player_defense</code></td><td>방어력</td><td>연산 ③ 평면 차감. 방어무시로 무효</td><td>정수 / 0~100</td></tr>
               <tr><td><code>player_b</code> / <code>player_g</code> / <code>player_o</code> / <code>player_r</code></td><td>BGOR 색 수치</td><td>연산 ② 보정 입력 (× 0.001)</td><td>정수 / 0~상한</td></tr>
-              <tr><td><code>player_skill_haste</code></td><td>스킬 쿨 속도</td><td>실제 쿨 = 기본 쿨 × 100 ÷ (100 + 값). 여러 효과를 더해 쌓고 상한 없음 — +100에서 쿨 절반 (v2.12.0 신규)</td><td>정수 % / 기본 0</td></tr>
+              <tr><td><code>player_skill_haste</code></td><td>스킬 쿨 속도</td><td>실제 쿨 = 기본 쿨 × 100 ÷ (100 + 값). 여러 효과를 더해 쌓고 상한 없음 — +100에서 쿨 절반</td><td>정수 % / 기본 0</td></tr>
             </tbody>
           </table>
-        </div><div class="table-wrapper"><table><thead><tr><th>고정값</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td>피격 후 무적</td><td><strong>1.0초</strong></td><td>스킬트리 노드가 +0.05초씩 더한다. 현재 게임 값을 확정 <span class="qrefs"><a class="q" href="qa.html#q24" title="문답 24번에서 확정">Q24</a></span></td></tr><tr><td>스태미너 회복 간격</td><td><strong>1.5초</strong></td><td>스킬트리의 "대시 쿨다운 −N%"는 이 간격을 줄이는 효과로 읽는다 <span class="qrefs"><a class="q" href="qa.html#q23" title="문답 23번에서 확정">Q23</a></span></td></tr><tr><td>색 수치 조건 노드</td><td>런 시작 시점 색 수치로 판정하고 런이 끝날 때까지 고정</td><td>바깥 원의 별 8개를 모두 찍으면 +24%. 독 · 출혈에도 적용 <span class="qrefs"><a class="q" href="qa.html#q27" title="문답 27번에서 확정">Q27</a></span></td></tr></tbody></table></div>
+        </div><div class="table-wrapper"><table><thead><tr><th>고정값</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td>피격 후 무적</td><td><strong>1.0초</strong></td><td>스킬트리 노드가 +0.05초씩 더한다</td></tr><tr><td>스태미너 회복 간격</td><td><strong>1.5초</strong></td><td>스킬트리의 "대시 쿨다운 −N%"는 이 간격을 줄이는 효과로 읽는다</td></tr><tr><td>색 수치 조건 노드</td><td>런 시작 시점 색 수치로 판정하고 런이 끝날 때까지 고정</td><td>바깥 원의 별 8개를 모두 찍으면 +24%. 독 · 출혈에도 적용</td></tr></tbody></table></div>
         <p class="ref">독 중첩·상태이상 지속시간 등 전투 런타임 값은 각 해당 절에서 정의한다.</p>
-        <p class="ref">v2.12.0: 마나(<code>player_mana</code> / <code>player_max_mana</code>)를 <strong>삭제</strong>했다. 스킬은 마나를 쓰지 않고 쿨타임만 쓴다 (6.6). 스킬별 수치 변수는 <a class="xref" href="skill.html#s8">스킬 기획서 8장</a>.</p>
+        <p class="ref">스킬은 쿨타임만 쓴다 (6.6). 스킬별 수치 변수는 <a class="xref" href="skill.html#s8">스킬 기획서 8장</a>.</p>
 
-        <h3 id="s3-1">3.1 축복 연동 변수 (v2.9.0 신규)</h3>
+        <h3 id="s3-1">3.1 축복 연동 변수</h3>
         <p>축복(<a class="xref" href="content.html#s8">콘텐츠 기획서 8장</a> · <a class="xref" href="blessing.html">축복 기획서</a>)의 GIFT · PAIN 8종이 쓰는 변수다. 모두 <strong>기본값 0</strong>이며, 던전 입장 시 축복이 값을 넣고 런 종료 시 0으로 되돌린다. 값 자체는 <code>blessing_datatable.xlsx</code>의 <code>blessing_effect</code> · <code>blessing_tier</code>가 정본이다.</p>
         <div class="table-wrapper">
           <table>
@@ -158,9 +157,9 @@ flowchart TD
           </table>
         </div>
         <div class="rule">축복 변수는 기존 스탯을 덮어쓰지 않고 배율 · 가산 항으로만 얹는다. 런 종료 시 0으로 되돌리면 모든 스탯이 원상 복구되어야 하며, 재계산은 증분 가감이 아니라 전체 재산출로 한다.</div>
-        <p class="ref">11장 계산기는 축복 변수를 반영하지 않는다(기본 스탯 기준).</p>
-        <div class="rule"><strong>이동속도 전체 하한 (v2.14.0).</strong> 축복 PAIN · 둔화 · 공격 중 감속 등 모든 감속을 곱한 플레이어의 최종 이동속도는 기본 이동속도의 <strong>60%</strong> 아래로 내려가지 않는다. 변수 <code>move_speed_mult_total_floor = 0.6</code>. 축복 기여분 하한 −0.15는 그대로 둔다. 임의값 <span class="status status-review">[검토필요]</span></div>
-        <p class="ref">v2.12.0: 대검 버서커 모드(6.6) 중에는 최대 체력이 절반이라, <code>player_dmg_mult_low_hp</code>는 현재 체력 250 이하에서만 켜진다. v2.14.0에서 <strong>의도대로 확정</strong> — 버서커 자체를 "체력 절반 상태"로 보지 않는다.</p>
+        <p class="ref">10장 계산기는 축복 변수를 반영하지 않는다(기본 스탯 기준).</p>
+        <div class="rule"><strong>이동속도 전체 하한.</strong> 축복 PAIN · 둔화 · 공격 중 감속 등 모든 감속을 곱한 플레이어의 최종 이동속도는 기본 이동속도의 <strong>60%</strong> 아래로 내려가지 않는다. 변수 <code>move_speed_mult_total_floor = 0.6</code>. 축복 기여분 하한 −0.15는 그대로 둔다. 임의값 <span class="status status-review">[검토필요]</span></div>
+        <p class="ref">대검 버서커 모드(6.6) 중에는 최대 체력이 절반이라, <code>player_dmg_mult_low_hp</code>는 현재 체력 250 이하에서만 켜진다. 버서커 자체를 "체력 절반 상태"로 보지 않는다.</p>
       </section>
 
       <!-- ════════ 4. 치명타 흡혈 독 ════════ -->
@@ -177,7 +176,7 @@ flowchart TD
           <li>회복량 = <strong>최종 데미지 × 흡혈%</strong> (방어·치명타 반영된 최종값 기준)</li>
           <li>공격자를 회복. 레드 정체성</li>
           <li>회복불가 상태면 봉쇄</li>
-          <li>v2.12.0: 대검 버서커 모드 중에는 독 · 장판 · 폭발을 포함한 <strong>모든 피해</strong>에서 흡혈한다 (6.6)</li>
+          <li>대검 버서커 모드 중에는 독 · 장판 · 폭발을 포함한 <strong>모든 피해</strong>에서 흡혈한다 (6.6)</li>
         </ul>
         <h3 id="s4-3">4.3 독 (방어 무시 채널)</h3>
         <p>독은 방어를 무시하는 별도 지속 피해 채널이다. 파랑의 다타와 결합해 방어 우회 빌드를 만든다.</p>
@@ -186,8 +185,8 @@ flowchart TD
 틱 피해: 매 틱 = 현재 중첩수 × 중첩당 독 피해   (방어 무시)
 치명타 : 미적용
 지속   : 마지막 부여 후 일정 시간 경과 시 전체 해제</pre>
-        <div class="rule">독 최대 10중첩 확정. 중첩당 피해 10 · 틱 주기 1초 · 지속 3초 (밸런싱시트 `상태이상` 시트 확정값).</div>
-        <p class="ref">중첩당 10 · 틱 1초 · 지속 3초 기준 최대 10중첩 = 100/초. 창 다타는 한 콤보로 10중첩에 빠르게 도달한다.</p>
+        <div class="rule">독은 최대 10중첩. 중첩당 피해 10 · 틱 주기 1초 · 지속 3초 (정본은 밸런싱시트 상태이상 시트).</div>
+        <p class="ref">최대 10중첩 = 100/초. 창 다타는 한 콤보로 10중첩에 빠르게 도달한다.</p>
       </section>
 
       <!-- ════════ 5. 상태이상 ════════ -->
@@ -198,28 +197,24 @@ flowchart TD
             <thead><tr><th>상태이상</th><th>정의</th><th>연산 관계</th></tr></thead>
             <tbody>
               <tr><td>독</td><td>주기마다 고정 피해 (최대 10중첩)</td><td>방어 무시 채널, 별도 누적</td></tr>
-              <tr class="upd"><td>출혈</td><td>매초 2 피해, 5초 지속, 최대 6중첩. 중첩당 초당 피해 +1 (6중첩이면 매초 7). 다시 걸리면 <strong>전체 중첩의 5초를 초기화</strong>하고, 첫 피해는 <strong>1초 뒤</strong>에 들어간다</td><td>독과 같은 별도 채널, 방어 미적용. 축복 VEYRA의 지속 배율도 받는다 <span class="qrefs"><a class="q" href="qa.html#q12" title="문답 12번에서 확정">Q12</a></span></td></tr>
-              <tr class="upd"><td>기절</td><td>행동(이동+공격) 불가. 노드에 시간이 없으면 <strong>1초</strong></td><td>일반 공격만 끊는다. 이미 시작한 특수 패턴(폭발 · 웅크리기 등)은 이어진다 <span class="qrefs"><a class="q" href="qa.html#q11" title="문답 11번에서 확정">Q11</a></span></td></tr>
-              <tr class="upd"><td>속박</td><td>이동 불가, 공격은 가능</td><td>돌진처럼 몸이 움직이는 공격은 쓸 수 없다 <span class="qrefs"><a class="q" href="qa.html#q15" title="문답 15번에서 확정">Q15</a></span></td></tr>
-              <tr class="upd"><td>방어무시</td><td>방어력 0 취급</td><td>연산 ③에서 방어력 = 0. 에고소드 글러트니의 "방어력을 0으로"도 이 상태다 <span class="qrefs"><a class="q" href="qa.html#q16" title="문답 16번에서 확정">Q16</a></span></td></tr>
+              <tr><td>출혈</td><td>매초 2 피해, 5초 지속, 최대 6중첩. 중첩당 초당 피해 +1 (6중첩이면 매초 7). 다시 걸리면 <strong>전체 중첩의 5초를 초기화</strong>하고, 첫 피해는 <strong>1초 뒤</strong>에 들어간다</td><td>독과 같은 별도 채널, 방어 미적용. 축복 VEYRA의 지속 배율도 받는다</td></tr>
+              <tr><td>기절</td><td>행동(이동+공격) 불가. 노드에 시간이 없으면 <strong>1초</strong></td><td>일반 공격만 끊는다. 이미 시작한 특수 패턴(폭발 · 웅크리기 등)은 이어진다</td></tr>
+              <tr><td>속박</td><td>이동 불가, 공격은 가능</td><td>돌진처럼 몸이 움직이는 공격은 쓸 수 없다</td></tr>
+              <tr><td>방어무시</td><td>방어력 0 취급</td><td>연산 ③에서 방어력 = 0. 에고소드 글러트니의 "방어력을 0으로"도 이 상태다</td></tr>
               <tr><td>회복불가</td><td>모든 회복 차단</td><td>흡혈·생명력 재생·회복 아이템 무효</td></tr>
-              <tr class="upd"><td>스킬사용불가 (침묵)</td><td>스킬(우클릭 · K) 사용 봉쇄. 몬스터는 특수 패턴 봉쇄</td><td>일반 공격은 가능하고 쿨타임은 계속 돈다. 몬스터에게 막히는 것: <strong>닭 돌진 · 램프 폭발 · 박쥐 투사체 · 소라게 웅크리기</strong> <span class="qrefs"><a class="q" href="qa.html#q13" title="문답 13번에서 확정">Q13</a></span></td></tr>
+              <tr><td>스킬사용불가 (침묵)</td><td>스킬(우클릭 · K) 사용 봉쇄. 몬스터는 특수 패턴 봉쇄</td><td>일반 공격은 가능하고 쿨타임은 계속 돈다. 몬스터에게 막히는 것: <strong>닭 돌진 · 램프 폭발 · 박쥐 투사체 · 소라게 웅크리기</strong></td></tr>
               <tr><td>실명</td><td>치명타 미발동</td><td>연산 ④에서 치명타 확률 = 0</td></tr>
-              <tr><td>넉백</td><td>피격 시 밀려남</td><td>무기 넉백 파라미터와 연동</td></tr><tr class="upd"><td>둔화 (v2.15.0 편입)</td><td>−30%, 2초. 다시 걸리면 시간만 갱신</td><td>걷기 · 돌진 이동 · 공격 선후딜 속도를 모두 늦춘다. 현재 게임은 이동만 늦춘다. 모닝스타 「녹슨 가시」는 예외로 −20% <span class="qrefs"><a class="q" href="qa.html#q14" title="문답 14번에서 확정">Q14</a></span></td></tr><tr class="upd"><td>방어력 감소 (v2.15.0 편입)</td><td>적의 방어력을 −N 또는 −N% 낮춘다</td><td>챕터 배율을 곱한 방어력에서 <strong>고정 수치(−N)를 먼저 빼고 퍼센트를 마지막에 곱한다</strong>. 퍼센트끼리는 대장간 파쇄가 먼저. 하한 0 <span class="status status-review">[검토필요]</span> <span class="qrefs"><a class="q" href="qa.html#q16" title="문답 16번에서 확정">Q16</a></span></td></tr>
+              <tr><td>넉백</td><td>피격 시 밀려남</td><td>무기 넉백 파라미터와 연동</td></tr><tr><td>둔화</td><td>−30%, 2초. 다시 걸리면 시간만 갱신</td><td>걷기 · 돌진 이동 · 공격 선후딜 속도를 모두 늦춘다. 모닝스타 「녹슨 가시」는 예외로 −20%</td></tr><tr><td>방어력 감소</td><td>적의 방어력을 −N 또는 −N% 낮춘다</td><td>챕터 배율을 곱한 방어력에서 <strong>고정 수치(−N)를 먼저 빼고 퍼센트를 마지막에 곱한다</strong>. 퍼센트끼리는 대장간 파쇄가 먼저. 하한 0<span class="status status-review"></span></td></tr>
             </tbody>
           </table>
         </div>
-        <h3 id="s5-1">5.1 보스와 상태이상 (v2.15.0 신규)</h3>
+        <h3 id="s5-1">5.1 보스와 상태이상</h3>
 <div class="table-wrapper"><table><thead><tr><th>보스에게 통한다</th><th>보스에게 통하지 않는다</th></tr></thead><tbody><tr><td>기절 · 속박 · 침묵 · 패링 · 독 · 출혈 · 방어력 감소</td><td><strong>넉백 · 둔화 · 끌어모으기</strong></td></tr></tbody></table></div>
-<p class="ref">독 · 출혈 · 방어력 감소는 문답에 따로 적히지 않아 기존 규칙을 유지했다. 현재 게임의 보스는 기절도 받지 않는다. 코드 반영이 필요하다. <span class="qrefs"><a class="q" href="qa.html#q10" title="문답 10번에서 확정">Q10</a></span></p>
-<h3 id="s5-2">5.2 방어력 감소 계산 예</h3>
-<pre>실효 방어력 = max(0, 기본 방어력 × 챕터 배율 − 고정 감소 합) × (1 − 대장간 파쇄) × (1 − 그 밖의 퍼센트)
 
-예) 방어 30 · 챕터 0, 찢어발기기 1중첩(−4), 대장간 파쇄 −20%, 롱소드 파쇄 −30%
-    (30 − 4) × 0.80 × 0.70 = 14.6</pre>
-<p class="ref">문답 16번은 "%를 합산한 뒤 −N"과 "퍼센트 연산이 최후"를 함께 적었다. 직접 써 주신 문장인 "퍼센트가 최후"를 따랐다. <span class="status status-review">[검토필요]</span> <span class="qrefs"><a class="q" href="qa.html#q16" title="문답 16번에서 확정">Q16</a></span></p>
+<h3 id="s5-2">5.2 방어력 감소 계산 예</h3>
+
 <h3 id="s5-3">5.3 디버프로 세는 것</h3>
-<p>모닝스타 「합병증」「2차 감염」처럼 "디버프"를 세는 노드는 <strong>출혈 · 독 · 둔화 · 속박 · 방어력 감소 · 파쇄</strong>만 센다. 기절 · 넉백 · 경직은 세지 않는다. <span class="qrefs"><a class="q" href="qa.html#q127" title="문답 127번에서 확정">Q127</a></span></p>
+<p>모닝스타 「합병증」「2차 감염」처럼 "디버프"를 세는 노드는 <strong>출혈 · 독 · 둔화 · 속박 · 방어력 감소 · 파쇄</strong>만 센다. 기절 · 넉백 · 경직은 세지 않는다.</p>
       </section>
 
       <!-- ════════ 6. 전투 상태 정의 ════════ -->
@@ -238,20 +233,22 @@ flowchart TD
               <tr><td><code>ATTACK</code></td><td>공격 발동 — 내부가 <strong>선딜 → 판정 → 후딜</strong> 세 구간으로 나뉜다 (6.5)</td><td>구간별로 다름 — 선딜: 대시·방향 전환 / 판정: 대시 / 후딜: 대시·콤보 연계, 이동 캔슬 시각 이후 이동·점프. <strong>스킬은 전 구간</strong></td><td>공격 입력 시 진입 / 종료 후 IDLE·MOVE / 후딜 이동 캔슬 시 MOVE / 대시 캔슬 시 DASH / 스킬 입력 시 SKILL. <strong>공격 중 중복 공격은 쿨·콤보 규칙과 공격 재시작 잠금(6.5)으로 제한</strong></td></tr>
               <tr><td><code>HIT</code></td><td>피격 경직</td><td>경직 중 행동 제한. <strong>스킬은 가능</strong></td><td>피격 시 진입 / 경직 종료 시 IDLE / 체력 0이면 DEAD / 스킬 입력 시 SKILL</td></tr>
               <tr><td><code>DASH</code></td><td>대시 (무적)</td><td>대시 이동 (초반 프레임 무적). 스킬 입력 시 즉시 전환</td><td>대시 입력 시 진입 / 종료 시 IDLE·MOVE / 스킬 입력 시 SKILL</td></tr>
-              <tr><td><code>SKILL</code> <em>(v2.12.0)</em></td><td>무기 스킬 사용 중 — 무기마다 하나 (6.6)</td><td>스킬마다 다름 (<a class="xref" href="skill.html#s3">스킬 기획서 3</a>~6장)</td><td>스킬 입력 시 <strong>궁극기 · DEAD를 제외한 모든 상태</strong>에서 진입 / 종료 시 IDLE / 체력 0이면 DEAD</td></tr>
+              <tr><td><code>SKILL</code> <em></em></td><td>무기 스킬 사용 중 — 무기마다 하나 (6.6)</td><td>스킬마다 다름 (<a class="xref" href="skill.html#s3">스킬 기획서 3</a>~6장)</td><td>스킬 입력 시 <strong>궁극기 · DEAD를 제외한 모든 상태</strong>에서 진입 / 종료 시 IDLE / 체력 0이면 DEAD</td></tr>
               <tr><td><code>DEAD</code></td><td>사망</td><td>입력 전면 차단</td><td>체력 0 시 진입 → 리스폰 시퀀스</td></tr>
             </tbody>
           </table>
         </div>
         <p class="ref">확장 대비 예: 공격 중 중복 공격(ATTACK 재입력 제한), 사망 후 이동(DEAD 입력 차단), 피격 중 대시(HIT→DASH 허용 여부)는 위 전환 규칙으로 통제한다. 궁극기 상태는 아직 정의되지 않았다 — 정의되면 스킬로 끊을 수 없는 상태로 등재한다 <span class="status status-tbd">[TBD]</span></p>
 
-        <h3 id="s6-1">6.1 HIT — 넉백과 경직 (현재 구현)</h3>
+        <h3 id="s6-1">6.1 HIT — 넉백과 경직</h3>
+<ul class="pics"><li><img src="assets/img/anim/player_hurt.gif" alt="플레이어 피격" width="187" height="170" loading="lazy"><span>플레이어 피격</span></li><li><img src="assets/img/anim/stump_hurt.gif" alt="나무 피격" width="130" height="150" loading="lazy"><span>나무 피격</span></li><li><img src="assets/img/anim/doggo_hurt.gif" alt="개 피격" width="168" height="150" loading="lazy"><span>개 피격</span></li><li><img src="assets/img/anim/batty_hurt.gif" alt="박쥐 피격" width="154" height="150" loading="lazy"><span>박쥐 피격</span></li></ul>
         <ul>
-          <li><strong>경직:</strong> 피격 시 <code>HurtState</code>로 진입해 잠깐 경직된 뒤 IDLE로 복귀한다. (구현 확인)</li><li class="upd"><strong>몬스터 피격 경직</strong>은 0.5초다. 닭 · 램프 · 소라게 · 보스는 경직이 없고, "경직 시간 +%" 효과도 받지 않는다. <span class="qrefs"><a class="q" href="qa.html#q117" title="문답 117번에서 확정">Q117</a></span></li>
-          <li><strong>넉백:</strong> 무기·상태이상의 넉백은 적 대상 파라미터로 존재하며, 플레이어 피격 시 넉백도 구현 완료되었다.</li>
+          <li><strong>경직:</strong> 피격 시 <code>HurtState</code>로 진입해 잠깐 경직된 뒤 IDLE로 복귀한다. </li><li><strong>몬스터 피격 경직</strong>은 0.5초다. 닭 · 램프 · 소라게 · 보스는 경직이 없고, "경직 시간 +%" 효과도 받지 않는다.</li>
+          <li><strong>넉백:</strong> 무기·상태이상의 넉백은 적 대상 파라미터로 존재하며, 플레이어도 피격 시 밀려난다.</li>
         </ul>
 
-        <h3 id="s6-2">6.2 DEAD — 사망 조건 (현재 구현)</h3>
+        <h3 id="s6-2">6.2 DEAD — 사망 조건</h3>
+<ul class="pics"><li><img src="assets/img/anim/player_die.gif" alt="플레이어 사망" width="170" height="170" loading="lazy"><span>플레이어 사망</span></li></ul>
         <ul>
           <li>체력(<code>player_health</code>)이 0 이하가 되면 <code>DieState</code>로 진입하고 <code>player_died</code> 시그널이 발생한다.</li>
           <li>이후 <code>GameplayManager.start_respawn_sequence()</code>가 페이드 아웃 → <code>respawn()</code> → 시작맵 이동 → 페이드 인 순으로 처리한다.</li>
@@ -261,80 +258,43 @@ flowchart TD
         <h3 id="s6-3">6.3 무기별 콤보 체인 (4종)</h3>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>현재 게임에는 기본 무기 4종과 분화 무기 8종의 기본 공격이 모두 구현되어 있다. 무기마다 <code>assets/script/weapon/&lt;무기 id&gt;.tres</code>에 콤보 순서와 모션 값이 들어 있고, 기본 무기 모션은 <code>greatsword1~3.gd</code> · <code>katana1~3.gd</code> · <code>hammer1~3.gd</code> · <code>spear1~2.gd</code>가 맡는다. 우클릭 스킬은 아직 구현 전이다(6.6).</p>
-          <p>v2.12.0: 특수기 2종은 <strong>스킬(6.6)로 대체</strong>한다. <code>special_greatsword2.gd</code>의 투사체는 창 스킬로 옮긴다.</p>
+          <p>기본 무기 4종과 분화 무기 8종의 기본 공격이 모두 구현되어 있다. 무기마다 <code>assets/script/weapon/&lt;무기 id&gt;.tres</code>에 콤보 순서와 모션 값이 들어 있고, 기본 무기 모션은 <code>greatsword1~3.gd</code> · <code>katana1~3.gd</code> · <code>hammer1~3.gd</code> · <code>spear1~2.gd</code>가 맡는다. 우클릭 스킬은 아직 구현 전이다(6.6).</p>
         </div>
         <div class="note"><span class="label">콤보 순서</span>무기마다 순서가 정해진 목록을 따라간다. 같은 모션이 연달아 나올 수 있고(예: 창은 공격1이 두 번), 끝까지 가면 처음으로 돌아온다.</div>
 
         <h4 id="h-콤보-유지-규칙">콤보 유지 규칙</h4>
         <div class="rule">마지막 타 <strong>종료 시점</strong>부터 <strong>1초</strong> 이내에 공격을 재입력하면 체인이 이어진다. 1초를 초과하면 콤보 인덱스가 초기화되어 체인 첫 모션부터 다시 시작한다.</div>
-        <p class="ref">v2.10.0: 캔슬된 모션의 "종료 시점"은 6.5의 정의를 따른다 — 판정 시작 이후 캔슬이면 원래 종료 예정 시점, 선딜 중 캔슬이면 캔슬한 순간.</p>
+        <p class="ref">캔슬된 모션의 "종료 시점"은 6.5의 정의를 따른다 — 판정 시작 이후 캔슬이면 원래 종료 예정 시점, 선딜 중 캔슬이면 캔슬한 순간.</p>
 
-        <h5>구현 확인 결과 (2026-08-08, 프로그래머 회신 · 반영 완료)</h5>
+        <h5>세부 규칙</h5>
         <div class="table-wrapper">
-          <table>
-            <thead><tr><th>항목</th><th>현재 구현</th><th>기획 판단</th></tr></thead>
-            <tbody>
-              <tr class="upd"><td>체인 순환</td><td>1 → 2 → 3 → 1 단순 순환</td><td>확정. 무기마다 정한 순서 목록을 따라간다 (구현 완료)</td></tr>
-              <tr><td>유지 시간 기준점</td><td>모션 <strong>종료</strong> 시점부터 1초 <em>(시작 기준에서 변경 적용 완료)</em></td><td>확정</td></tr>
-              <tr><td>선입력</td><td>모션 재생 중 입력을 저장했다가 종료 시 즉시 소비</td><td>확정</td></tr>
-              <tr><td>선입력 예외</td><td>체인 마지막 모션 → 첫 모션으로 되돌아가는 구간은 선입력 미작동</td><td>사양으로 인정 — 체인 이음매에 짧은 공백 발생</td></tr>
-              <tr class="upd"><td>대시 리셋</td><td>공격1로 초기화</td><td>확정 (v2.14.0). 회피와 콤보 유지 가운데 하나를 고르게 한다 — 6.4</td></tr>
-              <tr><td>피격 리셋</td><td>초기화 <strong>안 함</strong></td><td>확정 — 유지가 옳다</td></tr>
-              <tr><td>대시 캔슬</td><td>공격 모션 재생 도중 대시로 <strong>캔슬 가능</strong></td><td>상급 테크닉으로 유지. 단 밸런스 영향 있음 — 6.4 참조</td></tr>
-              <tr><td>이동 캔슬 리셋 <em>(v2.10.0 추가)</em></td><td>이동 입력이 공격을 끊으면서 콤보가 1타로 돌아가는 현상 보고됨</td><td><strong>초기화 안 함</strong>으로 수정 필요 — 6.5 참조</td></tr>
-              <tr><td>스킬 리셋 <em>(v2.12.0 추가)</em></td><td>—</td><td><strong>초기화 안 함.</strong> 단 1초 타이머는 스킬 중에도 흐른다 — 6.6</td></tr>
-            </tbody>
-          </table>
+          <table><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody><tr><td>순환</td><td>무기마다 정한 순서 목록을 따라가고, 끝나면 처음으로 돌아온다</td></tr><tr><td>선입력</td><td>모션 재생 중 입력을 저장했다가 종료 시 바로 쓴다. 체인 마지막 모션에서는 받지 않아 짧은 공백이 생긴다</td></tr><tr><td>대시</td><td>공격1로 초기화. 회피와 콤보 유지 가운데 하나를 고르게 한다 (6.4)</td></tr><tr><td>피격 · 이동 캔슬</td><td>초기화하지 않는다 (6.5)</td></tr><tr><td>스킬</td><td>초기화하지 않는다. 1초 타이머는 스킬 중에도 흐른다 (6.6)</td></tr></tbody></table>
         </div>
-        <div class="rule">콤보 인덱스를 초기화하는 조건은 <strong>1초 타임아웃</strong>과 <strong>대시 시작</strong> 둘이다(v2.14.0, 코드 기준 — 대시는 체인을 공격1로 되돌린다). 피격·이동 캔슬·스킬로는 끊기지 않는다.</div>
+        <div class="rule">콤보 인덱스를 초기화하는 조건은 1초 타임아웃과 대시 시작 둘뿐이다.</div>
 
-        <h5>기준점 변경 근거 (기록)</h5>
-        <p>시작 시점 기준이면 <strong>모션이 길수록 재입력 유예가 짧아진다</strong>. 유예 시간이 <code>1초 − 모션 길이</code>가 되기 때문이다. 확정된 11개 모션에 대입하면 다음과 같다.</p>
-        <div class="table-wrapper">
-          <table>
-            <thead><tr><th>무기</th><th>모션</th><th>길이</th><th>모션 종료 후 남는 유예</th><th>비고</th></tr></thead>
-            <tbody>
-              <tr><td rowspan="2">창</td><td>공격1</td><td>1.0초</td><td>0.00초</td><td>—</td></tr>
-              <tr><td>공격2</td><td>1.0초</td><td>0.00초</td><td>체인 마지막 — 선입력 불가 구간</td></tr>
-              <tr><td rowspan="3">도</td><td>공격1</td><td>0.5초</td><td>0.50초</td><td>—</td></tr>
-              <tr><td>공격2</td><td>1.0초</td><td>0.00초</td><td>—</td></tr>
-              <tr><td>공격3</td><td>0.7초</td><td>0.30초</td><td>체인 마지막</td></tr>
-              <tr><td rowspan="3">망치</td><td>공격1</td><td>0.5초</td><td>0.50초</td><td>—</td></tr>
-              <tr><td>공격2</td><td>1.1초</td><td>−0.10초</td><td>모션 도중에 창이 닫힘</td></tr>
-              <tr><td>공격3</td><td>1.1초</td><td>−0.10초</td><td>체인 마지막 — <strong>순환 불가</strong></td></tr>
-              <tr><td rowspan="3">대검</td><td>공격1</td><td>1.0초</td><td>0.00초</td><td>—</td></tr>
-              <tr><td>공격2</td><td>1.1초</td><td>−0.10초</td><td>모션 도중에 창이 닫힘</td></tr>
-              <tr><td>공격3</td><td>1.5초</td><td>−0.50초</td><td>체인 마지막 — <strong>순환 불가</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>선입력이 있어 모션 재생 중 눌러두면 대부분은 이어지지만, <strong>체인 마지막 모션은 선입력이 작동하지 않아 종료 후에 눌러야 한다</strong>. 그런데 그 시점에는 이미 1초가 지나 있다. 결과적으로 <strong>망치와 대검은 체인이 한 바퀴를 돌 수 없고</strong>, 창은 유예가 정확히 0, 도만 0.3초가 남는다. 6.3에서 설계한 체인 순환이 현재 로직에서는 성립하지 않는다.</p>
-        <p>종료 시점 기준으로 바꾸면 모션 길이와 무관하게 <strong>모든 무기가 동일하게 1초</strong>를 갖는다. 대시(약 0.45초) 후 콤보가 끊긴 것처럼 보이던 현상도 함께 해소된다. <strong>2026-08-08 구현에 반영 완료.</strong></p>
-
-        <div class="note">
+<div class="note">
           <span class="label">체인 이음매 공백</span>
           <p>체인 마지막 모션에서는 선입력이 없으므로, 종료 후 입력까지 사람 반응 시간(약 0.2초)만큼 공백이 생긴다. 이 공백을 포함한 실측 초당 타수는 아래 표보다 4~7% 낮아지며, 4종에 고르게 적용되므로 상대 밸런스는 유지된다. 계산기·밸런싱시트는 공백을 제외한 이론값을 사용한다. <span class="status status-review">[검토필요]</span></p>
         </div>
 
         <h4 id="h-체인-1주기-요약">체인 1주기 요약</h4>
-        <p><strong>한 무기 안에서도 모션마다 피해가 다르다.</strong> 선딜 · 후딜이 길고 타수가 적은 모션일수록 한 타가 아프다. v2.14.0까지의 "한 무기의 모든 타격은 같은 데미지" 원칙은 폐기했다. <span class="qrefs"><a class="q" href="qa.html#q46" title="문답 46번에서 확정">Q46</a></span></p>
-        <div class="rule">타당 계수 = <strong>DPS 배율 × 모션 길이(초) ÷ 타수</strong>. 1랩 DPS 배율은 기본 무기 1.0, 분화 무기 1.4다. 공격력 200이면 방어 0에서 기본 무기 4종은 DPS 200, 분화 무기 8종은 DPS 280이다. <span class="qrefs"><a class="q" href="qa.html#q18" title="문답 18번에서 확정">Q18</a><a class="q" href="qa.html#q46" title="문답 46번에서 확정">Q46</a></span></div>
-<div class="note"><span class="label">이 식을 고른 이유 — 확인 필요</span><p>문답 46번은 "선후딜과 타수에 따라 데미지를 조정"이라는 원칙만 정했고 값은 주지 않았다. 모션 길이는 선딜 + 판정 + 후딜이므로, 길이에 비례시키고 타수로 나누면 그 원칙이 그대로 식이 된다. 모든 모션의 초당 피해가 같아져 <strong>무기 DPS와 기존 밸런스 표가 바뀌지 않고</strong>, 특정 모션만 반복해서 얻는 이득도 없다. <span class="status status-review">[검토필요]</span></p><p>현재 게임은 무기마다 계수가 하나(<code>attack_coefficient</code>)이고 분화 무기도 1랩 200 기준이다. 모션별 계수 칸 추가와 1.4배 반영이 필요하다.</p></div>
+        <p><strong>한 무기 안에서도 모션마다 피해가 다르다.</strong> 선딜 · 후딜이 길고 타수가 적은 모션일수록 한 타가 아프다.</p>
+        <div class="rule">타당 계수 = <strong>DPS 배율 × 모션 길이(초) ÷ 타수</strong>. 1랩 DPS 배율은 기본 무기 1.0, 분화 무기 1.4다. 공격력 200이면 방어 0에서 기본 무기 4종은 DPS 200, 분화 무기 8종은 DPS 280이다.</div>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>무기</th><th>콤보 체인</th><th>1주기 총 타수</th><th>1주기 길이</th><th>초당 타수</th><th>평균 계수</th><th>모션별 타당 계수 (공격력 200 피해)</th></tr></thead>
             <tbody>
-              <tr class="upd"><td>창</td><td>1 → 1 → 2</td><td>10</td><td>3.0초</td><td>3.33</td><td>0.3</td><td>공격1 0.25 (50) · 공격2 0.5 (100)</td></tr>
-              <tr class="upd"><td>도</td><td>1 → 2 → 1 → 3</td><td>7</td><td>2.7초</td><td>2.59</td><td>0.3857</td><td>공격1 0.5 (100) · 공격2 0.5 (100) · 공격3 0.233 (47)</td></tr>
-              <tr class="upd"><td>망치</td><td>1 → 2 → 2 → 2 → 3</td><td>5</td><td>4.9초</td><td>1.02</td><td>0.98</td><td>공격1 0.5 (100) · 공격2 1.1 (220) · 공격3 1.1 (220)</td></tr>
-              <tr class="upd"><td>대검</td><td>1 → 2 → 3</td><td>3</td><td>3.6초</td><td>0.83</td><td>1.2</td><td>공격1 1.0 (200) · 공격2 1.1 (220) · 공격3 1.5 (300)</td></tr>
+              <tr><td>창</td><td>1 → 1 → 2</td><td>10</td><td>3.0초</td><td>3.33</td><td>0.3</td><td>공격1 0.25 (50) · 공격2 0.5 (100)</td></tr>
+              <tr><td>도</td><td>1 → 2 → 1 → 3</td><td>7</td><td>2.7초</td><td>2.59</td><td>0.3857</td><td>공격1 0.5 (100) · 공격2 0.5 (100) · 공격3 0.233 (47)</td></tr>
+              <tr><td>망치</td><td>1 → 2 → 2 → 2 → 3</td><td>5</td><td>4.9초</td><td>1.02</td><td>0.98</td><td>공격1 0.5 (100) · 공격2 1.1 (220) · 공격3 1.1 (220)</td></tr>
+              <tr><td>대검</td><td>1 → 2 → 3</td><td>3</td><td>3.6초</td><td>0.83</td><td>1.2</td><td>공격1 1.0 (200) · 공격2 1.1 (220) · 공격3 1.5 (300)</td></tr>
             </tbody>
           </table>
         </div>
         <div class="rule">콤보 유지 1초가 "체인 중간에 끊고 효율 좋은 모션만 반복"하는 전략을 봉쇄한다. 끊으려면 1초를 대기해야 하므로, 대기 손실이 모션 효율 이득보다 크다. 예: 망치 공격1만 반복하면 0.5초 모션 + 1초 대기 = 0.67타/초로, 체인 완주(1.02타/초)보다 불리하다. 대시하면 콤보가 공격1로 돌아가므로 대시 캔슬로 원하는 모션에 먼저 닿는 길도 없다.</div>
 
         <h4 id="h-창-콤보-체인-공격1-공격1-공격2-반복">🔵 창 — 콤보 체인: 공격1 → 공격1 → 공격2 (반복)</h4>
+<ul class="pics"><li><img src="assets/img/art/weapon_spear.webp" alt="창" width="110" height="260" loading="lazy"><span>창</span></li><li><img src="assets/img/anim/player_atk_spear.gif" alt="창 콤보" width="520" height="182" loading="lazy"><span>창 콤보</span></li></ul>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>모션</th><th>길이</th><th>타수</th><th>판정 범위</th><th>설명</th></tr></thead>
@@ -347,6 +307,7 @@ flowchart TD
         <p>공격2의 타수 2는 찌르기 자체의 다단 판정이다 (회전은 연출용, 별도 히트박스 아님).</p>
 
         <h4 id="h-도-콤보-체인-공격1-공격2-공격1-공격3-반복">🟠 도 — 콤보 체인: 공격1 → 공격2 → 공격1 → 공격3 (반복)</h4>
+<ul class="pics"><li><img src="assets/img/art/weapon_katana.webp" alt="도" width="108" height="260" loading="lazy"><span>도</span></li><li><img src="assets/img/anim/player_atk_katana.gif" alt="도 콤보" width="334" height="230" loading="lazy"><span>도 콤보</span></li></ul>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>모션</th><th>길이</th><th>타수</th><th>판정 범위</th><th>설명</th></tr></thead>
@@ -359,6 +320,7 @@ flowchart TD
         </div>
 
         <h4 id="h-망치-콤보-체인-공격1-공격2-공격2-공격2-공격3-반복">🟢 망치 — 콤보 체인: 공격1 → 공격2 → 공격2 → 공격2 → 공격3 (반복)</h4>
+<ul class="pics"><li><img src="assets/img/art/weapon_hammer.webp" alt="망치" width="156" height="260" loading="lazy"><span>망치</span></li><li><img src="assets/img/anim/player_atk_hammer.gif" alt="망치 콤보" width="403" height="230" loading="lazy"><span>망치 콤보</span></li></ul>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>모션</th><th>길이</th><th>타수</th><th>판정 범위</th><th>설명</th></tr></thead>
@@ -371,7 +333,7 @@ flowchart TD
         </div>
         <div class="intent">
           <span class="label">망치 밸런스 방침</span>
-          <p>망치는 초당 타수가 1.02로 창의 약 1/3이다. 이 격차를 <strong>타수 상향으로 메우지 않고</strong>, 타당 데미지로 1랩 DPS를 다른 무기와 맞춘다. 가벼운 공격1(100)과 무거운 공격2 · 3(220)의 차이가 체인 안의 강약을 만든다. <span class="qrefs"><a class="q" href="qa.html#q46" title="문답 46번에서 확정">Q46</a></span></p>
+          <p>망치는 초당 타수가 1.02로 창의 약 1/3이다. 이 격차를 <strong>타수 상향으로 메우지 않고</strong>, 타당 데미지로 1랩 DPS를 다른 무기와 맞춘다. 가벼운 공격1(100)과 무거운 공격2 · 3(220)의 차이가 체인 안의 강약을 만든다.</p>
           <ul>
             <li><strong>타당 데미지</strong>: 평균 계수 0.98 (평균 196, 창의 약 3.3배). 공격1 100 · 공격2 220 · 공격3 220</li>
             <li><strong>범위:</strong> 공격3은 전방·후방 동시 판정 — 다수전 이점</li>
@@ -384,40 +346,40 @@ flowchart TD
           <p>방어가 있는 적에게 망치가 도를 크게 앞선다(8.1).  범위·기절·넉백까지 더하면 망치가 우세해질 수 있으므로 플레이 테스트로 확인한다. <span class="status status-review">[검토필요]</span></p>
         </div>
 
-        <h4 id="h-대검-콤보-체인-공격1-공격2-공격3-반복">⚫ 대검 — 콤보 체인: 공격1 → 공격2 → 공격3 (반복)</h4>
+        <h4 id="h-대검-콤보-체인-공격1-공격2-공격3-반복">🔴 대검 — 콤보 체인: 공격1 → 공격2 → 공격3 (반복)</h4>
+<ul class="pics"><li><img src="assets/img/art/weapon_greatsword.webp" alt="대검" width="117" height="260" loading="lazy"><span>대검</span></li><li><img src="assets/img/anim/player_atk_greatsword.gif" alt="대검 콤보" width="349" height="230" loading="lazy"><span>대검 콤보</span></li></ul>
         <p>4종 중 가장 느린 체인(0.83타/초)으로, 타당 데미지를 가장 크게(평균 계수 1.2 · 타당 240) 잡아 평면 차감 방어를 관통하는 레드 정체성을 만든다. 마무리인 공격3은 한 타 300이다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>모션</th><th>스크립트</th><th>길이</th><th>타수</th><th>판정 범위</th><th>설명</th></tr></thead>
             <tbody>
-              <tr class="upd"><td>공격1</td><td><code>greatsword1.gd</code></td><td>1.0초</td><td>1</td><td>전방</td><td>올려베기</td></tr>
-              <tr class="upd"><td>공격2</td><td><code>greatsword2.gd</code></td><td>1.1초</td><td>1</td><td>전방</td><td>내려베기</td></tr>
-              <tr class="upd"><td>공격3</td><td><code>greatsword3.gd</code></td><td>1.5초</td><td>1</td><td>넓은 전방 (1칸 전진)</td><td>회전 강타 — 체인 마무리. <strong>공중 시전 시 지상으로 내려찍는 동작으로 전환</strong> (기구현 로직 사용)</td></tr>
+              <tr><td>공격1</td><td><code>greatsword1.gd</code></td><td>1.0초</td><td>1</td><td>전방</td><td>올려베기</td></tr>
+              <tr><td>공격2</td><td><code>greatsword2.gd</code></td><td>1.1초</td><td>1</td><td>전방</td><td>내려베기</td></tr>
+              <tr><td>공격3</td><td><code>greatsword3.gd</code></td><td>1.5초</td><td>1</td><td>넓은 전방 (1칸 전진)</td><td>회전 강타 — 체인 마무리. <strong>공중 시전 시 지상으로 내려찍는 동작으로 전환</strong> (기구현 로직 사용)</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="rule">스킬은 모션 계수와 별개로 <strong>공격력 × 스킬 계수</strong>로 계산한다(2.1). 대검 특수1 · 2(게이지 소모 · 배율 ×2.5)는 v2.12.0에서 폐기했다. 특수2의 투사체는 창 스킬로 옮기고, 대검 우클릭은 버서커 모드다(6.6).</div>
-        <p><strong>공격3의 공중 시전.</strong> 지상에서는 1칸 전진하는 회전 강타지만, 공중에서 입력하면 지상으로 내리꽂는 동작으로 바뀐다. 이미 구현된 낙하 공격 로직을 그대로 사용하며, 데미지·판정은 지상 공격3과 동일하게 취급한다. 착지 지점 판정 범위·낙하 속도는 기존 구현값을 따른다.</p>
+        <div class="rule">스킬은 모션 계수와 별개로 <strong>공격력 × 스킬 계수</strong>로 계산한다(2.1).</div>
+        <p><strong>공격3의 공중 시전.</strong> 지상에서는 1칸 전진하는 회전 강타지만, 공중에서 입력하면 지상으로 내리꽂는 동작으로 바뀐다. 데미지·판정은 지상 공격3과 동일하게 취급한다. 착지 지점 판정 범위·낙하 속도는 기존 구현값을 따른다.</p>
 
-<h4 id="h-분화-무기-8종-콤보와-모션-v2-15-0-신규">분화 무기 8종 — 콤보와 모션 (v2.15.0 신규)</h4>
-<p>시간 · 타수 · 넉백 · 전진은 밸런싱시트 v1.6 콤보모션 시트 21~40행과 현재 게임 값이 같다. 계수는 위 식에 1랩 배율 1.4를 넣은 값이다. <span class="qrefs"><a class="q" href="qa.html#q18" title="문답 18번에서 확정">Q18</a><a class="q" href="qa.html#q19" title="문답 19번에서 확정">Q19</a></span></p>
-<div class="table-wrapper"><table><thead><tr><th>무기</th><th>콤보 순서</th><th>1주기 타수</th><th>1주기 길이</th><th>초당 타수</th><th>평균 계수</th></tr></thead><tbody><tr><td>스태프</td><td>1</td><td>1</td><td>0.6초</td><td>1.67</td><td>0.84</td></tr><tr><td>봉</td><td>1 → 1 → 2 → 3</td><td>9</td><td>2.7초</td><td>3.33</td><td>0.42</td></tr><tr><td>롱소드</td><td>1 → 2 → 3</td><td>4</td><td>2.2초</td><td>1.82</td><td>0.77</td></tr><tr><td>발톱</td><td>1</td><td>2</td><td>0.4초</td><td>5.00</td><td>0.28</td></tr><tr><td>에고소드</td><td>1 → 1 → 2</td><td>4</td><td>3.0초</td><td>1.33</td><td>1.05</td></tr><tr><td>너클</td><td>1 → 1 → 2</td><td>7</td><td>2.0초</td><td>3.50</td><td>0.4</td></tr><tr><td>모닝스타</td><td>1 → 2 → 2 → 3</td><td>4</td><td>3.7초</td><td>1.08</td><td>1.29</td></tr><tr><td>방패</td><td>1 → 1 → 1 → 2</td><td>4</td><td>2.9초</td><td>1.38</td><td>1.01</td></tr></tbody></table></div><div class="table-wrapper"><table><thead><tr><th>무기</th><th>모션</th><th>길이</th><th>타수</th><th>타당 계수 (피해)</th><th>넉백(칸)</th><th>전진(칸)</th><th>선딜 / 판정 / 후딜</th><th>이동 캔슬</th><th>판정 범위 · 비고</th></tr></thead><tbody><tr><td>스태프</td><td>공격1</td><td>0.6초</td><td>1</td><td>0.84 (168)</td><td>0</td><td>0</td><td>0.2 / 0.1 / 0.3</td><td>0.3</td><td>마력탄. 벽에 닿을 때까지 난다</td></tr><tr><td></td><td>응집 (차지)</td><td>1.4초</td><td>1</td><td>1.68 (336)</td><td>0</td><td>0</td><td>1.1 / 0.1 / 0.2</td><td>1.2</td><td>차지 최대. 계수는 0.84 × 2.0 = 1.68(336)로 따로 계산</td></tr><tr><td>봉</td><td>공격1</td><td>0.5초</td><td>2</td><td>0.35 (70)</td><td>0</td><td>0.3</td><td>0.1 / 0.2 / 0.2</td><td>0.3</td><td>전방. 방향키를 누를 때만 전진</td></tr><tr><td></td><td>공격2</td><td>0.8초</td><td>4</td><td>0.28 (56)</td><td>0</td><td>0</td><td>0.15 / 0.45 / 0.2</td><td>0.6</td><td>앞뒤 6.3 × 1.2칸</td></tr><tr><td></td><td>공격3</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>1</td><td>0</td><td>0.45 / 0.1 / 0.35</td><td>0.65</td><td>전방 넓게</td></tr><tr><td>롱소드</td><td>공격1</td><td>0.6초</td><td>1</td><td>0.84 (168)</td><td>0.5</td><td>0.5</td><td>0.2 / 0.1 / 0.3</td><td>0.3</td><td>전방</td></tr><tr><td></td><td>공격2</td><td>0.7초</td><td>2</td><td>0.49 (98)</td><td>0.5</td><td>0</td><td>0.2 / 0.2 / 0.3</td><td>0.4</td><td>앞뒤 4.6 × 2.1칸</td></tr><tr><td></td><td>공격3</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>1</td><td>0.5</td><td>0.3 / 0.15 / 0.45</td><td>0.55</td><td>전방, 위아래로 넓게</td></tr><tr><td>발톱</td><td>공격1</td><td>0.4초</td><td>2</td><td>0.28 (56)</td><td>0</td><td>0.5</td><td>0.08 / 0.12 / 0.2</td><td>0.2</td><td><strong>2 × 1.5칸</strong> 확정</td></tr><tr><td>에고소드</td><td>공격1</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>0.5</td><td>0</td><td>0.3 / 0.15 / 0.45</td><td>0.55</td><td>전방. 공중에서도 같은 모션</td></tr><tr><td></td><td>공격2</td><td>1.2초</td><td>2</td><td>0.84 (168)</td><td>0.8</td><td>0.5</td><td>0.4 / 0.3 / 0.5</td><td>0.8</td><td>전방, 씹기 2타</td></tr><tr><td>너클</td><td>공격1</td><td>0.6초</td><td>3</td><td>0.28 (56)</td><td>0.3</td><td>0</td><td>0.1 / 0.3 / 0.2</td><td>0.4</td><td>전방 중간</td></tr><tr><td></td><td>스트레이트</td><td>0.8초</td><td>1</td><td>1.12 (224)</td><td>1.5</td><td>1.5</td><td>0.25 / 0.1 / 0.45</td><td>0.45</td><td>전방, 크게 전진</td></tr><tr><td></td><td>어퍼컷</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>1</td><td>0.5</td><td>0.3 / 0.1 / 0.5</td><td>0.5</td><td>전방 + 위쪽. 적을 띄운다</td></tr><tr><td>모닝스타</td><td>공격1</td><td>0.5초</td><td>1</td><td>0.7 (140)</td><td>0</td><td>0</td><td>0.15 / 0.1 / 0.25</td><td>0.35</td><td>전방</td></tr><tr><td></td><td>공격2</td><td>1.0초</td><td>1</td><td>1.4 (280)</td><td>0.8</td><td>0.5</td><td>0.6 / 0.1 / 0.3</td><td>0.8</td><td>전방</td></tr><tr><td></td><td>공격3</td><td>1.2초</td><td>1</td><td>1.68 (336)</td><td>1.2</td><td>0</td><td>0.6 / 0.2 / 0.4</td><td>0.9</td><td>원형 반지름 2.5칸</td></tr><tr><td>방패</td><td>공격1</td><td>0.6초</td><td>1</td><td>0.84 (168)</td><td>0.3</td><td>0</td><td>0.2 / 0.1 / 0.3</td><td>0.4</td><td>망치 투사체, 4칸</td></tr><tr><td></td><td>공격2</td><td>1.1초</td><td>1</td><td>1.54 (308)</td><td>1.5</td><td>0</td><td>0.6 / 0.1 / 0.4</td><td>0.8</td><td>좌우 충격파 <strong>5 × 1칸</strong> 확정</td></tr><tr><td></td><td>심판의 날</td><td>0.8초</td><td>1</td><td>1.12 (224)</td><td>0</td><td>0</td><td>0.4 / 0.1 / 0.3</td><td>0.6</td><td>공격2와 같은 범위</td></tr></tbody></table></div><ul><li><strong>발톱과 방패 공격2의 범위</strong>는 문답에서 확정했다. 현재 게임 상자는 발톱이 도 공격2 크기(약 5.3 × 3칸), 방패 공격2가 약 5 × 2.7칸이라 줄여야 한다. <span class="qrefs"><a class="q" href="qa.html#q77" title="문답 77번에서 확정">Q77</a><a class="q" href="qa.html#q135" title="문답 135번에서 확정">Q135</a></span></li><li><strong>롱소드는 도, 모닝스타는 기본 망치의 범위</strong>를 기준으로 비례해 정한다. 나머지는 빌려 쓴 기본 무기의 상자를 초기값으로 쓴다. <span class="qrefs"><a class="q" href="qa.html#q63" title="문답 63번에서 확정">Q63</a><a class="q" href="qa.html#q91" title="문답 91번에서 확정">Q91</a><a class="q" href="qa.html#q104" title="문답 104번에서 확정">Q104</a><a class="q" href="qa.html#q120" title="문답 120번에서 확정">Q120</a></span></li><li>봉 공격1과 발톱 공격은 뒤 방향키를 누르면 <strong>그쪽으로 돌아서서</strong> 전진한다. <span class="qrefs"><a class="q" href="qa.html#q45" title="문답 45번에서 확정">Q45</a><a class="q" href="qa.html#q77" title="문답 77번에서 확정">Q77</a></span></li><li>스태프 · 발톱은 모션이 하나라 공격을 미리 눌러 두면 쉬지 않고 이어 친다. 다른 무기의 마지막 모션은 기존대로 선입력을 받지 않는다.</li><li>스태프와 방패의 기본 투사체는 에스카톤의 등불을 켤 수 있다. <span class="qrefs"><a class="q" href="qa.html#q41" title="문답 41번에서 확정">Q41</a></span></li><li>스태프 · 봉은 창의 독을 걸지 않는다. <span class="qrefs"><a class="q" href="qa.html#q31" title="문답 31번에서 확정">Q31</a></span></li></ul></section>
+<h4 id="h-분화-무기-8종-콤보와-모션-v2-15-0-신규">분화 무기 8종 — 콤보와 모션</h4>
+<p>시간 · 타수 · 넉백 · 전진은 밸런싱시트 v1.6 콤보모션 시트 21~40행과 현재 게임 값이 같다. 계수는 위 식에 1랩 배율 1.4를 넣은 값이다.</p>
+<div class="table-wrapper"><table><thead><tr><th>무기</th><th>콤보 순서</th><th>1주기 타수</th><th>1주기 길이</th><th>초당 타수</th><th>평균 계수</th></tr></thead><tbody><tr><td>스태프</td><td>1</td><td>1</td><td>0.6초</td><td>1.67</td><td>0.84</td></tr><tr><td>봉</td><td>1 → 1 → 2 → 3</td><td>9</td><td>2.7초</td><td>3.33</td><td>0.42</td></tr><tr><td>롱소드</td><td>1 → 2 → 3</td><td>4</td><td>2.2초</td><td>1.82</td><td>0.77</td></tr><tr><td>발톱</td><td>1</td><td>2</td><td>0.4초</td><td>5.00</td><td>0.28</td></tr><tr><td>에고소드</td><td>1 → 1 → 2</td><td>4</td><td>3.0초</td><td>1.33</td><td>1.05</td></tr><tr><td>너클</td><td>1 → 1 → 2</td><td>7</td><td>2.0초</td><td>3.50</td><td>0.4</td></tr><tr><td>모닝스타</td><td>1 → 2 → 2 → 3</td><td>4</td><td>3.7초</td><td>1.08</td><td>1.29</td></tr><tr><td>방패</td><td>1 → 1 → 1 → 2</td><td>4</td><td>2.9초</td><td>1.38</td><td>1.01</td></tr></tbody></table></div><div class="table-wrapper"><table><thead><tr><th>무기</th><th>모션</th><th>길이</th><th>타수</th><th>타당 계수 (피해)</th><th>넉백(칸)</th><th>전진(칸)</th><th>선딜 / 판정 / 후딜</th><th>이동 캔슬</th><th>판정 범위 · 비고</th></tr></thead><tbody><tr><td>스태프</td><td>공격1</td><td>0.6초</td><td>1</td><td>0.84 (168)</td><td>0</td><td>0</td><td>0.2 / 0.1 / 0.3</td><td>0.3</td><td>마력탄. 벽에 닿을 때까지 난다</td></tr><tr><td></td><td>응집 (차지)</td><td>1.4초</td><td>1</td><td>1.68 (336)</td><td>0</td><td>0</td><td>1.1 / 0.1 / 0.2</td><td>1.2</td><td>차지 최대. 계수는 0.84 × 2.0 = 1.68(336)로 따로 계산</td></tr><tr><td>봉</td><td>공격1</td><td>0.5초</td><td>2</td><td>0.35 (70)</td><td>0</td><td>0.3</td><td>0.1 / 0.2 / 0.2</td><td>0.3</td><td>전방. 방향키를 누를 때만 전진</td></tr><tr><td></td><td>공격2</td><td>0.8초</td><td>4</td><td>0.28 (56)</td><td>0</td><td>0</td><td>0.15 / 0.45 / 0.2</td><td>0.6</td><td>앞뒤 6.3 × 1.2칸</td></tr><tr><td></td><td>공격3</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>1</td><td>0</td><td>0.45 / 0.1 / 0.35</td><td>0.65</td><td>전방 넓게</td></tr><tr><td>롱소드</td><td>공격1</td><td>0.6초</td><td>1</td><td>0.84 (168)</td><td>0.5</td><td>0.5</td><td>0.2 / 0.1 / 0.3</td><td>0.3</td><td>전방</td></tr><tr><td></td><td>공격2</td><td>0.7초</td><td>2</td><td>0.49 (98)</td><td>0.5</td><td>0</td><td>0.2 / 0.2 / 0.3</td><td>0.4</td><td>앞뒤 4.6 × 2.1칸</td></tr><tr><td></td><td>공격3</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>1</td><td>0.5</td><td>0.3 / 0.15 / 0.45</td><td>0.55</td><td>전방, 위아래로 넓게</td></tr><tr><td>발톱</td><td>공격1</td><td>0.4초</td><td>2</td><td>0.28 (56)</td><td>0</td><td>0.5</td><td>0.08 / 0.12 / 0.2</td><td>0.2</td><td><strong></strong>2 × 1.5칸</td></tr><tr><td>에고소드</td><td>공격1</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>0.5</td><td>0</td><td>0.3 / 0.15 / 0.45</td><td>0.55</td><td>전방. 공중에서도 같은 모션</td></tr><tr><td></td><td>공격2</td><td>1.2초</td><td>2</td><td>0.84 (168)</td><td>0.8</td><td>0.5</td><td>0.4 / 0.3 / 0.5</td><td>0.8</td><td>전방, 씹기 2타</td></tr><tr><td>너클</td><td>공격1</td><td>0.6초</td><td>3</td><td>0.28 (56)</td><td>0.3</td><td>0</td><td>0.1 / 0.3 / 0.2</td><td>0.4</td><td>전방 중간</td></tr><tr><td></td><td>스트레이트</td><td>0.8초</td><td>1</td><td>1.12 (224)</td><td>1.5</td><td>1.5</td><td>0.25 / 0.1 / 0.45</td><td>0.45</td><td>전방, 크게 전진</td></tr><tr><td></td><td>어퍼컷</td><td>0.9초</td><td>1</td><td>1.26 (252)</td><td>1</td><td>0.5</td><td>0.3 / 0.1 / 0.5</td><td>0.5</td><td>전방 + 위쪽. 적을 띄운다</td></tr><tr><td>모닝스타</td><td>공격1</td><td>0.5초</td><td>1</td><td>0.7 (140)</td><td>0</td><td>0</td><td>0.15 / 0.1 / 0.25</td><td>0.35</td><td>전방</td></tr><tr><td></td><td>공격2</td><td>1.0초</td><td>1</td><td>1.4 (280)</td><td>0.8</td><td>0.5</td><td>0.6 / 0.1 / 0.3</td><td>0.8</td><td>전방</td></tr><tr><td></td><td>공격3</td><td>1.2초</td><td>1</td><td>1.68 (336)</td><td>1.2</td><td>0</td><td>0.6 / 0.2 / 0.4</td><td>0.9</td><td>원형 반지름 2.5칸</td></tr><tr><td>방패</td><td>공격1</td><td>0.6초</td><td>1</td><td>0.84 (168)</td><td>0.3</td><td>0</td><td>0.2 / 0.1 / 0.3</td><td>0.4</td><td>망치 투사체, 4칸</td></tr><tr><td></td><td>공격2</td><td>1.1초</td><td>1</td><td>1.54 (308)</td><td>1.5</td><td>0</td><td>0.6 / 0.1 / 0.4</td><td>0.8</td><td>좌우 충격파 <strong></strong>5 × 1칸</td></tr><tr><td></td><td>심판의 날</td><td>0.8초</td><td>1</td><td>1.12 (224)</td><td>0</td><td>0</td><td>0.4 / 0.1 / 0.3</td><td>0.6</td><td>공격2와 같은 범위</td></tr></tbody></table></div><ul><li><strong></strong>현재 게임 상자는 발톱이 도 공격2 크기(약 5.3 × 3칸), 방패 공격2가 약 5 × 2.7칸이라 줄여야 한다.</li><li><strong>롱소드는 도, 모닝스타는 기본 망치의 범위</strong>를 기준으로 비례해 정한다. 나머지는 빌려 쓴 기본 무기의 상자를 초기값으로 쓴다.</li><li>봉 공격1과 발톱 공격은 뒤 방향키를 누르면 <strong>그쪽으로 돌아서서</strong> 전진한다.</li><li>스태프 · 발톱은 모션이 하나라 공격을 미리 눌러 두면 쉬지 않고 이어 친다. 다른 무기의 마지막 모션은 선입력을 받지 않는다.</li><li>스태프와 방패의 기본 투사체는 에스카톤의 등불을 켤 수 있다.</li><li>스태프 · 봉은 창의 독을 걸지 않는다.</li></ul></section>
 
       <section id="s6-4">
         <h3 id="s6-4-2">6.4 히트박스 타이밍과 대시 캔슬</h3>
+<ul class="pics"><li><img src="assets/img/anim/player_dash.gif" alt="대시" width="420" height="131" loading="lazy"><span>대시</span></li></ul>
 
         <h4 id="h-히트박스-타이밍">히트박스 타이밍</h4>
-        <div class="rule">v2.10.0부터 모든 공격 모션은 <strong>판정 구간이 시작되는 시점에 히트박스를 생성</strong>하고 데미지를 연산한다. 시점은 모션별로 밸런싱시트 <code>콤보모션</code> 시트가 정한다 (6.5).</div>
-        <p class="ref"><strong>v2.8.0 사양 폐기.</strong> 기존에는 마지막 프레임에 히트박스를 생성해 모션 전체가 선딜이었다. 이 구조에서는 이동 캔슬을 허용하면 공격이 통째로 사라지고, 막으면 회피가 불가능해지는 양자택일이 생겨 6.5로 대체한다.</p>
+        <div class="rule">모든 공격 모션은 <strong>판정 구간이 시작되는 시점에 히트박스를 생성</strong>하고 데미지를 연산한다. 시점은 모션별로 밸런싱시트 <code>콤보모션</code> 시트가 정한다 (6.5).</div>
         <div class="rule">다타 모션은 판정 구간 안에 타격을 <strong>균등 분배</strong>한다 (같은 프레임 N회 연산 아님). 넉백은 <strong>모션의 마지막 타에서 1회만</strong> 적용한다 — 7.1의 넉백 값은 모션당 값이다.</div>
-        <p class="ref">v2.8.0에서 "확인 필요"로 남겼던 다타 처리 방식은 위 규칙으로 확정한다. 데미지·독 중첩 총량은 그대로이므로 8.1의 DPS 표는 유효하다.</p>
         <div class="note">
           <span class="label">감시 지점 — 긴 모션의 체감</span>
-          <p>v2.8.0 기준 대검 공격3은 1.5초 내내 판정이 없다가 종료 순간에 데미지가 발생해, 그 사이 적이 움직이면 통째로 빗나갔다. v2.10.0에서는 판정이 <strong>0.60초</strong>로 앞당겨져 실전 명중률이 개선될 것으로 본다. 그래도 8.1 표는 전탄 명중 기준이므로, 플레이 테스트에서 대검·망치가 약하게 느껴지면 계수보다 선딜 길이를 먼저 의심한다. <span class="status status-review">[검토필요]</span></p>
+          <p>8.1 표는 전탄 명중 기준이므로, 플레이 테스트에서 대검·망치가 약하게 느껴지면 계수보다 선딜 길이를 먼저 의심한다. <span class="status status-review">[검토필요]</span></p>
         </div>
 
         <h4 id="h-대시-캔슬">대시 캔슬</h4>
-        <p>공격 모션 도중 대시를 입력하면 모션이 중단되고 대시로 전환된다. <strong>선딜·판정·후딜 전 구간에서 허용</strong>한다. 대시가 시작되면 콤보 인덱스가 초기화되므로, 대시 후 공격하면 <strong>체인 첫 모션(공격1)</strong>부터 나간다 (v2.14.0, 코드 기준).</p>
+        <p>공격 모션 도중 대시를 입력하면 모션이 중단되고 대시로 전환된다. <strong>선딜·판정·후딜 전 구간에서 허용</strong>한다. 대시가 시작되면 콤보 인덱스가 초기화되므로, 대시 후 공격하면 <strong>체인 첫 모션(공격1)</strong>부터 나간다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>캔슬 시점</th><th>데미지</th><th>다음 공격 시작 가능 시점</th></tr></thead>
@@ -432,12 +394,12 @@ flowchart TD
           <span class="label">유지 방침 — 순수 방어 기술</span>
           <p>판정 이후 캔슬에는 <strong>공격 재시작 잠금</strong>(6.5)이 걸려, 후딜을 잘라도 다음 공격을 원래보다 빨리 시작할 수 없다. 선딜 캔슬은 데미지가 0이다. 따라서 캔슬은 어느 시점이든 화력을 올리지 못하고, "위치를 바꾸거나 위험을 피하는" 순수 방어 수단으로 남는다. 대시 초반 무적과 결합해 위기 탈출 수단으로 기능하므로 제거하지 않는다.</p>
         </div>
-        <div class="rule">캔슬은 DPS를 올릴 수 없다 — v2.8.0까지는 "히트박스가 마지막 프레임"이라는 사양이 이를 보장했고, v2.10.0부터는 공격 재시작 잠금이 보장한다. 무기 계수 재조정은 불필요하다.</div>
+        <div class="rule">캔슬은 DPS를 올릴 수 없다 — 공격 재시작 잠금(6.5)이 이를 보장한다.</div>
 
-        <h4 id="h-스킬-캔슬-v2-12-0">스킬 캔슬 (v2.12.0)</h4>
-        <p>스킬 입력은 공격 모션의 <strong>모든 구간</strong>을 끊는다(6.6). 데미지 처리는 대시 캔슬 표와 같다 — 판정 중이면 이미 발생한 타만 유지한다. 판정 이후 스킬로 끊으면 대시 캔슬과 같은 <strong>공격 재시작 잠금</strong>을 건다 (v2.14.0 확정). 걸지 않으면 "공격 → 스킬 캔슬 → 공격"으로 후딜을 잘라 DPS를 올릴 수 있기 때문이다.</p>
+        <h4 id="h-스킬-캔슬-v2-12-0">스킬 캔슬</h4>
+        <p>스킬 입력은 공격 모션의 <strong>모든 구간</strong>을 끊는다(6.6). 데미지 처리는 대시 캔슬 표와 같다 — 판정 중이면 이미 발생한 타만 유지한다. 판정 이후 스킬로 끊으면 대시 캔슬과 같은 <strong>공격 재시작 잠금</strong>을 건다. 걸지 않으면 "공격 → 스킬 캔슬 → 공격"으로 후딜을 잘라 DPS를 올릴 수 있기 때문이다.</p>
 
-        <h4 id="h-대시-자원-스태미너-v2-14-0">대시 자원 — 스태미너 (v2.14.0)</h4>
+        <h4 id="h-대시-자원-스태미너-v2-14-0">대시 자원 — 스태미너</h4>
         <div class="rule">대시에는 <strong>쿨타임이 없다</strong>. 대시 1회에 스태미너 <strong>1</strong>을 쓴다. 스태미너는 최대 <strong>5</strong>, <strong>1.5초</strong>마다 1 회복한다(대시 중 · 사망 중에는 회복 시간이 멈춘다). 남은 스태미너가 비용보다 적으면 대시가 나가지 않는다.</div>
         <p>정본은 코드다 — <code>player.tscn</code>에 붙은 <code>player.gd</code>의 <code>@export</code> 값과 <code>docs/TDD/combat/slice-stamina.md</code>. 각 값에는 가산값(0)과 배율(1)이 있어 실효값 = (기본 + 가산) × 배율이다.</p>
         <div class="table-wrapper">
@@ -445,23 +407,23 @@ flowchart TD
             <thead><tr><th>항목</th><th>값</th><th>근거</th></tr></thead>
             <tbody>
               <tr><td>대시 길이</td><td>약 <strong>0.455초</strong></td><td>8프레임 · 22fps, 앞 2프레임은 0.5배속 (2 × 1/11 + 6 × 1/22)</td></tr>
-              <tr class="upd"><td>무적 구간</td><td>대시 시작부터 이동이 끝날 때까지</td><td><code>dash_state.gd</code></td></tr>
-              <tr class="upd"><td>이동 구간</td><td>거리 ÷ 속도만큼. 주사율과 관계없이 정확히 3칸을 간다</td><td><code>DASH_DISTANCE ÷ DASH_SPEED</code></td></tr>
-              <tr class="upd"><td>거리</td><td><strong>3칸 (600px)</strong></td><td><code>DASH_DISTANCE</code>. 도 스킬 대쉬(4~8칸)와 겹치지 않도록 줄이는 작업을 끝냈다</td></tr>
+              <tr><td>무적 구간</td><td>대시 시작부터 이동이 끝날 때까지</td><td><code>dash_state.gd</code></td></tr>
+              <tr><td>이동 구간</td><td>거리 ÷ 속도만큼. 주사율과 관계없이 정확히 3칸을 간다</td><td><code>DASH_DISTANCE ÷ DASH_SPEED</code></td></tr>
+              <tr><td>거리</td><td><strong>3칸 (600px)</strong></td><td><code>DASH_DISTANCE</code>. 도 스킬 대쉬(4~8칸)보다 짧다</td></tr>
 
             </tbody>
           </table>
         </div>
-        <p><strong>대시와 콤보.</strong> 대시는 콤보 인덱스를 공격1로 되돌린다(6.3). 회피와 콤보 유지 사이의 선택은 쿨타임이 아니라 "대시하면 체인을 처음부터 다시 시작한다"에서 생긴다. v2.8.0의 "대시 쿨타임 0.3초 · 대시 1회는 콤보 유지 · 2회는 끊김" 분석은 폐기한다.</p>
+        <p><strong>대시와 콤보.</strong> 대시는 콤보 인덱스를 공격1로 되돌린다(6.3). 회피와 콤보 유지 사이의 선택은 쿨타임이 아니라 "대시하면 체인을 처음부터 다시 시작한다"에서 생긴다.</p>
         <p class="ref">기본 대시는 데미지가 없고 짧다(3칸). 도 스킬 "대쉬"(6.6)는 이와 별개로 4~8칸을 돌진하며 경로의 적에게 데미지를 준다.</p>
       </section>
 
       <section id="s6-5">
-        <h3 id="s6-5-2">6.5 공격 모션 구간 — 선딜 · 판정 · 후딜 (v2.10.0 신규)</h3>
+        <h3 id="s6-5-2">6.5 공격 모션 구간 — 선딜 · 판정 · 후딜</h3>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>공격과 이동이 서로를 끊는 방식에서 두 가지 문제가 차례로 나왔다. <strong>이동으로 공격을 캔슬</strong>하게 했더니 방향키와 공격을 섞어 누를 때 공격이 끊기고 콤보가 1타로 돌아가 1타만 반복됐다. 이를 막으려 <strong>공격 중 이동 불가</strong>로 바꾸자 이번에는 모션 내내 묶여 회피가 어려워졌다.</p>
-          <p>원인은 공격 한 번을 "통째로 끊을 수 있다 / 없다"로만 다뤘다는 데 있다. 대부분의 액션 게임처럼 모션을 시간 축으로 세 구간으로 나누고, 구간마다 허용하는 행동을 따로 정한다. 그러면 공격은 확실히 들어가고(선딜·판정 보호), 공격 뒤에는 빠져나갈 수 있으며(후딜 캔슬), 위급할 때는 언제든 피할 수 있다(대시 캔슬).</p>
+          <p>이동으로 공격을 언제든 끊을 수 있으면 방향키와 섞어 누를 때 1타만 반복되고, 전혀 끊을 수 없으면 모션 내내 묶여 회피가 어렵다.</p>
+          <p>그래서 모션을 시간 축으로 세 구간으로 나누고, 구간마다 허용하는 행동을 따로 정한다. 그러면 공격은 확실히 들어가고(선딜·판정 보호), 공격 뒤에는 빠져나갈 수 있으며(후딜 캔슬), 위급할 때는 언제든 피할 수 있다(대시 캔슬).</p>
         </div>
 
         <h4 id="h-구간-정의">구간 정의</h4>
@@ -469,13 +431,13 @@ flowchart TD
           <table>
             <thead><tr><th>구간</th><th>정의</th><th>이동 · 점프</th><th>대시</th><th>방향키</th><th>공격 입력</th></tr></thead>
             <tbody>
-              <tr><td><strong>선딜</strong> (startup)</td><td>모션 시작 ~ 판정 시작. 히트박스 없음 — 준비 동작</td><td>불가</td><td>가능 (공격 포기, 잠금 없음)</td><td><strong>바라보는 방향만 전환</strong> (이동 없음)</td><td>기존 선입력 동작 그대로</td></tr>
-              <tr><td><strong>판정</strong> (active)</td><td>히트박스가 활성화된 구간. 다타는 이 안에 균등 분배</td><td>불가</td><td>가능 (남은 타 소멸, 잠금)</td><td>무시 (방향 고정)</td><td>기존 선입력 동작 그대로</td></tr>
-              <tr><td><strong>후딜</strong> (recovery)</td><td>판정 종료 ~ 모션 종료. 마무리 동작</td><td><strong>이동 캔슬 시각 이후 가능</strong> — 후딜을 끊고 MOVE·점프로 전환</td><td>가능 (잠금)</td><td>이동 캔슬 시각 이후 이동 입력으로 처리</td><td>기존 선입력 동작 그대로</td></tr>
+              <tr><td><strong>선딜</strong> (startup)</td><td>모션 시작 ~ 판정 시작. 히트박스 없음 — 준비 동작</td><td>불가</td><td>가능 (공격 포기, 잠금 없음)</td><td><strong>바라보는 방향만 전환</strong> (이동 없음)</td><td>선입력으로 저장</td></tr>
+              <tr><td><strong>판정</strong> (active)</td><td>히트박스가 활성화된 구간. 다타는 이 안에 균등 분배</td><td>불가</td><td>가능 (남은 타 소멸, 잠금)</td><td>무시 (방향 고정)</td><td>선입력으로 저장</td></tr>
+              <tr><td><strong>후딜</strong> (recovery)</td><td>판정 종료 ~ 모션 종료. 마무리 동작</td><td><strong>이동 캔슬 시각 이후 가능</strong> — 후딜을 끊고 MOVE·점프로 전환</td><td>가능 (잠금)</td><td>이동 캔슬 시각 이후 이동 입력으로 처리</td><td>선입력으로 저장</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="ref">v2.12.0: 스킬 입력은 세 구간 모두에서 공격을 끊는다 (6.4 스킬 캔슬).</p>
+        <p class="ref">스킬 입력은 세 구간 모두에서 공격을 끊는다 (6.4 스킬 캔슬).</p>
         <div class="mermaid">
 stateDiagram-v2
     [*] --> 선딜 : 공격 입력
@@ -491,10 +453,10 @@ stateDiagram-v2
 
         <h4 id="h-규칙">규칙</h4>
         <ol>
-          <li><strong>모션 길이 불변.</strong> 선딜 + 판정 + 후딜 = 기존 모션 길이(6.3). 체인 1주기 길이·초당 타수·DPS는 바뀌지 않는다.</li>
+          <li><strong>모션 길이 불변.</strong> 선딜 + 판정 + 후딜 = 모션 길이(6.3). 체인 1주기 길이·초당 타수·DPS는 바뀌지 않는다.</li>
           <li><strong>판정 시점.</strong> 히트박스는 판정 시작에 생성한다. N타 모션의 k번째 타(0부터) 발생 시각 = <code>선딜 + k × (판정 ÷ N)</code>. 넉백은 마지막 타에서 1회.</li>
           <li><strong>이동 캔슬.</strong> 이동 캔슬 시각(<code>선딜 + 판정 + 지연</code>) 이후, 방향키가 <strong>눌려 있는 상태</strong>면 그 즉시 후딜을 끊고 MOVE로 전환한다. 선딜·판정 중에 눌러 둔 방향키도 버리지 않고, 캔슬 시각이 되는 순간 이어서 움직인다. 점프도 같은 규칙을 따른다. <span class="status status-review">[검토필요]</span></li>
-          <li><strong>공격 우선.</strong> 이동 캔슬 시각에 저장된 공격 입력(기존 선입력)이 있으면 이동 캔슬하지 않고 모션을 끝까지 재생한 뒤 다음 타로 잇는다. 방향키를 누른 채 공격을 연타해도 체인이 순서대로 나간다.</li>
+          <li><strong>공격 우선.</strong> 이동 캔슬 시각에 저장된 공격 입력(선입력)이 있으면 이동 캔슬하지 않고 모션을 끝까지 재생한 뒤 다음 타로 잇는다. 방향키를 누른 채 공격을 연타해도 체인이 순서대로 나간다.</li>
           <li><strong>공격 재시작 잠금.</strong> 판정이 시작된 뒤 이동·대시로 캔슬하면, 다음 공격은 <strong>원래 모션 종료 예정 시점</strong>이 지나야 시작할 수 있다. 선딜 중 캔슬(데미지 0)에는 잠금이 없다.</li>
           <li><strong>콤보 유지.</strong> 이동 캔슬 · 스킬 캔슬은 콤보 인덱스를 초기화하지 않고, <strong>대시 캔슬은 공격1로 초기화한다.</strong> 이동 캔슬된 모션도 체인 순서를 소비한다. 1초 콤보 타이머의 기준점은 잠금 해제 시점과 같다 — 판정 이후 캔슬이면 원래 종료 예정 시점, 선딜 캔슬이면 캔슬한 순간.</li>
           <li><strong>선딜 중 방향 전환.</strong> 선딜 중 방향키는 캐릭터가 바라보는 방향만 바꾼다. 판정이 시작되면 방향을 고정한다. 공격 직후 적이 뒤로 넘어가도 선딜 안에서 돌아설 수 있다.</li>
@@ -541,24 +503,10 @@ stateDiagram-v2
             </tbody>
           </table>
         </div>
-        <p class="ref">단위는 모두 초, 시각은 모션 시작 기준. 이동 캔슬 지연은 무게감 차등 — 창·도 0초, 망치·대검 0.1초. 스킬의 모션 · 구간 값은 <a class="xref" href="skill.html">스킬 기획서</a>가 정한다 (v2.12.0 — 대검 특수1·2 폐기).</p>
-        <p class="ref">구간 배분 원칙: 가벼운 무기(창·도)는 선딜을 0.15~0.25초로 짧게 잡아 누르는 즉시 나가는 느낌을, 무거운 무기(망치·대검)는 선딜과 후딜을 길게 잡아 "휘두르면 책임진다"는 무게를 준다. 망치는 기존 모션 분해(들기·대기·돌기 등)가 이미 선딜에 해당한다.</p>
+        <p class="ref">단위는 모두 초, 시각은 모션 시작 기준. 이동 캔슬 지연은 무게감 차등 — 창·도 0초, 망치·대검 0.1초. 스킬의 모션 · 구간 값은 <a class="xref" href="skill.html">스킬 기획서</a>가 정한다.</p>
+        <p class="ref">구간 배분 원칙: 가벼운 무기(창·도)는 선딜을 0.15~0.25초로 짧게 잡아 누르는 즉시 나가는 느낌을, 무거운 무기(망치·대검)는 선딜과 후딜을 길게 잡아 "휘두르면 책임진다"는 무게를 준다. 망치는 모션 분해(들기·대기·돌기 등)가 이미 선딜에 해당한다.</p>
 
-        <h4 id="h-문제-상황-재현-검증">문제 상황 재현 검증</h4>
-        <div class="table-wrapper">
-          <table>
-            <thead><tr><th>상황</th><th>v2.9.0 이전</th><th>v2.10.0</th></tr></thead>
-            <tbody>
-              <tr><td>방향키를 누른 채 공격 연타</td><td>(이동 캔슬 방식) 방향키가 공격을 끊고 콤보가 1타로 돌아가 1타만 반복</td><td>선딜·판정 중 방향키는 이동이 아님. 후딜에 도달하면 저장된 공격 입력이 우선해 다음 타로 연결 — 체인이 순서대로 나간다 (규칙 3·4)</td></tr>
-              <tr><td>공격 중 적의 공격이 날아옴</td><td>(이동 불가 방식) 모션이 끝날 때까지 걸어서 피할 수 없음</td><td>대시는 전 구간에서 가능. 후딜에서는 걸어서도 빠질 수 있다 (규칙 3)</td></tr>
-              <tr><td>후딜에서 걸어서 빠진 뒤 바로 공격</td><td>—</td><td>원래 종료 예정 시점까지는 공격이 시작되지 않고, 이후 1초 안에 누르면 체인 다음 타 (규칙 5·6)</td></tr>
-              <tr><td>창 공격1 판정 중 2타째에서 대시</td><td>(마지막 프레임 판정) 데미지 0</td><td>1·2타 유지, 3·4타 소멸. 다음 공격은 잠금 해제 후 (규칙 5)</td></tr>
-              <tr class="upd"><td>대검 공격3 선딜에서 대시</td><td>데미지 0</td><td>데미지 0, 잠금 없음. 대시했으므로 다음은 공격1 (규칙 6)</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4 id="h-DPS-불변-검증">DPS 불변 검증</h4>
+<h4 id="h-DPS-불변-검증">DPS 불변 검증</h4>
         <p>공격 재시작 잠금 때문에, 판정이 들어간 모션은 캔슬하든 안 하든 다음 공격까지 최소 <strong>모션 길이</strong>만큼 걸린다. 따라서 체인 1주기 길이와 초당 타수(6.3)는 그대로이고, 8.1 DPS 표와 무기 계수도 바꿀 필요가 없다.</p>
         <p>잠금이 없는 선딜 캔슬로 "느린 모션 건너뛰기"를 해도 이득이 없다. 건너뛰려면 대시(약 0.45초)를 써야 하는데 그 시간 동안 타격이 0이기 때문이다.</p>
         <div class="table-wrapper">
@@ -611,21 +559,17 @@ func cancel_motion(to):
         combo_index = 0                    # 대시는 공격1로 되돌린다
     # MOVE · SKILL 캔슬은 combo_index 를 그대로 둔다
     change_state(to)</pre>
-        <p class="ref">IDLE·MOVE·DASH 상태에서 공격 입력이 들어와도 <code>now() &lt; attack_unlock_time</code>이면 공격을 시작하지 않는다. 잠금 중 누른 공격 입력은 <strong>무시</strong>한다 (v2.14.0 확정 — 선입력으로 저장하지 않는다).</p>
-        <p class="ref">v2.12.0: 스킬 입력은 3)의 대시보다 먼저 검사한다 — <code>if skill_pressed() and skill_ready(): cancel_motion(to = SKILL)</code>. 잠금을 적용하므로 <code>cancel_motion</code>을 그대로 쓴다(6.4 스킬 캔슬, v2.14.0 확정).</p>
+        <p class="ref">IDLE·MOVE·DASH 상태에서 공격 입력이 들어와도 <code>now() &lt; attack_unlock_time</code>이면 공격을 시작하지 않는다. 잠금 중 누른 공격 입력은 <strong>무시</strong>한다.</p>
+        <p class="ref">스킬 입력은 3)의 대시보다 먼저 검사한다 — <code>if skill_pressed() and skill_ready(): cancel_motion(to = SKILL)</code>. 잠금을 적용하므로 <code>cancel_motion</code>을 그대로 쓴다(6.4 스킬 캔슬).</p>
 
-        <div class="note">
-          <span class="label">이번 버전에서 보류한 것</span>
-          <p><strong>선입력.</strong> 기존 구현(모션 재생 중 입력 저장 → 종료 시 소비, 체인 마지막 모션은 미작동)을 그대로 두고 손대지 않는다. 6.5는 기존 선입력과의 우선순위(규칙 4)만 정한다. 선입력 시간창·잠금 중 입력 처리·체인 이음매 공백은 별도 개정에서 다룬다.</p>
-          <p><strong>공중 공격.</strong> 공중에서도 후딜 이동 캔슬(공중 좌우 제어)을 <strong>허용</strong>한다 (v2.14.0). 캔슬 시각과 잠금 규칙은 지상과 같다.</p>
-        </div>
+        <p><strong>공중 공격.</strong> 공중에서도 후딜 이동 캔슬(공중 좌우 제어)을 허용한다. 캔슬 시각과 잠금 규칙은 지상과 같다.</p>
       </section>
 
       <section id="s6-6">
-        <h3 id="s6-6-2">6.6 스킬 (v2.12.0 신규)</h3>
+        <h3 id="s6-6-2">6.6 스킬</h3>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>무기마다 고유 능력 하나를 준다. 기존 대검 우클릭의 특수공격(게이지 소모)을 <strong>쿨타임 스킬로 대체</strong>해, 아껴 두는 기술이 아니라 전투 리듬의 일부로 만든다. 규칙과 수치의 정본은 <strong><a class="xref" href="skill.html">스킬 기획서</a></strong>이며, 이 절은 전투 시스템과 맞물리는 부분만 요약한다.</p>
+          <p>무기마다 고유 능력 하나를 준다. 쿨타임만 쓰게 해, 아껴 두는 기술이 아니라 전투 리듬의 일부로 만든다. 규칙과 수치의 정본은 <strong><a class="xref" href="skill.html">스킬 기획서</a></strong>이며, 이 절은 전투 시스템과 맞물리는 부분만 요약한다.</p>
         </div>
         <div class="table-wrapper">
           <table>
@@ -634,11 +578,11 @@ func cancel_motion(to):
               <tr><td>개수</td><td>무기당 1개. 분화하면 분화 무기의 고유 스킬로 바뀐다</td></tr>
               <tr><td>입력</td><td>우클릭 · K (다중 입력)</td></tr>
               <tr><td>우선순위</td><td>궁극기 · DEAD를 제외한 모든 상태(IDLE · MOVE · ATTACK 전 구간 · HIT · DASH)를 끊고 SKILL로 전환</td></tr>
-              <tr class="upd"><td>쿨타임</td><td>공통 <strong>4.0초</strong>, 시전 시점부터(예외: 롱소드 받아치기 1.7초 · 스태프 마력 폭발 5.0초 — <a class="xref" href="skill.html#s12">스킬 기획서 12장</a>). 실제 쿨 = 4.0 × 100 ÷ (100 + <code>player_skill_haste</code>) — 쿨 속도 200%에서 절반, 상한 없음</td></tr>
+              <tr><td>쿨타임</td><td>공통 <strong>4.0초</strong>, 시전 시점부터(예외: 롱소드 받아치기 1.7초 · 스태프 마력 폭발 5.0초 — <a class="xref" href="skill.html#s12">스킬 기획서 12장</a>). 실제 쿨 = 4.0 × 100 ÷ (100 + <code>player_skill_haste</code>) — 쿨 속도 200%에서 절반, 상한 없음</td></tr>
               <tr><td>콤보</td><td>인덱스 유지. 1초 콤보 타이머는 스킬 중에도 흐른다</td></tr>
               <tr><td>데미지</td><td>공격력 × 스킬 계수 → BGOR · 방어 · 치명타 · 흡혈은 일반 타격과 같다 (2.1)</td></tr>
-              <tr><td>자원</td><td>쿨타임만 쓴다 (마나 삭제 — 3장)</td></tr>
-              <tr class="upd"><td>해금 · 보스</td><td>무기를 들면 바로. 보스는 넉백 · 둔화 · 끌어모으기만 면역 (5.1) <span class="qrefs"><a class="q" href="qa.html#q10" title="문답 10번에서 확정">Q10</a></span></td></tr>
+              <tr><td>자원</td><td>쿨타임만 쓴다</td></tr>
+              <tr><td>해금 · 보스</td><td>무기를 들면 바로. 보스는 넉백 · 둔화 · 끌어모으기만 면역 (5.1)</td></tr>
             </tbody>
           </table>
         </div>
@@ -646,15 +590,16 @@ func cancel_motion(to):
           <table>
             <thead><tr><th>무기</th><th>스킬</th><th>핵심 수치 (임의 초기값)</th></tr></thead>
             <tbody>
-              <tr class="upd"><td>창</td><td>투사체 1발 (기존 <code>special_greatsword2.gd</code> 투사체 이전)</td><td>스킬 계수 1.5 (300)</td></tr>
-              <tr class="upd"><td>대검</td><td>버서커 모드 — 15초, 최대 체력 × 0.5, 피해 +30%, 모든 피해 흡혈 +8%p, 종료 시 입힌 피해 × 15% 회복</td><td>켜고 끄기 각각 쿨. 켜고 끄는 동작 0.2초 동안은 아무 행동도 할 수 없다 <span class="qrefs"><a class="q" href="qa.html#q89" title="문답 89번에서 확정">Q89</a></span>. 닭 돌진(피해 310)은 최대 체력 500에서 한 방은 버틴다. 버서커 중 체력 0이면 종료 회복 없이 사망, 방 이동 · 보스방 진입 · 런 종료로 강제 종료하지 않는다 (v2.14.0)</td></tr>
+              <tr><td>창</td><td>투사체 1발</td><td>스킬 계수 1.5 (300)</td></tr>
+              <tr><td>대검</td><td>버서커 모드 — 15초, 최대 체력 × 0.5, 피해 +30%, 모든 피해 흡혈 +8%p, 종료 시 입힌 피해 × 15% 회복</td><td>켜고 끄기 각각 쿨. 켜고 끄는 동작 0.2초 동안은 아무 행동도 할 수 없다. 닭 돌진(피해 310)은 최대 체력 500에서 한 방은 버틴다. 버서커 중 체력 0이면 종료 회복 없이 사망, 방 이동 · 보스방 진입 · 런 종료로 강제 종료하지 않는다</td></tr>
               <tr><td>망치</td><td>패링 — 판정 0.30초, 모든 공격 패링, 성공 시 피해 무시 + 즉시 반경 3칸 범위 피해 · 넉백 1.5칸</td><td>스킬 계수 2.0 (400). 실패 시 후딜 0.5초</td></tr>
-              <tr><td>도</td><td>대쉬 — 무적 돌진, 경로의 적 전부 1회씩 · 치명타 가능, 적 통과 · 지형 통과 없음. 홀드할수록 강해짐(상한 있음)</td><td>4~8칸 · 스킬 계수 1.0~2.5 (홀드 1.0초에서 상한). 홀드 중 이동 불가 · 피격으로 끊기지 않음 · 공중에서는 수평 돌진 (v2.14.0)</td></tr>
+              <tr><td>도</td><td>대쉬 — 무적 돌진, 경로의 적 전부 1회씩 · 치명타 가능, 적 통과 · 지형 통과 없음. 홀드할수록 강해짐(상한 있음)</td><td>4~8칸 · 스킬 계수 1.0~2.5 (홀드 1.0초에서 상한). 홀드 중 이동 불가 · 피격으로 끊기지 않음 · 공중에서는 수평 돌진</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="ref">스킬 추가 피해는 8.1 DPS 표에 넣지 않는다 — <a class="xref" href="skill.html#s7">스킬 기획서 7장</a>의 비교표를 본다. 분화 무기 8종의 스킬 수치는 <a class="xref" href="skill.html#s12">스킬 기획서 12장</a>.</p><p class="upd">타수가 여러 번인 스킬은 <strong>타격마다</strong> 독 · 치명타 · 흡혈 · 적중 효과를 따로 판정한다. 현재 게임의 우클릭은 기존 특수 공격이며, 기본 4종과 분화 8종의 새 스킬은 구현 대기다. <span class="qrefs"><a class="q" href="qa.html#q9" title="문답 9번에서 확정">Q9</a></span></p>
-      <h3 id="s6-7">6.7 전투 중 화면 표시 (v2.15.0 신규)</h3><div class="table-wrapper"><table><thead><tr><th>무엇을</th><th>어디에</th><th>표시</th></tr></thead><tbody><tr><td>무기 자원 (광기 · 열기 · 살점)</td><td>체력 바 바로 아래</td><td>게이지와 숫자. 현재 게임에 구현되어 있다</td></tr><tr><td>버프 시간</td><td>체력 바 근처</td><td>아이콘과 남은 시간</td></tr><tr><td>적의 상태</td><td>적 머리 위</td><td>빈틈(부서진 칼 모양) · 기절 · 침묵 · 둔화 아이콘</td></tr></tbody></table></div><p class="ref">시안은 기획자가 전달할 예정이다. <span class="status status-tbd">[TBD]</span> <span class="qrefs"><a class="q" href="qa.html#q20" title="문답 20번에서 확정">Q20</a></span></p></section>
+        <p class="ref">스킬 추가 피해는 8.1 DPS 표에 넣지 않는다 — <a class="xref" href="skill.html#s7">스킬 기획서 7장</a>의 비교표를 본다. 분화 무기 8종의 스킬 수치는 <a class="xref" href="skill.html#s12">스킬 기획서 12장</a>.</p><p>타수가 여러 번인 스킬은 <strong>타격마다</strong> 독 · 치명타 · 흡혈 · 적중 효과를 따로 판정한다. 기본 4종과 분화 8종의 새 스킬은 구현 대기다.</p>
+      <h3 id="s6-7">6.7 전투 중 화면 표시</h3>
+<p class="shot"><img src="assets/img/shot/fight.webp" alt="전투 중 화면" width="1280" height="720" loading="lazy"></p><div class="table-wrapper"><table><thead><tr><th>무엇을</th><th>어디에</th><th>표시</th></tr></thead><tbody><tr><td>무기 자원 (광기 · 열기 · 살점)</td><td>체력 바 바로 아래</td><td>게이지와 숫자. 현재 게임에 구현되어 있다</td></tr><tr><td>버프 시간</td><td>체력 바 근처</td><td>아이콘과 남은 시간</td></tr><tr><td>적의 상태</td><td>적 머리 위</td><td>빈틈(부서진 칼 모양) · 기절 · 침묵 · 둔화 아이콘</td></tr></tbody></table></div><p class="ref">시안은 기획자가 전달할 예정이다. <span class="status status-tbd">[TBD]</span></p></section>
 
       <!-- ════════ 7. 무기 파라미터 ════════ -->
       <section>
@@ -676,7 +621,7 @@ func cancel_motion(to):
         </div>
 
         <h3 id="s7-1">7.1 모션별 파라미터</h3>
-        <p><strong>넉백·전진 거리는 무기 단위가 아니라 모션 단위</strong>로 정의한다. 단위는 <strong>타일 1칸</strong>이며, 무기 효과는 여기에 배수·가산으로 얹힌다. 기존 무기 단위 넉백 값(창1·망치1·도2·대검3)은 폐기하고 아래 표를 정본으로 한다.</p>
+        <p><strong>넉백·전진 거리는 무기 단위가 아니라 모션 단위</strong>로 정의한다. 단위는 <strong>타일 1칸</strong>이며, 무기 효과는 여기에 배수·가산으로 얹힌다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>무기</th><th>모션</th><th>넉백(칸)</th><th>전진(칸)</th><th>비고</th></tr></thead>
@@ -697,7 +642,7 @@ func cancel_motion(to):
         </div>
         <div class="rule">전진 거리는 <strong>모션 종료 후 최종 위치 변화</strong>를 기재한다. 도 공격2처럼 전진 후 복귀하는 모션은 이동 연출이 있어도 최종 변화가 0이면 0으로 적는다(위 표에서는 이동 연출을 비고에 명시).</div>
         <p class="ref">후딜 이동 캔슬(6.5)을 쓰면 최종 위치가 표와 달라질 수 있다. 도 공격2는 복귀 동작이 후딜에 있어, 캔슬하면 전진한 위치에 남는다. 위 표는 모션을 끝까지 재생한 기준이다.</p>
-        <p class="ref">1칸 = <strong>200px</strong>로 확정했다 (v2.14.0) — 방 격자 1칸 = 타일셋 셀(100px) 2×2, 코드 <code>Combat.KNOCKBACK_TILE_PX</code>. 0.3칸 = 60px.</p>
+        <p class="ref">1칸 = 200px. 방 격자 1칸 = 타일셋 셀(100px) 2×2, 코드 <code>Combat.KNOCKBACK_TILE_PX</code>. 0.3칸 = 60px.</p>
       </section>
 
       <!-- ════════ 8. 적용 예시 ════════ -->
@@ -715,22 +660,22 @@ func cancel_motion(to):
               <tr><td>같은 8타, 적 방어 60 (보장 없으면 0)</td><td>max(6) × 8</td><td>48</td></tr>
               <tr><td>레드 단타: 공격력 350, 적 방어 60</td><td>max(350−60, 53)</td><td>290</td></tr>
               <tr><td>독 10중첩, 적 방어 90</td><td>10 × 10 (방어 무시)</td><td>100 / 초</td></tr>
-              <tr><td>창 스킬 투사체: 공격력 200 × 스킬 계수 1.5, 적 방어 60 <em>(v2.12.0)</em></td><td>max(300−60, 45)</td><td>240</td></tr>
+              <tr><td>창 스킬 투사체: 공격력 200 × 스킬 계수 1.5, 적 방어 60 <em></em></td><td>max(300−60, 45)</td><td>240</td></tr>
             </tbody>
           </table>
         </div>
         <p>다타는 고방어(60)에서 48까지 손해 보지만 15% 보장으로 0은 아니며, 레드 단타는 거의 손해가 없고(290), 독은 방어 90을 완전히 무시(100/초)한다. 같은 고방어 적을 색마다 다른 방식으로 상대한다.</p>
 
         <h3 id="s8-1">8.1 콤보 체인 기준 무기별 DPS</h3>
-        <p>6.3 체인과 모션별 계수(공격력 200 기준)로 계산한 단일 대상 DPS다. 치명타 · BGOR 보정은 뺐다. 방어력은 현재 게임의 몬스터 값(0 · 10 · 15 · 30)을 쓴다. 방어 30까지는 어느 모션도 15% 최소 보장에 걸리지 않아, 모션별 계수를 도입해도 무기 DPS는 v2.14.0 방식과 똑같다.</p>
+        <p>6.3 체인과 모션별 계수(공격력 200 기준)로 계산한 단일 대상 DPS다. 치명타 · BGOR 보정은 뺐다. 방어력은 현재 게임의 몬스터 값(0 · 10 · 15 · 30)을 쓴다. 방어 30까지는 어느 모션도 15% 최소 보장에 걸리지 않아, 체인 전체 DPS가 그대로 나온다.</p>
         <div class="table-wrapper"><table><thead><tr><th>적 방어력</th><th>창</th><th>도</th><th>망치</th><th>대검</th><th>창 + 독</th></tr></thead><tbody><tr><td>0 (박쥐 · 소라게 · 램프)</td><td>200</td><td>200</td><td>200</td><td>200</td><td>300</td></tr><tr><td>10 (개)</td><td>167</td><td>174</td><td>190</td><td>192</td><td>267</td></tr><tr><td>15 (닭)</td><td>150</td><td>161</td><td>185</td><td>188</td><td>250</td></tr><tr><td>30 (나무 · 돌벌레 · 에스카톤)</td><td>100</td><td>122</td><td>169</td><td>175</td><td>200</td></tr><tr><td>44 (챕터 4의 방어 30 적)</td><td>57</td><td>91</td><td>155</td><td>163</td><td>157</td></tr></tbody></table></div><h4 id="h-분화-무기-1랩-배율-1-4">분화 무기 (1랩 배율 1.4)</h4><div class="table-wrapper"><table><thead><tr><th>적 방어력</th><th>스태프</th><th>봉</th><th>롱소드</th><th>발톱</th><th>에고소드</th><th>너클</th><th>모닝스타</th><th>방패</th></tr></thead><tbody><tr><td>0 (박쥐 · 소라게 · 램프)</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td></tr><tr><td>10 (개)</td><td>263</td><td>247</td><td>262</td><td>230</td><td>267</td><td>245</td><td>269</td><td>266</td></tr><tr><td>15 (닭)</td><td>255</td><td>230</td><td>253</td><td>205</td><td>260</td><td>228</td><td>264</td><td>259</td></tr><tr><td>30 (나무 · 돌벌레 · 에스카톤)</td><td>230</td><td>180</td><td>225</td><td>130</td><td>240</td><td>175</td><td>248</td><td>239</td></tr><tr><td>44 (챕터 4의 방어 30 적)</td><td>207</td><td>133</td><td>200</td><td>60</td><td>221</td><td>126</td><td>232</td><td>219</td></tr></tbody></table></div>
         <p>방어 0에서는 4종이 모두 200으로 같고, 방어가 붙으면 평균 타당 데미지 순서(대검 240 &gt; 망치 196 &gt; 도 77 &gt; 창 60)대로 벌어진다. 방어 30에서 창은 절반(100)까지 떨어지지만 독을 얹으면 200으로 가장 높다. 도는 122로 치명타가 보완한다.</p>
-        <p class="ref">v2.12.0: 이 표는 일반 공격만 계산한다. 쿨타임마다 스킬을 쓰면 더해지는 피해는 <a class="xref" href="skill.html#s7">스킬 기획서 7장</a> — 예: 방어 30에서 창 투사체 초당 +67.5, 도 대쉬 초당 +42.5~117.5.</p>
+        <p class="ref">이 표는 일반 공격만 계산한다. 쿨타임마다 스킬을 쓰면 더해지는 피해는 <a class="xref" href="skill.html#s7">스킬 기획서 7장</a> — 예: 방어 30에서 창 투사체 초당 +67.5, 도 대쉬 초당 +42.5~117.5.</p>
         <div class="note">
-          <span class="label">v2.11.0 감시 지점 — 1랩 DPS 동일화의 부작용</span>
+          <span class="label">감시 지점 — 1랩 DPS 동일화의 부작용</span>
           <p><strong>도의 역할 변화.</strong> 방어 30에서 도(122)는 망치(169) · 대검(175)의 약 70%다. 치명타가 이 격차를 메우는지 확인이 필요하다. <span class="status status-review">[검토필요]</span></p>
-          <p><strong>램프 한 방 처치.</strong> 램프 체력은 75로 반영을 마쳤다. 모션별 계수에서는 창 공격1(50) · 도 공격3(타당 47)이 한 타로 잡지 못하고, 나머지 모션은 한 타에 잡는다.</p>
-          <p><strong>보스.</strong> 에스카톤의 방어력은 30으로 내려갔다(체력 42000). v2.14.0까지 적혀 있던 방어 200 가정은 폐기한다. 네 무기 모두 최소 보장에 걸리지 않는다.</p>
+          <p><strong>램프 한 방 처치.</strong> 램프 체력은 75다. 창 공격1(50) · 도 공격3(타당 47)이 한 타로 잡지 못하고, 나머지 모션은 한 타에 잡는다.</p>
+          <p><strong>보스.</strong> 에스카톤은 방어력 30 · 체력 42000이다. 네 무기 모두 최소 보장에 걸리지 않는다.</p>
         </div>
         <div class="note">
           <span class="label">감시 지점</span>
@@ -772,55 +717,26 @@ func cancel_motion(to):
               <tr><td>방향키를 누른 채 공격을 연타하면 체인이 순서대로 나가는가</td><td>대검 1 → 2 → 3 순서 유지, 1타 반복 없음 (저장된 공격 입력이 이동 캔슬보다 우선)</td></tr>
               <tr><td>이동 캔슬 후 콤보 인덱스가 유지되는가</td><td>공격1 후딜에서 이동 캔슬 → 잠금 해제 후 1초 안에 공격하면 공격2</td></tr>
               <tr><td>판정 이후 캔슬 시 공격 재시작 잠금이 걸리는가</td><td>대검 공격1을 0.60초에 이동 캔슬하고 바로 공격 → 1.0초 전에는 공격이 나가지 않음</td></tr>
-              <tr class="upd"><td>선딜 중 대시 캔슬에는 잠금이 없는가</td><td>데미지 0, 대시 종료 직후 공격 가능, 체인은 공격1부터</td></tr>
+              <tr><td>선딜 중 대시 캔슬에는 잠금이 없는가</td><td>데미지 0, 대시 종료 직후 공격 가능, 체인은 공격1부터</td></tr>
               <tr><td>판정 중 대시 캔슬 시 이미 들어간 타가 유지되는가</td><td>창 공격1을 0.35초에 대시 → 1·2타 데미지 유지, 3·4타 없음</td></tr>
               <tr><td>스킬이 궁극기 · DEAD 외 모든 상태를 끊는가 (6.6)</td><td>공격 판정 중 · 피격 경직 중 · 대시 중 스킬 입력 → 즉시 SKILL</td></tr>
               <tr><td>스킬 쿨타임이 시전 시점부터 4초이고 쿨 속도가 적용되는가</td><td>기본 4.0초, <code>player_skill_haste</code> 100이면 2.0초</td></tr>
               <tr><td>스킬 후 콤보 인덱스가 유지되고 타이머는 흐르는가</td><td>공격1 → 스킬 → 1초 안에 공격하면 공격2, 1초가 지났으면 공격1</td></tr>
               <tr><td>스킬사용불가 상태에서 스킬이 막히는가</td><td>우클릭 · K 입력 무시, 일반공격은 가능</td></tr>
-              <tr><td>스킬 데미지가 공격력 × 스킬 계수로 계산되는가</td><td>창 투사체: 공격력 200, 방어 0 → 300 (무기 계수 0.3과 무관)</td></tr><tr class="upd"><td>모션마다 피해가 다른가 (6.3)</td><td>공격력 200 · 방어 0 기준 대검 공격1 200, 공격2 220, 공격3 300</td></tr><tr class="upd"><td>공격 속도 +100%일 때 모션이 절반이 되는가 (2.4)</td><td>대검 공격1 1.0초 → 0.5초, 콤보 유지 시간은 1초 그대로</td></tr><tr class="upd"><td>보스가 넉백 · 둔화 · 끌어모으기를 무시하는가 (5.1)</td><td>위치와 속도 불변. 기절 · 속박 · 침묵은 적용</td></tr><tr class="upd"><td>출혈 재적용 시 5초가 초기화되는가 (5장)</td><td>중첩 전체의 남은 시간이 5초로 돌아간다</td></tr><tr class="upd"><td>방어 30 적에게 −4와 −20%가 함께 걸리면</td><td>(30 − 4) × 0.8 = 20.8</td></tr>
+              <tr><td>스킬 데미지가 공격력 × 스킬 계수로 계산되는가</td><td>창 투사체: 공격력 200, 방어 0 → 300 (무기 계수 0.3과 무관)</td></tr><tr><td>모션마다 피해가 다른가 (6.3)</td><td>공격력 200 · 방어 0 기준 대검 공격1 200, 공격2 220, 공격3 300</td></tr><tr><td>공격 속도 +100%일 때 모션이 절반이 되는가 (2.4)</td><td>대검 공격1 1.0초 → 0.5초, 콤보 유지 시간은 1초 그대로</td></tr><tr><td>보스가 넉백 · 둔화 · 끌어모으기를 무시하는가 (5.1)</td><td>위치와 속도 불변. 기절 · 속박 · 침묵은 적용</td></tr><tr><td>출혈 재적용 시 5초가 초기화되는가 (5장)</td><td>중첩 전체의 남은 시간이 5초로 돌아간다</td></tr><tr><td>방어 30 적에게 −4와 −20%가 함께 걸리면</td><td>(30 − 4) × 0.8 = 20.8</td></tr>
             </tbody>
           </table>
         </div>
         <p class="ref">스킬별 세부 테스트(버서커 체력 · 패링 성공/실패 · 대쉬 홀드)는 <a class="xref" href="skill.html#s11">스킬 기획서 11장</a>.</p>
       </section>
-
-      <!-- ════════ 10. 검토 체크리스트 ════════ -->
+            <!-- ════════ 11. 대화형 밸런스 계산기 ════════ -->
       <section>
-        <h2 id="s10">10. 검토 체크리스트</h2>
-        <p>구현 요청 전 본 문서의 완성도를 점검하는 목록이다.</p>
-        <div class="table-wrapper">
-          <table>
-            <thead><tr><th>체크 항목</th><th>현재 상태</th></tr></thead>
-            <tbody>
-              <tr><td>전투 기본 흐름(상태 전이)이 명확한가</td><td>충족 (6장)</td></tr>
-              <tr><td>플레이어 공격 조건이 정의되어 있는가</td><td>충족 (ATTACK 상태·연산식)</td></tr>
-              <tr><td>공격 모션 구간(선딜·판정·후딜)과 구간별 허용 행동이 정의되어 있는가</td><td>충족 (6.5) — 구간 수치는 애니메이션 대조 필요</td></tr>
-              <tr><td>스킬(SKILL) 상태와 우선순위 · 쿨타임이 정의되어 있는가</td><td>충족 (6장 · 6.6 · <a class="xref" href="skill.html">스킬 기획서</a>) — 스킬 캔슬 잠금 적용</td></tr>
-              <tr class="upd"><td>적 공격 조건이 정의되어 있는가</td><td><a class="xref" href="content.html#s5">콘텐츠 기획서 5장</a> (행동) · 11장 계산기 (수치)</td></tr>
-              <tr><td>데미지 계산식이 정의되어 있는가</td><td>충족 (2장)</td></tr>
-              <tr><td>체력과 사망(DEAD) 처리 규칙이 명확한가</td><td>충족 (6.2)</td></tr>
-              <tr><td>피격(HIT)·넉백·경직 조건이 있는가</td><td>충족 (6.1)</td></tr>
-              <tr><td>전투 상태별 가능한 행동이 정리되어 있는가</td><td>충족 (6장 · 6.5)</td></tr>
-              <tr><td>보상 지급·중복 지급 방지 조건이 있는가</td><td>충족 (9장 테스트 기준)</td></tr>
-              <tr><td>전투 UI 피드백이 정의되어 있는가</td><td>데미지 표시·체력바 등. 스킬 쿨타임 UI는 구현 완료</td></tr>
-              <tr><td>전투 데이터 필드와 단위(변수명)가 정리되어 있는가</td><td>충족 (3장 · 3.1 축복 연동 변수)</td></tr>
-              <tr><td>상태이상 11종의 연산 관계가 정의되어 있는가</td><td>충족 (5장)</td></tr>
-              <tr><td>예외 조건(방어무시·회복불가·실명 등)이 충분한가</td><td>충족 (2·4·5장)</td></tr>
-              <tr><td>AI 구현 요청 프롬프트로 변환할 수 있는가</td><td>충족 목표 — 연산식·상태·테스트 기준 정리 완료</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ════════ 11. 대화형 밸런스 계산기 ════════ -->
-      <section>
-        <h2 id="s11">11. 대화형 밸런스 계산기</h2>
+        <h2 id="s10">10. 대화형 밸런스 계산기</h2>
         <div class="intent">
           <span class="label">기획 의도</span>
           <p>밸런싱시트 <code>대시보드</code> 시트의 수식을 그대로 옮겨온 계산기다. <strong>밸런싱시트(xlsx)가 정본</strong>이며, 이 계산기는 xlsx의 스냅샷을 하드코딩한 것이다. xlsx에서 무기·몬스터·상수 값을 바꾸면 이 계산기도 같이 갱신해야 값이 어긋나지 않는다.</p>
         </div>
-        <p class="upd">스냅샷 기준: 2026-12-24 현재 게임의 몬스터 값과 6.3의 모션별 계수. 무기 효과 10종 · 스킬트리 · 축복 보정은 넣지 않은 기본 스탯이다. 1타 값은 콤보 한 바퀴의 평균이다. 램프 공격력은 505다(<a class="xref" href="content.html#s5-6">콘텐츠 기획서 5.6</a>).</p>
+        <p>스냅샷 기준: 2026-12-24 현재 게임의 몬스터 값과 6.3의 모션별 계수. 무기 효과 10종 · 스킬트리 · 축복 보정은 넣지 않은 기본 스탯이다. 1타 값은 콤보 한 바퀴의 평균이다. 램프 공격력은 505다(<a class="xref" href="content.html#s5-6">콘텐츠 기획서 5.6</a>).</p>
 
 
         <div class="calc-box">
@@ -889,11 +805,14 @@ func cancel_motion(to):
 
       <section class="history">
         <h2 id="changes">변경 이력</h2>
+<details class="rules"><summary>버전별 변경 내용 보기</summary>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr class="upd"><td>v2.16.0</td><td>확정</td><td>밸런스 계산기 (11장)</td><td>램프 공격력 60</td><td>램프 공격력 505</td><td>2026-12-24 재현 결정</td></tr>
-<tr class="upd"><td>v2.15.0</td><td>개편</td><td>피해 규칙 (6.3 · 8.1 · 11장)</td><td>"한 무기의 모든 타격은 같은 데미지" 원칙 폐기. 타당 계수 = DPS 배율 × 모션 길이 ÷ 타수. 분화 무기 1랩 배율 1.4. DPS 표와 계산기를 현재 몬스터 값으로 다시 계산</td><td>문답 18 · 46번. 계수 배분식은 제안값</td></tr><tr class="upd"><td>v2.15.0</td><td>추가</td><td>증가 · 감소 효과의 계산 순서 (2.4)</td><td>합연산 원칙 · 적용 단계 · 치명타 · 공격 속도 · 범위 · 넉백 · 회복 규칙 신설</td><td>문답 1~8번</td></tr><tr class="upd"><td>v2.15.0</td><td>추가</td><td>상태이상 (5장)</td><td>둔화 · 방어력 감소 편입(11종), 기절 1초 · 출혈 초기화 · 침묵 차단 대상 · 속박 중 돌진 불가, 보스 면역표</td><td>문답 10~16 · 127번</td></tr><tr class="upd"><td>v2.15.0</td><td>추가</td><td>분화 무기 8종 모션 표 (6.3)</td><td>콤보 순서 · 길이 · 타수 · 계수 · 넉백 · 전진 · 구간 · 범위</td><td>밸런싱시트 v1.6 · 현재 게임과 대조</td></tr><tr class="upd"><td>v2.15.0</td><td>정정</td><td>대시 · 콤보 (6.3~6.5 · 9장)</td><td>대시 3칸 구현 완료. "대시는 콤보를 유지한다"는 옛 문장 5곳을 v2.14.0 결정(공격1로 초기화)에 맞춤</td><td>문서 안 모순 해소</td></tr><tr class="upd"><td>v2.15.0</td><td>정정</td><td>현재 구현 상태</td><td>"대검 단일" 문구 삭제. 램프 체력 반영 완료, 보스 방어 200 → 30, 파일명 소문자 표기</td><td>현재 게임과 대조</td></tr>
+            <tbody><tr><td>v2.17.0</td><td>확정</td><td>모션별 피해 배분 · 공격 속도 · 방어력 감소 (2.4 · 5.2 · 6.3)</td><td>제안한 계산식대로 확정</td><td>—</td></tr>
+<tr><td>v2.17.0</td><td>변경</td><td>문서 구성</td><td>규칙만 남기고 정리. 무기별 콤보 그림 추가. 밸런스 계산기를 10장으로 이동</td><td>—</td></tr>
+<tr><td>v2.16.0</td><td>확정</td><td>밸런스 계산기 (11장)</td><td>램프 공격력 60에서 505로 수정</td><td>2026-12-24 재현 결정</td></tr>
+<tr><td>v2.15.0</td><td>개편</td><td>피해 규칙 (6.3 · 8.1 · 11장)</td><td>"한 무기의 모든 타격은 같은 데미지" 원칙 폐기. 타당 계수 = DPS 배율 × 모션 길이 ÷ 타수. 분화 무기 1랩 배율 1.4. DPS 표와 계산기를 현재 몬스터 값으로 다시 계산</td><td>문답 18 · 46번. 계수 배분식은 제안값</td></tr><tr><td>v2.15.0</td><td>추가</td><td>증가 · 감소 효과의 계산 순서 (2.4)</td><td>합연산 원칙 · 적용 단계 · 치명타 · 공격 속도 · 범위 · 넉백 · 회복 규칙 신설</td><td>문답 1~8번</td></tr><tr><td>v2.15.0</td><td>추가</td><td>상태이상 (5장)</td><td>둔화 · 방어력 감소 편입(11종), 기절 1초 · 출혈 초기화 · 침묵 차단 대상 · 속박 중 돌진 불가, 보스 면역표</td><td>문답 10~16 · 127번</td></tr><tr><td>v2.15.0</td><td>추가</td><td>분화 무기 8종 모션 표 (6.3)</td><td>콤보 순서 · 길이 · 타수 · 계수 · 넉백 · 전진 · 구간 · 범위</td><td>밸런싱시트 v1.6 · 현재 게임과 대조</td></tr><tr><td>v2.15.0</td><td>정정</td><td>대시 · 콤보 (6.3~6.5 · 9장)</td><td>대시 3칸 구현 완료. "대시는 콤보를 유지한다"는 옛 문장 5곳을 v2.14.0 결정(공격1로 초기화)에 맞춤</td><td>문서 안 모순 해소</td></tr><tr><td>v2.15.0</td><td>정정</td><td>현재 구현 상태</td><td>"대검 단일" 문구 삭제. 램프 체력 반영 완료, 보스 방어 200 → 30, 파일명 소문자 표기</td><td>현재 게임과 대조</td></tr>
 <tr><td>v2.14.0</td><td>수정</td><td>대시 (6.4)</td><td>대시 쿨타임 0.3초를 폐기하고 코드 기준 <strong>스태미너</strong>(최대 5 · 1회 1 · 1.5초마다 1 회복)로 교체. 길이 0.455초 · 무적 0~0.273초 · 현재 거리 4.7칸 실측값 기재. 기본 대시를 3칸으로 줄이는 목표 추가</td><td>코드 기준 동기화 · 거리 너프는 구현 대기</td></tr>
 <tr><td>v2.14.0</td><td>수정</td><td>콤보 초기화 (6.3 · 6.4)</td><td>대시 시작도 콤보 인덱스 초기화 조건으로 명시 (대시 후 공격은 공격1). v2.6.0의 "대시는 콤보를 초기화하지 않음"을 코드(<code>DashState</code>)에 맞춰 정정</td><td>코드 기준 동기화</td></tr>
 <tr><td>v2.14.0</td><td>확정</td><td>캔슬 · 잠금 (6.4 · 6.5)</td><td>판정 이후 스킬 캔슬에도 공격 재시작 잠금 적용. 잠금 중 공격 입력은 무시. 공중 후딜 이동 캔슬 허용</td><td>검토필요 · TBD 해소</td></tr>
@@ -955,7 +874,8 @@ func cancel_motion(to):
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
+</section>
 </main></div>
 <script src="assets/search-index.js" defer></script>
 <script src="assets/site.js" defer></script>

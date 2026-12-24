@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: 링크와 문답 연결 검사
+      - name: 링크와 그림 검사
         run: python3 tools/build.py --check
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
