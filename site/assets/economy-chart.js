@@ -157,12 +157,8 @@
       line('제때 성장', clear(0), A, { mark: (i) => (i === 4 ? '제때 성장 ' + sec(clear(0)[4]) : ''), markAlign: 'right', markY: 20 }),
     ], { title: '초', value: sec });
     add('ecoPlan', E.plan.map((_, i) => String(i + 1)), [bar('난이도 점수', E.plan, A, { mark: (i) => (i && E.plan[i] === E.plan[i - 1] ? '' : E.plan[i] + '점') })], { max: 30, title: '점' });
-    const harm = (n, r) => E.harm[n][r];
-    add('ecoHarm', CHAPTERS, [['램프', B], ['에스카톤', A], ['개', C]].map(([n, color], k) => line(n, harm(n, 0), color, {
-      mark: (i) => (i === 4 ? `${n} ${pct(harm(n, 0)[4])}` : ''), markAlign: 'right', borderDash: k === 2 ? [2, 3] : [],
-    })), { value: pct, list: [{ value: 1, text: '한 번에 쓰러짐' }] });
-    add('ecoHarm2', CHAPTERS, [[`×${E.step}`, 0, B], [`×${E.other}`, 1, A]].map(([n, r, color]) => line('배율 ' + n, harm('램프', r), color, {
-      mark: (i) => (i === 4 ? `배율 ${n}: ${pct(harm('램프', r)[4])}` : ''), markAlign: 'right', markY: r ? 34 : -8,
+    add('ecoHarm', CHAPTERS, [['램프', B], ['에스카톤', A], ['개', C]].map(([n, color], k) => line(n, E.harm[n], color, {
+      mark: (i) => (i === 4 ? `${n} ${pct(E.harm[n][4])}` : ''), markAlign: 'right', borderDash: k === 2 ? [2, 3] : [],
     })), { value: pct, list: [{ value: 1, text: '한 번에 쓰러짐' }] });
 
     // 8장, 9장

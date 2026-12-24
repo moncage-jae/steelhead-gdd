@@ -255,19 +255,17 @@ def economy(path, known):
 
     attack = {n: known[f'mon.{n}.atk'] for n in mon if isinstance(known[f'mon.{n}.atk'], float) and known[f'mon.{n}.atk']}
     order = sorted(attack, key=lambda n: -attack[n])
-    top_hp, top_def, other = hp * (1 + b('체력 성장')), defense + b('방어 성장'), b('공격력 배율 비교안')
+    top_hp, top_def = hp * (1 + b('체력 성장')), defense + b('방어 성장')
 
-    def damage(name, chapter, rate):
+    def damage(name, chapter):
         """체력과 방어 노드를 챕터에 맞춰 고르게 찍어 온 플레이어가 받는 피해의 최대 체력 비율."""
         now_hp, now_def = hp + (top_hp - hp) * chapter / 4, defense + (top_def - defense) * chapter / 4
-        raw = attack[name] * rate ** chapter
+        raw = attack[name] * chhp ** chapter
         return max(raw - now_def, raw * floor) / now_hp
 
-    def harm(rate):
-        return grid(['공격'] + [f'챕터 {n}' for n in range(5)], [
-            [name] + [heat(damage(name, n, rate), f'{show(damage(name, n, rate), "%r0")} <small>{math.ceil(1 / damage(name, n, rate) - 1e-9)}타</small>', 0, 1.2) for n in range(5)] for name in order])
-    v['eco.harm'], v['eco.harm2'] = harm(chhp), harm(other)
-    v |= {'eco.tophp': top_hp, 'eco.topdef': top_def, 'eco.other': other, 'eco.atkcap': ((top_hp + top_def) / max(attack.values())) ** 0.25,
+    v['eco.harm'] = grid(['공격'] + [f'챕터 {n}' for n in range(5)], [
+        [name] + [heat(damage(name, n), f'{show(damage(name, n), "%r0")} <small>{math.ceil(1 / damage(name, n) - 1e-9)}타</small>', 0, 1.2) for n in range(5)] for name in order])
+    v |= {'eco.tophp': top_hp, 'eco.topdef': top_def,
           'eco.hpgrow': b('체력 성장'), 'eco.defgrow': b('방어 성장'), 'eco.atkgrow': chhp ** 4}
     v['eco.bosstime'] = grid(['보스전 가동률', '챕터 보스와 같은 성장 지점', '한 지점 늦음'], [
         [show(u, '%'), minutes_text(mon[BOSS]['hp'] / (boss_dps * u)), minutes_text(mon[BOSS]['hp'] * step / (boss_dps * u))] for u in (0.3, need, 0.7, 1.0)])
@@ -319,10 +317,10 @@ def economy(path, known):
     v['_data'] = {**known['_data'], 'eco': {
         'mobs': {n: {'soul': mon[n]['soul'], 'old': old['소울'][n], 'hp': mon[n]['hp'], 'kills': kills.get(n, 1), 'gold': mon[n]['gold']} for n in mon},
         'gold': gold, 'goldMap': gold_map, 'soul': soul, 'limit': limit, 'whole': whole, 'wholeOld': whole_old, 'wallet': wallet,
-        'survey': survey, 'plan': plan, 'baskets': baskets, 'second': second, 'step': step, 'other': other,
+        'survey': survey, 'plan': plan, 'baskets': baskets, 'second': second, 'step': step,
         'stages': [{'name': s['name'], 'goal': s['goal'], 'tree': s['tree'], 'forge': s['forge'], 'low': s['luck'][0], 'high': s['luck'][1], 'from': s['from'], 'to': s['level']} for s in stages],
         'types': {k: {'soul': t['soul'], 'runs': t['runs'], 'time': t['time'], 'once': t['once']} for k, t in types.items()},
-        'harm': {n: [[damage(n, k, r) for k in range(5)] for r in (chhp, other)] for n in order},
+        'harm': {n: [damage(n, k) for k in range(5)] for n in order},
         'farm': farm, 'deep': deep, 'flat': flat,
         'cases': [[name, s] for name, s, _ in cases]}}
     v['_rows'] = {}
