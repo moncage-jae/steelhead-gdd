@@ -11,15 +11,25 @@
   ]},
   {"path": "assets/sprite/background/background", "name": "던전 원경 · 중경", "files": [
     ["ceiling.png", "천장", "적용 완료"],
-    ["debris1~3.png", "잔해", "적용 완료"],
+    ["debris1.png", "잔해", "적용 완료"],
+    ["debris2.png", "잔해", "적용 완료"],
+    ["debris3.png", "잔해", "적용 완료"],
     ["example_all.png", "배치 예시", "참고 · 이전 버전"],
     ["example_ceiling_walls.png", "배치 예시", "참고 · 이전 버전"],
     ["example_debris.png", "배치 예시", "참고 · 이전 버전"],
     ["example_far.png", "배치 예시", "참고 · 이전 버전"],
-    ["example_mid1~2.png", "배치 예시", "참고 · 이전 버전"],
-    ["far1~3.png", "원경", "적용 완료"],
-    ["mid1_1~3.png", "중경 1", "적용 완료"],
-    ["mid2_1~4.png", "중경 2", "적용 완료"],
+    ["example_mid1.png", "배치 예시", "참고 · 이전 버전"],
+    ["example_mid2.png", "배치 예시", "참고 · 이전 버전"],
+    ["far1.png", "원경", "적용 완료"],
+    ["far2.png", "원경", "적용 완료"],
+    ["far3.png", "원경", "적용 완료"],
+    ["mid1_1.png", "중경 1", "적용 완료"],
+    ["mid1_2.png", "중경 1", "적용 완료"],
+    ["mid1_3.png", "중경 1", "적용 완료"],
+    ["mid2_1.png", "중경 2", "적용 완료"],
+    ["mid2_2.png", "중경 2", "적용 완료"],
+    ["mid2_3.png", "중경 2", "적용 완료"],
+    ["mid2_4.png", "중경 2", "적용 완료"],
     ["wall_left.png", "왼쪽 벽", "적용 완료"],
     ["wall_right.png", "오른쪽 벽", "적용 완료"]
   ]},
@@ -45,18 +55,31 @@
     ["structure_b_light2_on.png", "구조물 B 불빛", "제작 완료 · 미적용"]
   ]},
   {"path": "assets/sprite/background/ground", "name": "지형 · 발판", "files": [
-    ["ceiling1~3.png", "천장", "적용 완료"],
-    ["platform1·3·4·6·7·9·10.png", "발판", "적용 완료"],
-    ["platform2·5·8.png", "발판", "제작 완료 · 미적용"]
+    ["ceiling1.png", "천장", "적용 완료"],
+    ["ceiling2.png", "천장", "적용 완료"],
+    ["ceiling3.png", "천장", "적용 완료"],
+    ["platform1.png", "발판", "적용 완료"],
+    ["platform2.png", "발판", "제작 완료 · 미적용"],
+    ["platform3.png", "발판", "적용 완료"],
+    ["platform4.png", "발판", "적용 완료"],
+    ["platform5.png", "발판", "제작 완료 · 미적용"],
+    ["platform6.png", "발판", "적용 완료"],
+    ["platform7.png", "발판", "적용 완료"],
+    ["platform8.png", "발판", "제작 완료 · 미적용"],
+    ["platform9.png", "발판", "적용 완료"],
+    ["platform10.png", "발판", "적용 완료"]
   ]},
   {"path": "assets/sprite/background/hall", "name": "메인로비", "files": [
-    ["example2~3.png", "배치 예시", "참고 · 이전 버전"],
+    ["example2.png", "배치 예시", "참고 · 이전 버전"],
+    ["example3.png", "배치 예시", "참고 · 이전 버전"],
     ["example.jpg", "배치 예시", "참고 · 이전 버전"],
     ["structure_a.png", "구조물 A", "적용 완료"],
     ["structure_b.png", "구조물 B", "적용 완료"]
   ]},
   {"path": "assets/sprite/background/respawnpoint", "name": "부활 지점", "files": [
-    ["door_1~3.png", "문", "적용 완료"],
+    ["door_1.png", "문", "적용 완료"],
+    ["door_2.png", "문", "적용 완료"],
+    ["door_3.png", "문", "적용 완료"],
     ["door_3_legacy.png", "문", "참고 · 이전 버전"],
     ["elevator.png", "승강기", "제작 완료 · 미적용"],
     ["example.jpg", "배치 예시", "참고 · 이전 버전"],
@@ -97,8 +120,28 @@
   ]},
   {"path": "assets/sprite/background/test_map1", "name": "시험용 맵", "files": [
     ["big_block1.png", "큰 블록", "참고 · 이전 버전"],
-    ["block1~18.png", "블록", "참고 · 이전 버전"],
-    ["slab1~4.png", "얇은 발판", "참고 · 이전 버전"]
+    ["block1.png", "블록", "참고 · 이전 버전"],
+    ["block2.png", "블록", "참고 · 이전 버전"],
+    ["block3.png", "블록", "참고 · 이전 버전"],
+    ["block4.png", "블록", "참고 · 이전 버전"],
+    ["block5.png", "블록", "참고 · 이전 버전"],
+    ["block6.png", "블록", "참고 · 이전 버전"],
+    ["block7.png", "블록", "참고 · 이전 버전"],
+    ["block8.png", "블록", "참고 · 이전 버전"],
+    ["block9.png", "블록", "참고 · 이전 버전"],
+    ["block10.png", "블록", "참고 · 이전 버전"],
+    ["block11.png", "블록", "참고 · 이전 버전"],
+    ["block12.png", "블록", "참고 · 이전 버전"],
+    ["block13.png", "블록", "참고 · 이전 버전"],
+    ["block14.png", "블록", "참고 · 이전 버전"],
+    ["block15.png", "블록", "참고 · 이전 버전"],
+    ["block16.png", "블록", "참고 · 이전 버전"],
+    ["block17.png", "블록", "참고 · 이전 버전"],
+    ["block18.png", "블록", "참고 · 이전 버전"],
+    ["slab1.png", "얇은 발판", "참고 · 이전 버전"],
+    ["slab2.png", "얇은 발판", "참고 · 이전 버전"],
+    ["slab3.png", "얇은 발판", "참고 · 이전 버전"],
+    ["slab4.png", "얇은 발판", "참고 · 이전 버전"]
   ]}
 ]},
 {"id": "character", "title": "캐릭터", "folders": [
@@ -216,6 +259,10 @@
     ["dungeon_merchant.png", "게임 내 모습", "미제작"],
     ["portrait.png", "대화 초상", "미제작"]
   ]},
+  {"path": "assets/sprite/character/npc/dungeon_resident", "name": "미궁 주민 (의뢰 NPC)", "files": [
+    ["dungeon_resident.png", "게임 내 모습", "미제작"],
+    ["portrait.png", "대화 초상", "미제작"]
+  ]},
   {"path": "assets/sprite/character/npc/priest", "name": "사제장", "files": [
     ["potrait.png", "대화 초상", "적용 완료"],
     ["priest.png", "게임 내 모습", "적용 완료"]
@@ -236,9 +283,11 @@
 {"id": "effects", "title": "이펙트", "folders": [
   {"path": "assets/sprite/effects", "name": "이전 검 이펙트", "files": [
     ["swordman1_slash.png", "검 베기 이펙트", "참고 · 이전 버전"],
-    ["swordman1_smash1~2.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman1_smash1.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman1_smash2.png", "검 베기 이펙트", "참고 · 이전 버전"],
     ["swordman2_slash.png", "검 베기 이펙트", "참고 · 이전 버전"],
-    ["swordman2_smash1~2.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman2_smash1.png", "검 베기 이펙트", "참고 · 이전 버전"],
+    ["swordman2_smash2.png", "검 베기 이펙트", "참고 · 이전 버전"],
     ["swordman_splash.png", "검 베기 이펙트", "참고 · 이전 버전"]
   ]},
   {"path": "assets/sprite/effects/blacksmith", "name": "대장간 이펙트", "files": [
@@ -264,8 +313,12 @@
     ["test_image.png", "시험 이미지", "참고 · 이전 버전"]
   ]},
   {"path": "assets/sprite/player/bo", "name": "봉 (창 분화)", "files": [
-    ["atk_bo1~3.png", "봉 공격 동작", "대체 에셋 사용 중", "창 동작 사용"],
-    ["atk_bo_effect1~3.png", "봉 공격 이펙트", "대체 에셋 사용 중", "창 이펙트 사용"],
+    ["atk_bo1.png", "봉 공격 동작 1", "대체 에셋 사용 중", "창 동작 사용"],
+    ["atk_bo2.png", "봉 공격 동작 2", "대체 에셋 사용 중", "창 동작 사용"],
+    ["atk_bo3.png", "봉 공격 동작 3", "대체 에셋 사용 중", "창 동작 사용"],
+    ["atk_bo_effect1.png", "봉 공격 이펙트 1", "대체 에셋 사용 중", "창 이펙트 사용"],
+    ["atk_bo_effect2.png", "봉 공격 이펙트 2", "대체 에셋 사용 중", "창 이펙트 사용"],
+    ["atk_bo_effect3.png", "봉 공격 이펙트 3", "대체 에셋 사용 중", "창 이펙트 사용"],
     ["spc_bo.png", "대시 3회 타격 동작", "미제작"],
     ["spc_bo_effect.png", "대시 3회 타격 이펙트", "미제작"]
   ]},
@@ -288,8 +341,12 @@
     ["stick.png", "벽 슬라이드", "적용 완료"]
   ]},
   {"path": "assets/sprite/player/egosword", "name": "에고소드 (대검 분화)", "files": [
-    ["atk_egosword1~3.png", "에고소드 공격 동작", "대체 에셋 사용 중", "대검 동작 사용"],
-    ["atk_egosword_effect1~3.png", "에고소드 공격 이펙트", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["atk_egosword1.png", "에고소드 공격 동작 1", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_egosword2.png", "에고소드 공격 동작 2", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_egosword3.png", "에고소드 공격 동작 3", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_egosword_effect1.png", "에고소드 공격 이펙트 1", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["atk_egosword_effect2.png", "에고소드 공격 이펙트 2", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["atk_egosword_effect3.png", "에고소드 공격 이펙트 3", "대체 에셋 사용 중", "대검 이펙트 사용"],
     ["spc_egosword.png", "포식 동작", "미제작"],
     ["spc_egosword_effect.png", "포식 이펙트", "미제작"]
   ]},
@@ -377,8 +434,12 @@
     ["spc_katana_effect.png", "대쉬 이펙트", "미제작"]
   ]},
   {"path": "assets/sprite/player/knuckle", "name": "너클 (대검 분화)", "files": [
-    ["atk_knuckle1~3.png", "너클 공격 동작", "대체 에셋 사용 중", "대검 동작 사용"],
-    ["atk_knuckle_effect1~3.png", "너클 공격 이펙트", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["atk_knuckle1.png", "너클 공격 동작 1", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_knuckle2.png", "너클 공격 동작 2", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_knuckle3.png", "너클 공격 동작 3", "대체 에셋 사용 중", "대검 동작 사용"],
+    ["atk_knuckle_effect1.png", "너클 공격 이펙트 1", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["atk_knuckle_effect2.png", "너클 공격 이펙트 2", "대체 에셋 사용 중", "대검 이펙트 사용"],
+    ["atk_knuckle_effect3.png", "너클 공격 이펙트 3", "대체 에셋 사용 중", "대검 이펙트 사용"],
     ["spc_knuckle.png", "지면 폭발 동작", "미제작"],
     ["spc_knuckle_effect.png", "지면 폭발 이펙트", "미제작"]
   ]},
@@ -407,20 +468,30 @@
     ["rstick.png", "오른쪽 벽 슬라이드", "참고 · 이전 버전"]
   ]},
   {"path": "assets/sprite/player/longsword", "name": "롱소드 (도 분화)", "files": [
-    ["atk_longsword1~3.png", "롱소드 공격 동작", "대체 에셋 사용 중", "도 동작 사용"],
-    ["atk_longsword_effect1~3.png", "롱소드 공격 이펙트", "대체 에셋 사용 중", "도 이펙트 사용"],
+    ["atk_longsword1.png", "롱소드 공격 동작 1", "대체 에셋 사용 중", "도 동작 사용"],
+    ["atk_longsword2.png", "롱소드 공격 동작 2", "대체 에셋 사용 중", "도 동작 사용"],
+    ["atk_longsword3.png", "롱소드 공격 동작 3", "대체 에셋 사용 중", "도 동작 사용"],
+    ["atk_longsword_effect1.png", "롱소드 공격 이펙트 1", "대체 에셋 사용 중", "도 이펙트 사용"],
+    ["atk_longsword_effect2.png", "롱소드 공격 이펙트 2", "대체 에셋 사용 중", "도 이펙트 사용"],
+    ["atk_longsword_effect3.png", "롱소드 공격 이펙트 3", "대체 에셋 사용 중", "도 이펙트 사용"],
     ["spc_longsword.png", "받아치기 동작", "미제작"],
     ["spc_longsword_effect.png", "받아치기 이펙트", "미제작"]
   ]},
   {"path": "assets/sprite/player/morningstar", "name": "모닝스타 (망치 분화)", "files": [
-    ["atk_morningstar1~3.png", "모닝스타 공격 동작", "대체 에셋 사용 중", "망치 동작 사용"],
-    ["atk_morningstar_effect1~3.png", "모닝스타 공격 이펙트", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["atk_morningstar1.png", "모닝스타 공격 동작 1", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_morningstar2.png", "모닝스타 공격 동작 2", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_morningstar3.png", "모닝스타 공격 동작 3", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_morningstar_effect1.png", "모닝스타 공격 이펙트 1", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["atk_morningstar_effect2.png", "모닝스타 공격 이펙트 2", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["atk_morningstar_effect3.png", "모닝스타 공격 이펙트 3", "대체 에셋 사용 중", "망치 이펙트 사용"],
     ["spc_morningstar.png", "내려찍기 동작", "미제작"],
     ["spc_morningstar_effect.png", "내려찍기 이펙트", "미제작"]
   ]},
   {"path": "assets/sprite/player/shield", "name": "방패 (망치 분화)", "files": [
-    ["atk_shield1~2.png", "방패 공격 동작", "대체 에셋 사용 중", "망치 동작 사용"],
-    ["atk_shield_effect1~2.png", "방패 공격 이펙트", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["atk_shield1.png", "방패 공격 동작 1", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_shield2.png", "방패 공격 동작 2", "대체 에셋 사용 중", "망치 동작 사용"],
+    ["atk_shield_effect1.png", "방패 공격 이펙트 1", "대체 에셋 사용 중", "망치 이펙트 사용"],
+    ["atk_shield_effect2.png", "방패 공격 이펙트 2", "대체 에셋 사용 중", "망치 이펙트 사용"],
     ["atk_shield_projectile.png", "망치 투사체", "미제작"],
     ["spc_shield.png", "패링 동작", "미제작"],
     ["spc_shield_effect.png", "패링 이펙트", "미제작"]
@@ -475,28 +546,100 @@
     ["uitex_skill_popup_node_panel.png", "효과 칸 바탕", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/greatsword/ban", "name": "대검 효과 아이콘 (꺼짐)", "files": [
-    ["greatsword_1~10.png", "효과 아이콘", "적용 완료"]
+    ["greatsword_1.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_2.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_3.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_4.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_5.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_6.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_7.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_8.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_9.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/greatsword/unban", "name": "대검 효과 아이콘 (켜짐)", "files": [
-    ["greatsword_1~10.png", "효과 아이콘", "적용 완료"]
+    ["greatsword_1.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_2.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_3.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_4.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_5.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_6.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_7.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_8.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_9.png", "효과 아이콘", "적용 완료"],
+    ["greatsword_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/hammer/ban", "name": "망치 효과 아이콘 (꺼짐)", "files": [
-    ["hammer_1~10.png", "효과 아이콘", "적용 완료"]
+    ["hammer_1.png", "효과 아이콘", "적용 완료"],
+    ["hammer_2.png", "효과 아이콘", "적용 완료"],
+    ["hammer_3.png", "효과 아이콘", "적용 완료"],
+    ["hammer_4.png", "효과 아이콘", "적용 완료"],
+    ["hammer_5.png", "효과 아이콘", "적용 완료"],
+    ["hammer_6.png", "효과 아이콘", "적용 완료"],
+    ["hammer_7.png", "효과 아이콘", "적용 완료"],
+    ["hammer_8.png", "효과 아이콘", "적용 완료"],
+    ["hammer_9.png", "효과 아이콘", "적용 완료"],
+    ["hammer_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/hammer/unban", "name": "망치 효과 아이콘 (켜짐)", "files": [
-    ["hammer_1~10.png", "효과 아이콘", "적용 완료"]
+    ["hammer_1.png", "효과 아이콘", "적용 완료"],
+    ["hammer_2.png", "효과 아이콘", "적용 완료"],
+    ["hammer_3.png", "효과 아이콘", "적용 완료"],
+    ["hammer_4.png", "효과 아이콘", "적용 완료"],
+    ["hammer_5.png", "효과 아이콘", "적용 완료"],
+    ["hammer_6.png", "효과 아이콘", "적용 완료"],
+    ["hammer_7.png", "효과 아이콘", "적용 완료"],
+    ["hammer_8.png", "효과 아이콘", "적용 완료"],
+    ["hammer_9.png", "효과 아이콘", "적용 완료"],
+    ["hammer_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/katana/ban", "name": "도 효과 아이콘 (꺼짐)", "files": [
-    ["katana_1~10.png", "효과 아이콘", "적용 완료"]
+    ["katana_1.png", "효과 아이콘", "적용 완료"],
+    ["katana_2.png", "효과 아이콘", "적용 완료"],
+    ["katana_3.png", "효과 아이콘", "적용 완료"],
+    ["katana_4.png", "효과 아이콘", "적용 완료"],
+    ["katana_5.png", "효과 아이콘", "적용 완료"],
+    ["katana_6.png", "효과 아이콘", "적용 완료"],
+    ["katana_7.png", "효과 아이콘", "적용 완료"],
+    ["katana_8.png", "효과 아이콘", "적용 완료"],
+    ["katana_9.png", "효과 아이콘", "적용 완료"],
+    ["katana_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/katana/unban", "name": "도 효과 아이콘 (켜짐)", "files": [
-    ["katana_1~10.png", "효과 아이콘", "적용 완료"]
+    ["katana_1.png", "효과 아이콘", "적용 완료"],
+    ["katana_2.png", "효과 아이콘", "적용 완료"],
+    ["katana_3.png", "효과 아이콘", "적용 완료"],
+    ["katana_4.png", "효과 아이콘", "적용 완료"],
+    ["katana_5.png", "효과 아이콘", "적용 완료"],
+    ["katana_6.png", "효과 아이콘", "적용 완료"],
+    ["katana_7.png", "효과 아이콘", "적용 완료"],
+    ["katana_8.png", "효과 아이콘", "적용 완료"],
+    ["katana_9.png", "효과 아이콘", "적용 완료"],
+    ["katana_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/spear/ban", "name": "창 효과 아이콘 (꺼짐)", "files": [
-    ["spear_1~10.png", "효과 아이콘", "적용 완료"]
+    ["spear_1.png", "효과 아이콘", "적용 완료"],
+    ["spear_2.png", "효과 아이콘", "적용 완료"],
+    ["spear_3.png", "효과 아이콘", "적용 완료"],
+    ["spear_4.png", "효과 아이콘", "적용 완료"],
+    ["spear_5.png", "효과 아이콘", "적용 완료"],
+    ["spear_6.png", "효과 아이콘", "적용 완료"],
+    ["spear_7.png", "효과 아이콘", "적용 완료"],
+    ["spear_8.png", "효과 아이콘", "적용 완료"],
+    ["spear_9.png", "효과 아이콘", "적용 완료"],
+    ["spear_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/skill_tree/spear/unban", "name": "창 효과 아이콘 (켜짐)", "files": [
-    ["spear_1~10.png", "효과 아이콘", "적용 완료"]
+    ["spear_1.png", "효과 아이콘", "적용 완료"],
+    ["spear_2.png", "효과 아이콘", "적용 완료"],
+    ["spear_3.png", "효과 아이콘", "적용 완료"],
+    ["spear_4.png", "효과 아이콘", "적용 완료"],
+    ["spear_5.png", "효과 아이콘", "적용 완료"],
+    ["spear_6.png", "효과 아이콘", "적용 완료"],
+    ["spear_7.png", "효과 아이콘", "적용 완료"],
+    ["spear_8.png", "효과 아이콘", "적용 완료"],
+    ["spear_9.png", "효과 아이콘", "적용 완료"],
+    ["spear_10.png", "효과 아이콘", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/blacksmith/weapon", "name": "무기 그림", "files": [
     ["greatsword.png", "대검 강화 화면", "적용 완료"],
@@ -559,20 +702,49 @@
     ["gradient.png", "그라데이션", "제작 완료 · 미적용"],
     ["pick_focus.png", "선택지 (포커스)", "적용 완료"],
     ["pick_normal.png", "선택지", "적용 완료"],
-    ["ui1~2.jpg", "대화창 시안", "참고 · 이전 버전"]
+    ["ui1.jpg", "대화창 시안", "참고 · 이전 버전"],
+    ["ui2.jpg", "대화창 시안", "참고 · 이전 버전"]
   ]},
   {"path": "assets/sprite/ui/digits/black", "name": "숫자 (검정)", "files": [
-    ["0~9.png", "숫자", "적용 완료"]
+    ["0.png", "숫자", "적용 완료"],
+    ["1.png", "숫자", "적용 완료"],
+    ["2.png", "숫자", "적용 완료"],
+    ["3.png", "숫자", "적용 완료"],
+    ["4.png", "숫자", "적용 완료"],
+    ["5.png", "숫자", "적용 완료"],
+    ["6.png", "숫자", "적용 완료"],
+    ["7.png", "숫자", "적용 완료"],
+    ["8.png", "숫자", "적용 완료"],
+    ["9.png", "숫자", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/digits/grey", "name": "숫자 (회색)", "files": [
-    ["0~9.png", "숫자", "적용 완료"]
+    ["0.png", "숫자", "적용 완료"],
+    ["1.png", "숫자", "적용 완료"],
+    ["2.png", "숫자", "적용 완료"],
+    ["3.png", "숫자", "적용 완료"],
+    ["4.png", "숫자", "적용 완료"],
+    ["5.png", "숫자", "적용 완료"],
+    ["6.png", "숫자", "적용 완료"],
+    ["7.png", "숫자", "적용 완료"],
+    ["8.png", "숫자", "적용 완료"],
+    ["9.png", "숫자", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/digits/white", "name": "숫자 (흰색)", "files": [
-    ["0~9.png", "숫자", "적용 완료"],
+    ["0.png", "숫자", "적용 완료"],
+    ["1.png", "숫자", "적용 완료"],
+    ["2.png", "숫자", "적용 완료"],
+    ["3.png", "숫자", "적용 완료"],
+    ["4.png", "숫자", "적용 완료"],
+    ["5.png", "숫자", "적용 완료"],
+    ["6.png", "숫자", "적용 완료"],
+    ["7.png", "숫자", "적용 완료"],
+    ["8.png", "숫자", "적용 완료"],
+    ["9.png", "숫자", "적용 완료"],
     ["slash.png", "빗금", "적용 완료"]
   ]},
   {"path": "assets/sprite/ui/goods", "name": "재화", "files": [
-    ["gold1~2.png", "골드", "적용 완료"],
+    ["gold1.png", "골드", "적용 완료"],
+    ["gold2.png", "골드", "적용 완료"],
     ["gold_icon.png", "골드 아이콘 (움직임)", "적용 완료"],
     ["skill_pointer_icon.png", "프리즘 조각 (움직임)", "적용 완료"],
     ["soul.png", "소울", "적용 완료"]
@@ -634,7 +806,9 @@
     ["uitex_store_reroll_icon.png", "새로고침 아이콘", "적용 완료"],
     ["uitex_store_shelf_back.png", "선반 뒤판", "적용 완료"],
     ["uitex_store_shelf_crate.png", "선반 상자", "적용 완료"],
-    ["uitex_store_shelf_plank_0~2.png", "선반 판", "적용 완료"],
+    ["uitex_store_shelf_plank_0.png", "선반 판", "적용 완료"],
+    ["uitex_store_shelf_plank_1.png", "선반 판", "적용 완료"],
+    ["uitex_store_shelf_plank_2.png", "선반 판", "적용 완료"],
     ["uitex_store_shelf_plank_broken.png", "부러진 선반", "적용 완료"],
     ["uitex_store_shelf_post_left.png", "선반 왼쪽 기둥", "적용 완료"],
     ["uitex_store_shelf_post_right.png", "선반 오른쪽 기둥", "적용 완료"],
@@ -693,7 +867,12 @@
     ["vitality.png", "특성 아이콘", "참고 · 이전 버전"]
   ]},
   {"path": "assets/sprite/ui/trait_tree/core_progress", "name": "이전 특성 진행도", "files": [
-    ["progress5·20·50·70·90·100.png", "진행도", "참고 · 이전 버전"],
+    ["progress5.png", "진행도", "참고 · 이전 버전"],
+    ["progress20.png", "진행도", "참고 · 이전 버전"],
+    ["progress50.png", "진행도", "참고 · 이전 버전"],
+    ["progress70.png", "진행도", "참고 · 이전 버전"],
+    ["progress90.png", "진행도", "참고 · 이전 버전"],
+    ["progress100.png", "진행도", "참고 · 이전 버전"],
     ["progress_background.png", "진행도 바탕", "참고 · 이전 버전"],
     ["progress_border.png", "진행도 테두리", "참고 · 이전 버전"]
   ]},
@@ -752,7 +931,10 @@
   ]},
   {"path": "assets/audio/background_musics/dungeon", "name": "던전", "files": [
     ["dungeon.mp3", "던전 배경 음악", "적용 완료"],
-    ["chapter1~4.mp3", "챕터별 던전 배경 음악", "미제작"]
+    ["chapter1.mp3", "챕터 1 던전 배경 음악", "미제작"],
+    ["chapter2.mp3", "챕터 2 던전 배경 음악", "미제작"],
+    ["chapter3.mp3", "챕터 3 던전 배경 음악", "미제작"],
+    ["chapter4.mp3", "챕터 4 던전 배경 음악", "미제작"]
   ]},
   {"path": "assets/audio/background_musics/gargoyle", "name": "에스카톤", "files": [
     ["gargoyle.mp3", "에스카톤 보스전 배경 음악", "적용 완료"]
@@ -779,7 +961,8 @@
     ["wizard.mp3", "마법사 방 배경 음악", "적용 완료"]
   ]},
   {"path": "assets/audio/character/boss/gargoyle", "name": "에스카톤", "files": [
-    ["boss_hit_1~2.wav", "피격", "적용 완료"],
+    ["boss_hit_1.wav", "피격", "적용 완료"],
+    ["boss_hit_2.wav", "피격", "적용 완료"],
     ["boss_telegraph.wav", "공격 예고", "적용 완료"],
     ["die.wav", "사망", "적용 완료"],
     ["form_change.wav", "형태 변화", "적용 완료"],
@@ -873,11 +1056,13 @@
     ["stump_hurt.wav", "피격", "적용 완료"]
   ]},
   {"path": "assets/audio/character/player/bo", "name": "봉", "files": [
-    ["bo_combo1~3.wav", "공격", "대체 에셋 사용 중", "창 효과음 사용"],
+    ["bo_combo1.wav", "공격 1", "대체 에셋 사용 중", "창 효과음 사용"],
+    ["bo_combo2.wav", "공격 2", "대체 에셋 사용 중", "창 효과음 사용"],
+    ["bo_combo3.wav", "공격 3", "대체 에셋 사용 중", "창 효과음 사용"],
     ["bo_skill.wav", "스킬 「대시 3회 타격」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/claw", "name": "발톱", "files": [
-    ["claw_combo1.wav", "공격", "대체 에셋 사용 중", "도 효과음 사용"],
+    ["claw_combo1.wav", "공격 1", "대체 에셋 사용 중", "도 효과음 사용"],
     ["claw_skill.wav", "스킬 「일섬」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/default", "name": "주인공 공통", "files": [
@@ -888,7 +1073,9 @@
     ["player_wall_slide_start.wav", "벽 슬라이드 시작", "적용 완료"]
   ]},
   {"path": "assets/audio/character/player/egosword", "name": "에고소드", "files": [
-    ["egosword_combo1~3.wav", "공격", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["egosword_combo1.wav", "공격 1", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["egosword_combo2.wav", "공격 2", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["egosword_combo3.wav", "공격 3", "대체 에셋 사용 중", "대검 효과음 사용"],
     ["egosword_skill.wav", "스킬 「포식」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/greatsword", "name": "대검", "files": [
@@ -911,19 +1098,26 @@
     ["katana_skill.wav", "스킬 「대쉬」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/knuckle", "name": "너클", "files": [
-    ["knuckle_combo1~3.wav", "공격", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["knuckle_combo1.wav", "공격 1", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["knuckle_combo2.wav", "공격 2", "대체 에셋 사용 중", "대검 효과음 사용"],
+    ["knuckle_combo3.wav", "공격 3", "대체 에셋 사용 중", "대검 효과음 사용"],
     ["knuckle_skill.wav", "스킬 「지면 폭발」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/longsword", "name": "롱소드", "files": [
-    ["longsword_combo1~3.wav", "공격", "대체 에셋 사용 중", "도 효과음 사용"],
+    ["longsword_combo1.wav", "공격 1", "대체 에셋 사용 중", "도 효과음 사용"],
+    ["longsword_combo2.wav", "공격 2", "대체 에셋 사용 중", "도 효과음 사용"],
+    ["longsword_combo3.wav", "공격 3", "대체 에셋 사용 중", "도 효과음 사용"],
     ["longsword_skill.wav", "스킬 「받아치기」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/morningstar", "name": "모닝스타", "files": [
-    ["morningstar_combo1~3.wav", "공격", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["morningstar_combo1.wav", "공격 1", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["morningstar_combo2.wav", "공격 2", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["morningstar_combo3.wav", "공격 3", "대체 에셋 사용 중", "망치 효과음 사용"],
     ["morningstar_skill.wav", "스킬 「내려찍기」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/shield", "name": "방패", "files": [
-    ["shield_combo1~2.wav", "공격", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["shield_combo1.wav", "공격 1", "대체 에셋 사용 중", "망치 효과음 사용"],
+    ["shield_combo2.wav", "공격 2", "대체 에셋 사용 중", "망치 효과음 사용"],
     ["shield_skill.wav", "스킬 「패링」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/spear", "name": "창", "files": [
@@ -933,7 +1127,7 @@
     ["spear_skill.wav", "스킬 「투사체」", "미제작"]
   ]},
   {"path": "assets/audio/character/player/staff", "name": "스태프", "files": [
-    ["staff_combo1.wav", "공격", "대체 에셋 사용 중", "창 효과음 사용"],
+    ["staff_combo1.wav", "공격 1", "대체 에셋 사용 중", "창 효과음 사용"],
     ["staff_skill.wav", "스킬 「마력 폭발」", "미제작"]
   ]},
   {"path": "assets/audio/ui/blacksmith", "name": "대장간", "files": [

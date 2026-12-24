@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.17.0</title>
-<meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서. 프로그래머와 합의된 항목과 데미지 연산 설계를 AI 구현 요청까지 이어질 수 있는 형태로 정리한다.">
+<title>버킷헤드 전투 기획서 v2.17.1</title>
+<meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.17.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서. 프로그래머와 합의된 항목과 데미지 연산 설계를 AI 구현 요청까지 이어질 수 있는 형태로 정리한다.</p>
-<div class="doc-meta"><span class="version">v2.17.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.17.1</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
+<div class="doc-meta"><span class="version">v2.17.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -736,7 +736,7 @@ func cancel_motion(to):
           <span class="label">기획 의도</span>
           <p>밸런싱시트 <code>대시보드</code> 시트의 수식을 그대로 옮겨온 계산기다. <strong>밸런싱시트(xlsx)가 정본</strong>이며, 이 계산기는 xlsx의 스냅샷을 하드코딩한 것이다. xlsx에서 무기·몬스터·상수 값을 바꾸면 이 계산기도 같이 갱신해야 값이 어긋나지 않는다.</p>
         </div>
-        <p>스냅샷 기준: 2026-12-24 현재 게임의 몬스터 값과 6.3의 모션별 계수. 무기 효과 10종 · 스킬트리 · 축복 보정은 넣지 않은 기본 스탯이다. 1타 값은 콤보 한 바퀴의 평균이다. 램프 공격력은 505다(<a class="xref" href="content.html#s5-6">콘텐츠 기획서 5.6</a>).</p>
+        <p>현재 게임의 몬스터 값과 6.3의 모션별 계수를 쓴다. 무기 효과 10종 · 스킬트리 · 축복 보정은 넣지 않은 기본 스탯이다. 1타 값은 콤보 한 바퀴의 평균이다.</p>
 
 
         <div class="calc-box">
@@ -809,10 +809,11 @@ func cancel_motion(to):
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v2.17.0</td><td>확정</td><td>모션별 피해 배분 · 공격 속도 · 방어력 감소 (2.4 · 5.2 · 6.3)</td><td>제안한 계산식대로 확정</td><td>—</td></tr>
+            <tbody><tr><td>v2.17.1</td><td>정리</td><td>문구</td><td>이력 · 근거 서술을 빼고 규칙만 남김</td><td>—</td></tr>
+<tr><td>v2.17.0</td><td>확정</td><td>모션별 피해 배분 · 공격 속도 · 방어력 감소 (2.4 · 5.2 · 6.3)</td><td>제안한 계산식대로 확정</td><td>—</td></tr>
 <tr><td>v2.17.0</td><td>변경</td><td>문서 구성</td><td>규칙만 남기고 정리. 무기별 콤보 그림 추가. 밸런스 계산기를 10장으로 이동</td><td>—</td></tr>
-<tr><td>v2.16.0</td><td>확정</td><td>밸런스 계산기 (11장)</td><td>램프 공격력 60에서 505로 수정</td><td>2026-12-24 재현 결정</td></tr>
-<tr><td>v2.15.0</td><td>개편</td><td>피해 규칙 (6.3 · 8.1 · 11장)</td><td>"한 무기의 모든 타격은 같은 데미지" 원칙 폐기. 타당 계수 = DPS 배율 × 모션 길이 ÷ 타수. 분화 무기 1랩 배율 1.4. DPS 표와 계산기를 현재 몬스터 값으로 다시 계산</td><td>문답 18 · 46번. 계수 배분식은 제안값</td></tr><tr><td>v2.15.0</td><td>추가</td><td>증가 · 감소 효과의 계산 순서 (2.4)</td><td>합연산 원칙 · 적용 단계 · 치명타 · 공격 속도 · 범위 · 넉백 · 회복 규칙 신설</td><td>문답 1~8번</td></tr><tr><td>v2.15.0</td><td>추가</td><td>상태이상 (5장)</td><td>둔화 · 방어력 감소 편입(11종), 기절 1초 · 출혈 초기화 · 침묵 차단 대상 · 속박 중 돌진 불가, 보스 면역표</td><td>문답 10~16 · 127번</td></tr><tr><td>v2.15.0</td><td>추가</td><td>분화 무기 8종 모션 표 (6.3)</td><td>콤보 순서 · 길이 · 타수 · 계수 · 넉백 · 전진 · 구간 · 범위</td><td>밸런싱시트 v1.6 · 현재 게임과 대조</td></tr><tr><td>v2.15.0</td><td>정정</td><td>대시 · 콤보 (6.3~6.5 · 9장)</td><td>대시 3칸 구현 완료. "대시는 콤보를 유지한다"는 옛 문장 5곳을 v2.14.0 결정(공격1로 초기화)에 맞춤</td><td>문서 안 모순 해소</td></tr><tr><td>v2.15.0</td><td>정정</td><td>현재 구현 상태</td><td>"대검 단일" 문구 삭제. 램프 체력 반영 완료, 보스 방어 200 → 30, 파일명 소문자 표기</td><td>현재 게임과 대조</td></tr>
+<tr><td>v2.16.0</td><td>확정</td><td>밸런스 계산기 (11장)</td><td>램프 공격력 60에서 505로 수정</td><td>2026-12-24 확정</td></tr>
+<tr><td>v2.15.0</td><td>개편</td><td>피해 규칙 (6.3 · 8.1 · 11장)</td><td>"한 무기의 모든 타격은 같은 데미지" 원칙 폐기. 타당 계수 = DPS 배율 × 모션 길이 ÷ 타수. 분화 무기 1랩 배율 1.4. DPS 표와 계산기를 현재 몬스터 값으로 다시 계산</td><td>계수 배분식은 제안값</td></tr><tr><td>v2.15.0</td><td>추가</td><td>증가 · 감소 효과의 계산 순서 (2.4)</td><td>합연산 원칙 · 적용 단계 · 치명타 · 공격 속도 · 범위 · 넉백 · 회복 규칙 신설</td><td>—</td></tr><tr><td>v2.15.0</td><td>추가</td><td>상태이상 (5장)</td><td>둔화 · 방어력 감소 편입(11종), 기절 1초 · 출혈 초기화 · 침묵 차단 대상 · 속박 중 돌진 불가, 보스 면역표</td><td>—</td></tr><tr><td>v2.15.0</td><td>추가</td><td>분화 무기 8종 모션 표 (6.3)</td><td>콤보 순서 · 길이 · 타수 · 계수 · 넉백 · 전진 · 구간 · 범위</td><td>밸런싱시트 v1.6 · 현재 게임과 대조</td></tr><tr><td>v2.15.0</td><td>정정</td><td>대시 · 콤보 (6.3~6.5 · 9장)</td><td>대시 3칸 구현 완료. "대시는 콤보를 유지한다"는 옛 문장 5곳을 v2.14.0 결정(공격1로 초기화)에 맞춤</td><td>문서 안 모순 해소</td></tr><tr><td>v2.15.0</td><td>정정</td><td>현재 구현 상태</td><td>"대검 단일" 문구 삭제. 램프 체력 반영 완료, 보스 방어 200 → 30, 파일명 소문자 표기</td><td>현재 게임과 대조</td></tr>
 <tr><td>v2.14.0</td><td>수정</td><td>대시 (6.4)</td><td>대시 쿨타임 0.3초를 폐기하고 코드 기준 <strong>스태미너</strong>(최대 5 · 1회 1 · 1.5초마다 1 회복)로 교체. 길이 0.455초 · 무적 0~0.273초 · 현재 거리 4.7칸 실측값 기재. 기본 대시를 3칸으로 줄이는 목표 추가</td><td>코드 기준 동기화 · 거리 너프는 구현 대기</td></tr>
 <tr><td>v2.14.0</td><td>수정</td><td>콤보 초기화 (6.3 · 6.4)</td><td>대시 시작도 콤보 인덱스 초기화 조건으로 명시 (대시 후 공격은 공격1). v2.6.0의 "대시는 콤보를 초기화하지 않음"을 코드(<code>DashState</code>)에 맞춰 정정</td><td>코드 기준 동기화</td></tr>
 <tr><td>v2.14.0</td><td>확정</td><td>캔슬 · 잠금 (6.4 · 6.5)</td><td>판정 이후 스킬 캔슬에도 공격 재시작 잠금 적용. 잠금 중 공격 입력은 무시. 공중 후딜 이동 캔슬 허용</td><td>검토필요 · TBD 해소</td></tr>
@@ -820,14 +821,14 @@ func cancel_motion(to):
 <tr><td>v2.14.0</td><td>추가</td><td>이동속도 전체 하한 (3.1)</td><td>모든 감속을 곱한 최종 이동속도 하한 0.6 (<code>move_speed_mult_total_floor</code>)</td><td>임의값</td></tr>
 <tr><td>v2.14.0</td><td>추가</td><td>챕터 4 (1.3)</td><td>에스카톤 이후 보스 4종(초록 → 오렌지 → 파랑 → 레드) 순서 확정에 따라 챕터 0~4로 확장. 챕터 4 = 체력 · 공격 ×3.84, 방어 ×1.46</td><td>검토필요</td></tr>
 <tr><td>v2.14.0</td><td>수정</td><td>램프 · 칸 · 버서커 · 도 대쉬</td><td>램프 체력 80 → 75. 1칸 = 200px 확정. 버서커 저체력 판정 · 사망 처리 의도 확정, 강제 종료 없음. 도 대쉬 홀드 중 이동 불가 · 피격으로 안 끊김 · 공중 수평 돌진</td><td>검토필요 해소</td></tr>
-<tr><td>v2.13.0</td><td>추가</td><td>챕터 난이도 배율 (1.3 신설)</td><td>챕터 0~3, 적 체력 · 공격력 ×1.4, 방어력 ×1.1 (등비). 투사체 수 · 몹 배치는 난이도 변수에서 제외</td><td>재현 기획</td></tr>
-<tr><td>v2.13.0</td><td>추가</td><td>상태이상 (5장)</td><td>출혈 추가 — 매초 2, 5초, 최대 6중첩, 중첩당 +1. 8종 → 9종</td><td>재현 기획</td></tr>
-<tr><td>v2.13.0</td><td>수정</td><td>용어 (전체)</td><td>검 → 도, 망치와 책 → 방패</td><td>재현 지시</td></tr>
+<tr><td>v2.13.0</td><td>추가</td><td>챕터 난이도 배율 (1.3 신설)</td><td>챕터 0~3, 적 체력 · 공격력 ×1.4, 방어력 ×1.1 (등비). 투사체 수 · 몹 배치는 난이도 변수에서 제외</td><td>기획 확정</td></tr>
+<tr><td>v2.13.0</td><td>추가</td><td>상태이상 (5장)</td><td>출혈 추가 — 매초 2, 5초, 최대 6중첩, 중첩당 +1. 8종 → 9종</td><td>기획 확정</td></tr>
+<tr><td>v2.13.0</td><td>수정</td><td>용어 (전체)</td><td>검 → 도, 망치와 책 → 방패</td><td>기획 지시</td></tr>
 
-              <tr><td>v2.12.0</td><td>추가</td><td>스킬 (6.6 신설 · 6장 상태 표)</td><td><code>SKILL</code> 상태 추가 — 우클릭 · K, 궁극기 · DEAD를 제외한 모든 상태를 끊고 진입. 공통 쿨 4초(시전 시점부터), 콤보 인덱스 유지 · 타이머는 흐름. 창 투사체 · 대검 버서커 모드 · 망치 패링 · 도 대쉬 요약. 정본은 스킬 기획서 v1.1.0</td><td>재현 결정</td></tr>
+              <tr><td>v2.12.0</td><td>추가</td><td>스킬 (6.6 신설 · 6장 상태 표)</td><td><code>SKILL</code> 상태 추가 — 우클릭 · K, 궁극기 · DEAD를 제외한 모든 상태를 끊고 진입. 공통 쿨 4초(시전 시점부터), 콤보 인덱스 유지 · 타이머는 흐름. 창 투사체 · 대검 버서커 모드 · 망치 패링 · 도 대쉬 요약. 정본은 스킬 기획서 v1.1.0</td><td>기획 결정</td></tr>
               <tr><td>v2.12.0</td><td>삭제</td><td>대검 특수1 · 2 (6.3 · 6.5)</td><td>게이지 소모 특수공격 2종과 "특수공격 ×2.5 = 모션별 계수의 유일한 예외" 규칙 폐기. 특수2의 투사체는 창 스킬로 이전, 대검 우클릭은 버서커 모드. 6.5의 특수1·2 구간 미정 문구 정리</td><td>스킬로 대체</td></tr>
               <tr><td>v2.12.0</td><td>수정</td><td>연산식 계수 (2.1)</td><td>①의 계수 — 일반 공격은 무기 계수, 스킬은 공격력에 바로 곱하는 스킬 계수로 명시</td><td>—</td></tr>
-              <tr><td>v2.12.0</td><td>수정</td><td>스탯 (3장)</td><td>마나(<code>player_mana</code> / <code>player_max_mana</code>) 삭제. 스킬 쿨 속도 <code>player_skill_haste</code> 추가 — 실제 쿨 = 기본 × 100 ÷ (100 + 값), 200%에서 절반, 더해서 쌓고 상한 없음</td><td>재현 결정</td></tr>
+              <tr><td>v2.12.0</td><td>수정</td><td>스탯 (3장)</td><td>마나(<code>player_mana</code> / <code>player_max_mana</code>) 삭제. 스킬 쿨 속도 <code>player_skill_haste</code> 추가 — 실제 쿨 = 기본 × 100 ÷ (100 + 값), 200%에서 절반, 더해서 쌓고 상한 없음</td><td>기획 결정</td></tr>
               <tr><td>v2.12.0</td><td>수정</td><td>스킬사용불가 (5장)</td><td>"스킬(마나 소비기) 봉쇄" → "스킬(우클릭 · K) 사용 봉쇄". 봉쇄 중 쿨 진행 여부 TBD</td><td>—</td></tr>
               <tr><td>v2.12.0</td><td>추가</td><td>스킬 캔슬 (6.4 · 6.5)</td><td>스킬은 공격 모션 전 구간을 끊는다. 판정 이후 스킬 캔슬에 공격 재시작 잠금 적용을 기본안으로 둠. 구현 개념 코드에 스킬 입력 검사 위치 추가. 기본 대시와 도 스킬 대쉬 구분</td><td>잠금 적용 [검토필요]</td></tr>
               <tr><td>v2.12.0</td><td>정리</td><td>관련 문서 · 흡혈 · 적용 예시 · 8.1 · 테스트 · 체크리스트 · 계산기 노트</td><td>스킬 기획서 등재, 버서커 모든 피해 흡혈 · 축복 RAVOK GIFT 관계, 창 투사체 예시 1행, 8.1에 스킬 미포함 주석, 9장 테스트 5건, 10장 체크 1건, 11장 특수공격 노트 해소</td><td>—</td></tr>

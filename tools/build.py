@@ -116,7 +116,7 @@ def build_assets(data, home):
         body.append(f'<section><h2 id="{group["id"]}">{html.escape(group["title"])}</h2>')
         for folder in group['folders']:
             count, rows = dict.fromkeys(STATES, 0), []
-            for file, what, state, *note in folder['files']:
+            for number, (file, what, state, *note) in enumerate(folder['files'], 1):
                 if state not in STATES:
                     problems.append(f'assets.json: {folder["path"]}/{file}의 제작 상태 "{state}"는 없는 이름')
                     continue
@@ -124,10 +124,10 @@ def build_assets(data, home):
                 total[state] += 1
                 cls = f' class="{STATES[state][1]}"' if STATES[state][1] else ''
                 memo = f' <small>{html.escape(note[0])}</small>' if note else ''
-                rows.append(f'<tr{cls} data-state="{state}"><td><code>{html.escape(file)}</code></td><td>{html.escape(what)}</td><td>{badge(state)}{memo}</td></tr>')
+                rows.append(f'<tr{cls} data-state="{state}"><td>{number}</td><td><code>{html.escape(file)}</code></td><td>{html.escape(what)}</td><td>{badge(state)}{memo}</td></tr>')
             marks = ''.join(badge(s, count[s]) for s in MISSING if count[s])
-            body.append(f'<details class="asset-dir" id="{folder["path"].replace("/", "-")}"><summary><code>{html.escape(folder["path"])}</code><small>{html.escape(folder["name"])} · {len(rows)}항목</small>{marks}</summary>'
-                        '<div class="table-wrapper"><table><thead><tr><th>파일명</th><th>내용</th><th>제작 상태</th></tr></thead><tbody>'
+            body.append(f'<details class="asset-dir" id="{folder["path"].replace("/", "-")}"><summary><code>{html.escape(folder["path"])}</code><small>{html.escape(folder["name"])} · {len(rows)}개</small>{marks}</summary>'
+                        '<div class="table-wrapper"><table><thead><tr><th>번호</th><th>파일명</th><th>내용</th><th>제작 상태</th></tr></thead><tbody>'
                         + '\n'.join(rows) + '</tbody></table></div></details>')
         body.append('</section>')
     top = home[:home.index('<main')]

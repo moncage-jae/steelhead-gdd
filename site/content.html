@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 콘텐츠 기획서 v1.14.0</title>
+<title>버킷헤드 콘텐츠 기획서 v1.15.0</title>
 <meta name="description" content="BGOR 4색 시스템을 축으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html" aria-current=page>콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.14.0</span></h1><p class="lede">BGOR 4색 시스템을 축으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
-<div class="doc-meta"><span class="version">v1.14.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.15.0</span></h1><p class="lede">BGOR 4색 시스템을 축으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
+<div class="doc-meta"><span class="version">v1.15.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -33,7 +33,7 @@
         </ul>
 
         <h3 id="s0-2">0.2 관련 문서와 정본 우선순위</h3>
-        <p><strong>충돌 시 우선순위:</strong> ① 최근에 확정한 결정 → ② 각 주제의 정본 문서 → ③ 현재 게임에 구현된 값 → ④ 합리적 가정. 어긋나는 곳은 <span class="status-review">[검토필요]</span>로 남긴다.</p>
+        <p><strong>충돌 시 우선순위:</strong> ① 각 주제의 정본 문서 → ② 현재 게임에 구현된 값 → ③ 합리적 가정. 어긋나는 곳은 <span class="status-review">[검토필요]</span>로 남긴다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>문서</th><th>역할</th><th>연결 장</th></tr></thead>
@@ -91,7 +91,7 @@ flowchart LR
 <ul class="pics"><li><img src="assets/img/anim/player_stand.gif" alt="대기" width="164" height="170" loading="lazy"><span>대기</span></li><li><img src="assets/img/anim/player_run.gif" alt="달리기" width="164" height="170" loading="lazy"><span>달리기</span></li><li><img src="assets/img/anim/player_hurt.gif" alt="피격" width="187" height="170" loading="lazy"><span>피격</span></li><li><img src="assets/img/anim/player_die.gif" alt="사망" width="170" height="170" loading="lazy"><span>사망</span></li></ul>
 
         <h3 id="s2-2">2.2 기본 전투 액션</h3>
-        <p>무기·BGOR과 무관하게 항상 쓰는 토대. 이 위에 무기 효과와 색별 강화가 얹힌다. (모두 구현 확인)</p>
+        <p>무기·BGOR과 무관하게 항상 쓰는 토대. 이 위에 무기 효과와 색별 강화가 얹힌다.</p>
 <ul class="pics"><li><img src="assets/img/anim/player_jump.gif" alt="점프" width="177" height="170" loading="lazy"><span>점프</span></li><li><img src="assets/img/anim/player_double_jump.gif" alt="더블 점프" width="168" height="170" loading="lazy"><span>더블 점프</span></li><li><img src="assets/img/anim/player_stick.gif" alt="벽 슬라이드" width="165" height="170" loading="lazy"><span>벽 슬라이드</span></li><li><img src="assets/img/anim/player_dash.gif" alt="대시" width="420" height="131" loading="lazy"><span>대시</span></li></ul>
         <div class="table-wrapper">
           <table>
@@ -151,7 +151,7 @@ flowchart LR
             <li><strong>영향이 과대하면</strong> 모든 빌드가 BGOR 최적화 한 방향으로 수렴 → 다양성 감소</li>
             <li><strong>영향이 과소하면</strong> 플레이어가 수치를 무시</li>
           </ul>
-          <p>조사 결과 이 딜레마는 영향력의 <strong>크기가 아니라 종류</strong>로 푼다. 4색이 전부 "더 강함"이면 최강 색으로 수렴하므로, 각 색은 강함의 <strong>양이 아니라 종류</strong>가 다르게 설계한다. 또한 BGOR은 의뢰·몹 등 세계 상태에도 영향을 주어, 어떤 색을 올리든 그에 맞는 상황이 펼쳐지게 함으로써 "항상 옳은 한 색"을 없앤다.</p>
+          <p>이 딜레마는 영향력의 <strong>크기가 아니라 종류</strong>로 푼다. 4색이 전부 "더 강함"이면 최강 색으로 수렴하므로, 각 색은 강함의 <strong>양이 아니라 종류</strong>가 다르게 설계한다. 또한 BGOR은 의뢰·몹 등 세계 상태에도 영향을 주어, 어떤 색을 올리든 그에 맞는 상황이 펼쳐지게 함으로써 "항상 옳은 한 색"을 없앤다.</p>
         </div>
 
         <h3 id="s3-1">3.1 수치의 근본 성격 — 재고이자 화폐</h3>
@@ -270,9 +270,9 @@ flowchart TD
 <p class="shot"><img src="assets/img/shot/fight.webp" alt="던전 전투 화면" width="1280" height="720" loading="lazy"></p>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>몬스터는 방을 채우는 기본 전투 콘텐츠다. 두 가지를 노린다. 첫째, 모든 몹의 난이도·배치를 "방 하나 약 20초"(14.2)라는 밸런스 앵커에 맞춰, 스테이지 플레이타임이 흔들리지 않게 한다. 둘째, 색 수치에 따라 등장하는 몹이 달라지게 해(5.7) 어떤 색을 올리든 그에 맞는 새로운 상황이 펼쳐지도록 만든다. 이는 세계가 플레이어의 색에 반응하는 다양성 장치다.</p>
+          <p>몬스터는 방을 채우는 기본 전투 콘텐츠다. 모든 몹의 난이도·배치를 "방 하나 약 20초"(14.2)라는 밸런스 앵커에 맞춰, 스테이지 플레이타임이 흔들리지 않게 한다.</p>
         </div>
-        <p>일곱 종 모두 게임에 구현되어 있다. 모든 몹은 처치 시 골드와 소울을 드롭한다. 이 장은 행동 패턴의 정본이고, 수치는 5.8에 모았다.</p>
+        <p>일곱 종 모두 게임에 구현되어 있다. 모든 몹은 처치 시 골드와 소울을 드롭한다. 이 장은 행동 패턴의 정본이고, 수치는 5.7에 모았다.</p>
 
         <h3 id="s5-1">5.1 공통 행동 흐름</h3>
         <p>모든 일반 몬스터는 같은 상태 흐름을 따른다. 평소 배회하다 플레이어를 감지하면 추격하고, 사거리에 들면 공격한다. 피격 시 잠깐 경직되고, 체력이 0이면 사망하며 재화를 떨군다.</p>
@@ -447,13 +447,10 @@ stateDiagram-v2
           </table>
         </div>
 
-<h3 id="s5-7">5.7 BGOR 색 연동</h3>
-        <p>색 수치에 따라 등장하는 몹의 유형이나 난이도가 달라지게 할 계획이다. 색을 올리면 세계가 그 색에 맞게 반응하도록 만들어, 어느 색이든 그에 맞는 새로운 상황이 펼쳐지게 하는 다양성 장치다. <strong>데모 범위 밖</strong>으로 둔다. 데모에서는 색 수치가 몹 구성을 바꾸지 않는다.</p>
+<h3 id="s5-7">5.7 몹별 스탯</h3>
+        <p>현재 게임에 들어 있는 챕터 0 기준 값이다. 챕터 배율은 14.9를 따른다.</p><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>공격력</th><th>방어력</th><th>공격 주기</th><th>골드</th><th>소울</th></tr></thead><tbody><tr><td>나무</td><td>480</td><td>120</td><td>30</td><td>2초</td><td>15</td><td>3</td></tr><tr><td>개</td><td>200</td><td>75</td><td>10</td><td>1초</td><td>10</td><td>2</td></tr><tr><td>박쥐</td><td>120</td><td>75</td><td>0</td><td>2.5초</td><td>10</td><td>2</td></tr><tr><td>돌벌레</td><td>300</td><td>120</td><td>30</td><td>1.5초</td><td>20</td><td>4</td></tr><tr><td>닭</td><td>500</td><td>320</td><td>15</td><td>2.5초</td><td>18</td><td>4</td></tr><tr><td>소라게</td><td>1000</td><td>없음</td><td>0</td><td>—</td><td>16</td><td>3</td></tr><tr><td>램프</td><td>75</td><td>505</td><td>0</td><td>접촉 1회</td><td>10</td><td>2</td></tr><tr><td>에스카톤</td><td>42000</td><td>300</td><td>30</td><td>1.2초</td><td>200</td><td>50</td></tr></tbody></table></div>
 
-        <h3 id="s5-8">5.8 몹별 스탯</h3>
-        <p>현재 게임에 들어 있는 챕터 0 기준 값이다. 챕터 배율은 14.9를 따른다. </p><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>공격력</th><th>방어력</th><th>공격 주기</th><th>골드</th><th>소울</th></tr></thead><tbody><tr><td>나무</td><td>480</td><td>120</td><td>30</td><td>2초</td><td>15</td><td>3</td></tr><tr><td>개</td><td>200</td><td>75</td><td>10</td><td>1초</td><td>10</td><td>2</td></tr><tr><td>박쥐</td><td>120</td><td>75</td><td>0</td><td>2.5초</td><td>10</td><td>2</td></tr><tr><td>돌벌레</td><td>300</td><td>120</td><td>30</td><td>1.5초</td><td>20</td><td>4</td></tr><tr><td>닭</td><td>500</td><td>320</td><td>15</td><td>2.5초</td><td>18</td><td>4</td></tr><tr><td>소라게</td><td>1000</td><td>없음</td><td>0</td><td>—</td><td>16</td><td>3</td></tr><tr><td>램프</td><td>75</td><td>505</td><td>0</td><td>접촉 1회</td><td>10</td><td>2</td></tr><tr><td>에스카톤</td><td>42000</td><td>300</td><td>30</td><td>1.2초</td><td>200</td><td>50</td></tr></tbody></table></div><p class="ref">에스카톤의 프리즘 조각은 첫 처치 3개, 반복 처치 1개다.</p>
-
-        <h3 id="s5-9">5.9 몹 배치와 방 구조 연결</h3>
+        <h3 id="s5-8">5.8 몹 배치와 방 구조 연결</h3>
         <p>몹 배치는 14.4의 몹 배치 템플릿과 직접 연결된다. 방 하나의 목표 플레이타임이 평균 20초라는 점(14.2)을 기준으로, 방마다 배치할 몹의 수와 난이도를 설계한다. 배치는 <strong>몹 체력에 비례한 난이도 점수</strong>로 잰다.</p>
         <div class="rule">난이도 점수 = 몹의 챕터 0 최대 체력 ÷ 100 (반올림, 최소 1). 일반 방 예산 <strong>15~25점</strong>(목표 20초), 시작방 0점, NPC 방 0~10점, 보스방은 보스만. 챕터 배율(14.9)은 체력에 곱해지므로 점수는 챕터 0 값으로 고정해 쓴다. 임의값 <span class="status status-review">[검토필요]</span></div>
         <p class="ref">예: 소라게(1000) 10점, 닭·나무(500·480) 5점, 돌벌레 3점, 개 2점, 박쥐·램프 1점. 맵 마법사의 전투 분석이 방마다 합계를 보여 주도록 연결한다 (코드 작업).</p>
@@ -491,7 +488,7 @@ stateDiagram-v2
 <p class="shot"><img src="assets/img/shot/boss_eschaton.webp" alt="에스카톤 보스전 화면" width="1280" height="720" loading="lazy"></p>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>에스카톤(챕터 0의 중간보스) 이후의 보스 넷은 각각 한 색의 <strong>고대신에게 축복받은 기사</strong>다. 죽음의 4기사처럼 세상의 파멸을 위해 선택받아 강림했고, 이전 기계 문명을 멸망시킨 뒤 봉인 던전에 갇혔다 (1장). 처치하면 주인공이 그 신의 축복을 흡수한다.</p>
+          <p>에스카톤 이후의 보스 넷은 각각 한 색의 <strong>고대신에게 축복받은 기사</strong>다. 죽음의 4기사처럼 세상의 파멸을 위해 선택받아 강림했고, 이전 기계 문명을 멸망시킨 뒤 봉인 던전에 갇혔다 (1장). 처치하면 주인공이 그 신의 축복을 흡수한다.</p>
         </div>
         <h3 id="s6-1">6.1 색별 보스</h3>
         <p>순서는 <strong>초록 → 오렌지 → 파랑 → 레드</strong>이고, 챕터 1~4에 하나씩 배정한다 (14.9).</p>
@@ -513,7 +510,7 @@ stateDiagram-v2
         <h3 id="s6-2">6.2 보스방 콘텐츠</h3>
 <p class="shot"><img src="assets/img/shot/demo_ending.webp" alt="데모 엔딩 화면" width="1280" height="720" loading="lazy"></p>
         <p>보스방은 코드의 <strong>보스 아레나</strong>(아레나가 방을 가진다 — <code>docs/TDD/boss/adr/0002-arena-owns-the-room.md</code>)를 전용 타입으로 쓴다. 맵 마법사에서 격자에 보스를 놓으면 싸움터 테두리가 함께 잡힌다.</p>
-        <p>최종 보스(레드)를 클리어하면 런이 끝난다. 데모에서는 플레이 감사 문구를 띄운 뒤 로비로 돌아간다 (15.4).</p>
+        <p>최종 보스(레드)를 클리어하면 런이 끝난다. 데모에서는 에스카톤이 최종 보스를 대신하며, 클리어하면 플레이 감사 문구를 띄운 뒤 로비로 돌아간다.</p>
       </section>
             <!-- ════════ 8. 축복 ════════ -->
       <section>
@@ -825,13 +822,14 @@ flowchart LR
         <div class="table-wrapper"><table><thead><tr><th>갈래</th><th>문체</th><th>예</th></tr></thead><tbody><tr><td>스태프</td><td>마법학 술어 — 「~된 ~」 「~의 ~」</td><td>응집된 마법 · 발산된 마나 · 정제된 마력 · 완벽한 계산</td></tr><tr><td>봉</td><td>무협 한자어 — 2~4자 초식 이름</td><td>연환봉 · 금강불괴 · 진공파 · 초상비 · 일기가성</td></tr><tr><td>롱소드</td><td>검술 교범 — 두 글자 한자어</td><td>반격 · 봉쇄 · 파쇄 · 간파 · 철벽 · 심취</td></tr><tr><td>발톱</td><td>짐승 · 살수의 동작 — 「~기」 동사형</td><td>날카로운 발톱 · 목 긋기 · 할퀴기 · 숨통 끊기</td></tr><tr><td>에고소드</td><td>먹는 칼의 1인칭 · 식탁 말</td><td>굶주린 칼의 노래 · 테이블 매너 · 긴 혀 · 나는 살아있다</td></tr><tr><td>너클</td><td>복싱 용어 (외래어)</td><td>뎀프시롤 · 어퍼컷 · 아웃복서 · 카운터펀치 · 오버핸드</td></tr><tr><td>모닝스타</td><td>외상 · 질병의 의학 용어</td><td>다발성 외상 · 빈혈 · 합병증 · 혈사병 · 과다출혈</td></tr><tr><td>방패</td><td>성기사의 기도 · 격언</td><td>최선의 공격 · 속독 · 강철의 요새 · 끝없는 성전 · 심판의 날</td></tr></tbody></table></div>
 
         <h3 id="s9-10">9.10 성장 곡선 — 중대 강화 지점</h3>
-        <div class="rule">규칙: 스킬트리와 대장간 강화는 <strong>플레이 스타일이 크게 바뀌는 지점</strong>에서 성능이 <strong>1.4배</strong> 강해져야 한다. 한 챕터에서 막혔을 때 <strong>10판 이하</strong>의 반복 플레이로 다음 중대 강화 지점을 넘을 수 있어야 한다.</div>
+        <div class="rule">규칙: <strong>플레이 스타일이 크게 바뀌는 지점</strong>마다 성능이 <strong>1.4배</strong> 강해진다. 한 챕터에서 막혔을 때 <strong>10판 이하</strong>의 반복 플레이로 다음 지점을 넘을 수 있어야 한다.</div>
+        <figure class="chart-wrapper"><figcaption>스킬트리의 누적 성능 배율</figcaption><div class="chart-box"><canvas id="growthChart" role="img" aria-label="누적 소울에 따라 성능이 분화 1.4배, 1차 핵심 1.96배, 2차 핵심 2.74배, 3차 핵심 3.84배, 최종 노드 5.38배로 계단처럼 오르는 그래프"></canvas></div></figure>
         <ul>
-          <li>1.4배는 챕터 난이도 배율(14.9)과 같은 값이다. 중대 강화 지점 하나가 챕터 하나의 난이도 상승을 상쇄한다.</li>
-          <li>스킬트리의 중대 강화 지점: 분화 노드(15단계) · 1차 · 2차 · 3차 핵심 변화 · 최종 노드. 대장간은 <a class="xref" href="blacksmith.html#s4-6">대장장이 기획서 4.6</a>의 계단 단계.</li>
-          <li>그 사이의 소울 노드는 다음 지점까지 가는 길을 채우는 잔걸음이며, 1.4배에 따로 더하지 않는다.</li>
+          <li>1.4배는 챕터 난이도 배율(14.9)과 같다. 지점 하나가 챕터 하나의 난이도 상승을 상쇄한다.</li>
+          <li>지점 사이의 소울 노드는 다음 지점까지 가는 길을 채우며, 1.4배에 따로 더하지 않는다.</li>
+          <li>대장간의 중대 강화 지점은 <a class="xref" href="blacksmith.html#s4-6">대장장이 기획서 4.6</a>의 계단 단계다.</li>
         </ul>
-        <p>지점 사이 구간 비용 (갈래마다 같은 범위):</p>
+        <p>지점 사이의 구간 비용은 갈래마다 같은 범위다. 그래프의 가로축은 구간 비용의 큰 쪽을 더한 값이다.</p>
         <div class="table-wrapper"><table><thead><tr><th>구간</th><th>소울</th><th>프리즘 조각</th><th>주색 BGOR</th></tr></thead><tbody><tr><td>줄기 + 분화 노드 (1~15단계)</td><td>1,630~1,820</td><td>1</td><td>31~34</td></tr><tr><td>분화 → 1차 핵심</td><td>1,480</td><td>1</td><td>22</td></tr><tr><td>1차 → 2차 핵심</td><td>1,890~2,200</td><td>1</td><td>20~23</td></tr><tr><td>2차 → 3차 핵심</td><td>2,450~2,920</td><td>1</td><td>27~30</td></tr><tr><td>3차 핵심 → 최종</td><td>2,670~3,480</td><td>2</td><td>28~34</td></tr></tbody></table></div>
         <p class="ref">10판 기준을 맞추려면 그 시점의 런당 소울 수입이 구간 비용의 1/10 이상이어야 한다 — 분화 직후 약 150, 최종 직전 약 350. 프리즘 조각은 보스 드롭이므로 핵심 변화마다 10판 안에 1개를 얻을 수 있어야 한다. 런당 수입 실측값과 대조 <span class="status status-tbd">[TBD]</span></p>
       </section>
@@ -868,7 +866,7 @@ flowchart LR
           <span class="label">기획 의도</span>
           <p>의뢰는 특정 색을 능동적으로 밀어붙이는 핵심 수단이다. 어떤 의뢰를 받느냐가 어떤 색이 오르느냐로 이어지면, BGOR이 "겪는 수치"가 아니라 "조절하는 수치"가 된다. 수락·거절 모두에 결과를 둬 전략적 판단이 되게 한다.</p>
         </div>
-        <h3 id="s12-1">12.1 데이터 구조 (구현 확인)</h3>
+        <h3 id="s12-1">12.1 데이터 구조</h3>
         <p>미궁 주민 NPC가 의뢰 제시. 주요 필드: id, title, is_repeatable, required_items, required_mobs, reward_gold, reward_effects, refusal_debuff_id, failure_debuff_id.</p>
         <h3 id="s12-2">12.2 ~ 12.3</h3>
         <ul>
@@ -895,18 +893,18 @@ flowchart LR
       <section>
         <h2 id="s13">13. NPC 도감</h2>
 <p class="shot"><img src="assets/img/shot/lobby.webp" alt="로비 화면" width="1280" height="720" loading="lazy"></p>
-<ul class="pics"><li><img src="assets/img/anim/npc_blacksmith.gif" alt="대장장이" width="184" height="220" loading="lazy"><span>대장장이</span></li><li><img src="assets/img/anim/npc_shop_keeper.gif" alt="로비 상인" width="214" height="220" loading="lazy"><span>로비 상인</span></li><li><img src="assets/img/anim/npc_trait_wizard.gif" alt="마법사" width="106" height="220" loading="lazy"><span>마법사</span></li><li><img src="assets/img/anim/bonfire.gif" alt="모닥불" width="194" height="180" loading="lazy"><span>모닥불</span></li></ul>
+<ul class="pics"><li><img src="assets/img/anim/npc_blacksmith.gif" alt="대장장이" width="184" height="220" loading="lazy"><span>대장장이</span></li><li><img src="assets/img/anim/npc_shop_keeper.gif" alt="로비 상인" width="214" height="220" loading="lazy"><span>로비 상인</span></li><li><img src="assets/img/anim/npc_trait_wizard.gif" alt="마법사" width="106" height="220" loading="lazy"><span>마법사</span></li></ul>
         <div class="table-wrapper">
           <table>
-            <thead><tr><th>NPC</th><th>위치</th><th>역할</th><th>사용 재화</th><th>비고</th></tr></thead>
+            <thead><tr><th>NPC</th><th>그림</th><th>위치</th><th>역할</th><th>사용 재화</th><th>비고</th></tr></thead>
             <tbody>
-              <tr><td>의뢰 NPC (미궁 주민)</td><td>던전</td><td>의뢰 제시, 수락/거절 분기</td><td>—</td><td>스테이지당 평균 3명 (14.2 플레이타임 가정값)</td></tr>
-              <tr><td>던전 상인</td><td>던전</td><td>아이템 진열·판매</td><td>골드</td><td>리롤 3회. 이번 빌드 미포함</td></tr>
-              <tr><td>로비 상인</td><td>로비</td><td>아이템 풀 해금 · 시작 아이템</td><td>소울</td><td>—</td></tr>
-              <tr><td>마법사</td><td>로비</td><td>스킬트리 노드 해금·분화·초기화</td><td>소울 · 프리즘 조각 · BGOR</td><td>9장 연동</td></tr>
-              <tr><td>대장장이</td><td>로비</td><td>무기 선택·강화</td><td>소울</td><td>13.1 · <a class="xref" href="blacksmith.html">대장장이 기획서</a></td></tr>
-              <tr><td>사제장</td><td>로비</td><td>축복 (신 선택·시련 부여)</td><td>—</td><td>로비 메인로비 · 8장 연동</td></tr>
-
+              <tr><td>의뢰 NPC (미궁 주민)</td><td><span class="st st-none">미제작</span></td><td>던전</td><td>의뢰 제시, 수락/거절 분기</td><td>—</td><td>스테이지당 평균 3명 (14.2 플레이타임 가정값)</td></tr>
+              <tr><td>던전 상인</td><td><span class="st st-none">미제작</span></td><td>던전</td><td>아이템 진열·판매</td><td>골드</td><td>리롤 3회. 이번 빌드 미포함</td></tr>
+              <tr><td>로비 상인</td><td class="pic"><img src="assets/img/art/npc_shop_keeper.webp" alt="" width="300" height="420" loading="lazy"></td><td>로비</td><td>아이템 풀 해금 · 시작 아이템</td><td>소울</td><td>—</td></tr>
+              <tr><td>마법사</td><td class="pic"><img src="assets/img/art/npc_trait_wizard.webp" alt="" width="261" height="420" loading="lazy"></td><td>로비</td><td>스킬트리 노드 해금·분화·초기화</td><td>소울 · 프리즘 조각 · BGOR</td><td>9장 연동</td></tr>
+              <tr><td>대장장이</td><td class="pic"><img src="assets/img/art/npc_blacksmith.webp" alt="" width="298" height="420" loading="lazy"></td><td>로비</td><td>무기 선택·강화</td><td>소울</td><td>13.1 · <a class="xref" href="blacksmith.html">대장장이 기획서</a></td></tr>
+              <tr><td>사제장</td><td class="pic"><img src="assets/img/art/npc_priest.webp" alt="" width="284" height="420" loading="lazy"></td><td>로비</td><td>축복 (신 선택·시련 부여)</td><td>—</td><td>로비 메인로비 · 8장 연동</td></tr>
+              <tr><td>농부 (마을)</td><td class="pic"><img src="assets/img/art/npc_farmer.webp" alt="" width="331" height="420" loading="lazy"></td><td>로비</td><td>잡담</td><td>—</td><td>—</td></tr>
             </tbody>
           </table>
         </div>
@@ -964,7 +962,7 @@ flowchart LR
         <p>목표 플레이타임에서 역산. 가정: 방 클리어 20초, NPC 3명 각 30초, 방당 이동 7초, 보스방 도달 10분(600초). 시작·보스방은 클리어 시간이 없어 -2.</p>
         <pre>20 × (방수 - 2) + 3 × 30 + 7 × 방수 = 600
 27 × 방수 + 50 = 600  →  방수 ≈ 20.37</pre>
-        <div class="note"><span class="label">유지할 밸런스 기준</span><p>전제는 "방 1개 ≈ 20초". 이 값이 흔들리면 10분 목표가 깨진다. 방당 몹 수·난이도(5.9) 설계의 앵커.</p></div>
+        <div class="note"><span class="label">유지할 밸런스 기준</span><p>전제는 "방 1개 ≈ 20초". 이 값이 흔들리면 10분 목표가 깨진다. 방당 몹 수·난이도(5.8) 설계의 앵커.</p></div>
 
         <h3 id="s14-3">14.3 생성 알고리즘</h3>
         <div class="mermaid">
@@ -985,7 +983,7 @@ flowchart TD
               <tr><td>1</td><td>맵 템플릿</td><td>시작방·보스방·생성불가칸 청사진</td><td>더미 3종 구현</td></tr>
               <tr><td>2</td><td>방 연결 템플릿</td><td>출입구 조합별 방 씬</td><td>구현 완료</td></tr>
               <tr><td>3</td><td>방 구조 템플릿</td><td>방 내부 지형</td><td>맵 마법사로 직접 그린다 (구현 완료, <code>docs/guides/map-wizard</code>). 방 사이즈 표준은 14.5</td></tr>
-              <tr><td>4</td><td>몹 배치 템플릿</td><td>방 구조별 몹 배치안</td><td>맵 마법사 격자에 몹을 놓고 난이도 점수(5.9)로 예산을 맞춘다</td></tr>
+              <tr><td>4</td><td>몹 배치 템플릿</td><td>방 구조별 몹 배치안</td><td>맵 마법사 격자에 몹을 놓고 난이도 점수(5.8)로 예산을 맞춘다</td></tr>
             </tbody>
           </table>
         </div>
@@ -1005,7 +1003,8 @@ flowchart TD
         <h3 id="s14-9">14.9 챕터 구성과 난이도 곡선</h3>
         <p>게임은 에스카톤을 클리어하기까지의 <strong>챕터 0</strong>을 시작으로 <strong>총 5개 챕터</strong>(0~4)로 이루어진다. 챕터 1~4는 보스 순서(초록 → 오렌지 → 파랑 → 레드)와 같다. 챕터마다 난이도가 <strong>1.4배씩</strong> 오른다 (등비).</p>
         <div class="rule">규칙: 난이도는 <strong>적의 체력과 공격력</strong>으로만 조절한다. 투사체 개수와 몹 배치는 난이도 변수로 쓰지 않는다. 방어력은 1.4배가 아니라 <strong>1.1배</strong>씩 올린다 — 평면 차감 방어는 차례로 올리면 난이도가 기하급수로 뛸 수 있다 (<a class="xref" href="combat.html#s1-2">전투 기획서 1.2</a>).</div>
-        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td>×1</td><td>×1</td><td>×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td>×1.4</td><td>×1.4</td><td>×1.1</td><td></td></tr><tr><td>챕터 2</td><td>×1.96</td><td>×1.96</td><td>×1.21</td><td></td></tr><tr><td>챕터 3</td><td>×2.74</td><td>×2.74</td><td>×1.33</td><td>파랑</td></tr><tr><td>챕터 4</td><td>×3.84</td><td>×3.84</td><td>×1.46</td><td>레드 (최종). <span class="status status-review">[검토필요]</span></td></tr></tbody></table></div>
+        <figure class="chart-wrapper"><figcaption>챕터별 적 능력치 배율 (챕터 0 = 1)</figcaption><div class="chart-box"><canvas id="chapterChart" role="img" aria-label="챕터 0에서 4까지 적 체력과 공격력은 1배에서 3.84배로, 방어력은 1배에서 1.46배로 오르는 그래프"></canvas></div></figure>
+        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td>×1</td><td>×1</td><td>×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td>×1.4</td><td>×1.4</td><td>×1.1</td><td>—</td></tr><tr><td>챕터 2</td><td>×1.96</td><td>×1.96</td><td>×1.21</td><td>—</td></tr><tr><td>챕터 3</td><td>×2.74</td><td>×2.74</td><td>×1.33</td><td>파랑</td></tr><tr><td>챕터 4</td><td>×3.84</td><td>×3.84</td><td>×1.46</td><td>레드 (최종). <span class="status status-review">[검토필요]</span></td></tr></tbody></table></div>
         <p class="ref">수치 정본은 <a class="xref" href="combat.html#s1-3">전투 기획서 1.3</a>. 플레이어 쪽 성장 곡선은 9.10. 챕터별 보스는 6.1.</p>
       </section>
 
@@ -1022,41 +1021,47 @@ flowchart TD
         </div>
 
         <h3 id="s15-1">15.1 재화 정의</h3>
-<ul class="pics"><li><img src="assets/img/anim/goods_gold.gif" alt="골드" width="58" height="64" loading="lazy"><span>골드</span></li><li><img src="assets/img/anim/goods_soul.gif" alt="소울" width="64" height="64" loading="lazy"><span>소울</span></li></ul>
+<ul class="pics"><li><img src="assets/img/anim/goods_gold.gif" alt="골드" width="58" height="64" loading="lazy"><span>골드</span></li><li><img src="assets/img/art/goods_soul.webp" alt="소울" width="64" height="64" loading="lazy"><span>소울</span></li><li><img src="assets/img/anim/goods_prism.gif" alt="프리즘 조각" width="64" height="64" loading="lazy"><span>프리즘 조각</span></li></ul>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>재화</th><th>표시명</th><th>획득처</th><th>용도</th><th>런 종료 시</th></tr></thead>
             <tbody>
               <tr><td>골드</td><td>Gold</td><td>몬스터 · 보스 처치, 의뢰 보상</td><td>런 안 NPC (던전 상인 등)</td><td><strong>전부 소멸</strong></td></tr>
               <tr><td>소울</td><td>Soul</td><td>몬스터 처치(소량) · 보스 처치(대량)</td><td>대장장이 강화, 마법사 소울 노드·스킬트리 초기화, 로비 상인</td><td>유지</td></tr>
-              <tr><td>프리즘 조각</td><td>Prism Shard</td><td>보스 처치</td><td>스킬트리 분화 노드·핵심 변화 노드</td><td>유지</td></tr>
+              <tr><td>프리즘 조각</td><td>Prism Shard</td><td>보스 처치 (첫 처치 3개, 반복 처치 1개)</td><td>스킬트리 분화 노드·핵심 변화 노드</td><td>유지</td></tr>
               <tr><td>BGOR 색 수치</td><td>—</td><td>사제장 시련 · 의뢰 · 탐험</td><td>무기 효과 활성 조건(재고) · 스킬트리 노드 해금(소모)</td><td>유지 (3.1)</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3 id="s15-2">15.2 흐름</h3>
-        <div class="mermaid">
-flowchart LR
-    subgraph RUN["런 안"]
-        MOB["몬스터 처치"]
-        BOSS["보스 처치"]
-        DNPC["던전 상인 등 런 안 NPC"]
-    end
-    subgraph LOBBY["로비 런 시작 전"]
-        BS["대장장이 강화"]
-        MG["마법사 스킬트리"]
-        LM["로비 상인"]
-    end
-    MOB -->|"골드"| DNPC
-    BOSS -->|"골드"| DNPC
-    MOB -->|"소울 소량"| BS
-    MOB -->|"소울 소량"| MG
-    BOSS -->|"소울 대량"| LM
-    BOSS -->|"프리즘 조각"| MG
-    TR["사제장 시련 의뢰"] -->|"BGOR 색 수치"| MG
-        </div>
-        <p class="ref">흐름도는 대표 경로만 표시한다. 소울은 세 로비 NPC 모두에서 쓰인다. BGOR은 런 안에서 얻어 마법사에서 쓴다.</p>
+<div class="flow" role="table" aria-label="재화별 얻는 곳과 쓰는 곳">
+  <div class="flow-row flow-head" role="row"><span role="columnheader">얻는 곳</span><span role="columnheader">재화</span><span role="columnheader">쓰는 곳</span><span role="columnheader">런 종료 시</span></div>
+  <div class="flow-row " role="row">
+    <ul role="cell"><li>몬스터 처치</li><li>보스 처치</li><li>의뢰 보상</li></ul>
+    <div class="flow-mid" role="cell"><span><img src="assets/img/anim/goods_gold.gif" alt="" width="58" height="64" loading="lazy"></span><b>골드</b></div>
+    <ul role="cell"><li>던전 상인 <small>아이템 구매</small></li></ul>
+    <div class="flow-end lost" role="cell">전부 사라짐</div>
+  </div>
+  <div class="flow-row " role="row">
+    <ul role="cell"><li>몬스터 처치 <small>소량</small></li><li>보스 처치 <small>대량</small></li></ul>
+    <div class="flow-mid" role="cell"><span><img src="assets/img/art/goods_soul.webp" alt="" width="64" height="64" loading="lazy"></span><b>소울</b></div>
+    <ul role="cell"><li>대장장이 <small>무기 강화</small></li><li>마법사 <small>소울 노드 · 초기화</small></li><li>로비 상인 <small>아이템 해금</small></li></ul>
+    <div class="flow-end" role="cell">유지</div>
+  </div>
+  <div class="flow-row " role="row">
+    <ul role="cell"><li>보스 처치</li></ul>
+    <div class="flow-mid" role="cell"><span><img src="assets/img/anim/goods_prism.gif" alt="" width="64" height="64" loading="lazy"></span><b>프리즘 조각</b></div>
+    <ul role="cell"><li>마법사 <small>분화 · 핵심 변화 노드</small></li></ul>
+    <div class="flow-end" role="cell">유지</div>
+  </div>
+  <div class="flow-row " role="row">
+    <ul role="cell"><li>사제장 시련</li><li>의뢰</li><li>탐험</li></ul>
+    <div class="flow-mid" role="cell"><span class="four"><img src="assets/img/art/bgor_b.webp" alt="" width="39" height="40" loading="lazy"><img src="assets/img/art/bgor_g.webp" alt="" width="41" height="38" loading="lazy"><img src="assets/img/art/bgor_o.webp" alt="" width="45" height="43" loading="lazy"><img src="assets/img/art/bgor_r.webp" alt="" width="44" height="43" loading="lazy"></span><b>BGOR 색 수치</b></div>
+    <ul role="cell"><li>마법사 <small>노드 해금에 소모</small></li><li>무기 효과 <small>켜는 조건, 소모 없음</small></li></ul>
+    <div class="flow-end" role="cell">유지</div>
+  </div>
+</div>
 
         <h3 id="s15-3">15.3 규칙</h3>
         <ul>
@@ -1065,13 +1070,11 @@ flowchart LR
           <li>소울은 대장장이 · 마법사 · 로비 상인이 공통으로 쓰므로, 세 곳의 비용·효과를 같은 기준(밸런싱시트 한 축)으로 비교해 한 곳만 효율이 압도적이지 않게 한다</li>
         </ul>
 
-        <h3 id="s15-4">15.4 드롭과 소비처</h3>
-        <ul>
-          <li><strong>몬스터·보스 소울 드롭량:</strong> 밸런싱시트 몬스터 시트의 <code>soul_drop_mean</code>을 그대로 쓴다. 플레이 후 조정</li>
-          <li><strong>프리즘 조각 드롭량</strong>: 첫 처치 3개, 반복 처치 1개</li>
-          <li><strong>런 안 골드 소비처:</strong> 던전 상인이 이번 빌드에 없어, 데모 빌드에서 골드를 쓸 곳이 없다. 데모는 <strong>그대로 둔다</strong>. 던전 상인을 추가할 예정이다.</li>
-          <li><strong>최종 보스 클리어 = 런 종료.</strong> 데모 감사 화면을 띄우고 로비로 돌아간다. 지금은 에스카톤을 최종 보스로 친다</li>
-        </ul>
+        <h3 id="s15-4">15.4 미정 항목</h3>
+        <div class="table-wrapper"><table><thead><tr><th>항목</th><th>현재 기준</th><th>정할 것</th><th>상태</th></tr></thead><tbody>
+          <tr><td>소울 드롭량</td><td>밸런싱시트 몬스터 시트의 <code>soul_drop_mean</code></td><td>플레이 후 몬스터 · 보스별 드롭량 조정</td><td><span class="status status-review">[검토필요]</span></td></tr>
+          <tr><td>골드 소비처</td><td>데모에는 골드를 쓸 곳이 없다</td><td>던전 상인을 추가할 빌드</td><td><span class="status status-tbd">[TBD]</span></td></tr>
+        </tbody></table></div>
       </section>
 
       <!-- ════════ 16. 오픈 이슈 ════════ -->
@@ -1087,6 +1090,7 @@ flowchart LR
         <ul>
           <li>아이템 목록 — 기획자 제공 예정 (10장)</li>
           <li>시련 목표치 — 플레이 후 확정 (8.4)</li>
+          <li>색 수치에 따라 등장하는 몹의 종류나 난이도 바꾸기 — 데모 이후</li>
           <li>성장 곡선 — 런당 소울 수입 실측과 대조 (9.10)</li>
           <li><strong>임시값 검증</strong> — 난이도 점수 · 방 사이즈 · 의뢰 색 수치 · 챕터 4 배율 · 9.8에서 <span class="arb">임의</span>로 표시한 노드 수치</li>
           <li><strong>코드에 옮길 전투 규칙</strong> — 모션별 피해 계수와 분화 1.4배(<a class="xref" href="combat.html#s6-3">전투 6.3</a>), 공격 속도 공식 길이 ÷ (1 + 합)(<a class="xref" href="combat.html#s2-4">전투 2.4</a>), 둔화의 공격 · 돌진 감속, 보스에게 기절 적용(<a class="xref" href="combat.html#s5-1">전투 5.1</a>)</li>
@@ -1103,11 +1107,15 @@ flowchart LR
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.14.0</td><td>변경</td><td>문서 구성</td><td>본문에 이력·근거 서술 혼재</td><td>규칙만 남기고 정리. 화면·에셋 그림 추가. 5장·16장 절 번호 조정</td><td>—</td></tr>
+            <tbody><tr><td>v1.15.0</td><td>추가</td><td>그래프 (9.10 · 14.9)</td><td>표와 글</td><td>누적 성능 · 챕터 배율 그래프</td><td>—</td></tr>
+<tr><td>v1.15.0</td><td>변경</td><td>재화 (15.2 · 15.4)</td><td>흐름도 · 글머리</td><td>재화별 흐름 표 · 미정 항목 표</td><td>—</td></tr>
+<tr><td>v1.15.0</td><td>추가</td><td>NPC 도감 (13장)</td><td>그림 없음</td><td>NPC별 그림 칸</td><td>—</td></tr>
+<tr><td>v1.15.0</td><td>정리</td><td>몬스터 도감 (5장)</td><td>5.7 색 연동</td><td>남은 항목(16.2)으로 이동. 5.8 · 5.9를 5.7 · 5.8로 조정</td><td>—</td></tr>
+<tr><td>v1.14.0</td><td>변경</td><td>문서 구성</td><td>본문에 이력·근거 서술 혼재</td><td>규칙만 남기고 정리. 화면·에셋 그림 추가. 5장·16장 절 번호 조정</td><td>—</td></tr>
 <tr><td>v1.14.0</td><td>확정</td><td>무작위 상태이상 · 녹슨 가시 (9.8)</td><td>제안값</td><td>독 3초, 감속 20%</td><td>—</td></tr>
-<tr><td>v1.13.0</td><td>확정</td><td>램프 폭발 피해 (5.6 · 5.7 · 5.9)</td><td>60</td><td>505 (현재 게임 값)</td><td>2026-12-24 재현 결정</td></tr>
-<tr><td>v1.13.0</td><td>변경</td><td>무기 강화 비용 (15장)</td><td>845~1,500소울</td><td>320~570소울</td><td>2026-12-24 재현 결정</td></tr>
-<tr><td>v1.12.0</td><td>확정</td><td>스킬트리 노드 전체 (9.8)</td><td>노드 효과의 판정 기준 · 범위 · 시간이 비어 있거나 임시값</td><td>갈래마다 세부 규칙 표 신설. 노드 문구 20여 곳 수정. 공통 · 줄기 규칙 표 추가</td><td>문답 23~145번. 임의 표시는 제안값</td></tr><tr><td>v1.12.0</td><td>변경</td><td>분화 규칙 (9.3)</td><td>분화하면 기본 무기 카드가 바뀜</td><td>선택 즉시 자동 장착, 기본 무기도 계속 선택 가능, 분화 DPS 1.4배, 효과 10종 우선 승계</td><td>문답 2 · 17~19번</td></tr><tr><td>v1.12.0</td><td>확정</td><td>상태이상 (4.7)</td><td>둔화 임시값</td><td>−30% · 2초 확정, 기절 1초, 보스 면역 범위</td><td>문답 10~16번</td></tr><tr><td>v1.12.0</td><td>정정</td><td>몬스터 (5장)</td><td>닭 510 / 80, 소라게 600 / 10, 램프 80</td><td>현재 게임 값 표 신설 (닭 320 / 15, 소라게 1000 / 0, 램프 75)</td><td>현재 게임과 대조. 램프 폭발 60은 확인 필요</td></tr><tr><td>v1.12.0</td><td>정정</td><td>구현 상태 (13 · 15 · 16장)</td><td>소울 결제 · 프리즘 3개 · 엔딩 화면 대기, 대검 단일</td><td>구현 완료로 갱신</td><td>현재 게임과 대조</td></tr>
+<tr><td>v1.13.0</td><td>확정</td><td>램프 폭발 피해 (5.6 · 5.7 · 5.9)</td><td>60</td><td>505 (현재 게임 값)</td><td>2026-12-24 확정</td></tr>
+<tr><td>v1.13.0</td><td>변경</td><td>무기 강화 비용 (15장)</td><td>845~1,500소울</td><td>320~570소울</td><td>2026-12-24 확정</td></tr>
+<tr><td>v1.12.0</td><td>확정</td><td>스킬트리 노드 전체 (9.8)</td><td>노드 효과의 판정 기준 · 범위 · 시간이 비어 있거나 임시값</td><td>갈래마다 세부 규칙 표 신설. 노드 문구 20여 곳 수정. 공통 · 줄기 규칙 표 추가</td><td>임의 표시는 제안값</td></tr><tr><td>v1.12.0</td><td>변경</td><td>분화 규칙 (9.3)</td><td>분화하면 기본 무기 카드가 바뀜</td><td>선택 즉시 자동 장착, 기본 무기도 계속 선택 가능, 분화 DPS 1.4배, 효과 10종 우선 승계</td><td>—</td></tr><tr><td>v1.12.0</td><td>확정</td><td>상태이상 (4.7)</td><td>둔화 임시값</td><td>−30% · 2초 확정, 기절 1초, 보스 면역 범위</td><td>—</td></tr><tr><td>v1.12.0</td><td>정정</td><td>몬스터 (5장)</td><td>닭 510 / 80, 소라게 600 / 10, 램프 80</td><td>현재 게임 값 표 신설 (닭 320 / 15, 소라게 1000 / 0, 램프 75)</td><td>현재 게임과 대조. 램프 폭발 60은 확인 필요</td></tr><tr><td>v1.12.0</td><td>정정</td><td>구현 상태 (13 · 15 · 16장)</td><td>소울 결제 · 프리즘 3개 · 엔딩 화면 대기, 대검 단일</td><td>구현 완료로 갱신</td><td>현재 게임과 대조</td></tr>
 <tr><td>v1.11.0</td><td>확정</td><td>세계관 · 주인공 · 엔딩 (1 · 2.1장)</td><td>세부 전개 · 엔딩 분기 · 서사적 연결 [TBD]</td><td>고대신의 축복을 받은 기사 넷 · 봉인 던전 · 축복 흡수 반전 · 데모 단일 엔딩 · 컬러 스크립트</td><td>사용자 결정</td></tr>
 <tr><td>v1.11.0</td><td>확정</td><td>보스 (6장) · 챕터 (14.9)</td><td>파랑 · 오렌지 컨셉 [TBD], 보스방 [검토필요], 챕터 0~3</td><td>보스 순서 초록 → 오렌지 → 파랑 → 레드, 고대신 배정, 보스방 = 보스 아레나, 프리즘 첫 3 · 반복 1. 챕터 0~4로 확장</td><td>챕터 4 배율 검토필요</td></tr>
 <tr><td>v1.11.0</td><td>삭제</td><td>영역 전개 (7장) · 트레이트 (11장) · 무기 스킨</td><td>재작업 예정 · 삭제예정</td><td>기능 삭제. 다른 장의 잔존 서술 정리. 장 번호는 비워 둠</td><td>사용자 결정</td></tr>
@@ -1116,28 +1124,28 @@ flowchart LR
 <tr><td>v1.11.0</td><td>추가</td><td>의뢰 색 매핑 (12장) · NPC 대사 (13.2) · 에셋 요청 목록 (16.4)</td><td>[TBD]</td><td>처치 R · 수집 O · 생존 G · 탐색 B, 수락 +1 · 완료 +3 · 거절 −1. NPC 7종 대사 초안. 필요 에셋 목록. 게임패드 매핑 초안 (2.4)</td><td>초안</td></tr>
 <tr><td>v1.11.0</td><td>수정</td><td>분화 · 노드 (9.3 · 9.8) · 상태이상 (4.7)</td><td>잇기 규칙 · 분화 효과 · 노드 수치 [TBD]</td><td>회색 경유 금지 확정, 분화 효과 계승 + 일부 교체, 노드 수치 9건 임시값, 에고소드 제한 없음, 너클 아웃복서/인파이터 택1, 침묵 = 스킬사용불가, 둔화 −30% 2초</td><td>임의값 포함</td></tr>
 <tr><td>v1.11.0</td><td>수정</td><td>대시 (2.2) · 램프 (5.6) · 검증 순서 (16.3)</td><td>마우스 방향 대시 · 폭발 데미지 [TBD] · 검증 순서 제안</td><td>방향키 대시 · 스태미너(코드 기준). 폭발 60 · 보상 박쥐 티어 확정. 검증 순서 서술 삭제</td><td>—</td></tr>
-<tr><td>v1.10.0</td><td>추가</td><td>갈래별 상세 (9.8) · 노드 이름 문체 (9.9)</td><td>갈래별 핵심 변화 · 최종 노드는 편집기 기본 배치의 검토용 임의 값</td><td>8갈래의 기본 콤보 · 스킬 · 핵심 변화 3개 · 지정 소울 노드 · 최종 노드 확정. 분화마다 다른 이름 문체. 스킬트리 JSON 같은 내용으로 갱신</td><td>재현 기획</td></tr>
-<tr><td>v1.10.0</td><td>추가</td><td>성장 곡선 (9.10) · 챕터 구성 (14.9)</td><td>—</td><td>챕터 0~3, 챕터마다 적 체력 · 공격력 ×1.4, 방어력 ×1.1. 투사체 수 · 몹 배치는 난이도 변수에서 제외. 중대 강화 지점마다 성능 ×1.4, 10판 이하로 다음 지점 돌파</td><td>재현 기획</td></tr>
-<tr><td>v1.10.0</td><td>추가</td><td>상태이상 정의 (4.7)</td><td>목록 · 수치 [TBD]</td><td>출혈 확정 — 매초 2, 5초, 최대 6중첩, 중첩당 +1. 침묵 · 둔화 · 무기 고유 자원 구분</td><td>재현 기획</td></tr>
-<tr><td>v1.10.0</td><td>수정</td><td>용어 (전체) · 분화 표 (9.4)</td><td>검 · 망치와 책</td><td>도 · 방패. 9.4 갈래 설명 갱신</td><td>재현 지시</td></tr>
+<tr><td>v1.10.0</td><td>추가</td><td>갈래별 상세 (9.8) · 노드 이름 문체 (9.9)</td><td>갈래별 핵심 변화 · 최종 노드는 편집기 기본 배치의 검토용 임의 값</td><td>8갈래의 기본 콤보 · 스킬 · 핵심 변화 3개 · 지정 소울 노드 · 최종 노드 확정. 분화마다 다른 이름 문체. 스킬트리 JSON 같은 내용으로 갱신</td><td>기획 확정</td></tr>
+<tr><td>v1.10.0</td><td>추가</td><td>성장 곡선 (9.10) · 챕터 구성 (14.9)</td><td>—</td><td>챕터 0~3, 챕터마다 적 체력 · 공격력 ×1.4, 방어력 ×1.1. 투사체 수 · 몹 배치는 난이도 변수에서 제외. 중대 강화 지점마다 성능 ×1.4, 10판 이하로 다음 지점 돌파</td><td>기획 확정</td></tr>
+<tr><td>v1.10.0</td><td>추가</td><td>상태이상 정의 (4.7)</td><td>목록 · 수치 [TBD]</td><td>출혈 확정 — 매초 2, 5초, 최대 6중첩, 중첩당 +1. 침묵 · 둔화 · 무기 고유 자원 구분</td><td>기획 확정</td></tr>
+<tr><td>v1.10.0</td><td>수정</td><td>용어 (전체) · 분화 표 (9.4)</td><td>검 · 망치와 책</td><td>도 · 방패. 9.4 갈래 설명 갱신</td><td>기획 지시</td></tr>
 
-              <tr><td>v1.9.1</td><td>패치</td><td>기본 전투 액션 (2.2) · 관련 문서 (0.2)</td><td>특수 공격 — 특수 게이지 소모 강공격</td><td>스킬로 교체 (우클릭 · K, 쿨 4초). 스킬 기획서 v1.1.0 등재. 스킬트리 편집기의 특수 게이지 · 마나 노드 문구도 스킬 기준으로 교체</td><td>재현 결정 — 특수 공격 대체 · 마나 삭제</td></tr>
-              <tr><td>v1.9.0</td><td>수정</td><td>스킬트리 구조 (9.1 · 9.2 · 9.4)</td><td>무기별 공통 줄기 → 분화 → 핵심 · 최종 노드, 단계 수 미정, 창 분화 예시만</td><td>마법진 배치로 재작성 — 시작점에서 15단계째 분화 · 50단계째 최종, 원 5개 + 사각 결계, 무기 모양을 본뜬 트리, 회색 공통 노드 곁가지(중복 허용), 4무기 8분화 표, 전체도 추가</td><td>재현 지시</td></tr>
+              <tr><td>v1.9.1</td><td>패치</td><td>기본 전투 액션 (2.2) · 관련 문서 (0.2)</td><td>특수 공격 — 특수 게이지 소모 강공격</td><td>스킬로 교체 (우클릭 · K, 쿨 4초). 스킬 기획서 v1.1.0 등재. 스킬트리 편집기의 특수 게이지 · 마나 노드 문구도 스킬 기준으로 교체</td><td>기획 결정 — 특수 공격 대체 · 마나 삭제</td></tr>
+              <tr><td>v1.9.0</td><td>수정</td><td>스킬트리 구조 (9.1 · 9.2 · 9.4)</td><td>무기별 공통 줄기 → 분화 → 핵심 · 최종 노드, 단계 수 미정, 창 분화 예시만</td><td>마법진 배치로 재작성 — 시작점에서 15단계째 분화 · 50단계째 최종, 원 5개 + 사각 결계, 무기 모양을 본뜬 트리, 회색 공통 노드 곁가지(중복 허용), 4무기 8분화 표, 전체도 추가</td><td>기획 지시</td></tr>
               <tr><td>v1.9.0</td><td>추가</td><td>잇기 규칙 (9.3) · 비용 요약 (9.7) · 초기화 BGOR 환급 (9.6)</td><td>—</td><td>무기 색/회색 노드 잇기 규칙, 단계별 비용 표와 합계, BGOR 환급 미정 행</td><td>잇기 규칙은 Claude 제안, 검토필요</td></tr>
-              <tr><td>v1.9.0</td><td>수정</td><td>BGOR 화폐 기능 (3.1) · 성장 축 (2.3) · 루프 (3.4) · NPC (13장) · 재화 (15.1 · 15.2) · 오픈 이슈 (16.2)</td><td>스킬트리에 BGOR 소모 경로 없음(검토 노트)</td><td>스킬트리 노드마다 BGOR을 지속 소모하도록 복원. 런 밖 보존 필요성 · 소모량 튜닝을 검토필요로 등재</td><td>재현 지시 — 수치 임의 기재</td></tr>
+              <tr><td>v1.9.0</td><td>수정</td><td>BGOR 화폐 기능 (3.1) · 성장 축 (2.3) · 루프 (3.4) · NPC (13장) · 재화 (15.1 · 15.2) · 오픈 이슈 (16.2)</td><td>스킬트리에 BGOR 소모 경로 없음(검토 노트)</td><td>스킬트리 노드마다 BGOR을 지속 소모하도록 복원. 런 밖 보존 필요성 · 소모량 튜닝을 검토필요로 등재</td><td>기획 지시 — 수치 임의 기재</td></tr>
               <tr><td>v1.9.0</td><td>추가</td><td>관련 문서 (0.2)</td><td>—</td><td>스킬트리 편집기 아티팩트 등재</td><td>—</td></tr>
-              <tr><td>v1.8.0</td><td>수정</td><td>재화와 경제 (15장)</td><td>골드(무기 강화·아이템, 사망 70%·클리어 50% 손실) · 소울(용도 미정)</td><td>골드 = 런 안 전용(런 종료 시 전부 소멸) · 소울 = 공통 영구 재화(몬스터 소량·보스 대량, 대장장이·마법사·로비 상인) · 프리즘 조각(Prism Shard) 신설(보스 드롭, 스킬트리 분화·핵심 노드). 흐름도·규칙·미정 항목 신설</td><td>재현 지시 — 스컬 레퍼런스</td></tr>
-              <tr><td>v1.8.0</td><td>수정</td><td>스킬트리 (9장)</td><td>BGOR을 소모하는 색별 4방향 스탯 트리</td><td>무기별 분화 트리로 재작성. 소울 노드(스탯)·분화/핵심 변화 노드(프리즘 조각) · 2갈래 택1·반대 트리 잠김 · 분화 = 별도 무기(강화 단계 비공유, +0 시작, 초기화 후 보존) · 창 → 스태프/봉 예시 · 아이템 시너지 원칙 · 초기화 규칙(전체 초기화, 100% 환급, 고정 비용, 로비 마법사)</td><td>재현 지시 — 디아블로식 구조, 딥레이스 트리 구조 참고</td></tr>
+              <tr><td>v1.8.0</td><td>수정</td><td>재화와 경제 (15장)</td><td>골드(무기 강화·아이템, 사망 70%·클리어 50% 손실) · 소울(용도 미정)</td><td>골드 = 런 안 전용(런 종료 시 전부 소멸) · 소울 = 공통 영구 재화(몬스터 소량·보스 대량, 대장장이·마법사·로비 상인) · 프리즘 조각(Prism Shard) 신설(보스 드롭, 스킬트리 분화·핵심 노드). 흐름도·규칙·미정 항목 신설</td><td>기획 지시 — 스컬 레퍼런스</td></tr>
+              <tr><td>v1.8.0</td><td>수정</td><td>스킬트리 (9장)</td><td>BGOR을 소모하는 색별 4방향 스탯 트리</td><td>무기별 분화 트리로 재작성. 소울 노드(스탯)·분화/핵심 변화 노드(프리즘 조각) · 2갈래 택1·반대 트리 잠김 · 분화 = 별도 무기(강화 단계 비공유, +0 시작, 초기화 후 보존) · 창 → 스태프/봉 예시 · 아이템 시너지 원칙 · 초기화 규칙(전체 초기화, 100% 환급, 고정 비용, 로비 마법사)</td><td>기획 지시 — 디아블로식 구조, 딥레이스 트리 구조 참고</td></tr>
               <tr><td>v1.8.0</td><td>수정</td><td>성장 축 (2.3) · 핵심 루프 (3.4) · 무기 공통 규칙 (4.1)</td><td>BGOR을 영구 성장 화폐로 서술, 강화는 골드 소모</td><td>런 안/런 밖 성장 축 표로 재작성 · 루프에 소울·프리즘 조각 경로 추가 · 무기 분화 규칙과 소울 강화 반영</td><td>—</td></tr>
               <tr><td>v1.8.0</td><td>추가</td><td>BGOR 화폐 기능 (3.1)</td><td>스킬트리 구매에 BGOR 소모</td><td>스킬트리 재화 변경으로 BGOR 소모 경로가 사라졌음을 검토필요 노트로 명시 (본문은 유지)</td><td>결정 대기</td></tr>
               <tr><td>v1.8.0</td><td>수정</td><td>NPC (13장) · 대장장이 (13.1)</td><td>상점주 단일, 특성 마법사, 골드 강화, 파괴적 강화 검토 노트</td><td>던전 상인(골드)·로비 상인(소울)·마법사(소울·프리즘) 분리, 위치·사용 재화 열 추가 · 대장장이 소울 강화·실패 시 단계 유지 반영, 소울 기준 확률 검토 노트로 교체</td><td>파괴적 강화는 대장장이 기획서 v1.0.0에서 폐기 확정</td></tr>
               <tr><td>v1.8.0</td><td>수정</td><td>아이템 (10장) · 보스 (6.1)</td><td>"골드를 강화에 쓸까" 선택, 보스 드롭 미기재</td><td>런 안 골드 선택으로 수정, 분화 시너지 연결 · 보스 프리즘 조각 드롭 명시</td><td>—</td></tr>
               <tr><td>v1.8.0</td><td>정리</td><td>트레이트 (11장)</td><td>미정 항목으로 유지</td><td>폐기된 기능으로 명시, 다음 버전 삭제 예정 표시</td><td>재현 기존 결정</td></tr>
               <tr><td>v1.8.0</td><td>정리</td><td>관련 문서 (0.2) · 오픈 이슈 (16장)</td><td>대장장이 기획서 미등재, 파괴적 강화 미해결</td><td>대장장이 기획서 v1.2.0 등재 · 해결된 항목 정리, 신규 결정 대기 4건 추가 · 대검 분화 선행 검증 제안</td><td>—</td></tr>
-              <tr><td>v1.7.0</td><td>수정</td><td>축복 (8장)</td><td>4색 선택지 · 버프/디버프 · 색 수치 퀘스트(보상 = 해금선의 20~40%) · 예시 "모든 방 파리 추가"</td><td>사제장 · 신 4종 · GIFT/PAIN · 시련(중하/중/최상, +4/+5/+10) 요약으로 재작성. 축복 기획서 v1.1.0을 정본으로 연결</td><td>재현 지시 — 용어 "시련"으로 통일, 해금선 참조 제거</td></tr>
+              <tr><td>v1.7.0</td><td>수정</td><td>축복 (8장)</td><td>4색 선택지 · 버프/디버프 · 색 수치 퀘스트(보상 = 해금선의 20~40%) · 예시 "모든 방 파리 추가"</td><td>사제장 · 신 4종 · GIFT/PAIN · 시련(중하/중/최상, +4/+5/+10) 요약으로 재작성. 축복 기획서 v1.1.0을 정본으로 연결</td><td>기획 지시 — 용어 "시련"으로 통일, 해금선 참조 제거</td></tr>
               <tr><td>v1.7.0</td><td>수정</td><td>핵심 루프 (3.4) · NPC (13장) · 관련 문서 (0.2)</td><td>축복 노드 "버프와 디버프 동시", NPC 표에 사제장 없음</td><td>축복 → 시련 완료 → 색 수치 획득 경로 추가, 사제장 행 추가, 축복 기획서 관련 문서 등재</td><td>—</td></tr>
               <tr><td>v1.7.0</td><td>정리</td><td>7장 재작업 참조 목록 · 스코프 주의</td><td>8.3~8.4 · 축복 기획서가 해금선에 의존</td><td>두 행 삭제(의존 해소). 던전 상점 이번 빌드 미포함 명시</td><td>—</td></tr>
-              <tr><td>v1.6.0</td><td>삭제</td><td>영역 전개 (7장)</td><td>7.1 발동 규칙 · 7.2 색별 효과 · 7.3 발동 연출</td><td>7.1~7.3 파기. 장 번호·제목은 유지하고, 재작업 예정 표시와 다른 장에 남은 영역 전개 의존 서술 목록으로 대체</td><td>재현 지시 — 발동 규칙 재설계 예정. 다른 장의 서술은 이번 버전에서 수정하지 않음</td></tr>
+              <tr><td>v1.6.0</td><td>삭제</td><td>영역 전개 (7장)</td><td>7.1 발동 규칙 · 7.2 색별 효과 · 7.3 발동 연출</td><td>7.1~7.3 파기. 장 번호·제목은 유지하고, 재작업 예정 표시와 다른 장에 남은 영역 전개 의존 서술 목록으로 대체</td><td>기획 지시 — 발동 규칙 재설계 예정. 다른 장의 서술은 이번 버전에서 수정하지 않음</td></tr>
               <tr><td>v1.5.2</td><td>수정</td><td>몹 배치 코드 표 (5.10)</td><td>빈 배경 코드 미확인으로 남아있었음</td><td>빈 배경 코드를 온점(.)으로 확정</td><td>—</td></tr>
               <tr><td>v1.5.1</td><td>수정</td><td>몹 배치 코드 표 (5.10)</td><td>돌벌레 코드 미지정, 기존 예약 코드(B/D/P) 충돌 가능성 미인지</td><td>돌벌레=Y로 확정. B(배경)·D(문)·P(플랫폼)가 배치 테이블에서 이미 타일 코드로 쓰이고 있음을 명시해 몬스터 코드와의 충돌 방지</td><td>빈 배경 코드는 아직 미확인 — 검토필요</td></tr>
               <tr><td>v1.5.0</td><td>추가</td><td>몹 배치 코드 표 (5.10)</td><td>몹 배치와 방 구조 연결 절이 전부 TBD</td><td>몹 배치 데이터 테이블 기입용 1글자 코드(T·G·H·C·L·S) 표 추가</td><td>돌벌레는 코드 미지정 — 배치 테이블 포함 여부·코드 확인 필요</td></tr>
@@ -1156,6 +1164,8 @@ flowchart LR
 <script src="assets/search-index.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/vendor/mermaid.min.js" defer></script>
+<script src="assets/vendor/chart.umd.js" defer></script>
+<script src="assets/content-chart.js" defer></script>
 </body>
 </html>
 <!-- tags: 시스템, 경제, 성장 -->
