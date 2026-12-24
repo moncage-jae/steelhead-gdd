@@ -7,6 +7,7 @@ import json
 import math
 import re
 
+from economy import economy, grid
 from sheets import SheetError, comma, escape, percent, plain, read_sheet, round_half, show, table
 
 BIG = 10_000_000
@@ -80,6 +81,7 @@ def weapon_upgrade(path, _):
     notes = [f'{levels_text(odd)}단계의 {what} 곡선을 따르지 않고 따로 정한 값이다.'
              for odd, what in ((odd_costs, '비용은'), (odd_rates, '성공 확률은')) if odd]
     values = {
+        '_steps': [(costs[n], rates[n]) for n in sorted(costs)], '_income': income,  # 경제 기획서가 쓴다
         'up.rows': ''.join(rows), 'up.odd': ' '.join(notes),
         'up.base': comma(base), 'up.growth': plain(growth), 'up.income': comma(income),
         'up.min': comma(min(costs.values())), 'up.max': comma(max(costs.values())),
@@ -308,12 +310,27 @@ def weapon_effects(path, known):
     return v
 
 
+def economy_after_blessing(known, reward, tiers, effects):
+    """경제 기획서의 표 가운데 축복 수치가 있어야 나오는 것."""
+    rows, got, spent, quest = [], 0, 0, known['_eco']['quest']
+    for stage, runs in zip(known['_eco']['stages'], known['_eco']['soul']):
+        gain = runs * (reward['중하'] + quest)
+        got, spent = got + gain, spent + stage['color']
+        rows.append([stage['name'], comma(gain), comma(stage['color']), comma(got), comma(spent), comma(got - spent)])
+    v = {'eco.color': grid(['챕터', '얻는 양', '필요한 양', '누적 획득', '누적 소모', '남는 양'], rows)}
+    gift, pain = effects['GROLM', 'GIFT']['base'], effects['GROLM', 'PAIN']['base']
+    spend = known['eco.price.핵심'] + known['eco.price.지원']
+    v['eco.grolm'] = grid(['무기', '챕터당 치명타'] + [f'{t["name"]}단계' for t in (tiers[0], tiers[-1])], [
+        [w, show(known[f'eco.crits.{w}'], 'r0')] + [show(known[f'eco.crits.{w}'] * round_half(gift * t['gift']) - spend * pain * t['pain'], '+r0') + ' 골드' for t in (tiers[0], tiers[-1])]
+        for w in BASE_WEAPONS])
+    return v
+
+
 def blessing(path, known):
     """축복 기획서의 단계, 은총과 대가, 시련, 상수, 화면 문구."""
     v, places = {}, {}
     const = table(path, '상수', {'key': 'key', '값': 'value', '설명': 'note'})
-    numbers = {'color_cap': 1, 'reward_ratio_low_mid': 0, 'reward_ratio_mid': 0, 'reward_ratio_top': 0, 'run_combat_rooms': 1, 'run_mobs': 1,
-               'mob_type_count': 1, 'run_gold': 1, 'band_low_mid_max': 0, 'band_mid_max': 0, 'low_hp_threshold': 0, 'move_speed_mult_floor': -1,
+    numbers = {'color_cap': 1, 'reward_ratio_low_mid': 0, 'reward_ratio_mid': 0, 'reward_ratio_top': 0, 'band_low_mid_max': 0, 'band_mid_max': 0, 'low_hp_threshold': 0, 'move_speed_mult_floor': -1,
                'idle_regen_delay_sec': 0}
     c = {}
     for key, low in numbers.items():
@@ -326,6 +343,13 @@ def blessing(path, known):
         except ValueError:
             raise SheetError(f'"상수" 시트의 {key} 값 "{const[key]["value"]}"은(는) {low} 이상의 숫자여야 합니다') from None
         v['c.' + key] = c[key]
+    # 런당 공급 4줄은 경제.xlsx 에서 계산한 값을 넣는다
+    for key, name, note in (('run_combat_rooms', 'eco.rooms', '런당 전투방 수 가정'), ('run_mobs', 'eco.mobs', '런당 처치 가능 몹 수 가정'),
+                            ('mob_type_count', 'eco.kinds', '등장 몹 종류 수'), ('run_gold', 'eco.gold', '런당 평균 획득 골드 가정')):
+        if key in const:
+            raise SheetError(f'"상수" 시트의 {key} 줄을 지워 주세요. 이 값은 경제.xlsx 에서 계산합니다')
+        c[key] = v['c.' + key] = round_half(known[name])
+        const[key] = {'value': plain(c[key]), 'note': note}
     cap = c['color_cap']
     levels = {'중하': 'low_mid', '중': 'mid', '최상': 'top'}
     reward = {}
@@ -338,7 +362,7 @@ def blessing(path, known):
     for key, row in const.items():
         places[f'const.{key}'] = f'"상수" 시트의 {key}'
         v[f'const.{key}.value'], v[f'const.{key}.note'] = escape(row['value']), escape(row['note'])
-    v['supply.mob'] = c['run_mobs'] / c['mob_type_count']
+    v['supply.mobs'] = ' · '.join(f'{name} {show(known["eco.kill." + name], "r0")}' for name in ('개', '박쥐', '돌벌레'))
 
     tiers = table(path, '단계', {'단계': 'name', '최소 수치': ('low', 0, 100000), '최대 수치': ('high', 0, 100000),
                                'GIFT 배율': ('gift', 0, 100), 'PAIN 배율': ('pain', 0, 100)})
@@ -394,7 +418,11 @@ def blessing(path, known):
 
     trials = table(path, '시련', {'신': 'god', '난이도': 'level', '이름': 'name', '조건 문구': 'text', '유형': 'kind', '목표': ('goal', 1, BIG),
                                 '보조값': ('param?', 0, BIG), '자격': 'need?', '비고': 'note?'}, keys=3)
-    supply = {'kill_any': c['run_mobs'], 'kill_mob': v['supply.mob'], 'collect_gold': c['run_gold'], 'hold_gold_at_boss': c['run_gold']}
+    worst = known['eco.worst']  # 시련 5.4: 무기에 따라 갈리는 목표는 가장 불리한 기본 무기로 잰다
+    supply = {'kill_any': known['eco.mobs'], 'collect_gold': known['eco.gold'], 'hold_gold_at_boss': known['eco.goldmap'],
+              'hit': known[f'eco.hits.{worst}'], 'crit_hit': known[f'eco.crits.{worst}']}
+    targets = {'dogs': '개', 'stone bugs': '돌벌레', 'bats': '박쥐'}  # kill_mob 의 조건 문구에 나오는 몹
+    changes, before = [], known['_eco']['old'].get('시련', {})
     color, order = {g['name'].upper(): g['color'] for g in gods.values()}, {}
     for t in trials.values():
         spot = f'"시련" 시트의 {t["name"]}'
@@ -408,7 +436,16 @@ def blessing(path, known):
         key = f'trial.{t["god"]}.{order[t["god"]]}.'
         places[key[:-1]] = spot
         param = '' if t['param'] is None else percent(t['param']) if 0 < t['param'] < 1 else plain(t['param'])
-        fills = {'목표': comma(t['goal']), '보조값': param, '부하': show(t['goal'] / supply[t['kind']], '%r0') if t['kind'] in supply else '',
+        have = supply.get(t['kind'])
+        if t['kind'] == 'kill_mob':
+            have = next((known[f'eco.kill.{mob}'] for word, mob in targets.items() if word in t['text']), None)
+        load = show(t['goal'] / have, '%r0') if have else ''
+        if t['name'] in before:
+            low, high = {'중하': (0, c['band_low_mid_max']), '중': (c['band_low_mid_max'], c['band_mid_max']), '최상': (c['band_mid_max'], 1)}[t['level']]
+            ok = low < t['goal'] / have <= high
+            changes.append([f'{t["god"]} {escape(t["name"])}', t['level'], comma(before[t['name']]), show(before[t['name']] / have, '%r0'), f'<strong>{comma(t["goal"])}</strong>', load,
+                            f'{show(low, "%")}~{show(high, "%")}', '<span class="ok-tag">충족</span>' if ok else '<span class="status status-review">벗어남</span>'])
+        fills = {'목표': comma(t['goal']), '보조값': param, '부하': load, '불리한 무기': worst,
                  '돌벌레 방어력': plain(known['mon.돌벌레.def']), '대검 초당 타수': show(known['wp.대검.rate'], '.2')}
 
         def fill(text):
@@ -418,6 +455,9 @@ def blessing(path, known):
         v |= {key + 'level': t['level'], key + 'name': escape(t['name']), key + 'text': fill(t['text']), key + 'kind': t['kind'],
               key + 'reward': f'{color.get(t["god"], "?")} {show(reward[t["level"]], "+")}',
               key + 'need': f'<code>{escape(t["need"])}</code>' if t['need'] else '—', key + 'note': fill(t['note']) if t['note'] else '—'}
+
+    v['eco.trials'] = grid(['시련', '난이도', '조정 전', '조정 전 부하', '지금', '지금 부하', '난이도 기준', '판정'], changes)
+    v |= economy_after_blessing(known, reward, steps, effects)
 
     for key, t in table(path, '화면 문구', {'text_id': 'id', '화면': 'screen', '문구': 'text', '위치': 'where'}).items():
         places[f'ui.{key}'] = f'"화면 문구" 시트의 {key}'
@@ -435,10 +475,6 @@ def items(path, _):
     """콘텐츠 9장의 아이템, 태그, 효과 표. 줄 수가 달라져도 되도록 표를 통째로 만든다."""
     def split(text):
         return [t.strip() for t in (text or '').split(',') if t.strip()]
-
-    def grid(heads, rows):
-        return ('<div class="table-wrapper"><table><thead><tr>' + ''.join(f'<th>{h}</th>' for h in heads) + '</tr></thead><tbody>\n'
-                + '\n'.join('<tr>' + ''.join(c if c.startswith('<td') else f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '\n</tbody></table></div>')
 
     tags = table(path, '태그', {'태그': 'name', '뜻': 'text'})
     triggers = table(path, '발동', {'발동': 'id', '시점': 'when', '판정 규칙': 'rule'})
@@ -514,6 +550,8 @@ def items(path, _):
     v['item.kinds'] = grid(['효과', '값', '보조값', '계산'], [[f'<code>{k["id"]}</code>', *(k[p] if k[p] != '없음' else '—' for p in ('value', 'param')), escape(k['rule'])] for k in kinds.values()])
     v['item.debuffs'] = ' · '.join(map(escape, split(const['debuff_status']['value'])))
     v['item.total'], v['item.passive'] = len(goods), sum(g['gold'] for g in goods.values() if g['fx'] and '소모품' not in g['tags'])
+    v['_goods'] = [{'name': g['name'], 'tags': g['tags'], 'gold': g['gold'], 'heal': next((e['value_raw'] for e in g['fx'] if e['kind'] == 'heal_max_hp'), 0)}
+                   for g in goods.values()]  # 경제 기획서가 쓴다
     for e in effects.values():
         if e['kind'] == 'attack_add_per_tag':
             count = sum(e['param'] in g['tags'] for g in goods.values())
@@ -534,5 +572,5 @@ def game_data(values):
 
 
 # 엑셀 파일과 값을 만드는 함수. 뒤의 함수는 앞에서 만든 값을 쓸 수 있으므로 순서를 지킨다
-BOOKS = [('전투수치.xlsx', combat), ('무기강화.xlsx', weapon_upgrade), ('무기효과.xlsx', weapon_effects), ('축복.xlsx', blessing),
-         ('아이템.xlsx', items)]
+BOOKS = [('전투수치.xlsx', combat), ('무기강화.xlsx', weapon_upgrade), ('무기효과.xlsx', weapon_effects), ('아이템.xlsx', items),
+         ('경제.xlsx', economy), ('축복.xlsx', blessing)]

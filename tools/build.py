@@ -26,7 +26,7 @@ import sheets
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
-DOCS = [('content', '콘텐츠'), ('combat', '전투'), ('skill', '스킬'), ('blacksmith', '대장장이'), ('blessing', '축복')]
+DOCS = [('content', '콘텐츠'), ('combat', '전투'), ('skill', '스킬'), ('blacksmith', '대장장이'), ('blessing', '축복'), ('economy', '경제')]
 # 제작 상태: 이름 -> (표시 색, 표의 줄 색, 설명)
 STATES = {
     '적용 완료': ('st-done', '', '게임에서 불러 쓰고 있다'),

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko" data-accent="gray">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스틸헤드 경제 기획서 v1.0.0</title>
+<meta name="description" content="골드와 소울의 예상 수입, 소모처, 판 수, 챕터별 난이도를 플레이 시간에서 차례로 계산한 문서입니다.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body data-root="" data-page="economy">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html" aria-current=page>경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
+<div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
+<main id="main"><header class="doc-head"><h1>경제 기획서 <span class="ver">v1.0.0</span></h1><p class="lede">골드와 소울을 얼마나 벌고 어디에 쓰는지, 다음 성장까지 몇 판이 걸리는지, 챕터가 얼마나 어려워지는지를 플레이 시간 하나에서 차례로 계산한다.</p>
+<div class="doc-meta"><span class="version">v1.0.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
+<section>
+<h2 id="s0">0. 요약</h2>
+<h3 id="s0-1">0.1 결론</h3>
+<ul>
+<li>기준은 <strong>시간</strong>이다. 방 하나 <span data-x="eco.second">20</span>초, 맵 <span data-x="eco.map">10</span>분에서 몹 수, 수입, 가격, 판 수를 차례로 계산한다.</li>
+<li>챕터 하나를 깨면 <strong>골드 <span data-x="eco.gold|,">1,571</span>, 소울 <span data-x="eco.soul|,">558</span></strong>을 번다.</li>
+<li>골드는 챕터마다 아이템 2개와 음식 약간을 살 만큼이다. 다섯 챕터의 골드를 모아도 아이템 전체의 <span data-x="eco.walletshare|%r0">76%</span>까지만 산다.</li>
+<li>소울은 막힌 챕터에서 <strong><span data-x="eco.runmin|.1">3.4</span>~<span data-x="eco.runs0|.1">8.8</span>판</strong>을 돌면 다음 성장 지점에 닿는다. <span data-x="eco.limit">10</span>판 이하 규칙을 다섯 챕터 모두 지킨다.</li>
+<li>최종 노드까지 키우는 데 보통 실력으로 <span data-x="eco.runssum|r0">23</span>판, <span data-x="eco.timesum">12.6시간</span>이 걸린다.</li>
+<li>난이도에는 고칠 곳이 남았다. 적 공격력은 <span data-x="eco.atkgrow|x.2">×3.84</span>까지 오르는데 플레이어 체력은 <span data-x="eco.hpgrow|%">34%</span>만 늘어, 챕터 3부터 램프 폭발 한 번에 쓰러진다(<a class="xref" href="#s7-4">7.4</a>).</li>
+</ul>
+<h3 id="s0-2">0.2 이 문서의 범위</h3>
+<div class="table-wrapper"><table><thead><tr><th>이 문서가 정하는 것</th><th>다른 문서가 정하는 것</th></tr></thead><tbody>
+<tr><td>챕터당 수입, 가격 기준, 소울 비용의 배분, 판 수, 방 예산의 순서 배분</td><td>몹 능력치(<a class="xref" href="content.html#s5-7">콘텐츠 5.7</a>), 아이템 효과(<a class="xref" href="content.html#s9-2">콘텐츠 9.2</a>), 강화 확률(<a class="xref" href="blacksmith.html#s3-4">대장장이 3.4</a>), 시련 조건(<a class="xref" href="blessing.html#s5-4">축복 5.4</a>)</td></tr>
+</tbody></table></div>
+<p>수치는 <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>경제.xlsx</code></a>에서 읽는다. 값 하나를 고치면 아래 표와 그래프가 모두 다시 계산된다. <span class="arb">임의</span> 표시는 이 문서가 제안한 값이다.</p>
+</section>
+<section>
+<h2 id="s1">1. 다른 게임의 경제 사례</h2>
+<h3 id="s1-1">1.1 사례와 적용</h3>
+<div class="table-wrapper"><table><thead><tr><th>게임</th><th>확인한 내용</th><th>배운 점</th><th>스틸헤드에 적용한 곳</th></tr></thead><tbody>
+<tr><td><a href="https://slaythespire.wiki.gg/wiki/Gold">Slay the Spire 골드</a></td><td>일반 전투 10~20, 엘리트 25~35, 보스 95~105골드</td><td>전투의 위험이 클수록 보상도 크다. 범위가 좁아 수입을 예측하기 쉽다</td><td>공격하지 않는 소라게는 체력 대비 소울을 가장 적게 준다 (<a class="xref" href="#s8-2">8.2</a>)</td></tr>
+<tr><td><a href="https://slaythespire.wiki.gg/wiki/The_Merchant">Slay the Spire 상점</a></td><td>카드 45~165, 유물 143~315골드. 카드 제거는 75에서 시작해 살 때마다 25씩 오른다</td><td>한 번에 다 살 수 없는 가격이라 고르게 된다</td><td>챕터 골드로 핵심 아이템 2개를 살 수 없다 (<a class="xref" href="#s4-2">4.2</a>)</td></tr>
+<tr><td><a href="https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder">Slay the Spire 밸런싱 방식</a></td><td>선택률, 승률, 받은 피해를 모으고 플레이어 의견과 함께 본다</td><td>계산값은 출발점이고, 실제 값으로 고쳐야 한다</td><td>플레이 테스트에서 잴 값을 미리 정한다 (<a class="xref" href="#s9-3">9.3</a>)</td></tr>
+<tr><td><a href="https://hades.wiki.fextralife.com/Mirror+of+the+Night">Hades 밤의 거울</a></td><td>첫 강화는 10~30으로 싸고, 뒤로 갈수록 500, 1,000까지 오른다</td><td>초반에는 거의 매판 하나씩 살 수 있어야 한다</td><td>스킬트리 첫 노드 30소울, 입문자의 첫 판 <span data-x="eco.newsoul|r0">199</span>소울 (<a class="xref" href="#s5-1">5.1</a>)</td></tr>
+<tr><td><a href="https://miguelmarinheiro.com/2024/11/24/hades-small-analysis/">Hades 수입 분석</a></td><td>방 하나 약 30초, 초반 강화는 판마다 하나 정도라고 추정했다 (개인 분석)</td><td>방 시간과 수입을 한 줄로 이어 계산한다</td><td>시간을 기준으로 삼는 계산 순서 (<a class="xref" href="#s2-1">2.1</a>)</td></tr>
+<tr><td><a href="https://deadcells.fandom.com/wiki/Stats">Dead Cells 능력치</a></td><td>능력치 1마다 피해는 1.15배씩 오르고, 체력 증가는 갈수록 줄어든다</td><td>공격과 생존의 성장 곡선을 따로 관리한다</td><td>공격 성장과 생존 성장을 나누어 점검한다 (<a class="xref" href="#s7-4">7.4</a>)</td></tr>
+<tr><td><a href="https://www.gamedeveloper.com/design/how-watching-people-play-i-dead-cells-i-incorrectly-influenced-its-designers">Dead Cells 설계 회고</a></td><td>제한 없이 쓸 수 있는 자원이 원거리 무기의 설계를 무너뜨렸다</td><td>되풀이할 수 있는 이득에는 상한이 필요하다</td><td>치명타 골드의 무기별 차이를 계산한다 (<a class="xref" href="#s9-2">9.2</a>)</td></tr>
+<tr><td><a href="https://riskofrain2.wiki.gg/wiki/Difficulty">Risk of Rain 2 난이도</a></td><td>적의 보상과 상점 가격이 같은 난이도 계수를 따라 오른다</td><td>수입과 비용이 함께 올라야 구매력이 유지된다</td><td>챕터별 소울 수입과 비용을 나란히 비교한다 (<a class="xref" href="#s5-2">5.2</a>)</td></tr>
+<tr><td><a href="https://pcgamer.com/diablo-3-auction-house-jay-wilson">Diablo 3 경매장</a></td><td>경매장에서 장비를 쉽게 얻게 되자, 몬스터를 잡아 얻는 보상의 의미가 줄었다</td><td>주된 보상은 전투에서 나와야 한다</td><td>소울을 골드로 바꾸는 길을 두지 않는다</td></tr>
+<tr><td><a href="https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3">Unity 경제 설계 안내서</a></td><td>재화가 들어오는 곳과 나가는 곳을 플레이 시간에 맞춰 나열한다</td><td>모자란 때와 풀리는 때를 의도해서 만든다</td><td>재화마다 수입과 소모를 같은 단위(챕터, 판)로 적는다</td></tr>
+</tbody></table></div>
+<p class="ref">2026년 12월에 확인했다. 게임 버전에 따라 값이 다를 수 있다.</p>
+<h3 id="s1-2">1.2 사례에서 뽑은 원칙</h3>
+<div class="table-wrapper"><table><thead><tr><th>원칙</th><th>점검 방법</th></tr></thead><tbody>
+<tr><td>재화 하나는 역할 하나만 맡는다</td><td>골드는 이번 판의 빌드, 소울은 다음 판의 성장. 서로 바꾸지 않는다</td></tr>
+<tr><td>상점에서는 언제나 고르게 한다</td><td>한 챕터의 골드로 핵심 아이템 2개를 살 수 없다</td></tr>
+<tr><td>실패한 판도 성장으로 이어진다</td><td>입문자도 첫 판에 노드를 산다. 막힌 챕터에서 <span data-x="eco.limit">10</span>판 이하로 다음 지점에 닿는다</td></tr>
+<tr><td>위험을 감수한 만큼 번다</td><td>공격하지 않는 몹은 체력 대비 소울이 가장 적다. 보스는 한 챕터 소울의 약 30%를 준다</td></tr>
+<tr><td>난이도와 성장은 같은 폭으로 오른다</td><td>제때 성장한 플레이어의 방 클리어 시간이 챕터마다 같다</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2 id="s2">2. 기준값과 파생 순서</h2>
+<h3 id="s2-1">2.1 파생 순서</h3>
+<p>맨 앞의 값은 <strong>플레이 시간</strong>이다. 화살표를 따라 앞 값에서 뒤 값을 계산한다. 앞의 값을 바꾸면 뒤가 모두 바뀌고, 뒤의 값은 앞에 영향을 주지 않는다.</p>
+<figure class="chart-wrapper"><figcaption>시간에서 수입까지</figcaption><div class="mermaid">
+flowchart LR
+    T["기준: 방 20초, 맵 10분"] --> H["방 체력"]
+    D["플레이어 DPS"] --> H
+    H --> M["방당 몹 수"]
+    M --> C["챕터당 처치 수"]
+    C --> G["챕터 골드"]
+    C --> S["챕터 소울"]
+</div></figure>
+<figure class="chart-wrapper"><figcaption>수입에서 플레이 시간까지</figcaption><div class="mermaid">
+flowchart LR
+    G["챕터 골드"] --> P["아이템 가격"]
+    G --> Q["골드 시련 목표"]
+    S["챕터 소울"] --> R["필요한 판 수"]
+    K["스킬트리와 강화 비용"] --> R
+    R --> L["전체 플레이 시간"]
+    R --> F["프리즘과 색 수치 수급"]
+</div></figure>
+<h3 id="s2-2">2.2 단계별 계산</h3>
+<div class="table-wrapper"><table><thead><tr><th>순서</th><th>값</th><th>계산</th><th>결과</th></tr></thead><tbody>
+<tr><td>1</td><td>방 클리어 시간, 맵 시간</td><td>기준</td><td><span data-x="eco.second">20</span>초, <span data-x="eco.map">10</span>분</td></tr>
+<tr><td>2</td><td>전투방 수</td><td><a class="xref" href="content.html#s12-2">콘텐츠 12.2</a></td><td><span data-x="eco.rooms">18</span>방</td></tr>
+<tr><td>3</td><td>방 하나의 몹 체력</td><td>난이도 점수 × 100</td><td><span data-x="eco.points">20</span>점 × 100 = <span data-x="eco.roomhp|,">2,000</span></td></tr>
+<tr><td>4</td><td>필요한 전투 가동률</td><td>방 체력 ÷ (DPS <span data-x="p.atk">200</span> × <span data-x="eco.second">20</span>초)</td><td><span data-x="eco.uptime|%">50%</span></td></tr>
+<tr><td>5</td><td>몹 1마리의 평균 점수</td><td>방 구성에서 센 평균</td><td><span data-x="eco.score|.2">3.30</span>점</td></tr>
+<tr><td>6</td><td>방당 몹 수</td><td>방 점수 ÷ 평균 점수</td><td><span data-x="eco.perroom|.1">6.1</span>마리</td></tr>
+<tr><td>7</td><td>챕터당 처치 수</td><td>방당 몹 수 × 전투방 수</td><td><span data-x="eco.mobs|r0">109</span>마리</td></tr>
+<tr><td>8</td><td>챕터 골드</td><td>처치 수 × 평균 <span data-x="eco.avggold|.1">12.6</span> + 보스 <span data-x="eco.bossgold">200</span></td><td><span data-x="eco.gold|,">1,571</span></td></tr>
+<tr><td>9</td><td>챕터 소울</td><td>처치 수 × 평균 <span data-x="eco.avgsoul|.2">3.65</span> + 보스 <span data-x="eco.bosssoul">160</span></td><td><span data-x="eco.soul|,">558</span></td></tr>
+<tr><td>10</td><td>아이템 가격</td><td>챕터 골드 × 등급별 비율</td><td><span data-x="eco.price.보조|,">350</span> / <span data-x="eco.price.지원|,">550</span> / <span data-x="eco.price.핵심|,">850</span></td></tr>
+<tr><td>11</td><td>필요한 판 수</td><td>성장 비용 ÷ 막힌 판의 소울</td><td>챕터 0에서 <span data-x="eco.runs0|.1">8.8</span>판</td></tr>
+<tr><td>12</td><td>전체 플레이 시간</td><td>판 수 × 한 판 시간</td><td><span data-x="eco.timesum">12.6시간</span></td></tr>
+</tbody></table></div>
+<div class="info-box"><strong>전투 가동률 <span data-x="eco.uptime|%">50%</span></strong>는 방에 있는 시간의 절반을 실제로 때리고 있다는 뜻이다. 나머지 절반은 피하고, 다가가고, 다음 적을 찾는 시간이다. 스태프처럼 멀리서 때리는 무기는 이 값이 높아져 방을 더 빨리 비운다.</div>
+<h3 id="s2-3">2.3 입력값</h3>
+<p>성격이 「확정」인 값은 다른 기획서에서 정해진 값이고, 「계산」은 스킬트리 노드를 더한 값이다.</p>
+<!--x:eco.basis--><div class="table-wrapper"><table><thead><tr><th>항목</th><th>값</th><th>성격</th><th>설명</th></tr></thead><tbody>
+<tr><td>전투방 수</td><td>18방</td><td>확정</td><td>챕터 하나의 전투방. 시작방과 보스방은 빼고 센다</td></tr>
+<tr><td>방 클리어 시간</td><td>20초</td><td>확정</td><td>전투방 하나를 비우는 목표 시간</td></tr>
+<tr><td>맵 시간</td><td>10분</td><td>확정</td><td>시작방에서 보스방까지 가는 목표 시간</td></tr>
+<tr><td>방 난이도 점수</td><td>20점</td><td>확정</td><td>전투방 평균. 확정 범위 15~25점의 가운데. 1점은 몹 체력 100</td></tr>
+<tr><td>성장 지점 배율</td><td>1.4배</td><td>확정</td><td>성장 지점 하나를 넘을 때 오르는 성능</td></tr>
+<tr><td>판 수 상한</td><td>10판</td><td>확정</td><td>한 챕터에서 막혔을 때 다음 지점까지 허용하는 판 수</td></tr>
+<tr><td>프리즘 첫 처치</td><td>3개</td><td>확정</td><td>보스를 처음 처치할 때</td></tr>
+<tr><td>프리즘 반복 처치</td><td>1개</td><td>확정</td><td>같은 보스를 다시 처치할 때</td></tr>
+<tr><td>의뢰 색 수치</td><td>4</td><td>확정</td><td>의뢰 하나를 받아 끝냈을 때. 수락 1 + 완료 3</td></tr>
+<tr><td>초기화 소울</td><td>30소울</td><td>확정</td><td>스킬트리 초기화 비용</td></tr>
+<tr><td>의뢰 골드 비율</td><td>10%</td><td><span class="arb">임의</span></td><td>의뢰 보상 골드의 합이 챕터 골드에서 차지하는 상한</td></tr>
+<tr><td>체력 성장</td><td>34%</td><td>계산</td><td>스킬트리의 공통 최대 체력 노드를 모두 찍었을 때</td></tr>
+<tr><td>방어 성장</td><td>12</td><td>계산</td><td>스킬트리의 공통 방어력 노드를 모두 찍었을 때</td></tr>
+<tr><td>소울 노드 합계</td><td>24%</td><td>계산</td><td>스킬트리의 소울 획득 노드 12개를 모두 찍었을 때</td></tr>
+<tr><td>소울 노드 비용</td><td>2,630소울</td><td>계산</td><td>위 노드 12개의 비용 합</td></tr>
+<tr><td>공격력 배율 비교안</td><td>1.25배</td><td><span class="arb">임의</span></td><td>경제 기획서의 난이도 비교에서 확정 배율과 비교하는 값</td></tr>
+</tbody></table></div><!--/x-->
+<h3 id="s2-4">2.4 다른 문서와 대조</h3>
+<!--x:eco.cross--><div class="table-wrapper"><table><thead><tr><th>값</th><th>이 문서의 계산</th><th>쓰는 곳</th><th>그 문서의 값</th><th>대조</th></tr></thead><tbody>
+<tr><td>챕터 하나의 소울</td><td>558</td><td><a class="xref" href="blacksmith.html#s3-3">대장장이 3.3</a></td><td>560</td><td><span class="ok-tag">일치</span></td></tr>
+<tr><td>전투방 난이도 점수</td><td>20</td><td><a class="xref" href="content.html#s5-8">콘텐츠 5.8</a></td><td>15~25</td><td><span class="ok-tag">일치</span></td></tr>
+<tr><td>성장 지점의 배율</td><td>×1.4</td><td><a class="xref" href="content.html#s12-7">콘텐츠 12.7</a></td><td>×1.4</td><td><span class="ok-tag">일치</span></td></tr>
+</tbody></table></div><!--/x-->
+</section>
+<section>
+<h2 id="s3">3. 예상 수입</h2>
+<h3 id="s3-1">3.1 재화의 역할</h3>
+<div class="table-wrapper"><table><thead><tr><th>재화</th><th>얻는 단위</th><th>쓰는 곳</th><th>런 종료 시</th><th>맡은 역할</th></tr></thead><tbody>
+<tr><td>골드</td><td>몹, 보스, 의뢰</td><td>던전 상점</td><td>사라짐</td><td>이번 판의 빌드를 고르게 한다</td></tr>
+<tr><td>소울</td><td>몹, 보스</td><td>스킬트리, 무기 강화, 로비 상인</td><td>유지</td><td>실패한 판도 다음 판의 성장이 되게 한다</td></tr>
+<tr><td>프리즘 조각</td><td>보스</td><td>분화와 핵심 노드</td><td>유지</td><td>보스를 잡아야 플레이 방식이 바뀌게 한다</td></tr>
+<tr><td>BGOR 색 수치</td><td>시련, 의뢰</td><td>노드 비용, 무기 효과 조건</td><td>유지</td><td>어떤 색으로 자랄지 정하게 한다</td></tr>
+</tbody></table></div>
+<p class="ref">재화의 정의와 흐름은 <a class="xref" href="content.html#s13-1">콘텐츠 13.1</a>과 <a class="xref" href="content.html#s13-2">콘텐츠 13.2</a>에 있다.</p>
+<h3 id="s3-2">3.2 챕터 하나의 수입</h3>
+<p>만들어 둔 전투방 <span data-x="eco.surveyn">27</span>개의 몹 구성 비율을 방 점수 <span data-x="eco.points">20</span>점에 맞춰 늘린 값이다.</p>
+<figure class="chart-wrapper"><figcaption>챕터 소울을 버는 곳</figcaption><div class="chart-box"><canvas id="ecoSoulBy" role="img" aria-label="몹별 챕터 소울 막대그래프. 에스카톤이 가장 크고 개, 나무 순서다. 값은 아래 표와 같다"></canvas></div></figure>
+<figure class="chart-wrapper"><figcaption>챕터 골드를 버는 곳</figcaption><div class="chart-box"><canvas id="ecoGoldBy" role="img" aria-label="몹별 챕터 골드 막대그래프. 개가 가장 크고 나무, 에스카톤 순서다. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.mobs.table--><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>난이도 점수</th><th>챕터당 처치</th><th>골드</th><th>소울</th><th>챕터 골드</th><th>챕터 소울</th></tr></thead><tbody>
+<tr><td>개</td><td>200</td><td>2</td><td>44.8</td><td>10</td><td>3</td><td>448</td><td>134</td></tr>
+<tr><td>나무</td><td>480</td><td>5</td><td>22.0</td><td>15</td><td>4</td><td>330</td><td>88</td></tr>
+<tr><td>박쥐</td><td>120</td><td>1</td><td>16.9</td><td>10</td><td>3</td><td>169</td><td>51</td></tr>
+<tr><td>닭</td><td>500</td><td>5</td><td>7.6</td><td>18</td><td>6</td><td>137</td><td>46</td></tr>
+<tr><td>돌벌레</td><td>300</td><td>3</td><td>5.9</td><td>20</td><td>6</td><td>118</td><td>35</td></tr>
+<tr><td>소라게</td><td>1,000</td><td>10</td><td>8.5</td><td>16</td><td>4</td><td>135</td><td>34</td></tr>
+<tr><td>램프</td><td>75</td><td>1</td><td>3.4</td><td>10</td><td>3</td><td>34</td><td>10</td></tr>
+<tr><td>에스카톤</td><td>42,000</td><td>—</td><td>1</td><td>200</td><td>160</td><td>200</td><td>160</td></tr>
+<tr><td><strong>합계</strong></td><td>—</td><td>—</td><td>110.0</td><td>—</td><td>—</td><td><strong>1,571</strong></td><td><strong>558</strong></td></tr>
+</tbody></table></div><!--/x-->
+<ul><li>골드는 몹에서 고르게 나온다. 방을 건너뛰면 상점에서 바로 손해를 본다.</li><li>소울은 보스 한 마리가 큰 몫을 차지한다. 보스를 잡는 순간이 성장의 큰 단위가 된다.</li></ul>
+<h3 id="s3-3">3.3 챕터별 소울 수입</h3>
+<p>한 판은 언제나 챕터 0에서 시작하므로, 멀리 갈수록 앞 챕터의 소울이 쌓인다. 보스에게 쓰러진 판의 수입은 챕터 0에서 <span data-x="eco.stuck0|,">398</span>, 챕터 4에서 <span data-x="eco.stuck4|,">2,630</span>으로 <span data-x="eco.incomex|.1">6.6</span>배가 된다. 그래서 <strong>챕터가 올라도 몹 하나의 소울은 올리지 않는다.</strong></p>
+<figure class="chart-wrapper"><figcaption>막힌 챕터에서 한 판의 소울 수입과 다음 성장 지점의 비용</figcaption><div class="chart-box"><canvas id="ecoGap" role="img" aria-label="챕터 0에서 4까지 한 판 수입과 비용이 함께 오르는 선 그래프. 값은 5.1 표와 같다"></canvas></div></figure>
+</section>
+<section>
+<h2 id="s4">4. 골드 소모처</h2>
+<h3 id="s4-1">4.1 아이템 가격</h3>
+<p>가격은 챕터 골드에서 차지하는 비율로 정한다. 핵심 아이템 하나가 한 챕터 골드의 절반을 조금 넘어, 하나를 고르면 다른 하나를 포기하게 된다. 아래 가격은 모두 제안값이다 <span class="arb">임의</span></p>
+<!--x:eco.ranks--><div class="table-wrapper"><table><thead><tr><th>등급</th><th>역할</th><th>가격</th><th>챕터 골드에서의 비율</th><th>아이템</th></tr></thead><tbody>
+<tr><td>보조</td><td>한 가지 능력을 조금 올린다</td><td>350</td><td>22%</td><td>4종. 스크롤 종이비행기 · 철의 여인 · 맛좋은 빨간약 · 날 세운 버터나이프</td></tr>
+<tr><td>지원</td><td>다른 아이템이나 스킬과 이어진다</td><td>550</td><td>35%</td><td>8종. 금간 탱탱볼 · 삼안경 · 광선검 · 돌 넣은 눈덩이 · 두통약 · 강철 글러브 · 무량공처 · 조작된 저울</td></tr>
+<tr><td>핵심</td><td>빌드의 방향을 정한다</td><td>850</td><td>54%</td><td>5종. 과충전된 배터리 · 종합병원 · 장난감 구급차 · 다단중첩 · 도살자의 못</td></tr>
+</tbody></table></div><!--/x-->
+<h3 id="s4-2">4.2 한 챕터에서 살 수 있는 조합</h3>
+<p>상점은 보스방 바로 앞에 있어 그 챕터의 보스 골드는 다음 챕터에서 쓴다. 쓸 수 있는 골드는 챕터 0에서 <span data-x="eco.goldmap|,">1,371</span>, 그다음부터 <span data-x="eco.gold|,">1,571</span>이다.</p>
+<figure class="chart-wrapper"><figcaption>구매 조합의 값과 쓸 수 있는 골드</figcaption><div class="chart-box"><canvas id="ecoBaskets" role="img" aria-label="구매 조합 다섯 가지의 합계 막대와 챕터 골드 기준선. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.baskets--><div class="table-wrapper"><table><thead><tr><th>구매 조합</th><th>합계</th><th>챕터 0 상점 (남는 골드)</th><th>챕터 1부터 (남는 골드)</th></tr></thead><tbody>
+<tr><td>핵심 1 + 지원 1</td><td>1,400</td><td>살 수 없음 (29 부족)</td><td>171</td></tr>
+<tr><td>핵심 1 + 보조 1</td><td>1,200</td><td>171</td><td>371</td></tr>
+<tr><td>지원 2 + 보조 1</td><td>1,450</td><td>살 수 없음 (79 부족)</td><td>121</td></tr>
+<tr><td>보조 4</td><td>1,400</td><td>살 수 없음 (29 부족)</td><td>171</td></tr>
+<tr><td>핵심 2</td><td>1,700</td><td>살 수 없음 (329 부족)</td><td>살 수 없음 (129 부족)</td></tr>
+</tbody></table></div><!--/x-->
+<p>챕터 0에서는 핵심 1개와 보조 1개, 챕터 1부터는 핵심 1개와 지원 1개가 기준 구매다. 남는 골드로 음식을 산다.</p>
+<h3 id="s4-3">4.3 다섯 챕터의 누적 골드</h3>
+<figure class="chart-wrapper"><figcaption>상점에 도착할 때까지 번 골드의 합</figcaption><div class="chart-box"><canvas id="ecoWallet" role="img" aria-label="챕터 0에서 4까지 누적 골드가 오르는 선과 아이템 전체 가격 기준선"></canvas></div></figure>
+<p>아이템 <span data-x="eco.goods">17</span>종의 가격 합은 <span data-x="eco.whole|,">10,050</span>이고, 마지막 상점까지 버는 골드는 <span data-x="eco.wallet|,">7,654</span>이다. 음식을 하나도 사지 않아도 전부 살 수 없다.</p>
+<h3 id="s4-4">4.4 소모품</h3>
+<p>회복 1%당 <span data-x="eco.foodunit|r1">5</span>골드로 통일한다. 싼 음식과 비싼 음식의 효율이 같으므로, 지금 모자란 체력에 맞춰 고른다. 아래 가격은 제안값이다 <span class="arb">임의</span></p>
+<!--x:eco.food--><div class="table-wrapper"><table><thead><tr><th>소모품</th><th>회복</th><th>가격</th><th>회복 1%당 골드</th></tr></thead><tbody>
+<tr><td>당근</td><td>5%</td><td>25</td><td>5.0</td></tr>
+<tr><td>페이스트리</td><td>8%</td><td>40</td><td>5.0</td></tr>
+<tr><td>소형 회복 물약</td><td>10%</td><td>50</td><td>5.0</td></tr>
+<tr><td>구운 닭고기</td><td>14%</td><td>70</td><td>5.0</td></tr>
+<tr><td>생선 요리</td><td>16%</td><td>80</td><td>5.0</td></tr>
+<tr><td>대형 회복 물약</td><td>22%</td><td>110</td><td>5.0</td></tr>
+<tr><td>칠면조 구이</td><td>26%</td><td>130</td><td>5.0</td></tr>
+</tbody></table></div><!--/x-->
+<h3 id="s4-5">4.5 의뢰와 재화 아이템</h3>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>기준</th><th>이유</th></tr></thead><tbody>
+<tr><td>의뢰 골드 보상</td><td>한 챕터의 합이 <span data-x="eco.quest|r0">157</span>골드 이하 <span class="arb">임의</span></td><td>챕터 골드의 10%를 넘으면 의뢰를 거절하는 선택이 사라진다</td></tr>
+<tr><td>반짝이는 금화, 빛바랜 금화, 영혼의 파편</td><td>각각 <span data-x="eco.goodsprice">30</span>골드 <span class="arb">임의</span></td><td>효과가 2~3%라 다음 챕터에서 본전을 찾는다. 상점이 보스방 앞이므로 챕터가 하나뿐인 데모에서는 거의 이득이 없다</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2 id="s5">5. 소울 소모처</h2>
+<h3 id="s5-1">5.1 성장 지점까지의 비용과 판 수</h3>
+<p>한 챕터에서 막혔을 때 다음 성장 지점까지 필요한 비용이다. 무기 하나를 키우고, 매번 보스에게 쓰러진다고 본다.</p>
+<figure class="chart-wrapper"><figcaption>챕터별 소울 비용</figcaption><div class="chart-box"><canvas id="ecoCost" role="img" aria-label="챕터 0에서 4까지 스킬트리와 무기 강화 비용을 쌓은 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.stages--><div class="table-wrapper"><table><thead><tr><th>챕터</th><th>다음 성장 지점</th><th>스킬트리</th><th>무기 강화</th><th>합계</th><th>막힌 판의 소울</th><th>필요한 판 수</th><th>한 판 시간</th><th>10판 규칙</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>줄기 + 분화</td><td>1,820</td><td>1,665 <small>+0 → +5</small></td><td><strong>3,485</strong></td><td>398</td><td><strong>8.8</strong></td><td>14분</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>챕터 1</td><td>1차 핵심</td><td>1,480</td><td>2,127 <small>+5 → +10</small></td><td><strong>3,607</strong></td><td>956</td><td><strong>3.8</strong></td><td>28분</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>챕터 2</td><td>2차 핵심</td><td>2,200</td><td>2,998 <small>+10 → +15</small></td><td><strong>5,198</strong></td><td>1,514</td><td><strong>3.4</strong></td><td>40분</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>챕터 3</td><td>3차 핵심</td><td>2,920</td><td>4,306 <small>+15 → +20</small></td><td><strong>7,226</strong></td><td>2,072</td><td><strong>3.5</strong></td><td>49분</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>챕터 4</td><td>최종</td><td>3,480</td><td>6,411 <small>+20 → +25</small></td><td><strong>9,891</strong></td><td>2,630</td><td><strong>3.8</strong></td><td>57분</td><td><span class="ok-tag">충족</span></td></tr>
+</tbody></table></div><!--/x-->
+<ul><li>스킬트리와 무기 강화의 비중이 비슷해, 어느 한쪽만 하면 판 수가 약 절반으로 준다. 어디에 먼저 쓸지는 플레이어가 정한다.</li><li>챕터 0이 가장 길다. 조작과 첫 보스를 배우는 구간이고 한 판이 짧다.</li><li>최종 노드 뒤에는 무기 강화 +25에서 +30까지 <span data-x="eco.end|,">9,639</span>소울이 남는다. 다섯 챕터를 모두 깨는 판으로 <span data-x="eco.endruns|.1">3.5</span>판이다.</li></ul>
+<h3 id="s5-2">5.2 실력에 따른 차이</h3>
+<!--x:eco.types--><div class="table-wrapper"><table><thead><tr><th>유형</th><th>막힌 챕터에서 한 판</th><th>첫 챕터 소울</th><th>총 판 수</th><th>총 플레이 시간</th></tr></thead><tbody>
+<tr><td>입문</td><td>맵 절반에서 쓰러진다</td><td>199</td><td>34.2</td><td>10.8시간</td></tr>
+<tr><td>보통</td><td>보스에게 쓰러진다</td><td>398</td><td>23.2</td><td>12.6시간</td></tr>
+<tr><td>숙련</td><td>매번 보스까지 처치한다</td><td>558</td><td>19.4</td><td>12.4시간</td></tr>
+</tbody></table></div><!--/x-->
+<figure class="chart-wrapper"><figcaption>다음 성장 지점까지의 판 수</figcaption><div class="chart-box"><canvas id="ecoRuns" role="img" aria-label="입문, 보통, 숙련의 챕터별 판 수 막대그래프와 10판 기준선. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.runs--><div class="table-wrapper"><table><thead><tr><th>챕터</th><th>입문 판 수</th><th>보통 판 수</th><th>숙련 판 수</th><th>입문 시간</th><th>보통 시간</th><th>숙련 시간</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>17.5</td><td>8.8</td><td>6.2</td><td>88분</td><td>2.1시간</td><td>1.9시간</td></tr>
+<tr><td>챕터 1</td><td>4.8</td><td>3.8</td><td>3.2</td><td>1.5시간</td><td>1.8시간</td><td>1.8시간</td></tr>
+<tr><td>챕터 2</td><td>4.0</td><td>3.4</td><td>3.1</td><td>2.0시간</td><td>2.3시간</td><td>2.3시간</td></tr>
+<tr><td>챕터 3</td><td>3.9</td><td>3.5</td><td>3.2</td><td>2.6시간</td><td>2.9시간</td><td>2.9시간</td></tr>
+<tr><td>챕터 4</td><td>4.1</td><td>3.8</td><td>3.5</td><td>3.2시간</td><td>3.6시간</td><td>3.6시간</td></tr>
+<tr><td><strong>합계</strong></td><td><strong>34.2</strong></td><td><strong>23.2</strong></td><td><strong>19.4</strong></td><td><strong>10.8시간</strong></td><td><strong>12.6시간</strong></td><td><strong>12.4시간</strong></td></tr>
+</tbody></table></div><!--/x-->
+<ul><li>입문자는 챕터 0에서 <span data-x="eco.new0|.1">17.5</span>판이 걸려 <span data-x="eco.limit">10</span>판 기준을 넘는다. 무기 강화를 미루고 스킬트리만 찍으면 <span data-x="eco.new0tree|.1">9.1</span>판이다. 마법사를 대장장이보다 먼저 만나게 하는 근거다.</li><li>세 유형의 총 시간은 비슷하다. 입문자는 짧은 판을 여러 번, 숙련자는 긴 판을 적게 한다.</li></ul>
+<figure class="chart-wrapper"><figcaption>챕터별 누적 플레이 시간</figcaption><div class="chart-box"><canvas id="ecoTime" role="img" aria-label="입문, 보통, 숙련의 누적 시간이 챕터마다 오르는 선 그래프"></canvas></div></figure>
+<h3 id="s5-3">5.3 강화 운에 따른 차이</h3>
+<p>강화 확률은 실패할 수 있어 실제 비용이 흩어진다. 열 명 가운데 가장 운이 좋은 한 명과 가장 나쁜 한 명을 뺀 범위다.</p>
+<figure class="chart-wrapper"><figcaption>강화 다섯 단계에 드는 소울의 범위</figcaption><div class="chart-box"><canvas id="ecoLuck" role="img" aria-label="강화 구간별로 운이 좋은 10퍼센트와 나쁜 10퍼센트 사이의 범위 막대. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.luck--><div class="table-wrapper"><table><thead><tr><th>구간</th><th>기댓값</th><th>운이 좋은 10%</th><th>운이 나쁜 10%</th><th>기댓값과의 차이를 판 수로</th></tr></thead><tbody>
+<tr><td>+0 → +5</td><td>1,665</td><td>1,665</td><td>1,665</td><td>차이 없음</td></tr>
+<tr><td>+5 → +10</td><td>2,127</td><td>1,840</td><td>2,590</td><td>−0.3판 ~ +0.5판</td></tr>
+<tr><td>+10 → +15</td><td>2,998</td><td>2,030</td><td>4,070</td><td>−0.6판 ~ +0.7판</td></tr>
+<tr><td>+15 → +20</td><td>4,306</td><td>2,695</td><td>6,220</td><td>−0.8판 ~ +0.9판</td></tr>
+<tr><td>+20 → +25</td><td>6,411</td><td>3,940</td><td>9,455</td><td>−0.9판 ~ +1.2판</td></tr>
+</tbody></table></div><!--/x-->
+<p>운이 나빠도 1~2판 안에서 만회된다. 천장 보정 없이도 판 수 규칙이 지켜진다.</p>
+<h3 id="s5-4">5.4 소울 획득 노드의 효율</h3>
+<p>소울 획득 노드 12개를 모두 찍으면 <span data-x="eco.nodecost|,">2,630</span>소울로 수입이 <span data-x="eco.node|%">24%</span> 는다.</p>
+<!--x:eco.node.table--><div class="table-wrapper"><table><thead><tr><th>산 시점</th><th>한 판에 더 버는 소울</th><th>본전까지 걸리는 판 수</th><th>그 뒤 남은 판 수</th><th>판단</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>96</td><td>27.5</td><td>23.2</td><td>손해</td></tr>
+<tr><td>챕터 1</td><td>229</td><td>11.5</td><td>14.5</td><td>이득</td></tr>
+<tr><td>챕터 2</td><td>363</td><td>7.2</td><td>10.7</td><td>이득</td></tr>
+<tr><td>챕터 3</td><td>497</td><td>5.3</td><td>7.2</td><td>이득</td></tr>
+<tr><td>챕터 4</td><td>631</td><td>4.2</td><td>3.8</td><td>손해</td></tr>
+</tbody></table></div><!--/x-->
+<p>처음부터 찍으면 끝날 때까지 본전을 찾지 못하고, 챕터 1~3에서 이득이 난다. 전투력을 미루는 대가가 있으므로 지금 값이 적당하다.</p>
+<h3 id="s5-5">5.5 로비 상인과 초기화</h3>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>값</th><th>근거</th></tr></thead><tbody>
+<tr><td>핵심 아이템 해금</td><td>하나에 400소울 <span class="arb">임의</span></td><td>막힌 첫 판 하나의 소울. 보조와 지원 아이템은 처음부터 열어 둔다</td></tr>
+<tr><td>시작 아이템</td><td>판마다 100소울 <span class="arb">임의</span></td><td>보조 아이템 하나. 막힌 첫 판 수입의 1/4이라 매번 사면 성장이 늦어진다</td></tr>
+<tr><td>스킬트리 초기화</td><td><span data-x="eco.reset">30</span>소울</td><td>입문자 첫 판 수입의 <span data-x="eco.resetrate|%r0">15%</span>. 실수해도 다음 판에 되돌릴 수 있다</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2 id="s6">6. 프리즘 조각과 색 수치</h2>
+<h3 id="s6-1">6.1 프리즘 조각</h3>
+<p>무기 하나를 끝까지 키우는 데 <span data-x="eco.prismneed|r0">6</span>개가 필요하다. 막힌 판마다 앞 챕터의 보스를 다시 잡으므로 뒤로 갈수록 남는다. 남는 <span data-x="eco.prismleft|r0">45</span>개는 공통 노드(모두 24개)와 다른 무기의 분화에 쓴다.</p>
+<!--x:eco.prism--><div class="table-wrapper"><table><thead><tr><th>챕터</th><th>반복 처치</th><th>첫 처치</th><th>누적 획득</th><th>누적 필요</th><th>남는 양</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>0.0</td><td>3</td><td>3.0</td><td>1</td><td>2.0</td></tr>
+<tr><td>챕터 1</td><td>3.8</td><td>3</td><td>9.8</td><td>2</td><td>7.8</td></tr>
+<tr><td>챕터 2</td><td>6.9</td><td>3</td><td>19.6</td><td>3</td><td>16.6</td></tr>
+<tr><td>챕터 3</td><td>10.5</td><td>3</td><td>33.1</td><td>4</td><td>29.1</td></tr>
+<tr><td>챕터 4</td><td>15.0</td><td>3</td><td>51.1</td><td>6</td><td>45.1</td></tr>
+</tbody></table></div><!--/x-->
+<p>챕터 0에서만 프리즘 조각이 성장을 막는다. 에스카톤을 잡아야 분화가 열린다는 규칙이 그대로 지켜진다.</p>
+<h3 id="s6-2">6.2 색 수치</h3>
+<p>판마다 중하 시련(<span data-x="reward.low_mid|+">+4</span>)과 의뢰 하나(+4)를 같은 색으로 끝냈을 때다.</p>
+<!--x:eco.color--><div class="table-wrapper"><table><thead><tr><th>챕터</th><th>얻는 양</th><th>필요한 양</th><th>누적 획득</th><th>누적 소모</th><th>남는 양</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>70</td><td>34</td><td>70</td><td>34</td><td>36</td></tr>
+<tr><td>챕터 1</td><td>30</td><td>22</td><td>100</td><td>56</td><td>44</td></tr>
+<tr><td>챕터 2</td><td>27</td><td>23</td><td>128</td><td>79</td><td>49</td></tr>
+<tr><td>챕터 3</td><td>28</td><td>30</td><td>156</td><td>109</td><td>47</td></tr>
+<tr><td>챕터 4</td><td>30</td><td>34</td><td>186</td><td>143</td><td>43</td></tr>
+</tbody></table></div><!--/x-->
+<p>필요한 양은 채워진다. 다만 노드가 색 수치를 소모하므로, 무기 효과를 켜는 조건 30/60/90(<a class="xref" href="blacksmith.html#s4">대장장이 4장</a>)과 함께 채우려면 남는 양이 모자란다. 가장 높은 칸은 시련 난이도를 올려야 열린다.</p>
+</section>
+<section>
+<h2 id="s7">7. 챕터별 난이도 플로우</h2>
+<h3 id="s7-1">7.1 챕터 난이도와 성장의 관계</h3>
+<p>적 체력은 챕터마다 <span data-x="p.chhp|x">×1.4</span>, 플레이어 성능은 성장 지점마다 <span data-x="eco.step|x">×1.4</span>로 오른다. 표의 값은 <strong>적 체력 배율 ÷ 플레이어 성능 배율</strong>이다. 1이면 챕터 0과 같은 난이도, 1보다 크면 어렵고 작으면 쉽다.</p>
+<!--x:eco.heat--><div class="table-wrapper"><table><thead><tr><th>성장 지점</th><th>챕터 0</th><th>챕터 1</th><th>챕터 2</th><th>챕터 3</th><th>챕터 4</th></tr></thead><tbody>
+<tr><td>시작</td><td style="background:color-mix(in srgb, var(--blue-raw) 0%, var(--surface))">×1.00</td><td style="background:color-mix(in srgb, var(--red-raw) 10%, var(--surface))">×1.40</td><td style="background:color-mix(in srgb, var(--red-raw) 21%, var(--surface))">×1.96</td><td style="background:color-mix(in srgb, var(--red-raw) 32%, var(--surface))">×2.74</td><td style="background:color-mix(in srgb, var(--red-raw) 42%, var(--surface))">×3.84</td></tr>
+<tr><td>분화</td><td style="background:color-mix(in srgb, var(--blue-raw) 10%, var(--surface))">×0.71</td><td style="background:color-mix(in srgb, var(--blue-raw) 0%, var(--surface))">×1.00</td><td style="background:color-mix(in srgb, var(--red-raw) 10%, var(--surface))">×1.40</td><td style="background:color-mix(in srgb, var(--red-raw) 21%, var(--surface))">×1.96</td><td style="background:color-mix(in srgb, var(--red-raw) 32%, var(--surface))">×2.74</td></tr>
+<tr><td>1차 핵심</td><td style="background:color-mix(in srgb, var(--blue-raw) 21%, var(--surface))">×0.51</td><td style="background:color-mix(in srgb, var(--blue-raw) 10%, var(--surface))">×0.71</td><td style="background:color-mix(in srgb, var(--blue-raw) 0%, var(--surface))">×1.00</td><td style="background:color-mix(in srgb, var(--red-raw) 10%, var(--surface))">×1.40</td><td style="background:color-mix(in srgb, var(--red-raw) 21%, var(--surface))">×1.96</td></tr>
+<tr><td>2차 핵심</td><td style="background:color-mix(in srgb, var(--blue-raw) 32%, var(--surface))">×0.36</td><td style="background:color-mix(in srgb, var(--blue-raw) 21%, var(--surface))">×0.51</td><td style="background:color-mix(in srgb, var(--blue-raw) 10%, var(--surface))">×0.71</td><td style="background:color-mix(in srgb, var(--blue-raw) 0%, var(--surface))">×1.00</td><td style="background:color-mix(in srgb, var(--red-raw) 11%, var(--surface))">×1.40</td></tr>
+<tr><td>3차 핵심</td><td style="background:color-mix(in srgb, var(--blue-raw) 42%, var(--surface))">×0.26</td><td style="background:color-mix(in srgb, var(--blue-raw) 32%, var(--surface))">×0.36</td><td style="background:color-mix(in srgb, var(--blue-raw) 21%, var(--surface))">×0.51</td><td style="background:color-mix(in srgb, var(--blue-raw) 10%, var(--surface))">×0.71</td><td style="background:color-mix(in srgb, var(--blue-raw) 0%, var(--surface))">×1.00</td></tr>
+<tr><td>최종</td><td style="background:color-mix(in srgb, var(--blue-raw) 42%, var(--surface))">×0.19</td><td style="background:color-mix(in srgb, var(--blue-raw) 42%, var(--surface))">×0.26</td><td style="background:color-mix(in srgb, var(--blue-raw) 32%, var(--surface))">×0.36</td><td style="background:color-mix(in srgb, var(--blue-raw) 21%, var(--surface))">×0.51</td><td style="background:color-mix(in srgb, var(--blue-raw) 10%, var(--surface))">×0.71</td></tr>
+</tbody></table></div><!--/x-->
+<p>왼쪽 위에서 오른쪽 아래로 이어지는 ×1.00이 의도한 진행이다. 한 칸 오른쪽(×1.40)이 막히는 자리고, 5장의 판 수를 거쳐 한 줄 내려오면 풀린다.</p>
+<h3 id="s7-2">7.2 방 클리어 시간</h3>
+<figure class="chart-wrapper"><figcaption>방 하나를 비우는 시간</figcaption><div class="chart-box"><canvas id="ecoClear" role="img" aria-label="제때 성장, 한 지점 늦음, 성장 없음의 챕터별 방 클리어 시간 선 그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.clear--><div class="table-wrapper"><table><thead><tr><th>챕터</th><th>제때 성장</th><th>한 지점 늦음</th><th>성장 없음</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>20.0초</td><td>20.0초</td><td>20.0초</td></tr>
+<tr><td>챕터 1</td><td>20.0초</td><td>28.0초</td><td>28.0초</td></tr>
+<tr><td>챕터 2</td><td>20.0초</td><td>28.0초</td><td>39.2초</td></tr>
+<tr><td>챕터 3</td><td>20.0초</td><td>28.0초</td><td>54.9초</td></tr>
+<tr><td>챕터 4</td><td>20.0초</td><td>28.0초</td><td>76.8초</td></tr>
+</tbody></table></div><!--/x-->
+<p>성장을 건너뛰면 챕터 4의 방 하나가 1분을 넘는다. 실력만으로 뚫을 수는 있지만 크게 불리하다.</p>
+<h3 id="s7-3">7.3 챕터 안의 방 배분</h3>
+<p>한 챕터 안에서는 뒤로 갈수록 방이 어려워진다. 상점에서 정비한 뒤 보스를 만난다. 배분은 제안값이다 <span class="arb">임의</span></p>
+<figure class="chart-wrapper"><figcaption>전투방 순서에 따른 난이도 점수</figcaption><div class="chart-box" style="height:240px" ><canvas id="ecoPlan" role="img" aria-label="전투방 18개의 점수가 15점, 20점, 25점으로 오르는 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.budget--><div class="table-wrapper"><table><thead><tr><th>구간</th><th>전투방</th><th>방당 점수</th><th>방당 몹</th><th>방 클리어 시간</th><th>의도</th></tr></thead><tbody>
+<tr><td>초반</td><td>1~6</td><td>15</td><td>4.5</td><td>15.0초</td><td>몹 종류와 동작을 익힌다</td></tr>
+<tr><td>중반</td><td>7~12</td><td>20</td><td>6.1</td><td>20.0초</td><td>기준 난이도</td></tr>
+<tr><td>후반</td><td>13~18</td><td>25</td><td>7.6</td><td>25.0초</td><td>확정 범위의 상한</td></tr>
+</tbody></table></div><!--/x-->
+<figure class="chart-wrapper"><figcaption>한 챕터의 진행</figcaption><div class="mermaid">
+flowchart LR
+    A["시작방"] --> B["초반 6방, 15점"]
+    B --> C["중반 6방, 20점"]
+    C --> D["후반 6방, 25점"]
+    D --> E["상점"]
+    E --> F["보스"]
+</div></figure>
+<h3 id="s7-4">7.4 받는 피해</h3>
+<p>적 공격력도 챕터마다 <span data-x="p.chhp|x">×1.4</span>로 올라 챕터 4에서 <span data-x="eco.atkgrow|x.2">×3.84</span>가 된다. 플레이어는 공통 노드를 모두 찍어도 체력 <span data-x="eco.tophp|,">1,340</span>, 방어력 <span data-x="eco.topdef">22</span>에 그친다. 공격은 성장 지점마다 <span data-x="eco.step|x">×1.4</span>로 따라가지만 <strong>생존에는 그런 성장이 없다.</strong></p>
+<figure class="chart-wrapper"><figcaption>한 번 맞았을 때 잃는 체력 (최대 체력 = 100%)</figcaption><div class="chart-box"><canvas id="ecoHarm" role="img" aria-label="램프, 에스카톤, 개의 한 번 피해가 챕터마다 오르는 선 그래프. 램프는 챕터 3에서 100퍼센트를 넘는다. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.harm--><div class="table-wrapper"><table><thead><tr><th>공격</th><th>챕터 0</th><th>챕터 1</th><th>챕터 2</th><th>챕터 3</th><th>챕터 4</th></tr></thead><tbody>
+<tr><td>램프</td><td style="background:color-mix(in srgb, var(--red-raw) 17%, var(--surface))">50% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 22%, var(--surface))">64% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 29%, var(--surface))">83% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 38%, var(--surface))">109% <small>1타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 42%, var(--surface))">143% <small>1타</small></td></tr>
+<tr><td>닭</td><td style="background:color-mix(in srgb, var(--red-raw) 11%, var(--surface))">31% <small>4타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 14%, var(--surface))">40% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 18%, var(--surface))">52% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 24%, var(--surface))">68% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 32%, var(--surface))">90% <small>2타</small></td></tr>
+<tr><td>에스카톤</td><td style="background:color-mix(in srgb, var(--red-raw) 10%, var(--surface))">29% <small>4타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 13%, var(--surface))">38% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 17%, var(--surface))">49% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 22%, var(--surface))">64% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 30%, var(--surface))">84% <small>2타</small></td></tr>
+<tr><td>나무</td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">11% <small>10타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 5%, var(--surface))">14% <small>7타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 7%, var(--surface))">19% <small>6타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 9%, var(--surface))">25% <small>5타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 11%, var(--surface))">33% <small>4타</small></td></tr>
+<tr><td>돌벌레</td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">11% <small>10타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 5%, var(--surface))">14% <small>7타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 7%, var(--surface))">19% <small>6타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 9%, var(--surface))">25% <small>5타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 11%, var(--surface))">33% <small>4타</small></td></tr>
+<tr><td>개</td><td style="background:color-mix(in srgb, var(--red-raw) 2%, var(--surface))">7% <small>16타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 3%, var(--surface))">8% <small>12타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">11% <small>9타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 5%, var(--surface))">15% <small>7타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 7%, var(--surface))">20% <small>6타</small></td></tr>
+<tr><td>박쥐</td><td style="background:color-mix(in srgb, var(--red-raw) 2%, var(--surface))">7% <small>16타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 3%, var(--surface))">8% <small>12타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">11% <small>9타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 5%, var(--surface))">15% <small>7타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 7%, var(--surface))">20% <small>6타</small></td></tr>
+</tbody></table></div><!--/x-->
+<p class="ref">큰 숫자는 최대 체력에서 잃는 비율, 작은 숫자는 쓰러지기까지 맞는 횟수다. 공통 체력과 방어 노드를 챕터에 맞춰 고르게 찍었다고 본다. 챕터 1~4의 보스는 에스카톤 수치로 대신 계산했다.</p>
+<p>챕터 3부터 램프는 한 번, 챕터 4의 보스와 닭은 두 번이면 끝난다. 실수 한 번의 대가가 커져, 노력으로 얻은 성장이 생존에서는 느껴지지 않는다. 공격력 배율만 <span data-x="eco.other|x">×1.25</span>로 낮췄을 때의 값은 아래와 같다 <span class="status status-review">[검토필요]</span></p>
+<figure class="chart-wrapper"><figcaption>공격력 배율에 따른 램프 폭발 피해 (최대 체력 = 100%)</figcaption><div class="chart-box"><canvas id="ecoHarm2" role="img" aria-label="공격력 배율 1.4와 1.25일 때 램프 피해를 비교한 선 그래프. 값은 위아래 표의 램프 줄과 같다"></canvas></div></figure>
+<!--x:eco.harm2--><div class="table-wrapper"><table><thead><tr><th>공격</th><th>챕터 0</th><th>챕터 1</th><th>챕터 2</th><th>챕터 3</th><th>챕터 4</th></tr></thead><tbody>
+<tr><td>램프</td><td style="background:color-mix(in srgb, var(--red-raw) 17%, var(--surface))">50% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 20%, var(--surface))">57% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 23%, var(--surface))">66% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 27%, var(--surface))">77% <small>2타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 32%, var(--surface))">90% <small>2타</small></td></tr>
+<tr><td>닭</td><td style="background:color-mix(in srgb, var(--red-raw) 11%, var(--surface))">31% <small>4타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 12%, var(--surface))">36% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 14%, var(--surface))">41% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 17%, var(--surface))">48% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 20%, var(--surface))">57% <small>2타</small></td></tr>
+<tr><td>에스카톤</td><td style="background:color-mix(in srgb, var(--red-raw) 10%, var(--surface))">29% <small>4타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 12%, var(--surface))">33% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 14%, var(--surface))">39% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 16%, var(--surface))">45% <small>3타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 19%, var(--surface))">53% <small>2타</small></td></tr>
+<tr><td>나무</td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">11% <small>10타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">13% <small>8타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 5%, var(--surface))">15% <small>7타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 6%, var(--surface))">17% <small>6타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 7%, var(--surface))">20% <small>5타</small></td></tr>
+<tr><td>돌벌레</td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">11% <small>10타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">13% <small>8타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 5%, var(--surface))">15% <small>7타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 6%, var(--surface))">17% <small>6타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 7%, var(--surface))">20% <small>5타</small></td></tr>
+<tr><td>개</td><td style="background:color-mix(in srgb, var(--red-raw) 2%, var(--surface))">7% <small>16타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 3%, var(--surface))">7% <small>14타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 3%, var(--surface))">9% <small>12타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">10% <small>10타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">12% <small>9타</small></td></tr>
+<tr><td>박쥐</td><td style="background:color-mix(in srgb, var(--red-raw) 2%, var(--surface))">7% <small>16타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 3%, var(--surface))">7% <small>14타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 3%, var(--surface))">9% <small>12타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">10% <small>10타</small></td><td style="background:color-mix(in srgb, var(--red-raw) 4%, var(--surface))">12% <small>9타</small></td></tr>
+</tbody></table></div><!--/x-->
+<p>챕터 4에서 어떤 공격도 한 번에 쓰러뜨리지 않는 배율의 상한은 <span data-x="eco.atkcap|x.2">×1.28</span>다. <span data-x="eco.other|x">×1.25</span>는 그 아래의 끊어 쓰기 좋은 값이다.</p>
+<h3 id="s7-5">7.5 보스전 시간</h3>
+<p>에스카톤의 체력은 <span data-x="eco.bosshp|,">42,000</span>, 방어력을 뺀 기본 무기 4종의 평균 DPS는 <span data-x="eco.bossdps|r0">167</span>이다. 가동률이 방과 같은 <span data-x="eco.uptime|%">50%</span>라면 보스전만 <span data-x="eco.bossmin|.1">8.4</span>분으로, 맵 <span data-x="eco.map">10</span>분에 가깝다 <span class="status status-review">[검토필요]</span></p>
+<!--x:eco.bosstime--><div class="table-wrapper"><table><thead><tr><th>보스전 가동률</th><th>챕터 보스와 같은 성장 지점</th><th>한 지점 늦음</th></tr></thead><tbody>
+<tr><td>30%</td><td>14분 00초</td><td>19분 36초</td></tr>
+<tr><td>50%</td><td>8분 24초</td><td>11분 46초</td></tr>
+<tr><td>70%</td><td>6분 00초</td><td>8분 24초</td></tr>
+<tr><td>100%</td><td>4분 12초</td><td>5분 53초</td></tr>
+</tbody></table></div><!--/x-->
+<p>챕터 4에서 막힌 한 판은 <span data-x="eco.run4">57분</span>이고, 그중 <span data-x="eco.back|r0">43</span>분은 이미 깬 챕터를 다시 도는 시간이다. 보스 체력을 줄이거나 앞 챕터를 건너뛰는 방법이 있으면 가장 크게 준다.</p>
+</section>
+<section>
+<h2 id="s8">8. 밸런싱 결과와 이유</h2>
+<h3 id="s8-1">8.1 찾은 문제와 조치</h3>
+<div class="table-wrapper"><table><thead><tr><th>문제</th><th>원인</th><th>조치</th></tr></thead><tbody>
+<tr><td>소울 수입이 목표의 절반 수준 (<span data-x="eco.oldsoul|r0">325</span> / <span data-x="up.income">560</span>)</td><td>수입은 방당 몹 10마리로 계산했는데, 방 난이도 점수로는 <span data-x="eco.perroom|.1">6.1</span>마리다</td><td>몹과 보스의 소울 드롭을 올림</td></tr>
+<tr><td>다섯 챕터 골드로 모든 아이템을 사고도 남음 (전체 가격의 약 <span data-x="eco.walletold|r1">2.9</span>배)</td><td>가격을 한 챕터 골드하고만 비교했다</td><td>아이템 가격을 약 2배로 올림</td></tr>
+<tr><td>시련 일부를 달성할 수 없음</td><td>목표를 실제보다 많은 몹과 골드로 계산했다</td><td>시련 7개의 목표를 다시 계산</td></tr>
+<tr><td>음식이 싸서 아이템과 경쟁하지 않음</td><td>체력을 모두 채워도 챕터 골드의 약 1/5이다</td><td>회복 1%당 가격을 올리고 통일</td></tr>
+<tr><td>후반 챕터에서 한두 번 맞고 쓰러짐</td><td>생존 성장이 공격력 배율을 따라가지 못한다</td><td>바꾸지 않음. <a class="xref" href="#s10-1">10.1</a>에서 정한다</td></tr>
+</tbody></table></div>
+<h3 id="s8-2">8.2 소울 드롭</h3>
+<figure class="chart-wrapper"><figcaption>체력 100당 소울</figcaption><div class="chart-box" style="height:340px" ><canvas id="ecoPer" role="img" aria-label="몹마다 조정 전과 지금의 체력 100당 소울을 비교한 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.soul.changes--><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>소울</th><th>체력 100당 소울</th></tr></thead><tbody>
+<tr><td>나무</td><td>480</td><td>3 → <strong>4</strong></td><td>0.63 → 0.83</td></tr>
+<tr><td>개</td><td>200</td><td>2 → <strong>3</strong></td><td>1.00 → 1.50</td></tr>
+<tr><td>박쥐</td><td>120</td><td>2 → <strong>3</strong></td><td>1.67 → 2.50</td></tr>
+<tr><td>돌벌레</td><td>300</td><td>4 → <strong>6</strong></td><td>1.33 → 2.00</td></tr>
+<tr><td>닭</td><td>500</td><td>4 → <strong>6</strong></td><td>0.80 → 1.20</td></tr>
+<tr><td>소라게</td><td>1,000</td><td>3 → <strong>4</strong></td><td>0.30 → 0.40</td></tr>
+<tr><td>램프</td><td>75</td><td>2 → <strong>3</strong></td><td>2.67 → 4.00</td></tr>
+<tr><td>에스카톤</td><td>42,000</td><td>50 → <strong>160</strong></td><td>0.12 → 0.38</td></tr>
+</tbody></table></div><!--/x-->
+<ul><li>몹의 소울은 모두 1.3~1.5배로 올렸다. 순서는 그대로다.</li>
+<li>돌벌레와 닭은 한 마리에 가장 많은 6소울을 준다. 방어나 돌진 때문에 잡기 어려운 몹이다. 공격하지 않는 소라게는 몹 가운데 체력에 비해 가장 적게 준다.</li>
+<li>보스는 50에서 <span data-x="eco.bosssoul">160</span>으로 올렸다. 처치 여부가 한 판 수입의 약 30%를 가른다.</li>
+<li>강화 비용을 낮추는 방법도 있지만, 비용은 이미 확정된 값이라 수입을 맞췄다.</li></ul>
+<h3 id="s8-3">8.3 가격</h3>
+<div class="table-wrapper"><table><thead><tr><th>구분</th><th>조정 전</th><th>지금</th><th>이유</th></tr></thead><tbody>
+<tr><td>보조</td><td><span data-x="eco.old.보조">150</span></td><td><span data-x="eco.price.보조|,">350</span></td><td>챕터마다 하나를 더 얹을 수 있는 값</td></tr>
+<tr><td>지원</td><td><span data-x="eco.old.지원">250</span></td><td><span data-x="eco.price.지원|,">550</span></td><td>핵심과 함께 한 챕터에 하나</td></tr>
+<tr><td>핵심</td><td><span data-x="eco.old.핵심">400</span></td><td><span data-x="eco.price.핵심|,">850</span></td><td>한 챕터 골드의 절반을 넘겨 하나만 고르게 한다</td></tr>
+<tr><td>음식, 회복 1%당</td><td>2.7~3.1</td><td><span data-x="eco.foodunit|.1">5.0</span></td><td>체력을 모두 채우는 값이 챕터 골드의 약 1/3이 되게 하고, 효율을 같게 맞춘다</td></tr>
+<tr><td>아이템 전체 합</td><td><span data-x="eco.wholeold|,">4,600</span></td><td><span data-x="eco.whole|,">10,050</span></td><td>다섯 챕터 골드보다 크게</td></tr>
+</tbody></table></div>
+<h3 id="s8-4">8.4 시련 목표</h3>
+<p>부하는 목표를 한 챕터에서 얻을 수 있는 양으로 나눈 값이다. 무기에 따라 갈리는 시련은 가장 불리한 기본 무기(<span data-x="eco.worst">대검</span>)로 잰다.</p>
+<!--x:eco.trials--><div class="table-wrapper"><table><thead><tr><th>시련</th><th>난이도</th><th>조정 전</th><th>조정 전 부하</th><th>지금</th><th>지금 부하</th><th>난이도 기준</th><th>판정</th></tr></thead><tbody>
+<tr><td>RAVOK Fury</td><td>중하</td><td>50</td><td>46%</td><td><strong>30</strong></td><td>28%</td><td>0%~40%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>GROLM Coin Hoard</td><td>중하</td><td>1,000</td><td>64%</td><td><strong>550</strong></td><td>35%</td><td>0%~40%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>GROLM Sharp Eye</td><td>중하</td><td>40</td><td>196%</td><td><strong>8</strong></td><td>39%</td><td>0%~40%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>GROLM Dog Hunt</td><td>중</td><td>15</td><td>33%</td><td><strong>26</strong></td><td>58%</td><td>40%~75%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>GROLM Fat Purse</td><td>최상</td><td>2,000</td><td>146%</td><td><strong>1,100</strong></td><td>80%</td><td>75%~100%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>DROMBO Stone Breaker</td><td>중</td><td>15</td><td>254%</td><td><strong>4</strong></td><td>68%</td><td>40%~75%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>VEYRA Bat Catcher</td><td>중하</td><td>10</td><td>59%</td><td><strong>6</strong></td><td>36%</td><td>0%~40%</td><td><span class="ok-tag">충족</span></td></tr>
+<tr><td>VEYRA Thousand Cuts</td><td>중</td><td>300</td><td>74%</td><td><strong>300</strong></td><td>74%</td><td>40%~75%</td><td><span class="ok-tag">충족</span></td></tr>
+</tbody></table></div><!--/x-->
+<p>돌벌레는 한 챕터에 <span data-x="eco.kill.돌벌레|.1">5.9</span>마리뿐이라 15마리를 잡을 수 없었다. <span data-x="eco.worst">대검</span>은 한 챕터에서 치명타가 <span data-x="eco.crits.대검|r0">20</span>번 정도라 40번을 채울 수 없었다.</p>
+</section>
+<section>
+<h2 id="s9">9. 위험과 검증</h2>
+<h3 id="s9-1">9.1 입력이 달라질 때</h3>
+<figure class="chart-wrapper"><figcaption>조건에 따른 챕터 소울의 변화</figcaption><div class="chart-box"><canvas id="ecoCases" role="img" aria-label="조건마다 챕터 소울이 기준보다 몇 퍼센트 달라지는지 보이는 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.cases--><div class="table-wrapper"><table><thead><tr><th>달라지는 조건</th><th>챕터 소울</th><th>챕터 골드</th><th>챕터 0의 판 수</th></tr></thead><tbody>
+<tr><td><strong>기준</strong></td><td>558</td><td>1,571</td><td>8.8</td></tr>
+<tr><td>방 점수 15 (확정 범위의 하한)</td><td>459 <small>−18%</small></td><td>1,228 <small>−22%</small></td><td>11.7</td></tr>
+<tr><td>방 점수 15.8 (만들어 둔 방의 평균)</td><td>474 <small>−15%</small></td><td>1,281 <small>−18%</small></td><td>11.1</td></tr>
+<tr><td>상점 방이 전투방 자리를 차지</td><td>536 <small>−4%</small></td><td>1,495 <small>−5%</small></td><td>9.3</td></tr>
+<tr><td>방 점수 25 (확정 범위의 상한)</td><td>658 <small>+18%</small></td><td>1,913 <small>+22%</small></td><td>7.0</td></tr>
+<tr><td>보스 소울을 조정 전 값으로</td><td>448 <small>−20%</small></td><td>1,571 <small>같음</small></td><td>8.8</td></tr>
+<tr><td>소울 노드를 모두 찍음</td><td>692 <small>+24%</small></td><td>1,571 <small>같음</small></td><td>7.1</td></tr>
+</tbody></table></div><!--/x-->
+<p>가장 크게 흔드는 값은 방 난이도 점수다. 만들어 둔 전투방의 평균은 <span data-x="eco.survey|.1">15.8</span>점이고, <span data-x="eco.surveyn">27</span>개 가운데 <span data-x="eco.surveylow">12</span>개가 확정 범위의 하한 15점보다 낮다. <strong>지금 방 그대로면 챕터 0에 11판이 걸려 판 수 규칙을 어긴다.</strong> 몹을 더 놓아 평균 <span data-x="eco.points">20</span>점을 맞춰야 한다 <span class="status status-review">[검토필요]</span></p>
+<figure class="chart-wrapper"><figcaption>만들어 둔 전투방의 난이도 점수 분포 (가로축: 점수)</figcaption><div class="chart-box" style="height:240px" ><canvas id="ecoSurvey" role="img" aria-label="전투방 27개를 점수 구간별로 센 막대그래프. 15점 미만이 12개다"></canvas></div></figure>
+<h3 id="s9-2">9.2 남은 위험</h3>
+<div class="table-wrapper"><table><thead><tr><th>위험</th><th>근거</th><th>대응</th></tr></thead><tbody>
+<tr><td>GROLM 축복의 손익이 무기마다 다르다</td><td>아래 표. 치명타가 적은 무기는 상점 가격 인상만 부담한다</td><td>치명타 골드를 타당 피해에 비례하게 바꾸는 방안 <span class="status status-review">[검토필요]</span></td></tr>
+<tr><td>상점 방이 전투방 자리를 차지한다</td><td>전투방이 17개가 되면 소울 4%, 골드 5% 감소</td><td>허용 범위. 방 점수로 보충한다</td></tr>
+<tr><td>시련 목표가 후반 챕터에서 쉬워진다</td><td>목표는 챕터 하나를 기준으로 정했다. 챕터를 더 돌면 처치 수가 쌓인다</td><td>진출 챕터에 따라 목표를 올리는 방안 <span class="status status-review">[검토필요]</span></td></tr>
+<tr><td>게임의 소울 드롭 상한이 5다</td><td>돌벌레와 닭은 6, 보스는 160이다</td><td>구현할 때 상한을 함께 올린다</td></tr>
+<tr><td>사거리가 긴 무기는 가동률이 높다</td><td>같은 DPS라도 방을 빨리 비운다</td><td>무기별 방 클리어 시간을 잰다</td></tr>
+</tbody></table></div>
+<p>GROLM 축복으로 한 챕터에 얻는 골드에서, 기준 구매(핵심 1 + 지원 1)의 가격 인상분을 뺀 값이다.</p>
+<!--x:eco.grolm--><div class="table-wrapper"><table><thead><tr><th>무기</th><th>챕터당 치명타</th><th>I단계</th><th>IV단계</th></tr></thead><tbody>
+<tr><td>창</td><td>113</td><td>+122 골드</td><td>+188 골드</td></tr>
+<tr><td>도</td><td>76</td><td>+47 골드</td><td>+3 골드</td></tr>
+<tr><td>망치</td><td>26</td><td>−53 골드</td><td>−249 골드</td></tr>
+<tr><td>대검</td><td>20</td><td>−64 골드</td><td>−276 골드</td></tr>
+</tbody></table></div><!--/x-->
+<h3 id="s9-3">9.3 플레이 테스트에서 잴 값</h3>
+<div class="table-wrapper"><table><thead><tr><th>잴 값</th><th>예상</th><th>다르면 고칠 곳</th></tr></thead><tbody>
+<tr><td>방 클리어 시간</td><td>평균 <span data-x="eco.second">20</span>초</td><td>방 난이도 점수, 가동률</td></tr>
+<tr><td>보스 앞에 도착했을 때의 골드</td><td>챕터 0에서 <span data-x="eco.goldmap|,">1,371</span></td><td>몹 골드</td></tr>
+<tr><td>한 판의 소울</td><td>챕터 0 보스 앞에서 쓰러지면 <span data-x="eco.stuck0|,">398</span></td><td>몹 소울</td></tr>
+<tr><td>첫 에스카톤 처치까지의 판 수</td><td><span data-x="eco.runs0|r0">9</span>판 안팎</td><td>보스 체력, 첫 구간 비용</td></tr>
+<tr><td>보스전 시간</td><td><span data-x="eco.bossmin|.1">8.4</span>분</td><td>보스 체력</td></tr>
+<tr><td>상점에서 고른 아이템의 비율</td><td>한 아이템이 절반을 넘지 않음</td><td>그 아이템의 가격과 효과</td></tr>
+<tr><td>쓰러진 원인</td><td>한 공격이 1/3을 넘지 않음</td><td>그 공격의 피해</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2 id="s10">10. 미정 항목</h2>
+<h3 id="s10-1">10.1 정해야 할 것</h3>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>정해야 할 것</th><th>영향받는 곳</th></tr></thead><tbody>
+<tr><td>적 공격력 배율</td><td>챕터마다 <span data-x="p.chhp|x">×1.4</span>를 유지할지, <span data-x="eco.other|x">×1.25</span>로 낮출지, 생존 노드를 강화할지 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s7-4">7.4</a>, <a class="xref" href="content.html#s12-7">콘텐츠 12.7</a></td></tr>
+<tr><td>보스전 시간</td><td>목표 시간. 지금 체력으로는 약 <span data-x="eco.bossmin|r0">8</span>분 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s7-5">7.5</a>, <a class="xref" href="content.html#s6">콘텐츠 6장</a></td></tr>
+<tr><td>전투방의 몹 수</td><td>15점보다 낮은 방 <span data-x="eco.surveylow">12</span>개에 몹을 더할지 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s9-1">9.1</a>, <a class="xref" href="content.html#s5-8">콘텐츠 5.8</a></td></tr>
+<tr><td>앞 챕터 건너뛰기</td><td>깬 챕터를 건너뛰는 방법을 둘지 <span class="status status-tbd">[TBD]</span></td><td><a class="xref" href="#s7-5">7.5</a>. 건너뛰면 소울 수입도 줄어 비용을 다시 계산해야 한다</td></tr>
+</tbody></table></div>
+</section>
+<section class="history"><h2 id="changes">변경 이력</h2>
+<details class="rules"><summary>버전별 변경 내용 보기</summary>
+<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>v1.0.0</td><td>신규</td><td>전체</td><td>—</td><td>경제 기획서 최초 작성</td><td>—</td></tr>
+</tbody></table></div></details></section>
+</main></div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/vendor/mermaid.min.js" defer></script>
+<script src="assets/vendor/chart.umd.js" defer></script>
+<script src="assets/game-data.js" defer></script>
+<script src="assets/economy-chart.js" defer></script>
+</body>
+</html>
+<!-- tags: 시스템, 경제, 밸런스 -->

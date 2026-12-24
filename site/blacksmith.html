@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 대장장이 기획서 v1.11.0</title>
+<title>버킷헤드 대장장이 기획서 v1.12.0</title>
 <meta name="description" content="로비 대장장이 NPC가 제공하는 두 서비스 — 무기 강화와 무기 교체 — 의 데이터 테이블 기반 명세.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -13,11 +13,11 @@
 </head>
 <body data-root="" data-page="blacksmith">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
+<header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.11.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
+<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.12.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
       수치는 엑셀에서 읽는다(9.4).</p>
-<div class="doc-meta"><span class="version">v1.11.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.12.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -107,8 +107,8 @@ flowchart LR
 </div>
 <div class="table-wrapper"><table><thead><tr><th>순서</th><th>규칙</th><th>이유</th></tr></thead><tbody><tr><td>1. 소울 차감</td><td>판정 <strong>전</strong>에 차감</td><td>판정 후 차감하면 연출 중 이탈로 무료 강화가 가능해진다</td></tr><tr><td>2. 난수 굴림</td><td>차감 직후 <strong>즉시 1회</strong>. 결과를 변수에 보관</td><td>연출 종료 시점에 굴리면 이탈 타이밍 조작이 가능하다</td></tr><tr><td>3. 연출</td><td>3초. 클릭·키로 스킵 가능하나 결과는 바뀌지 않음</td><td>애니메이션 제작 여유 확보 + 반복 강화 템포 유지</td></tr><tr><td>4. 세이브</td><td>성공·실패 <strong>모두</strong> 기록</td><td>실패도 소울 차감이라는 상태 변화다</td></tr></tbody></table></div>
 <h3 id="s3-3">3.3 런당 재화 수급</h3>
-<p>비용은 <strong>+5까지 약 <span data-x="up.runs5">3</span>런</strong>이 걸리도록 맞췄다. 한 런에 버는 소울은 약 <strong data-x="up.income">560</strong>으로 본다. 몹 1마리 평균 2.9소울 × 방당 10마리 × 전투방 18개 + 보스 50소울이다. 소울은 사망해도 잃지 않는다.</p>
-<p class="ref">번 소울을 모두 이 강화에 썼을 때의 추정이다. 스킬트리와 로비 상인에도 나눠 쓰면 더 걸리므로, 실제 런의 소울을 재서 맞춘다 <span class="status status-review">[검토필요]</span></p>
+<p>비용은 <strong>+5까지 약 <span data-x="up.runs5">3</span>런</strong>이 걸리도록 맞췄다. 한 런에 버는 소울은 약 <strong data-x="up.income">560</strong>으로 본다. 계산은 <a class="xref" href="economy.html#s3-2">경제 기획서 3.2</a>에 있다. 소울은 사망해도 잃지 않는다.</p>
+<p class="ref">번 소울을 모두 이 강화에 썼을 때의 추정이다. 스킬트리에도 나눠 썼을 때의 판 수는 <a class="xref" href="economy.html#s5-1">경제 기획서 5.1</a>에 있다. 실제 런의 소울을 재서 맞춘다 <span class="status status-review">[검토필요]</span></p>
 <h3 id="s3-4">3.4 강화 단계 테이블</h3>
 <p>이 문서의 확률과 비용은 <code>무기강화.xlsx</code>에서 읽는다(9.4). 게임이 읽는 표는 <code>blacksmith_datatable.xlsx → blacksmith_upgrade_level</code> 시트다.
 전 무기가 이 표 하나를 공유한다(무기별 별도 곡선 없음, 분화 무기 포함).</p>
@@ -968,7 +968,9 @@ flowchart TD
 </section>
 <section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
-<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.11.0</td><td>변경</td><td>파쇄 (4.4)</td><td>−8% (+30에서 −20%)</td><td>−16% (+30에서 −40%)</td><td>무기효과.xlsx</td></tr>
+<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>v1.12.0</td><td>변경</td><td>런당 소울의 근거 (3.3)</td><td>방당 몹 10마리 기준</td><td>난이도 점수 기준. 계산은 경제 기획서로 옮김</td><td>값 560은 그대로</td></tr>
+<tr><td>v1.11.0</td><td>변경</td><td>파쇄 (4.4)</td><td>−8% (+30에서 −20%)</td><td>−16% (+30에서 −40%)</td><td>무기효과.xlsx</td></tr>
 <tr><td>v1.11.0</td><td>확정</td><td>분화 무기 id (6.3 · 6.4 · 6.6)</td><td>검토필요</td><td>기본 무기_분화</td><td>—</td></tr>
 <tr><td>v1.11.0</td><td>추가</td><td>시련 중 효과 유지 (4.1)</td><td>색이 모자라면 꺼짐</td><td>시련의 자격을 채운 효과는 시련이 끝날 때까지 유지</td><td>—</td></tr>
 <tr><td>v1.10.1</td><td>정리</td><td>기본 무기 해금 · 미해금 폴백 (6.4 · 8장)</td><td>검토필요 · TBD</td><td>기본 무기 4종은 처음부터 해금. 폴백은 그 분화의 기본 무기</td><td>—</td></tr>
