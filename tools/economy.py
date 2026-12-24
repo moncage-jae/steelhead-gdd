@@ -137,10 +137,14 @@ def economy(path, known):
     v['eco.wholeold'] = whole_old = sum(old['가격'][r['name']] * len(r['goods']) for r in ranks.values())
     v['eco.ranks'] = grid(['등급', '역할', '가격', '챕터 골드에서의 비율', '아이템'], [
         [r['name'], escape(r['note']), comma(r['price']), show(r['price'] / gold, '%r0'), f'{len(r["goods"])}종. ' + ' · '.join(map(escape, r['goods']))] for r in ranks.values()])
-    foods = sorted((g for g in goods if '소모품' in g['tags']), key=lambda g: g['heal'])
+    foods = sorted((g for g in goods if g['heal']), key=lambda g: g['heal'])
     v['eco.food'] = grid(['소모품', '회복', '가격', '회복 1%당 골드'], [
         [escape(g['name']), percent(g['heal']), comma(g['gold']), one(g['gold'] / g['heal'] / 100)] for g in foods])
     v['eco.foodunit'] = sum(g['gold'] for g in foods) / sum(g['heal'] for g in foods) / 100
+    paints = [g for g in goods if g['color']]
+    if not paints or len({(g['gold'], g['color']) for g in paints}) != 1:
+        raise SheetError('아이템.xlsx 의 물감은 가격과 색 수치가 모두 같아야 합니다')
+    paint = paints[0]
     price = {k: r['price'] for k, r in ranks.items()}
     if set(price) != {'보조', '지원', '핵심'}:
         raise SheetError('"아이템 등급" 시트의 줄은 보조, 지원, 핵심이어야 합니다')
@@ -149,6 +153,8 @@ def economy(path, known):
     v['eco.baskets'] = grid(['구매 조합', '합계', '챕터 0 상점 (남는 골드)', '챕터 1부터 (남는 골드)'], [
         [name, comma(cost)] + [f'{comma(have - cost)}' if have >= cost else f'살 수 없음 ({comma(cost - have)} 부족)' for have in (gold_map, gold)] for name, cost in baskets])
     wallet = [gold_map + gold * n for n in range(5)]  # 상점은 보스방 앞이라 그 챕터의 보스 골드는 다음 챕터에서 쓴다
+    left = [gold_map - price['핵심'] - price['보조'], gold - price['핵심'] - price['지원']]
+    v |= {'eco.paint': paint['color'], 'eco.paintgold': paint['gold'], 'eco.paintshare': paint['gold'] / gold, 'eco.paintleft': min(left), 'eco.paintcount': min(left) // paint['gold']}
     v['eco.wallet'], v['eco.walletshare'] = wallet[-1], wallet[-1] / whole
     v['eco.walletold'] = (old['공급']['런당 골드'] - mon[BOSS]['gold'] + old['공급']['런당 골드'] * 4) / whole_old
 
@@ -292,7 +298,8 @@ def economy(path, known):
         ['전투방 난이도 점수', comma(points), '<a class="xref" href="content.html#s5-8">콘텐츠 5.8</a>', '15~25', verdict(15 <= points <= 25, '일치', '차이 있음')],
         ['성장 지점의 배율', show(step, 'x'), '<a class="xref" href="content.html#s12-7">콘텐츠 12.7</a>', show(chhp, 'x'), verdict(step == chhp, '일치', '차이 있음')]])
     v['_eco'] = {'old': old, 'soul': normal['runs'], 'stages': stages, 'quest': b('의뢰 색 수치'),
-                 'common': b('공통 노드 색 비용'), 'star': b('별 노드 색 조건'), 'picks': b('임시 색 선택 횟수'), 'pick': b('임시 색 수치')}
+                 'common': b('공통 노드 색 비용'), 'star': b('별 노드 색 조건'), 'paint': paint['color'], 'dye': b('염색공 색 수치'), 'fee': b('염색공 소울'),
+                 'income': normal['soul'], 'chapter': soul}
     v['_data'] = {**known['_data'], 'eco': {
         'mobs': {n: {'soul': mon[n]['soul'], 'old': old['소울'][n], 'hp': mon[n]['hp'], 'kills': kills.get(n, 1), 'gold': mon[n]['gold']} for n in mon},
         'gold': gold, 'goldMap': gold_map, 'soul': soul, 'limit': limit, 'whole': whole, 'wholeOld': whole_old, 'wallet': wallet,
@@ -310,21 +317,23 @@ def minutes_text(seconds):
     return f'{whole // 60}분 {whole % 60:02d}초'
 
 
-def lit(needs, main, sub_a=0, sub_b=0, picks=0, each=0):
-    """켜지는 무기 효과의 수. picks 가 있으면 임시 색을 세 색에 나누는 방법 가운데 가장 많이 켜지는 쪽."""
+def lit(needs, main, paints=0, paint=0, dye=0):
+    """켜지는 무기 효과의 수. 물감과 염색공을 세 색에 나누는 방법 가운데 가장 많이 켜지는 쪽."""
     best = 0
-    for a in range(int(picks) + 1):
-        for b in range(int(picks) - a + 1):
-            held = {'—': 0, '서브 A': sub_a + a * each, '서브 B': sub_b + b * each}
-            now = main + (picks - a - b) * each
-            best = max(best, sum(now >= n['main'] and held[n['sub']] >= n['need'] for n in needs.values()))
+    for a in range(int(paints) + 1):
+        for b in range(int(paints) - a + 1):
+            for target in range(3):
+                held = [main + (paints - a - b) * paint, a * paint, b * paint]
+                held[target] += dye
+                sub = {'—': 0, '서브 A': held[1], '서브 B': held[2]}
+                best = max(best, sum(held[0] >= n['main'] and sub[n['sub']] >= n['need'] for n in needs.values()))
     return best
 
 
 def color_flow(known, reward, cap):
     """경제 기획서 6장의 색 수치. 성장 노드는 챕터를 깰 때 한꺼번에 찍는다고 본다."""
     eco, needs = known['_eco'], known['_needs']
-    stages, runs, quest, picks, each = (eco[k] for k in ('stages', 'soul', 'quest', 'picks', 'pick'))
+    stages, runs, quest, paint, dye, fee = (eco[k] for k in ('stages', 'soul', 'quest', 'paint', 'dye', 'fee'))
     names, costs, total = [s['name'] for s in stages], [s['color'] for s in stages], sum(s['color'] for s in stages)
     low, top = min(reward.values()), max(reward.values())
     # 의뢰는 유형 넷이 네 색에 하나씩 묶여 있다. 아무 의뢰나 받으면 주색은 넷 가운데 하나다
@@ -339,10 +348,9 @@ def color_flow(known, reward, cap):
         return steps
     flows = {name: walk(gain) for name, gain in ways}
     base = [after for _, after in flows[ways[2][0]]]
-    earned = [min(cap, sum(runs[:i + 1]) * ways[2][1]) for i in range(len(runs))]
     v = {'eco.color.total': total, 'eco.color.gain': low + quest, 'eco.color.runs': sum(runs), 'eco.color.costmin': min(costs), 'eco.color.costmax': max(costs),
-         'eco.color.spare': cap - max(n['main'] for n in needs.values()), 'eco.color.back': max(costs) / (low + quest), 'eco.color.picks': picks, 'eco.color.pick': each,
-         'eco.color.temp': picks * each, 'eco.color.low': min(base), 'eco.color.high': max(base), 'eco.color.common': eco['common'], 'eco.star': eco['star'],
+         'eco.color.spare': cap - max(n['main'] for n in needs.values()), 'eco.color.back': max(costs) / (low + quest), 'eco.color.dye': dye, 'eco.color.fee': fee,
+         'eco.color.low': min(base), 'eco.color.high': max(base), 'eco.color.common': eco['common'], 'eco.star': eco['star'],
          'eco.color.ring': 4 * (eco['common'] + eco['star']), 'eco.color.ringruns': 4 * (eco['common'] + eco['star']) / (low + quest),
          'eco.color.any': ways[1][1], 'eco.color.capruns': cap / (low + quest)}
     rows = []
@@ -352,16 +360,22 @@ def color_flow(known, reward, cap):
                      ' / '.join(comma(max(0, after)) if after >= 0 else '부족' for _, after in flows[name])])
     v['eco.color.ways'] = grid(['얻는 방법', '한 판에 얻는 주색', f'{comma(total)}을 모으는 판 수', f'{round_half(sum(runs)):.0f}판 뒤', '챕터마다 노드를 찍고 남는 양'], rows)
 
-    plans = {'지금 규칙': [lit(needs, low + quest)] + [lit(needs, h) for h in base],
-             'A. 투자한 색도 보유로 인정': [lit(needs, low + quest)] + [lit(needs, h) for h in earned],
-             'B. 임시 색 수치': [lit(needs, low + quest, picks=picks, each=each)] + [lit(needs, h, picks=picks, each=each) for h in base]}
-    heads = ['첫 판'] + [f'{n} 뒤' for n in names]
-    v['eco.color.lit'] = grid(['방식', *heads], [[name, *(f'{n}칸' for n in counts)] for name, counts in plans.items()])
-    v['eco.color.now'], v['eco.color.then'] = max(plans['지금 규칙'][1:]), max(plans['B. 임시 색 수치'])
+    # 챕터 n의 보스 앞. 앞 챕터까지 노드를 찍고 들어와, 상점마다 물감을 하나씩 샀다고 본다
+    held = [low + quest] + base[:-1]
+    plans = {'영구 색만': [lit(needs, h) for h in held],
+             '물감': [lit(needs, h, n + 1, paint) for n, h in enumerate(held)],
+             '물감 + 염색공': [lit(needs, h, n + 1, paint, dye) for n, h in enumerate(held)]}
+    v['eco.color.lit'] = grid(['보스 앞', '영구 색', '물감', '염색공', '합계', *(f'{name}: 켜지는 칸' for name in plans)], [
+        [names[n], comma(h), f'+{comma((n + 1) * paint)}', f'+{comma(dye)}', comma(min(cap, h + (n + 1) * paint + dye)), *(f'{plans[k][n]}칸' for k in plans)]
+        for n, h in enumerate(held)])
+    v['eco.color.now'], v['eco.color.then'], v['eco.color.mid'] = max(plans['영구 색만']), max(plans['물감 + 염색공']), max(plans['물감'])
     v['eco.color.topnow'] = max(lit(needs, after) for _, after in flows[ways[3][0]])
-    v['eco.color.reach'] = grid(['시점', '노드를 찍고 남은 주색', f'주색에 모두 (+{comma(picks * each)})', '켜지는 효과', '주색 2번, 서브 A 4번', '켜지는 효과'], [
-        [head, comma(h), comma(h + picks * each), f'{lit(needs, h + picks * each)}칸', f'{comma(h + 2 * each)} + 서브 {comma((picks - 2) * each)}', f'{lit(needs, h + 2 * each, (picks - 2) * each)}칸']
-        for head, h in zip(heads, [low + quest] + base)])
-    v['_color'] = {'flows': {name: [max(0, x) for pair in flows[name] for x in pair] for name in flows}, 'lit': plans, 'heads': heads,
+    v['eco.color.dyer'] = grid(['챕터', '값', '막힌 판에 버는 소울', '한 판 소울에서의 비율', '매판 이용하면 필요한 판 수'], [
+        [name, f'{comma(fee * (n + 1))}소울', comma(got), show(fee * (n + 1) / got, '%r0'), f'{one(runs[n])} → {one(stages[n]["cost"] / (got - fee * (n + 1)))}']
+        for n, (name, got) in enumerate(zip(names, eco['income']))])
+    v['eco.color.fees'] = ' / '.join(comma(fee * (n + 1)) for n in range(len(names)))
+    v['eco.color.feelow'], v['eco.color.feehigh'] = (f(fee * (n + 1) / got for n, got in enumerate(eco['income'])) for f in (min, max))
+    v['eco.color.feeall'] = sum(fee * (n + 1) for n in range(len(names)))
+    v['_color'] = {'flows': {name: [max(0, x) for pair in flows[name] for x in pair] for name in flows}, 'lit': plans, 'fees': [fee * (n + 1) for n in range(len(names))], 'income': eco['income'],
                    'edges': sorted({n['main'] for n in needs.values()} - {0}), 'cap': cap}
     return v

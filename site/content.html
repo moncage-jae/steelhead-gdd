@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 콘텐츠 기획서 v1.23.0</title>
+<title>버킷헤드 콘텐츠 기획서 v1.24.0</title>
 <meta name="description" content="BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html" aria-current=page>콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.23.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
-<div class="doc-meta"><span class="version">v1.23.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.24.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
+<div class="doc-meta"><span class="version">v1.24.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -115,7 +115,7 @@ flowchart LR
           <table>
             <thead><tr><th>축</th><th>재화·수치</th><th>무엇이 성장하는가</th><th>런이 끝나면</th></tr></thead>
             <tbody>
-              <tr><td>런 안</td><td>골드 · BGOR</td><td>골드로 던전 NPC 이용, BGOR로 무기 효과 활성</td><td>골드는 전부 소멸</td></tr>
+              <tr><td>런 안</td><td>골드 · BGOR</td><td>골드로 던전 상점 이용, BGOR로 무기 효과 활성, 임시 색 수치로 이번 런의 효과 추가 (<a class="xref" href="#s3-5">3.5</a>)</td><td>골드와 임시 색 수치는 전부 소멸</td></tr>
               <tr><td>런 밖 (영구)</td><td>소울 · 프리즘 조각 · BGOR</td><td>소울로 대장장이 강화·스킬트리 일반 노드, 프리즘 조각으로 스킬트리 분화·핵심 노드. 스킬트리 노드마다 BGOR 색 수치도 함께 소모 (3.1)</td><td>소울·프리즘 조각·BGOR 모두 유지</td></tr>
             </tbody>
           </table>
@@ -163,8 +163,9 @@ flowchart LR
     IN["전투 탐험 의뢰"] -->|"상시 유입"| POOL["BGOR 4색 수치"]
     POOL -->|"보유"| Bw["무기 효과 활성"]
     POOL -->|"선택 소모"| C["스킬트리 영구 성장"]
+    TEMP["임시 색 수치"] -->|"이번 런만 더함"| Bw
         </div>
-        <p>두 쓰임은 의도적으로 충돌한다. 스킬트리에 소모하면 보유 수치가 줄어 무기 효과가 꺼진다. 즉 <strong>영구 성장 투자 = 이번 런 약화</strong>다. 그래서 플레이어는 소모하기 전에 따져 보게 된다. 단, 소모한 수치는 런 도중 다시 벌 수 있어야 한다. 다시 벌 수 없으면 플레이어가 소모를 피하고 스킬트리를 쓰지 않게 된다.</p>
+        <p>두 쓰임은 의도적으로 충돌한다. 스킬트리에 소모하면 보유 수치가 줄어 무기 효과가 꺼진다. 즉 <strong>영구 성장 투자 = 이번 런 약화</strong>다. 그래서 플레이어는 소모하기 전에 따져 보게 된다. 단, 소모한 수치는 런 도중 다시 벌 수 있어야 한다. 다시 벌 수 없으면 플레이어가 소모를 피하고 스킬트리를 쓰지 않게 된다. 런 안에서는 임시 색 수치(<a class="xref" href="#s3-5">3.5</a>)로 다시 올린다.</p>
         <div class="rule">규칙: 상한 &gt; 무기 효과의 최고 요구치. 상한은 <strong>100</strong>, 대장장이 효과 슬롯 요구치는 <strong>30 · 60 · 90</strong>이다. 상한을 요구치보다 높게 두어 소모할 여유분을 만든다. 둘이 같으면 스킬트리에 소모할 수치가 남지 않는다.</div>
         <p class="ref">내부는 큰 정수, 화면은 0~100% 게이지 4개로 분리.</p>
         <ul>
@@ -223,6 +224,22 @@ flowchart TD
     META --> EX
     BOSS --> EX
         </div>
+        <h3 id="s3-5">3.5 임시 색 수치</h3>
+        <p>이번 런에만 남는 색 수치다. 영구 색 수치와 따로 저장하고, 무기 효과의 조건과 피해를 계산할 때만 더한다. 스킬트리에 색을 써서 약해진 플레이어도 런 안에서 효과를 다시 켤 수 있다.</p>
+<div class="table-wrapper"><table><thead><tr><th>얻는 방법</th><th>양</th><th>값</th><th>남는 기간</th></tr></thead><tbody>
+<tr><td><strong>물감</strong>: 던전 상점의 아이템 4종 (<a class="xref" href="#s9-2">9.2</a>)</td><td>물감 색 <span data-x="eco.paint|+">+10</span> <span class="arb">임의</span></td><td><span data-x="eco.paintgold">150</span>골드 <span class="arb">임의</span></td><td>런이 끝날 때까지</td></tr>
+<tr><td><strong>염색공</strong>: 챕터 시작방의 NPC</td><td>고른 색 하나 <span data-x="eco.color.dye|+">+40</span> <span class="arb">임의</span></td><td>챕터 0부터 차례로 <span data-x="eco.color.fees">250 / 500 / 750 / 1,000 / 1,250</span>소울 <span class="arb">임의</span></td><td>그 챕터의 보스를 잡을 때까지 <span class="arb">임의</span></td></tr>
+</tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>대상</th><th>규칙</th></tr></thead><tbody>
+<tr><td>판정 값</td><td>색마다 영구 + 물감 + 염색공. <span data-x="c.color_cap">100</span>을 넘는 양은 세지 않는다</td></tr>
+<tr><td>더하는 곳</td><td>무기 효과의 켜짐 조건(<a class="xref" href="blacksmith.html#s4-1">대장장이 4.1</a>), 피해의 BGOR 보정(<a class="xref" href="combat.html#s2">전투 2장</a>)</td></tr>
+<tr><td>더하지 않는 곳</td><td>스킬트리 비용, 축복 단계, 바깥 원의 별 노드와 「색의 공명」. 이 넷은 영구 색만 쓴다</td></tr>
+<tr><td>염색공 이용</td><td>챕터마다 한 번. 소울은 로비에서 쓰는 것과 같은 소울이고 돌려받지 못한다 <span class="arb">임의</span></td></tr>
+<tr><td>물감 구매</td><td>여러 번 살 수 있고 같은 색도 쌓인다. 한 번 진열할 때 최대 2칸, 장착한 무기가 쓰는 세 색 가운데서 나온다 <span class="arb">임의</span></td></tr>
+<tr><td>화면 표시</td><td>게이지에서 임시로 오른 부분은 빗금으로 구분하고, 합계 숫자를 보인다 <span class="arb">임의</span></td></tr>
+</tbody></table></div>
+        <p>염색공은 물감보다 훨씬 많이 올려 준다. 그 대신 소울을 받는다. 플레이어는 <strong>소울을 들고 돌아가 영구 성장에 쓸지, 지금 써서 이번 런의 최고 성능을 볼지</strong> 고른다. 값의 근거와 켜지는 효과 수는 <a class="xref" href="economy.html#s6-8">경제 6.8</a>에 있다.</p>
+
       </section>
 
       <!-- ════════ 4. 무기 ════════ -->
@@ -892,6 +909,10 @@ flowchart LR
 <tr><td><code>item_24</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>조작된 저울</td><td>적의 방어력을 감소시키면, 감소량의 50%만큼 방어력이 증가합니다.</td><td>550 <span class="arb">임의</span></td><td>디버프 · 방어</td></tr>
 <tr><td><code>item_25</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>도살자의 못</td><td>공격력이 30% 증가하지만, 부활 효과가 발동하지 않습니다.</td><td>850 <span class="arb">임의</span></td><td>공격력</td></tr>
 <tr><td><code>item_26</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>날 세운 버터나이프</td><td>기본 공격은 10%의 추가 데미지를 입힙니다.</td><td>350 <span class="arb">임의</span></td><td>기본 공격</td></tr>
+<tr><td><code>item_27</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>파랑 물감</td><td>무기에 바르는 파랑 물감. 이번 런 동안 파랑 색 수치가 10 증가합니다.</td><td>150 <span class="arb">임의</span></td><td>소모품 · 색</td></tr>
+<tr><td><code>item_28</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>초록 물감</td><td>무기에 바르는 초록 물감. 이번 런 동안 초록 색 수치가 10 증가합니다.</td><td>150 <span class="arb">임의</span></td><td>소모품 · 색</td></tr>
+<tr><td><code>item_29</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>오렌지 물감</td><td>무기에 바르는 오렌지 물감. 이번 런 동안 오렌지 색 수치가 10 증가합니다.</td><td>150 <span class="arb">임의</span></td><td>소모품 · 색</td></tr>
+<tr><td><code>item_30</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>레드 물감</td><td>무기에 바르는 레드 물감. 이번 런 동안 레드 색 수치가 10 증가합니다.</td><td>150 <span class="arb">임의</span></td><td>소모품 · 색</td></tr>
 </tbody></table></div><!--/x-->
         <p>게임의 <code>Item</code>에서는 disc가 <code>description</code>, gold가 <code>price</code>다. 골드 가격은 챕터 하나에서 얻는 골드 <span data-x="c.run_gold|,">1,571</span>을 기준으로 정했다. 등급별 비율과 이유는 <a class="xref" href="economy.html#s4-1">경제 기획서 4.1</a>에 있다.</p>
         <h3 id="s9-3">9.3 던전 상점</h3>
@@ -899,7 +920,7 @@ flowchart LR
 <div class="mock" data-screen="store_dungeon"><svg role="img" aria-label="던전 상점 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0f1116"/><rect x="12" y="240" width="404" height="468" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="214.0" y="474.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">산치 일러스트</text><path d="M46 40l-14 14l14 14M34 54h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><path d="M100 34L120 54L100 74L80 54Z" fill="#d9a13b"/><text x="134" y="68" font-size="40" fill="#e8e8ea" font-weight="700">1240</text><text x="262" y="64" font-size="18" fill="#9aa0ac">보유 골드</text><rect x="154" y="82" width="258" height="68" rx="9" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="2"/><text x="168" y="110" font-size="17" fill="#111">골라라, 컹컹! 등에 멘 것도</text><text x="168" y="134" font-size="17" fill="#111">다 판다.</text><rect x="74" y="168" width="318" height="72" rx="9" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="2"/><text x="90" y="196" font-size="20" fill="#111" font-weight="700">페이스트리</text><rect x="194" y="180" width="46" height="22" rx="3" fill="#333"/><text x="217" y="196" font-size="14" fill="#fff" text-anchor="middle">효과</text><text x="90" y="226" font-size="17" fill="#444">선택한 물건의 설명</text><text x="846" y="64" font-size="42" fill="#e8e8ea" text-anchor="middle" font-weight="700">산치의 잡화점</text><path d="M548 88H1144" fill="none" stroke="#9aa0ac" stroke-width="3"/><rect x="428" y="104" width="28" height="506" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="1226" y="104" width="28" height="506" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="434" y="226" width="816" height="14" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="485" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="531" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="469" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#d9a13b" stroke-width="3"/><text x="531" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">페이스트리</text><path d="M511 272L517 278L511 284L505 278Z" fill="#d9a13b"/><text x="523" y="284" font-size="17" fill="#e8e8ea" font-weight="700">25</text><rect x="585" y="166" width="72" height="30" rx="0" fill="#0b0b0b" stroke="#e8e8ea" stroke-width="2"/><text x="621" y="187" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">구매</text><rect x="667" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="713" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="651" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="713" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">구운 닭고기</text><path d="M693 272L699 278L693 284L687 278Z" fill="#d9a13b"/><text x="705" y="284" font-size="17" fill="#e8e8ea" font-weight="700">40</text><rect x="828" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="874" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="812" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="874" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">소형 회복 물약</text><path d="M854 272L860 278L854 284L848 278Z" fill="#d9a13b"/><text x="866" y="284" font-size="17" fill="#e8e8ea" font-weight="700">30</text><rect x="1025" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="1071" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="1009" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="1071" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">영혼의 파편</text><path d="M1051 272L1057 278L1051 284L1045 278Z" fill="#d9a13b"/><text x="1063" y="284" font-size="17" fill="#e8e8ea" font-weight="700">30</text><rect x="434" y="386" width="816" height="14" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="514" y="298" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="560" y="346" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="498" y="404" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="560" y="423" font-size="16" fill="#e8e8ea" text-anchor="middle">생선 요리</text><path d="M540 432L546 438L540 444L534 438Z" fill="#d9a13b"/><text x="552" y="444" font-size="17" fill="#e8e8ea" font-weight="700">45</text><rect x="727" y="298" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="773" y="346" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="711" y="404" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="773" y="423" font-size="16" fill="#e8e8ea" text-anchor="middle">빛바랜 금화</text><path d="M753 432L759 438L753 444L747 438Z" fill="#d9a13b"/><text x="765" y="444" font-size="17" fill="#e8e8ea" font-weight="700">20</text><rect x="962" y="298" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="1008" y="346" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="946" y="404" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="1008" y="423" font-size="16" fill="#e8e8ea" text-anchor="middle">대형 회복 물약</text><path d="M988 432L994 438L988 444L982 438Z" fill="#d9a13b"/><text x="1000" y="444" font-size="17" fill="#e8e8ea" font-weight="700">60</text><rect x="434" y="546" width="816" height="14" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="478" y="458" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="524" y="506" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="462" y="564" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="524" y="583" font-size="16" fill="#e8e8ea" text-anchor="middle">반짝이는 금화</text><path d="M504 592L510 598L504 604L498 598Z" fill="#d9a13b"/><text x="516" y="604" font-size="17" fill="#e8e8ea" font-weight="700">10</text><rect x="681" y="458" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="727" y="506" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="665" y="564" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="727" y="583" font-size="16" fill="#e8e8ea" text-anchor="middle">당근</text><path d="M707 592L713 598L707 604L701 598Z" fill="#d9a13b"/><text x="719" y="604" font-size="17" fill="#e8e8ea" font-weight="700">15</text><rect x="918" y="458" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="964" y="506" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="902" y="564" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="964" y="583" font-size="16" fill="#e8e8ea" text-anchor="middle">칠면조 구이</text><path d="M944 592L950 598L944 604L938 598Z" fill="#d9a13b"/><text x="956" y="604" font-size="17" fill="#e8e8ea" font-weight="700">70</text><rect x="464" y="624" width="246" height="80" rx="6" fill="#3a3f4d" stroke="#d9a13b" stroke-width="3"/><text x="587" y="662" font-size="24" fill="#e8e8ea" text-anchor="middle" font-weight="700">새로고침 3 / 3</text><text x="587" y="688" font-size="16" fill="#9aa0ac" text-anchor="middle">남은 횟수 / 최대 횟수</text></svg></div>
         <div class="table-wrapper"><table><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody>
           <tr><td>위치</td><td>맵마다 상점 방 1개가 반드시 나온다. 보스방 바로 앞에 놓는다</td></tr>
-          <tr><td>진열</td><td>선반 3단에 10칸. 위에서부터 4칸 · 3칸 · 3칸</td></tr>
+          <tr><td>진열</td><td>선반 3단에 10칸. 위에서부터 4칸 · 3칸 · 3칸. 물감은 최대 2칸 <span class="arb">임의</span> (<a class="xref" href="#s3-5">3.5</a>)</td></tr>
           <tr><td>물건 설명</td><td>마우스를 올리거나 포커스를 둔 칸의 효과를 말풍선에 보인다. 벗어나면 선택한 칸의 설명으로 돌아간다</td></tr>
           <tr><td>가격</td><td>아이템 가격 × (1 + <code>shop_price_mult</code>), 반올림. GROLM 축복의 대가가 이 값을 올린다 (7.2)</td></tr>
           <tr><td>구매</td><td>보유 골드가 가격 이상이면 산다. 산 칸은 그림이 흐려지고 「품절」로 표시한다</td></tr>
@@ -927,8 +948,9 @@ flowchart LR
 <tr><td><strong>방어</strong></td><td>플레이어의 방어력을 올린다</td><td>조작된 저울</td></tr>
 <tr><td><strong>회복</strong></td><td>체력을 회복하거나 회복량을 늘린다</td><td>소형 회복 물약 · 대형 회복 물약 · 당근 · 구운 닭고기 · 생선 요리 · 페이스트리 · 칠면조 구이 · 맛좋은 빨간약</td></tr>
 <tr><td><strong>중첩</strong></td><td>중첩이 쌓이는 효과를 강화한다</td><td>다단중첩</td></tr>
-<tr><td><strong>소모품</strong></td><td>한 번 쓰면 사라진다</td><td>소형 회복 물약 · 대형 회복 물약 · 당근 · 구운 닭고기 · 생선 요리 · 페이스트리 · 칠면조 구이</td></tr>
+<tr><td><strong>소모품</strong></td><td>한 번 쓰면 사라진다</td><td>소형 회복 물약 · 대형 회복 물약 · 당근 · 구운 닭고기 · 생선 요리 · 페이스트리 · 칠면조 구이 · 파랑 물감 · 초록 물감 · 오렌지 물감 · 레드 물감</td></tr>
 <tr><td><strong>재화</strong></td><td>골드나 소울의 획득량, 상점 가격을 바꾼다</td><td>반짝이는 금화 · 빛바랜 금화 · 영혼의 파편</td></tr>
+<tr><td><strong>색</strong></td><td>런이 끝나면 사라지는 임시 색 수치를 올린다</td><td>파랑 물감 · 초록 물감 · 오렌지 물감 · 레드 물감</td></tr>
 </tbody></table></div><!--/x-->
         <h3 id="s9-5">9.5 효과 작동</h3>
         <p>효과는 아이템마다 코드를 따로 만들지 않고 표를 읽어 실행한다. 「효과」 시트의 한 줄은 <strong>언제(발동) · 어떤 적에게(조건) · 몇 %로(확률) · 무엇을(효과) · 얼마나(값)</strong>를 적은 것이다. 게임은 아래의 발동과 효과 유형만 구현한다. 이미 있는 유형을 쓰는 아이템은 표에 줄을 넣으면 작동한다.</p>
@@ -967,6 +989,10 @@ flowchart LR
 <tr><td>도살자의 못</td><td><code>always</code></td><td>—</td><td><code>attack_add</code></td><td>—</td><td>30%</td><td>—</td></tr>
 <tr><td>도살자의 못</td><td><code>always</code></td><td>—</td><td><code>revive_block</code></td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>날 세운 버터나이프</td><td><code>on_damage_calc</code></td><td>—</td><td><code>basic_damage_add</code></td><td>—</td><td>10%</td><td>—</td></tr>
+<tr><td>파랑 물감</td><td><code>on_use</code></td><td>—</td><td><code>temp_color_add</code></td><td>—</td><td>10 <span class="arb">임의</span></td><td>B</td></tr>
+<tr><td>초록 물감</td><td><code>on_use</code></td><td>—</td><td><code>temp_color_add</code></td><td>—</td><td>10 <span class="arb">임의</span></td><td>G</td></tr>
+<tr><td>오렌지 물감</td><td><code>on_use</code></td><td>—</td><td><code>temp_color_add</code></td><td>—</td><td>10 <span class="arb">임의</span></td><td>O</td></tr>
+<tr><td>레드 물감</td><td><code>on_use</code></td><td>—</td><td><code>temp_color_add</code></td><td>—</td><td>10 <span class="arb">임의</span></td><td>R</td></tr>
 </tbody></table></div><!--/x-->
         <h4 id="h-발동-시점">발동 시점</h4>
 <!--x:item.triggers--><div class="table-wrapper"><table><thead><tr><th>발동</th><th>시점</th><th>판정 규칙</th></tr></thead><tbody>
@@ -1002,6 +1028,7 @@ flowchart LR
 <tr><td><code>soul_gain_add</code></td><td>비율</td><td>—</td><td>얻는 소울 +%의 합에 더한다. 소수는 버리지 않고 모아 1이 되면 더한다</td></tr>
 <tr><td><code>shop_discount</code></td><td>비율</td><td>—</td><td>던전 상점의 shop_price_mult에서 값을 뺀다</td></tr>
 <tr><td><code>heal_max_hp</code></td><td>비율</td><td>—</td><td>최대 체력 × 값을 회복한다. 회복 +%를 적용하고 최대 체력을 넘지 않는다</td></tr>
+<tr><td><code>temp_color_add</code></td><td>수치</td><td>색</td><td>보조값 색의 임시 색 수치에 값을 더한다. 영구 색 수치와 합해 100까지만 센다. 스킬트리 비용으로 쓸 수 없고 런이 끝나면 0이 된다</td></tr>
 </tbody></table></div><!--/x-->
         <h4 id="h-아이템-공통-규칙">공통 규칙</h4>
         <div class="table-wrapper"><table><thead><tr><th>대상</th><th>규칙</th></tr></thead><tbody>
@@ -1063,6 +1090,7 @@ flowchart LR
             <tbody>
               <tr><td>의뢰 NPC (미궁 주민)</td><td><span class="st st-none">미제작</span></td><td>던전</td><td>의뢰 제시, 수락/거절 분기</td><td>—</td><td>스테이지당 평균 3명 (12.2 플레이타임 가정값)</td></tr>
               <tr><td>던전 상인 (산치)</td><td class="pic"><img src="assets/img/art/npc_shop_keeper.webp" alt="" width="300" height="420" loading="lazy"></td><td>던전</td><td>아이템 진열·판매</td><td>골드</td><td>리롤 3회. 화면과 규칙은 9.3</td></tr>
+              <tr><td>염색공 <span class="arb">임의</span></td><td><span class="st st-none">미제작</span></td><td>던전 · 챕터의 시작방</td><td>이번 챕터 동안 색 하나를 크게 올림</td><td>소울</td><td>챕터마다 한 번 (<a class="xref" href="#s3-5">3.5</a>)</td></tr>
               <tr><td>로비 상인 (산치)</td><td class="pic"><img src="assets/img/art/npc_shop_keeper.webp" alt="" width="300" height="420" loading="lazy"></td><td>로비</td><td>아이템 풀 해금 · 시작 아이템</td><td>소울</td><td>—</td></tr>
               <tr><td>마법사</td><td class="pic"><img src="assets/img/art/npc_trait_wizard.webp" alt="" width="261" height="420" loading="lazy"></td><td>로비</td><td>스킬트리 노드 해금·분화·초기화</td><td>소울 · 프리즘 조각 · BGOR</td><td>8장 연동</td></tr>
               <tr><td>대장장이</td><td class="pic"><img src="assets/img/art/npc_blacksmith.webp" alt="" width="298" height="420" loading="lazy"></td><td>로비</td><td>무기 선택·강화</td><td>소울</td><td>11.1 · <a class="xref" href="blacksmith.html">대장장이 기획서</a></td></tr>
@@ -1088,6 +1116,7 @@ flowchart LR
           <tr><td>마법사</td><td>수수께끼처럼 말하고 비유와 은유를 많이 쓴다. "~하네"로 끝맺는다</td></tr>
           <tr><td>사제장</td><td>반말. 광신적이고 느낌표를 쓴다</td></tr>
           <tr><td>산치 (로비 상인 · 던전 상인)</td><td>문장 앞이나 뒤에 "컹컹"을 붙인다. 아이처럼 어눌하다</td></tr>
+          <tr><td>염색공</td><td>공손한 존댓말을 쓰고 차분하다. 물건을 파는 사람처럼 값부터 분명히 말한다 <span class="arb">임의</span></td></tr>
           <tr><td>농부</td><td>퉁명스럽지만 속으로는 걱정한다. 처음에는 경계하고, 대화가 몇 번 쌓이면 걱정을 내비친다</td></tr>
         </tbody></table></div>
         <div class="table-wrapper">
@@ -1105,6 +1134,10 @@ flowchart LR
               <tr><td></td><td></td><td>시련 완료</td><td>"보았느냐! 신께서 기뻐하신다! 그분의 색이 네 안에 깃들었다! 어서 환희하라!"</td></tr>
               <tr><td>사제</td><td>—</td><td>로비 안내</td><td>"사제장님께 먼저 가 보시게. 맨몸으로 봉인 안에 들어가는 자는 없다네."</td></tr>
               <tr><td>로비 상인</td><td class="pic"><img src="assets/img/art/npc_shop_keeper.webp" alt="" width="300" height="420" loading="lazy"></td><td>첫 만남</td><td>"컹컹! 소울 좋다. 소울 주면 물건 준다. 한 번 사면 다음에도 네 거다."</td></tr>
+              <tr><td>염색공</td><td>—</td><td>첫 만남</td><td>"어서 오세요. 무기에 색을 입혀 드립니다. 값은 소울로 받습니다. 이 층을 벗어나면 색은 빠집니다." <span class="arb">임의</span></td></tr>
+              <tr><td></td><td></td><td>색을 입힌 뒤</td><td>"잘 물들었네요. 마르기 전에 쓰세요." <span class="arb">임의</span></td></tr>
+              <tr><td></td><td></td><td>소울 부족</td><td>"소울이 모자랍니다. 외상은 받지 않습니다." <span class="arb">임의</span></td></tr>
+              <tr><td></td><td></td><td>같은 챕터에서 다시 말을 걸 때</td><td>"더 입히면 무기가 상합니다. 다음 층에서 뵙지요." <span class="arb">임의</span></td></tr>
               <tr><td>농부 (마을)</td><td class="pic"><img src="assets/img/art/npc_farmer.webp" alt="" width="331" height="420" loading="lazy"></td><td>첫 만남</td><td>"누구냐. 볼일 없으면 저리 가."</td></tr>
               <tr><td></td><td></td><td>대화가 몇 번 쌓인 뒤</td><td>"또 들어가냐. …걱정하는 거 아니다. 밥은 남겨 둘 테니까 식기 전에 와."</td></tr>
               <tr><td>데모 엔딩</td><td>—</td><td>최종 보스 클리어</td><td>"네 번째 축복이 그대 안에 깃들었다. 봉인은 끝났다 — 이제 누가 나가는가?" → "플레이해 주셔서 감사합니다." → 로비 복귀</td></tr>
@@ -1167,7 +1200,7 @@ flowchart TD
           <li><strong>방 콘텐츠:</strong> 타입(시작/보스/NPC/없는방/일반).</li>
           <li><strong>방 사이즈 · 칸:</strong> 1칸 = <strong>200px</strong>(타일셋 셀 100px × 2) 확정. 표준: <strong>소 20×12 · 중 28×16 · 대 36×22(상한)</strong>, 세로 방은 폭 16 이하. 발판 사이 높이 차는 4칸 이하(점프 높이 실측 858px ≈ 4.3칸). 화면 1920×1080 = 9.6×5.4칸. 이미 만든 방 가운데 대(36×22)보다 큰 방은 중(28×16) 수준으로 줄인다. 폭 16 이하인 세로 방은 제외한다</li>
           <li><strong>상점 방:</strong> 맵마다 1개, 보스방 바로 앞 (9.3)</li>
-          <li><strong>시작 방:</strong> 안전 스폰 + 탐험 계획 공간 (기획 의도 직결)</li>
+          <li><strong>시작 방:</strong> 안전 스폰 + 탐험 계획 공간 (기획 의도 직결). 염색공이 서 있다 (<a class="xref" href="#s3-5">3.5</a>)</li>
           <li><strong>스테이지 테마:</strong> 챕터마다 하나, 그 챕터 보스의 색 — 챕터 0 회색(에스카톤) → 1 초록(골렘) → 2 오렌지(사무라이) → 3 파랑(전쟁광) → 4 레드(기사).</li>
         </ul>
         <details class="rules"><summary>줄일 방 38개</summary><div class="table-wrapper"><table><thead><tr><th>번호</th><th>방</th><th>지금 크기 (칸)</th></tr></thead><tbody><tr><td>1</td><td><code>lr_001_001</code></td><td>55×31</td></tr><tr><td>2</td><td><code>ur_002_003</code></td><td>41×31</td></tr><tr><td>3</td><td><code>ur_002_002</code></td><td>41×31</td></tr><tr><td>4</td><td><code>ur_001_002</code></td><td>41×31</td></tr><tr><td>5</td><td><code>ulr_001_002</code></td><td>41×31</td></tr><tr><td>6</td><td><code>ulr_001_001</code></td><td>41×31</td></tr><tr><td>7</td><td><code>udr_002_003</code></td><td>41×31</td></tr><tr><td>8</td><td><code>udr_002_002</code></td><td>41×31</td></tr><tr><td>9</td><td><code>udr_001_002</code></td><td>41×31</td></tr><tr><td>10</td><td><code>udlr_002_003</code></td><td>41×31</td></tr><tr><td>11</td><td><code>udlr_001_002</code></td><td>41×31</td></tr><tr><td>12</td><td><code>udlr_001_001</code></td><td>41×31</td></tr><tr><td>13</td><td><code>udl_001_002</code></td><td>41×31</td></tr><tr><td>14</td><td><code>lr_002_003</code></td><td>41×31</td></tr><tr><td>15</td><td><code>lr_002_002</code></td><td>41×31</td></tr><tr><td>16</td><td><code>lr_001_002</code></td><td>41×31</td></tr><tr><td>17</td><td><code>ld_002_003</code></td><td>41×31</td></tr><tr><td>18</td><td><code>ld_001_002</code></td><td>41×31</td></tr><tr><td>19</td><td><code>ld_001_001</code></td><td>41×31</td></tr><tr><td>20</td><td><code>dr_002_003</code></td><td>41×31</td></tr><tr><td>21</td><td><code>dr_002_002</code></td><td>41×31</td></tr><tr><td>22</td><td><code>dr_001_002</code></td><td>41×31</td></tr><tr><td>23</td><td><code>dlr_002_003</code></td><td>41×31</td></tr><tr><td>24</td><td><code>udl_002_002</code></td><td>35×35</td></tr><tr><td>25</td><td><code>ud_001_001</code></td><td>24×49</td></tr><tr><td>26</td><td><code>lu_002_003</code></td><td>26×44</td></tr><tr><td>27</td><td><code>udl_002_003</code></td><td>35×31</td></tr><tr><td>28</td><td><code>lu_001_002</code></td><td>41×26</td></tr><tr><td>29</td><td><code>lu_001_001</code></td><td>41×26</td></tr><tr><td>30</td><td><code>dlr_001_002</code></td><td>41×25</td></tr><tr><td>31</td><td><code>d_001_001</code></td><td>41×24</td></tr><tr><td>32</td><td><code>d_001_002</code></td><td>36×24</td></tr><tr><td>33</td><td><code>ulr_002_003</code></td><td>41×21</td></tr><tr><td>34</td><td><code>l_002_003</code></td><td>30×27</td></tr><tr><td>35</td><td><code>d_002_002</code></td><td>32×24</td></tr><tr><td>36</td><td><code>d_002_001</code></td><td>32×24</td></tr><tr><td>37</td><td><code>r_001_002</code></td><td>24×29</td></tr><tr><td>38</td><td><code>r_001_001</code></td><td>24×29</td></tr></tbody></table></div></details>
@@ -1203,9 +1236,10 @@ flowchart TD
             <thead><tr><th>재화</th><th>표시명</th><th>획득처</th><th>용도</th><th>런 종료 시</th></tr></thead>
             <tbody>
               <tr><td>골드</td><td>Gold</td><td>몬스터 · 보스 처치, 의뢰 보상</td><td>런 안 NPC (던전 상인 등)</td><td><strong>전부 소멸</strong></td></tr>
-              <tr><td>소울</td><td>Soul</td><td>몬스터 처치(소량) · 보스 처치(대량)</td><td>대장장이 강화, 마법사 소울 노드·스킬트리 초기화, 로비 상인</td><td>유지</td></tr>
+              <tr><td>소울</td><td>Soul</td><td>몬스터 처치(소량) · 보스 처치(대량)</td><td>대장장이 강화, 마법사 소울 노드·스킬트리 초기화, 로비 상인, 염색공</td><td>유지</td></tr>
               <tr><td>프리즘 조각</td><td>Prism Shard</td><td>보스 처치 (첫 처치 3개, 반복 처치 1개)</td><td>스킬트리 분화 노드·핵심 변화 노드</td><td>유지</td></tr>
               <tr><td>BGOR 색 수치</td><td>—</td><td>사제장 시련 · 의뢰 · 탐험</td><td>무기 효과 활성 조건(보유) · 스킬트리 노드 해금(소모)</td><td>유지 (3.1)</td></tr>
+              <tr><td>임시 색 수치</td><td>—</td><td>물감(골드) · 염색공(소울)</td><td>무기 효과 활성 조건(보유)</td><td><strong>전부 소멸</strong> (3.5)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1216,13 +1250,13 @@ flowchart TD
   <div class="flow-row " role="row">
     <ul role="cell"><li>몬스터 처치</li><li>보스 처치</li><li>의뢰 보상</li></ul>
     <div class="flow-mid" role="cell"><span><img src="assets/img/anim/goods_gold.gif" alt="" width="58" height="64" loading="lazy"></span><b>골드</b></div>
-    <ul role="cell"><li>던전 상인 <small>아이템 구매</small></li></ul>
+    <ul role="cell"><li>던전 상인 <small>아이템 · 물감 구매</small></li></ul>
     <div class="flow-end lost" role="cell">전부 사라짐</div>
   </div>
   <div class="flow-row " role="row">
     <ul role="cell"><li>몬스터 처치 <small>소량</small></li><li>보스 처치 <small>대량</small></li></ul>
     <div class="flow-mid" role="cell"><span><img src="assets/img/art/goods_soul.webp" alt="" width="64" height="64" loading="lazy"></span><b>소울</b></div>
-    <ul role="cell"><li>대장장이 <small>무기 강화</small></li><li>마법사 <small>소울 노드 · 초기화</small></li><li>로비 상인 <small>아이템 해금</small></li></ul>
+    <ul role="cell"><li>대장장이 <small>무기 강화</small></li><li>마법사 <small>소울 노드 · 초기화</small></li><li>로비 상인 <small>아이템 해금</small></li><li>염색공 <small>임시 색 수치</small></li></ul>
     <div class="flow-end" role="cell">유지</div>
   </div>
   <div class="flow-row " role="row">
@@ -1243,7 +1277,7 @@ flowchart TD
         <ul>
           <li>골드는 런 안에서만 쓰이고, 런이 끝나면(사망·클리어 모두) 전부 사라진다.</li>
           <li>소울·프리즘 조각은 사망해도 잃지 않는다</li>
-          <li>소울은 대장장이 · 마법사 · 로비 상인이 공통으로 쓰므로, 세 곳의 비용·효과를 같은 기준(<a class="xref" href="economy.html#s5">경제 기획서 5장</a>)으로 비교해 한 곳만 효율이 압도적이지 않게 한다</li>
+          <li>소울은 대장장이 · 마법사 · 로비 상인 · 염색공이 공통으로 쓰므로, 네 곳의 비용·효과를 같은 기준(<a class="xref" href="economy.html#s5">경제 기획서 5장</a>)으로 비교해 한 곳만 효율이 압도적이지 않게 한다</li>
         </ul>
 
         <h3 id="s13-4">13.4 미정 항목</h3>
@@ -1282,6 +1316,7 @@ flowchart TD
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
             <tbody>
+<tr><td>v1.24.0</td><td>추가</td><td>임시 색 수치 (3.5 · 9.2 · 9.3 · 11장 · 12.5 · 13장)</td><td>—</td><td>물감 아이템 4종(골드)과 염색공 NPC(소울). 태그 「색」과 효과 temp_color_add 추가</td><td>경제 기획서 6.8</td></tr>
 <tr><td>v1.23.0</td><td>추가</td><td>경제 기획서 연결 (0.2 · 8.10 · 9.2 · 13장)</td><td>—</td><td>수입과 소모의 정본을 경제 기획서로 지정</td><td>—</td></tr>
 <tr><td>v1.23.0</td><td>변경</td><td>소울 드롭 (5.7)</td><td>나무 3 · 개 2 · 박쥐 2 · 돌벌레 4 · 닭 4 · 소라게 3 · 램프 2 · 에스카톤 50</td><td>4 · 3 · 3 · 6 · 6 · 4 · 3 · 160</td><td>챕터 하나에 약 560소울</td></tr>
 <tr><td>v1.23.0</td><td>변경</td><td>아이템 가격 (9.2)</td><td>보조 150 · 지원 250 · 핵심 400, 소모품 15~70, 재화 10~30</td><td>350 · 550 · 850, 소모품 25~130, 재화 30</td><td>경제 기획서 4장</td></tr>

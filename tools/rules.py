@@ -469,7 +469,7 @@ def blessing(path, known):
 
 
 ITEM_FORMS = {'비율': percent, '배율': percent, '배': lambda x: plain(x) + '배', '계수': lambda x: '공격력의 ' + percent(x), '초': lambda x: plain(x) + '초',
-              '횟수': lambda x: plain(x) + '회', '칸': lambda x: plain(x) + '칸', '각도': lambda x: f'초당 {plain(x)}도'}  # 효과 유형의 값 형식
+              '횟수': lambda x: plain(x) + '회', '칸': lambda x: plain(x) + '칸', '각도': lambda x: f'초당 {plain(x)}도', '수치': plain}  # 효과 유형의 값 형식
 
 
 def items(path, _):
@@ -486,8 +486,8 @@ def items(path, _):
         raise SheetError('"상수" 시트에 "debuff_status" 줄이 없습니다')
     for k in kinds.values():
         for part in ('value', 'param'):
-            if k[part] not in (*ITEM_FORMS, '태그', '없음'):
-                raise SheetError(f'"효과 유형" 시트의 {k["id"]}: 형식 "{k[part]}"을(를) 알 수 없습니다. {", ".join(ITEM_FORMS)}, 태그, 없음 중 하나여야 합니다')
+            if k[part] not in (*ITEM_FORMS, '태그', '색', '없음'):
+                raise SheetError(f'"효과 유형" 시트의 {k["id"]}: 형식 "{k[part]}"을(를) 알 수 없습니다. {", ".join(ITEM_FORMS)}, 태그, 색, 없음 중 하나여야 합니다')
     for g in goods.values():
         g['tags'], g['fx'] = split(g['tag']), []
         lost = [t for t in g['tags'] if t not in tags]
@@ -511,6 +511,8 @@ def items(path, _):
                 raise SheetError(f'{spot}: {label} 칸을 {"비워 두어야" if form == "없음" else "채워야"} 합니다')
             if form == '태그' and raw not in tags:
                 raise SheetError(f'{spot}: 태그 "{raw}"이(가) "태그" 시트에 없습니다')
+            if form == '색' and raw not in ('B', 'G', 'O', 'R'):
+                raise SheetError(f'{spot}: 색 "{raw}"은(는) B, G, O, R 중 하나여야 합니다')
             if form in ITEM_FORMS:
                 try:
                     number = float(raw)
@@ -551,7 +553,8 @@ def items(path, _):
     v['item.kinds'] = grid(['효과', '값', '보조값', '계산'], [[f'<code>{k["id"]}</code>', *(k[p] if k[p] != '없음' else '—' for p in ('value', 'param')), escape(k['rule'])] for k in kinds.values()])
     v['item.debuffs'] = ' · '.join(map(escape, split(const['debuff_status']['value'])))
     v['item.total'], v['item.passive'] = len(goods), sum(g['gold'] for g in goods.values() if g['fx'] and '소모품' not in g['tags'])
-    v['_goods'] = [{'name': g['name'], 'tags': g['tags'], 'gold': g['gold'], 'heal': next((e['value_raw'] for e in g['fx'] if e['kind'] == 'heal_max_hp'), 0)}
+    v['_goods'] = [{'name': g['name'], 'tags': g['tags'], 'gold': g['gold'], 'heal': next((e['value_raw'] for e in g['fx'] if e['kind'] == 'heal_max_hp'), 0),
+                    'color': next((e['value_raw'] for e in g['fx'] if e['kind'] == 'temp_color_add'), 0)}
                    for g in goods.values()]  # 경제 기획서가 쓴다
     for e in effects.values():
         if e['kind'] == 'attack_add_per_tag':

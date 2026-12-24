@@ -138,7 +138,11 @@
       legend: true, title: '주색 보유량', max: 120, list: K.edges.map((v) => ({ value: v, text: '조건 ' + v, out: true })), padding: { right: 62 },
       heading: (list) => points[list[0].dataIndex].replace('찍은 뒤', CHAPTERS[list[0].dataIndex >> 1] + ' 찍은 뒤'),
     });
-    add('ecoColorLit', K.heads.map((n) => (narrow ? n.replace('챕터 ', '').replace(' 뒤', '') : n)), Object.keys(K.lit).map((n, k) => bar(n, K.lit[n], [B, A, C][k], { mark: (i) => K.lit[n][i] })), { legend: true, title: '켜지는 칸', max: 10 });
+    add('ecoColorLit', CHAPTERS, Object.keys(K.lit).map((n, k) => bar(n, K.lit[n], [B, A, C][k], { mark: (i) => K.lit[n][i] })), { legend: true, title: '켜지는 칸', max: 10 });
+    add('ecoDyer', CHAPTERS, [
+      bar('막힌 판에 버는 소울', K.income, A, { mark: (i) => (narrow ? '' : won(K.income[i])) }),
+      bar('염색공의 값', K.fees, B, { mark: (i) => (narrow ? '' : won(K.fees[i])) }),
+    ], { legend: true, title: '소울' });
 
     // 7장: 난이도
     const clear = (late) => CHAPTERS.map((_, n) => E.second * E.step ** Math.min(n, late));

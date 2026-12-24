@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.21.1</title>
+<title>버킷헤드 전투 기획서 v2.22.0</title>
 <meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.21.1</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
-<div class="doc-meta"><span class="version">v2.21.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.22.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
+<div class="doc-meta"><span class="version">v2.22.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -102,7 +102,7 @@ flowchart TD
         <h3 id="s2-2">2.2 BGOR 보정</h3>
         <p>데미지에 BGOR 수치에 따른 보정을 곱한다. 보정 계수는 <strong>해당 색 수치의 <span data-x="p.bgor|%">0.1%</span></strong>다.</p>
         <div class="rule">BGOR 보정 = 1 + (해당 색 수치 × <span data-x="p.bgor">0.001</span>). 예: 색 수치 100이면 <span data-x="p.bgor100|x">×1.1</span> (데미지 +10%).</div>
-        <p>"해당 색"은 사용 중인 무기의 대응 색 수치다(예: 창이면 파랑 수치). 능동적으로 조절하는 색 수치가 전투력에 반영되되, 계수를 작게(<span data-x="p.bgor|%">0.1%</span>) 두어 데미지가 BGOR 하나로 정해지지 않게 한다.</p>
+        <p>"해당 색"은 사용 중인 무기의 대응 색 수치다(예: 창이면 파랑 수치). 임시 색 수치(<a class="xref" href="content.html#s3-5">콘텐츠 3.5</a>)도 더하고, 합은 상한까지만 센다. 능동적으로 조절하는 색 수치가 전투력에 반영되되, 계수를 작게(<span data-x="p.bgor|%">0.1%</span>) 두어 데미지가 BGOR 하나로 정해지지 않게 한다.</p>
 <h3 id="s2-3">2.3 총 연산식</h3>
         <pre>최종 데미지 =
   max( 공격력 × 계수 × (1 + 색수치 × <span data-x="p.bgor">0.001</span>) − 방어력,
@@ -810,7 +810,8 @@ func cancel_motion(to):
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v2.21.1</td><td>변경</td><td>망치 패링 판정 (6.6)</td><td>0.30초 → 0.20초</td><td>—</td></tr>
+            <tbody><tr><td>v2.22.0</td><td>변경</td><td>BGOR 보정 (2장)</td><td>색 수치에 임시 색 수치를 더함</td><td>—</td></tr>
+<tr><td>v2.21.1</td><td>변경</td><td>망치 패링 판정 (6.6)</td><td>0.30초 → 0.20초</td><td>—</td></tr>
 <tr><td>v2.21.0</td><td>확정</td><td>챕터 4 배율 · 이동속도 하한 · 이동 캔슬 (1.3 · 3.1 · 6.5)</td><td>적힌 내용대로 확정</td><td>—</td></tr>
 <tr><td>v2.21.0</td><td>확정</td><td>궁극기 (6장)</td><td>데모 이후에 정함</td><td>—</td></tr>
 <tr><td>v2.20.1</td><td>추가</td><td>디버프로 세는 것 (5.3)</td><td>—</td><td>아이템 기준은 콘텐츠 9.5로 연결</td><td>—</td></tr>

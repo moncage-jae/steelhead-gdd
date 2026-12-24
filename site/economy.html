@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스틸헤드 경제 기획서 v1.1.0</title>
+<title>스틸헤드 경제 기획서 v1.2.0</title>
 <meta name="description" content="골드와 소울의 예상 수입, 소모처, 판 수, 챕터별 난이도를 플레이 시간에서 차례로 계산한 문서입니다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html" aria-current=page>경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>경제 기획서 <span class="ver">v1.1.0</span></h1><p class="lede">골드와 소울을 얼마나 벌고 어디에 쓰는지, 다음 성장까지 몇 판이 걸리는지, 챕터가 얼마나 어려워지는지를 플레이 시간 하나에서 차례로 계산한다.</p>
-<div class="doc-meta"><span class="version">v1.1.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>경제 기획서 <span class="ver">v1.2.0</span></h1><p class="lede">골드와 소울을 얼마나 벌고 어디에 쓰는지, 다음 성장까지 몇 판이 걸리는지, 챕터가 얼마나 어려워지는지를 플레이 시간 하나에서 차례로 계산한다.</p>
+<div class="doc-meta"><span class="version">v1.2.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section>
 <h2 id="s0">0. 요약</h2>
@@ -27,7 +27,7 @@
 <li>골드는 챕터마다 아이템 2개와 음식 약간을 살 만큼이다. 다섯 챕터의 골드를 모아도 아이템 전체의 <span data-x="eco.walletshare|%r0">76%</span>까지만 산다.</li>
 <li>소울은 막힌 챕터에서 <strong><span data-x="eco.runmin|.1">3.4</span>~<span data-x="eco.runs0|.1">8.8</span>판</strong>을 돌면 다음 성장 지점에 닿는다. <span data-x="eco.limit">10</span>판 이하 규칙을 다섯 챕터 모두 지킨다.</li>
 <li>최종 노드까지 키우는 데 보통 실력으로 <span data-x="eco.runssum|r0">23</span>판, <span data-x="eco.timesum">12.6시간</span>이 걸린다.</li>
-<li>색 수치는 성장 비용은 채우지만 무기 효과를 켜 둘 만큼은 남지 않는다. 10칸 중 <span data-x="eco.color.now">3</span>칸만 켜진다. 판 안에서만 쓰는 임시 색 수치를 제안한다(<a class="xref" href="#s6-6">6.6</a>, <a class="xref" href="#s6-8">6.8</a>).</li>
+<li>색 수치는 성장 비용은 채우지만 무기 효과를 켜 둘 만큼은 남지 않는다. 10칸 중 <span data-x="eco.color.now">3</span>칸만 켜진다. 골드로 사는 물감과 소울을 받는 염색공으로 임시 색 수치를 더하면 <span data-x="eco.color.then">6</span>칸까지 켜진다(<a class="xref" href="#s6-6">6.6</a>, <a class="xref" href="#s6-8">6.8</a>).</li>
 <li>난이도에는 고칠 곳이 남았다. 적 공격력은 <span data-x="eco.atkgrow|x.2">×3.84</span>까지 오르는데 플레이어 체력은 <span data-x="eco.hpgrow|%">34%</span>만 늘어, 챕터 3부터 램프 폭발 한 번에 쓰러진다(<a class="xref" href="#s7-4">7.4</a>).</li>
 </ul>
 <h3 id="s0-2">0.2 이 문서의 범위</h3>
@@ -51,9 +51,9 @@
 <tr><td><a href="https://pcgamer.com/diablo-3-auction-house-jay-wilson">Diablo 3 경매장</a></td><td>경매장에서 장비를 쉽게 얻게 되자, 몬스터를 잡아 얻는 보상의 의미가 줄었다</td><td>주된 보상은 전투에서 나와야 한다</td><td>소울을 골드로 바꾸는 길을 두지 않는다</td></tr>
 <tr><td><a href="https://unity.com/how-to/design-balanced-in-game-economy-guide-part-3">Unity 경제 설계 안내서</a></td><td>재화가 들어오는 곳과 나가는 곳을 플레이 시간에 맞춰 나열한다</td><td>모자란 때와 풀리는 때를 의도해서 만든다</td><td>재화마다 수입과 소모를 같은 단위(챕터, 판)로 적는다</td></tr>
 <tr><td><a href="https://darksouls.wiki.fextralife.com/Humanity">Dark Souls 인간성</a></td><td>들고 있으면 방어력과 아이템 발견율이 오르고, 화톳불 강화와 인간 회복에 쓴다. 쓰러지면 떨어뜨린다</td><td>보유와 소모를 한 값에 맡기려면 판 안에서 자주 얻고 잃어야 고민이 생긴다</td><td>색 수치의 문제 분석 (<a class="xref" href="#s6-6">6.6</a>)</td></tr>
-<tr><td><a href="https://deadcells.fandom.com/wiki/Stats">Dead Cells 능력치 두루마리</a></td><td>세 능력치는 판마다 1에서 시작한다. 두 능력치가 적힌 두루마리에서 하나를 고른다</td><td>판 안에서 고르는 임시 능력치는 매판 다른 빌드를 만든다</td><td>임시 색 수치 (<a class="xref" href="#s6-8">6.8</a>)</td></tr>
+<tr><td><a href="https://deadcells.fandom.com/wiki/Stats">Dead Cells 능력치 두루마리</a></td><td>세 능력치는 판마다 1에서 시작한다. 두 능력치가 적힌 두루마리에서 하나를 고른다</td><td>판이 끝나면 사라지는 능력치는 매판 다른 빌드를 만든다</td><td>임시 색 수치 (<a class="xref" href="#s6-8">6.8</a>)</td></tr>
 <tr><td><a href="https://wiki.leagueoflegends.com/en-us/TFT:Gold">전략적 팀 전투 이자</a></td><td>골드를 10 들고 있을 때마다 1을 더 받고, 50에서 멈춘다</td><td>들고 있는 이득이 눈에 띄고 상한이 분명해야 쓸 때를 고민한다</td><td>보유 이득과 소모 이득의 비교 (<a class="xref" href="#s6-6">6.6</a>)</td></tr>
-<tr><td><a href="https://maxroll.gg/hades-2/guides/hades-2-arcana-guide">Hades 2 아르카나</a></td><td>카드는 재로 열고, 켜 둘 수 있는 양은 그래스프라는 별도의 한도로 정한다</td><td>여는 비용과 켜 두는 한도를 다른 값으로 나누면 성장해도 약해지지 않는다</td><td>개선안 A의 비교 (<a class="xref" href="#s6-7">6.7</a>)</td></tr>
+<tr><td><a href="https://maxroll.gg/hades-2/guides/hades-2-arcana-guide">Hades 2 아르카나</a></td><td>카드는 재로 열고, 켜 둘 수 있는 양은 그래스프라는 별도의 한도로 정한다</td><td>여는 비용과 켜 두는 한도를 다른 값으로 나누면 성장해도 약해지지 않는다</td><td>해결 방식의 비교 (<a class="xref" href="#s6-7">6.7</a>)</td></tr>
 </tbody></table></div>
 <p class="ref">2026년 12월에 확인했다. 게임 버전에 따라 값이 다를 수 있다.</p>
 <h3 id="s1-2">1.2 사례에서 뽑은 원칙</h3>
@@ -124,8 +124,8 @@ flowchart LR
 <tr><td>공격력 배율 비교안</td><td>1.25배</td><td><span class="arb">임의</span></td><td>경제 기획서의 난이도 비교에서 확정 배율과 비교하는 값</td></tr>
 <tr><td>공통 노드 색 비용</td><td>44</td><td>계산</td><td>스킬트리의 회색 공통 노드를 모두 찍을 때 네 색에서 각각 드는 색 수치</td></tr>
 <tr><td>별 노드 색 조건</td><td>30</td><td>확정</td><td>바깥 원의 별 노드가 네 색에 각각 요구하는 보유량</td></tr>
-<tr><td>임시 색 선택 횟수</td><td>6회</td><td><span class="arb">임의</span></td><td>경제 기획서 6.8의 제안. 챕터 하나에서 임시 색 수치를 고르는 횟수</td></tr>
-<tr><td>임시 색 수치</td><td>8</td><td><span class="arb">임의</span></td><td>경제 기획서 6.8의 제안. 한 번 고를 때 오르는 양</td></tr>
+<tr><td>염색공 색 수치</td><td>40</td><td><span class="arb">임의</span></td><td>염색공이 한 번에 올려 주는 임시 색 수치</td></tr>
+<tr><td>염색공 소울</td><td>250소울</td><td><span class="arb">임의</span></td><td>챕터 0의 값. 챕터 n에서는 (n + 1)배를 받는다</td></tr>
 </tbody></table></div><!--/x-->
 <h3 id="s2-4">2.4 다른 문서와 대조</h3>
 <!--x:eco.cross--><div class="table-wrapper"><table><thead><tr><th>값</th><th>이 문서의 계산</th><th>쓰는 곳</th><th>그 문서의 값</th><th>대조</th></tr></thead><tbody>
@@ -139,9 +139,10 @@ flowchart LR
 <h3 id="s3-1">3.1 재화의 역할</h3>
 <div class="table-wrapper"><table><thead><tr><th>재화</th><th>얻는 단위</th><th>쓰는 곳</th><th>런 종료 시</th><th>맡은 역할</th></tr></thead><tbody>
 <tr><td>골드</td><td>몹, 보스, 의뢰</td><td>던전 상점</td><td>사라짐</td><td>이번 판의 빌드를 고르게 한다</td></tr>
-<tr><td>소울</td><td>몹, 보스</td><td>스킬트리, 무기 강화, 로비 상인</td><td>유지</td><td>실패한 판도 다음 판의 성장이 되게 한다</td></tr>
+<tr><td>소울</td><td>몹, 보스</td><td>스킬트리, 무기 강화, 로비 상인, 염색공</td><td>유지</td><td>실패한 판도 다음 판의 성장이 되게 한다</td></tr>
 <tr><td>프리즘 조각</td><td>보스</td><td>분화와 핵심 노드</td><td>유지</td><td>보스를 잡아야 플레이 방식이 바뀌게 한다</td></tr>
 <tr><td>BGOR 색 수치</td><td>시련, 의뢰</td><td>노드 비용, 무기 효과 조건</td><td>유지</td><td>어떤 색으로 자랄지 정하게 한다</td></tr>
+<tr><td>임시 색 수치</td><td>물감, 염색공</td><td>무기 효과 조건</td><td>사라짐</td><td>이번 판의 최고 성능을 고르게 한다</td></tr>
 </tbody></table></div>
 <p class="ref">재화의 정의와 흐름은 <a class="xref" href="content.html#s13-1">콘텐츠 13.1</a>과 <a class="xref" href="content.html#s13-2">콘텐츠 13.2</a>에 있다.</p>
 <h3 id="s3-2">3.2 챕터 하나의 수입</h3>
@@ -198,10 +199,11 @@ flowchart LR
 <tr><td>대형 회복 물약</td><td>22%</td><td>110</td><td>5.0</td></tr>
 <tr><td>칠면조 구이</td><td>26%</td><td>130</td><td>5.0</td></tr>
 </tbody></table></div><!--/x-->
-<h3 id="s4-5">4.5 의뢰와 재화 아이템</h3>
+<h3 id="s4-5">4.5 의뢰, 재화 아이템, 물감</h3>
 <div class="table-wrapper"><table><thead><tr><th>항목</th><th>기준</th><th>이유</th></tr></thead><tbody>
 <tr><td>의뢰 골드 보상</td><td>한 챕터의 합이 <span data-x="eco.quest|r0">157</span>골드 이하 <span class="arb">임의</span></td><td>챕터 골드의 10%를 넘으면 의뢰를 거절하는 선택이 사라진다</td></tr>
 <tr><td>반짝이는 금화, 빛바랜 금화, 영혼의 파편</td><td>각각 <span data-x="eco.goodsprice">30</span>골드 <span class="arb">임의</span></td><td>효과가 2~3%라 다음 챕터에서 본전을 찾는다. 상점이 보스방 앞이므로 챕터가 하나뿐인 데모에서는 거의 이득이 없다</td></tr>
+<tr><td>물감 4종</td><td>각각 <span data-x="eco.paintgold">150</span>골드 <span class="arb">임의</span></td><td>기준 구매를 하고 남는 골드로 하나를 산다(<a class="xref" href="#s6-8">6.8</a>)</td></tr>
 </tbody></table></div>
 </section>
 <section>
@@ -255,11 +257,12 @@ flowchart LR
 <tr><td>챕터 4</td><td>631</td><td>4.2</td><td>3.8</td><td>손해</td></tr>
 </tbody></table></div><!--/x-->
 <p>처음부터 찍으면 끝날 때까지 본전을 찾지 못하고, 챕터 1~3에서 이득이 난다. 전투력을 미루는 대가가 있으므로 지금 값이 적당하다.</p>
-<h3 id="s5-5">5.5 로비 상인과 초기화</h3>
+<h3 id="s5-5">5.5 로비 상인, 초기화, 염색공</h3>
 <div class="table-wrapper"><table><thead><tr><th>항목</th><th>값</th><th>근거</th></tr></thead><tbody>
 <tr><td>핵심 아이템 해금</td><td>하나에 400소울 <span class="arb">임의</span></td><td>막힌 첫 판 하나의 소울. 보조와 지원 아이템은 처음부터 열어 둔다</td></tr>
 <tr><td>시작 아이템</td><td>판마다 100소울 <span class="arb">임의</span></td><td>보조 아이템 하나. 막힌 첫 판 수입의 1/4이라 매번 사면 성장이 늦어진다</td></tr>
 <tr><td>스킬트리 초기화</td><td><span data-x="eco.reset">30</span>소울</td><td>입문자 첫 판 수입의 <span data-x="eco.resetrate|%r0">15%</span>. 실수해도 다음 판에 되돌릴 수 있다</td></tr>
+<tr><td>염색공</td><td>챕터마다 <span data-x="eco.color.fees">250 / 500 / 750 / 1,000 / 1,250</span>소울 <span class="arb">임의</span></td><td>막힌 판 소울의 약 절반. 로비 성장과 지금 판의 보스 가운데 고르게 한다(<a class="xref" href="#s6-8">6.8</a>)</td></tr>
 </tbody></table></div>
 </section>
 <section>
@@ -334,7 +337,7 @@ flowchart LR
 <tr><td>빌드가 숫자로 보인다</td><td>로비의 네 기둥 높이만 보고 지금 빌드를 알 수 있다</td><td>표시하는 숫자는 하나로 유지한다</td></tr>
 <tr><td>같은 무기에서도 갈라진다</td><td>무기 효과 10칸 가운데 5칸이 서브 색을 요구한다</td><td>서브 색을 올릴 실제 여유를 만든다</td></tr>
 </tbody></table></div>
-<h3 id="s6-6">6.6 문제점</h3>
+<h3 id="s6-6">6.6 영구 색 수치만으로 생기는 문제</h3>
 <div class="table-wrapper"><table><thead><tr><th>문제</th><th>계산과 근거</th><th>결과</th><th>영향</th></tr></thead><tbody>
 <tr><td>높은 무기 효과를 켠 채로 성장할 수 없다</td><td>노드를 찍은 뒤 <span data-x="eco.color.low|r0">36</span>~<span data-x="eco.color.high|r0">49</span>. 60과 90 조건에 닿지 않는다</td><td>주색에만 모아도 10칸 중 <strong><span data-x="eco.color.now">3</span>칸</strong>만 켜 둔 채 끝난다</td><td>큼</td></tr>
 <tr><td>쓸지 들고 있을지 고민할 이유가 없다</td><td>성장 지점 하나는 성능 <span data-x="eco.step|x">×1.4</span>. 보유 100의 피해 보정은 +10%</td><td>언제나 쓰는 쪽이 유리하다. 의도한 고민이 생기지 않는다</td><td>큼</td></tr>
@@ -348,58 +351,69 @@ flowchart LR
 <tr><td>바깥 원의 요구량이 크다</td><td>네 색을 각각 <span data-x="eco.color.common">44</span> 쓰고 <span data-x="eco.star">30</span> 보유. 합계 <span data-x="eco.color.ring">296</span></td><td>추가로 <span data-x="eco.color.ringruns|r0">37</span>판. 끝까지 키운 뒤의 목표로만 알맞다</td><td>작음</td></tr>
 </tbody></table></div>
 <p>앞의 다섯 문제는 원인이 같다. <strong>영구 값 하나가 성장 비용과 판 안의 성능을 모두 맡는데, 들어오는 양은 성장 비용만큼뿐이다.</strong> 획득량만 두 배로 올리면 <span data-x="eco.color.capruns|r0">13</span>판보다 일찍 상한에 닿아 남는 색이 버려진다.</p>
-<h3 id="s6-7">6.7 개선안 비교</h3>
-<div class="table-wrapper"><table><thead><tr><th>안</th><th>내용</th><th>풀리는 문제</th><th>남거나 생기는 문제</th><th>만들 것</th></tr></thead><tbody>
-<tr><td>A. 투자한 색도 보유로 인정</td><td>노드에 쓴 양까지 더해 조건을 판정한다</td><td>높은 효과, 서브 색 여유 일부, 축복 단계</td><td>쓸지 들고 있을지의 선택이 사라진다. 판 안의 변화는 그대로 없다</td><td>판정식 하나</td></tr>
-<tr><td><strong>B. 임시 색 수치 (추천)</strong></td><td>판 안에서 고르는 색을 따로 두고, 조건에만 더한다. 챕터가 끝나면 사라진다</td><td>높은 효과, 판 안의 회복과 변화, 서브 색 여유</td><td>축복 단계와 의뢰의 색 문제는 따로 고쳐야 한다</td><td>선택 화면 1개, 임시 값 4개</td></tr>
-<tr><td>C. 소모를 없애고 요구치로 바꿈</td><td>노드가 색을 쓰지 않고 보유량만 확인한다</td><td>높은 효과, 상한 초과 환급</td><td>약 <span data-x="eco.color.capruns|r0">13</span>판이면 상한에 닿고 그 뒤에는 쓸 곳이 없다</td><td>노드 요구치 전체를 다시 정함</td></tr>
-<tr><td>D. 색끼리 교환</td><td>남는 색을 손해를 보고 주색으로 바꾼다</td><td>의뢰 색이 안 맞는 문제</td><td>색마다 다른 의미가 약해진다. 한 색에 더 몰린다</td><td>교환 화면 1개</td></tr>
-<tr><td>E. 획득량만 늘림</td><td>시련과 의뢰 보상을 올린다</td><td>높은 효과 일부</td><td>상한에 일찍 닿는다. 판 안의 변화는 그대로 없다</td><td>수치 수정</td></tr>
+<h3 id="s6-7">6.7 해결 방식 비교</h3>
+<div class="table-wrapper"><table><thead><tr><th>방식</th><th>내용</th><th>풀리는 문제</th><th>남거나 생기는 문제</th></tr></thead><tbody>
+<tr><td><strong>임시 색 수치 (채택)</strong></td><td>이번 판에만 남는 색을 골드와 소울로 산다. 조건에만 더하고 성장 비용으로는 쓰지 못한다</td><td>높은 효과, 판 안의 변화, 서브 색 여유, 쓸지 들고 있을지의 선택</td><td>신 선택과 의뢰의 색 문제는 따로 고친다</td></tr>
+<tr><td>투자한 색도 보유로 인정</td><td>노드에 쓴 양까지 더해 조건을 판정한다</td><td>높은 효과, 축복 단계</td><td>쓸지 들고 있을지의 선택이 사라진다. 판 안의 변화가 없다</td></tr>
+<tr><td>소모를 없애고 요구치로 바꿈</td><td>노드가 색을 쓰지 않고 보유량만 확인한다</td><td>높은 효과, 상한 초과 환급</td><td>약 <span data-x="eco.color.capruns|r0">13</span>판이면 상한에 닿고 그 뒤에는 쓸 곳이 없다</td></tr>
+<tr><td>색끼리 교환</td><td>남는 색을 손해를 보고 주색으로 바꾼다</td><td>의뢰 색이 안 맞는 문제</td><td>색마다 다른 의미가 약해진다</td></tr>
+<tr><td>획득량만 늘림</td><td>시련과 의뢰 보상을 올린다</td><td>높은 효과 일부</td><td>상한에 일찍 닿는다. 판 안의 변화가 없다</td></tr>
 </tbody></table></div>
-<figure class="chart-wrapper"><figcaption>노드를 찍은 다음 판에서 켤 수 있는 무기 효과 (10칸 중)</figcaption><div class="chart-box"><canvas id="ecoColorLit" role="img" aria-label="지금 규칙, A안, B안에서 켜지는 무기 효과 수를 시점마다 비교한 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
-<!--x:eco.color.lit--><div class="table-wrapper"><table><thead><tr><th>방식</th><th>첫 판</th><th>챕터 0 뒤</th><th>챕터 1 뒤</th><th>챕터 2 뒤</th><th>챕터 3 뒤</th><th>챕터 4 뒤</th></tr></thead><tbody>
-<tr><td>지금 규칙</td><td>2칸</td><td>3칸</td><td>3칸</td><td>3칸</td><td>3칸</td><td>3칸</td></tr>
-<tr><td>A. 투자한 색도 보유로 인정</td><td>2칸</td><td>4칸</td><td>5칸</td><td>5칸</td><td>5칸</td><td>5칸</td></tr>
-<tr><td>B. 임시 색 수치</td><td>3칸</td><td>4칸</td><td>5칸</td><td>5칸</td><td>5칸</td><td>5칸</td></tr>
-</tbody></table></div><!--/x-->
-<p>주색에 가장 유리하게 모았을 때다. A와 B는 켜지는 수가 비슷하다. 차이는 <strong>A는 선택을 없애고, B는 판마다 선택을 만든다</strong>는 것이다. 소모와 보유가 충돌한다는 기획 의도를 지키려면 B가 맞다. 개발 시간이 모자라면 A가 가장 싸다.</p>
-<h3 id="s6-8">6.8 추천안: 임시 색 수치</h3>
-<p>확정 전의 제안이다. 확정하면 콘텐츠 3.1과 대장장이 4.1에 규칙을 옮긴다 <span class="status status-review">[검토필요]</span></p>
-<div class="table-wrapper"><table><thead><tr><th>규칙</th><th>내용</th></tr></thead><tbody>
-<tr><td>얻는 때</td><td>전투방 3개를 비울 때마다. 챕터 하나에 <span data-x="eco.color.picks">6</span>번 <span class="arb">임의</span></td></tr>
-<tr><td>고르는 방법</td><td>장착한 무기의 주색과 서브 색 하나, 둘 가운데 하나를 고른다. 서브 A와 서브 B 중 어느 쪽이 나올지는 첫 선택에서 정하고 챕터가 끝날 때까지 바뀌지 않는다 <span class="arb">임의</span></td></tr>
-<tr><td>양</td><td>한 번에 <span data-x="eco.color.pick|+">+8</span>, 챕터 하나에 <span data-x="eco.color.temp|+">+48</span> <span class="arb">임의</span></td></tr>
-<tr><td>더하는 곳</td><td>무기 효과의 조건과 피해 보정. 영구 색과 더해 <span data-x="c.color_cap">100</span>까지만 센다</td></tr>
-<tr><td>더하지 않는 곳</td><td>스킬트리 비용, 축복 단계, 별 노드. 축복과 별은 들어갈 때의 영구 색으로 판정한다</td></tr>
-<tr><td>사라지는 때</td><td>챕터를 깨거나 쓰러질 때. 다음 챕터에서는 0에서 다시 모은다 <span class="arb">임의</span></td></tr>
+<h3 id="s6-8">6.8 임시 색 수치</h3>
+<p>얻는 방법은 두 가지다. <strong>물감</strong>은 골드로 조금씩 사고, <strong>염색공</strong>은 소울을 받고 한 번에 많이 올려 준다. 동작 규칙은 <a class="xref" href="content.html#s3-5">콘텐츠 3.5</a>에 있다.</p>
+<div class="table-wrapper"><table><thead><tr><th>구분</th><th>물감 (아이템)</th><th>염색공 (NPC)</th></tr></thead><tbody>
+<tr><td>내는 재화</td><td>골드</td><td>소울</td></tr>
+<tr><td>한 번에 오르는 양</td><td><span data-x="eco.paint|+">+10</span> <span class="arb">임의</span></td><td><strong><span data-x="eco.color.dye|+">+40</span></strong> <span class="arb">임의</span></td></tr>
+<tr><td>값</td><td><span data-x="eco.paintgold">150</span>골드 <span class="arb">임의</span></td><td>챕터 0부터 차례로 <span data-x="eco.color.fees">250 / 500 / 750 / 1,000 / 1,250</span>소울 <span class="arb">임의</span></td></tr>
+<tr><td>만나는 곳</td><td>보스방 앞의 상점</td><td>챕터의 시작방</td></tr>
+<tr><td>남는 기간</td><td>판이 끝날 때까지</td><td>그 챕터가 끝날 때까지 <span class="arb">임의</span></td></tr>
+<tr><td>포기하는 것</td><td>이번 판의 다른 아이템</td><td><strong>로비에서 할 무기 강화와 스킬트리</strong></td></tr>
+<tr><td>맡는 역할</td><td>판이 길수록 쌓이는 성장</td><td>보스를 꼭 잡고 싶은 판에 하는 큰 지출</td></tr>
 </tbody></table></div>
-<figure class="chart-wrapper"><figcaption>임시 색 수치를 넣은 흐름</figcaption><div class="mermaid">
+<figure class="chart-wrapper"><figcaption>임시 색 수치의 흐름</figcaption><div class="mermaid">
 flowchart LR
-    L["시련과 의뢰"] --> P["영구 색 수치"]
-    P ==>|"로비에서 소모"| S["스킬트리"]
-    F["전투방 3개"] --> K["색 하나 고르기"]
+    G["골드"] --> K["물감"]
+    S["소울"] --> D["염색공"]
+    S --> L["로비 성장"]
     K --> T["임시 색 수치"]
-    P -->|"더함"| W["무기 효과"]
-    T -->|"더함"| W
-    T -.->|"챕터가 끝남"| X["사라짐"]
+    D --> T
+    T -->|"더함"| W["무기 효과"]
+    P["영구 색 수치"] -->|"더함"| W
+    P ==>|"소모"| L
 </div></figure>
-<!--x:eco.color.reach--><div class="table-wrapper"><table><thead><tr><th>시점</th><th>노드를 찍고 남은 주색</th><th>주색에 모두 (+48)</th><th>켜지는 효과</th><th>주색 2번, 서브 A 4번</th><th>켜지는 효과</th></tr></thead><tbody>
-<tr><td>첫 판</td><td>8</td><td>56</td><td>3칸</td><td>24 + 서브 32</td><td>2칸</td></tr>
-<tr><td>챕터 0 뒤</td><td>36</td><td>84</td><td>4칸</td><td>52 + 서브 32</td><td>3칸</td></tr>
-<tr><td>챕터 1 뒤</td><td>44</td><td>92</td><td>5칸</td><td>60 + 서브 32</td><td>5칸</td></tr>
-<tr><td>챕터 2 뒤</td><td>49</td><td>97</td><td>5칸</td><td>65 + 서브 32</td><td>5칸</td></tr>
-<tr><td>챕터 3 뒤</td><td>47</td><td>95</td><td>5칸</td><td>63 + 서브 32</td><td>5칸</td></tr>
-<tr><td>챕터 4 뒤</td><td>43</td><td>91</td><td>5칸</td><td>59 + 서브 32</td><td>3칸</td></tr>
+<h4 id="s6-8-1">켜지는 무기 효과</h4>
+<p>상점마다 물감을 하나씩 산 경우다. 합계는 모두 주색에 모았을 때의 값이고, 켜지는 칸은 색을 가장 유리하게 나누었을 때의 수다.</p>
+<figure class="chart-wrapper"><figcaption>챕터의 보스 앞에서 켜지는 무기 효과 (10칸 중)</figcaption><div class="chart-box"><canvas id="ecoColorLit" role="img" aria-label="영구 색만, 물감, 물감과 염색공을 함께 쓴 경우에 켜지는 무기 효과 수를 챕터마다 비교한 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.color.lit--><div class="table-wrapper"><table><thead><tr><th>보스 앞</th><th>영구 색</th><th>물감</th><th>염색공</th><th>합계</th><th>영구 색만: 켜지는 칸</th><th>물감: 켜지는 칸</th><th>물감 + 염색공: 켜지는 칸</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>8</td><td>+10</td><td>+40</td><td>58</td><td>2칸</td><td>2칸</td><td>3칸</td></tr>
+<tr><td>챕터 1</td><td>36</td><td>+20</td><td>+40</td><td>96</td><td>3칸</td><td>3칸</td><td>5칸</td></tr>
+<tr><td>챕터 2</td><td>44</td><td>+30</td><td>+40</td><td>100</td><td>3칸</td><td>4칸</td><td>5칸</td></tr>
+<tr><td>챕터 3</td><td>49</td><td>+40</td><td>+40</td><td>100</td><td>3칸</td><td>4칸</td><td>6칸</td></tr>
+<tr><td>챕터 4</td><td>47</td><td>+50</td><td>+40</td><td>100</td><td>3칸</td><td>5칸</td><td>6칸</td></tr>
 </tbody></table></div><!--/x-->
-<ul><li>스킬트리에 색을 써서 약해진 상태로 들어가도 한 챕터 안에서 되찾는다. 콘텐츠 3.1의 규칙이 지켜진다.</li><li>한 색에 모으면 90 효과가 보스 앞에서 켜진다. 챕터 1을 깬 뒤로는 서브 색에 나누어도 3~5칸이 켜져 <strong>두 빌드가 비교할 만한 선택</strong>이 된다.</li><li>영구 색을 많이 남긴 판은 더 일찍 켜진다. 들고 있는 쪽에도 이득이 생긴다.</li></ul>
-<p>함께 고칠 작은 규칙이다.</p>
+<ul><li>영구 색만으로는 끝까지 <span data-x="eco.color.now">3</span>칸이다. 물감을 모으면 <span data-x="eco.color.mid">5</span>칸, 염색공까지 쓰면 <span data-x="eco.color.then">6</span>칸이 된다.</li><li>주색이 상한 <span data-x="c.color_cap">100</span>에 닿으면 더 사도 버려진다. 그때부터 서브 색을 사게 되어 빌드가 갈라진다.</li></ul>
+<h4 id="s6-8-2">염색공의 값</h4>
+<p>막힌 챕터에서 한 판에 버는 소울의 약 절반이다. 챕터가 오르면 소울 수입도 오르므로 값도 함께 올린다.</p>
+<figure class="chart-wrapper"><figcaption>막힌 판에 버는 소울과 염색공의 값</figcaption><div class="chart-box"><canvas id="ecoDyer" role="img" aria-label="챕터마다 막힌 판에 버는 소울과 염색공의 값을 비교한 막대그래프. 값은 아래 표와 같다"></canvas></div></figure>
+<!--x:eco.color.dyer--><div class="table-wrapper"><table><thead><tr><th>챕터</th><th>값</th><th>막힌 판에 버는 소울</th><th>한 판 소울에서의 비율</th><th>매판 이용하면 필요한 판 수</th></tr></thead><tbody>
+<tr><td>챕터 0</td><td>250소울</td><td>398</td><td>63%</td><td>8.8 → 23.5</td></tr>
+<tr><td>챕터 1</td><td>500소울</td><td>956</td><td>52%</td><td>3.8 → 7.9</td></tr>
+<tr><td>챕터 2</td><td>750소울</td><td>1,514</td><td>50%</td><td>3.4 → 6.8</td></tr>
+<tr><td>챕터 3</td><td>1,000소울</td><td>2,072</td><td>48%</td><td>3.5 → 6.7</td></tr>
+<tr><td>챕터 4</td><td>1,250소울</td><td>2,630</td><td>48%</td><td>3.8 → 7.2</td></tr>
+</tbody></table></div><!--/x-->
+<ul><li><strong>소울을 들고 가는 쪽:</strong> 다음 성장 지점에 더 빨리 닿는다. 매판 염색공을 이용하면 필요한 판 수가 두 배 안팎으로 늘고, 챕터 0에서는 두 배 반을 넘는다.</li><li><strong>염색공을 쓰는 쪽:</strong> 지금 보스를 잡을 가능성이 커진다. 잡으면 다음 챕터와 프리즘 조각이 열린다.</li><li>한 판에서 챕터마다 모두 이용하면 <span data-x="eco.color.feeall|,">3,750</span>소울이다. 마지막 챕터까지 간 판의 소울 <span data-x="eco.stuck4|,">2,630</span>보다 많아, 쓸 챕터를 골라야 한다.</li></ul>
+<h4 id="s6-8-3">물감의 값</h4>
+<p>챕터 골드의 <span data-x="eco.paintshare|%r0">10%</span>다. 기준 구매(<a class="xref" href="#s4-2">4.2</a>)를 하고 남는 골드가 <span data-x="eco.paintleft|r0">171</span>이라 물감 <span data-x="eco.paintcount">1</span>개를 살 수 있다. 더 사려면 음식이나 아이템 등급을 포기한다.</p>
+<h4 id="s6-8-4">함께 고칠 규칙</h4>
+<p>임시 색 수치로 풀리지 않는 문제의 제안이다 <span class="status status-review">[검토필요]</span></p>
 <div class="table-wrapper"><table><thead><tr><th>규칙</th><th>제안</th><th>푸는 문제</th></tr></thead><tbody>
 <tr><td>의뢰</td><td>색이 다른 의뢰 2개를 보여 주고 하나를 받는다. 하나는 장착 무기의 주색이나 서브 색으로 한다 <span class="arb">임의</span></td><td>의뢰 색이 운에 달림</td></tr>
 <tr><td>시련 보상</td><td>신의 색과 장착 무기의 주색 가운데 고른다 <span class="arb">임의</span></td><td>신 선택이 무기 색으로 고정됨</td></tr>
-<tr><td>상시 획득</td><td>영구 색은 시련과 의뢰로만 얻는다. 전투에서는 임시 색을 얻는다 <span class="arb">임의</span></td><td>비어 있는 획득 규칙</td></tr>
+<tr><td>상시 획득</td><td>영구 색은 시련과 의뢰로만 얻는다 <span class="arb">임의</span></td><td>비어 있는 획득 규칙</td></tr>
 <tr><td>환급</td><td>상한을 넘는 양은 버리고, 초기화하기 전에 버려지는 양을 보여 준다 <span class="arb">임의</span></td><td>상한을 넘는 환급</td></tr>
 </tbody></table></div>
-<p>도입하면 효과가 켜지는 칸이 <span data-x="eco.color.now">3</span>칸에서 <span data-x="eco.color.then">5</span>칸으로 늘어 후반 방이 지금 계산보다 쉬워진다. 플레이 테스트에서 90 효과가 켜지는 방 번호와 후반 방 클리어 시간을 재고, 보스 직전보다 이르면 한 번에 오르는 양부터 줄인다.</p>
+<p>켜지는 효과가 늘어 후반 챕터는 <a class="xref" href="#s7-2">7.2</a>의 계산보다 쉬워진다. 플레이 테스트에서 염색공을 이용한 판의 비율과 그 판의 보스 처치율을 잰다. 거의 매판 이용하면 값을 올리고, 거의 이용하지 않으면 오르는 양을 늘린다.</p>
 </section>
 <section>
 <h2 id="s7">7. 챕터별 난이도 플로우</h2>
@@ -572,13 +586,14 @@ flowchart LR
 <tr><td>보스전 시간</td><td>목표 시간. 지금 체력으로는 약 <span data-x="eco.bossmin|r0">8</span>분 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s7-5">7.5</a>, <a class="xref" href="content.html#s6">콘텐츠 6장</a></td></tr>
 <tr><td>전투방의 몹 수</td><td>15점보다 낮은 방 <span data-x="eco.surveylow">12</span>개에 몹을 더할지 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s9-1">9.1</a>, <a class="xref" href="content.html#s5-8">콘텐츠 5.8</a></td></tr>
 <tr><td>앞 챕터 건너뛰기</td><td>깬 챕터를 건너뛰는 방법을 둘지 <span class="status status-tbd">[TBD]</span></td><td><a class="xref" href="#s7-5">7.5</a>. 건너뛰면 소울 수입도 줄어 비용을 다시 계산해야 한다</td></tr>
-<tr><td>임시 색 수치</td><td>도입할지, 선택 횟수와 양 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s6-8">6.8</a>, <a class="xref" href="content.html#s3-1">콘텐츠 3.1</a>, <a class="xref" href="blacksmith.html#s4-1">대장장이 4.1</a></td></tr>
+<tr><td>임시 색 수치의 양과 값</td><td>물감과 염색공이 올려 주는 양, 값, 염색공 색이 남는 기간을 플레이 후 조정 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s6-8">6.8</a>, <a class="xref" href="content.html#s3-5">콘텐츠 3.5</a>, <a class="xref" href="blacksmith.html#s4-1">대장장이 4.1</a></td></tr>
 <tr><td>의뢰와 시련의 색</td><td>의뢰 2개 중 선택, 시련 보상 색 선택, 상한을 넘는 환급의 처리 <span class="status status-review">[검토필요]</span></td><td><a class="xref" href="#s6-8">6.8</a>, <a class="xref" href="content.html#s10-2">콘텐츠 10.2</a>, <a class="xref" href="blessing.html#s5-2">축복 5.2</a>, <a class="xref" href="content.html#s8-6">콘텐츠 8.6</a></td></tr>
 </tbody></table></div>
 </section>
 <section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
 <div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>v1.2.0</td><td>추가</td><td>임시 색 수치 (4.5 · 5.5 · 6.7 · 6.8)</td><td>전투방 3개마다 색을 고르는 제안</td><td>골드로 사는 물감과 소울을 받는 염색공. 값과 효과 계산</td><td>—</td></tr>
 <tr><td>v1.1.0</td><td>추가</td><td>6.2~6.8 색 수치, 1.1 사례, 10.1 미정 항목</td><td>색 수치 수급 표 하나</td><td>정체성, 흐름, 수급, 강점, 문제점, 개선안 비교, 추천안으로 확장. 사례 4건과 미정 항목 2건 추가</td><td>색 수치 심층 분석</td></tr>
 <tr><td>v1.0.0</td><td>신규</td><td>전체</td><td>—</td><td>경제 기획서 최초 작성</td><td>—</td></tr>
 </tbody></table></div></details></section>

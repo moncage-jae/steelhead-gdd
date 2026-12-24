@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 축복 기획서 v1.10.0</title>
+<title>버킷헤드 축복 기획서 v1.11.0</title>
 <meta name="description" content="로비 사제장이 내려 주는 런 1회 한정 축복. 색을 대변하는 옛 신 4종 중 하나를 골라 GIFT(은총)와 PAIN(대가)을 함께 받고, 선택적으로 시련 하나를 받아 그 신의 색을 번다. 모든 엔진 데이터는 blessing_datatable.xlsx가 정본이며, 수치는 플레이 후 확정한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,10 +15,10 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html" aria-current=page>축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>축복 기획서 <span class="ver">v1.10.0</span></h1><p class="lede">로비 <strong>사제장</strong>이 내려 주는 런 1회 한정 축복. 색을 대변하는 옛 신 4종 중 하나를 골라 <strong>GIFT(은총)와 PAIN(대가)</strong>을 함께 받고,
+<main id="main"><header class="doc-head"><h1>축복 기획서 <span class="ver">v1.11.0</span></h1><p class="lede">로비 <strong>사제장</strong>이 내려 주는 런 1회 한정 축복. 색을 대변하는 옛 신 4종 중 하나를 골라 <strong>GIFT(은총)와 PAIN(대가)</strong>을 함께 받고,
       선택적으로 <strong>시련</strong> 하나를 짊어져 그 신의 색을 번다. 수치와 문구는
       <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>축복.xlsx</code></a>에서 읽으며, 플레이 후 확정한다.</p>
-<div class="doc-meta"><span class="version">v1.10.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.11.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -106,7 +106,7 @@ flowchart TD
 <p>카드에 표시되는 단계는 그 신의 색 수치로 정한다. 게임이 읽는 표는 <code>blessing_tier</code>.</p>
 <div class="table-wrapper"><table><thead><tr><th>단계</th><th>색 수치</th><th>GIFT 배율</th><th>PAIN 배율</th><th>비고</th></tr></thead><tbody><tr><td><strong>I</strong></td><td data-x="tier.I.wide">0 ~ 29</td><td data-x="tier.I.gift|x">×1</td><td data-x="tier.I.pain|x">×1</td><td>진입 — 은총·대가 모두 약함</td></tr><tr><td><strong>II</strong></td><td data-x="tier.II.wide">30 ~ 59</td><td data-x="tier.II.gift|x">×1.5</td><td data-x="tier.II.pain|x">×1.8</td><td>증가폭 gift <span data-x="tier.II.dgift|+">+0.5</span> / pain <span data-x="tier.II.dpain|+">+0.8</span></td></tr><tr><td><strong>III</strong></td><td data-x="tier.III.wide">60 ~ 89</td><td data-x="tier.III.gift|x">×2</td><td data-x="tier.III.pain|x">×2.7</td><td>증가폭 gift <span data-x="tier.III.dgift|+">+0.5</span> / pain <span data-x="tier.III.dpain|+">+0.9</span></td></tr><tr><td><strong>IV</strong></td><td data-x="tier.IV.wide">90 ~ 100</td><td data-x="tier.IV.gift|x">×2.5</td><td data-x="tier.IV.pain|x">×3.6</td><td>증가폭 gift <span data-x="tier.IV.dgift|+">+0.5</span> / pain <span data-x="tier.IV.dpain|+">+0.9</span> · 경계 <span data-x="tier.starts">30/60/90</span> = 무기 효과 요구치와 같은 눈금</td></tr></tbody></table></div>
 <div class="rule"><span class="label">단계 확정 시점 <span class="arb">임의</span></span>
-<p>단계는 신을 <strong>확정한 순간</strong>(ACCEPT 또는 DENY)의 색 수치로 결정하고 런 내내 바꾸지 않는다.
+<p>단계는 신을 <strong>확정한 순간</strong>(ACCEPT 또는 DENY)의 영구 색 수치로 결정하고 런 내내 바꾸지 않는다. 임시 색 수치(<a class="xref" href="content.html#s3-5">콘텐츠 3.5</a>)는 단계를 올리지 않는다.
 런 중에 색이 올라 단계가 오르면 PAIN도 함께 커지므로, 시련 보상이 오히려 손해가 되는 경우가 생긴다. 이를 막기 위해 고정한다.</p></div>
 <pre>실효값 = ROUND(base_value × (kind == "gift" ? gift_mult : pain_mult), digits)
 digits = ratio 2 · float 2 · int 0          (Excel ROUND와 같은 반올림)</pre>
@@ -316,6 +316,7 @@ run_state.blessing = {                  # 던전 입장 ~ 런 종료
 </section><section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
 <div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>v1.11.0</td><td>추가</td><td>단계 판정 (3장)</td><td>—</td><td>임시 색 수치는 단계를 올리지 않음</td><td>콘텐츠 3.5</td></tr>
 <tr><td>v1.10.0</td><td>변경</td><td>시련 목표 (5.4)</td><td>Fury 50 · Coin Hoard 1,000 · Sharp Eye 40 · Dog Hunt 15 · Fat Purse 2,000 · Stone Breaker 15 · Bat Catcher 10</td><td>30 · 550 · 8 · 26 · 1,100 · 4 · 6</td><td>경제 기획서 8.4</td></tr>
 <tr><td>v1.10.0</td><td>변경</td><td>런당 공급 (5.3 · 7.2)</td><td>몹 180 · 골드 2,746. <code>축복.xlsx</code>에 기입</td><td>몹 109 · 골드 1,571. <code>경제.xlsx</code>에서 계산</td><td>방 난이도 점수 기준</td></tr>
 <tr><td>v1.9.0</td><td>변경</td><td>시련 중 무기 효과 (8장)</td><td>효과가 꺼져도 시련 유지, 달성이 막힐 수 있음</td><td>시련이 끝날 때까지 그 효과를 끄지 않음</td><td>—</td></tr>

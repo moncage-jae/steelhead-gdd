@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 대장장이 기획서 v1.12.0</title>
+<title>버킷헤드 대장장이 기획서 v1.13.0</title>
 <meta name="description" content="로비 대장장이 NPC가 제공하는 두 서비스 — 무기 강화와 무기 교체 — 의 데이터 테이블 기반 명세.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.12.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
+<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.13.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
       수치는 엑셀에서 읽는다(9.4).</p>
-<div class="doc-meta"><span class="version">v1.12.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.13.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -144,7 +144,7 @@ DPS 영향이 큰 투사체는 15단계마다 +1 · 상한 2로 더 제한한다
 <li>슬롯 1·2는 <strong>메인 색 요구치 0</strong> — 색 수치가 0이어도 항상 활성</li>
 <li>슬롯 3~10은 메인 색 요구치를 가지며, 6~10은 <strong>서브 색</strong>을 추가로 요구해 빌드 분기를 만든다(콘텐츠 4.2).</li>
 <li>강화가 조절하는 대상은 <strong><a class="xref" href="combat.html#s7">전투 기획서 §7</a> 무기 파라미터</strong>와 <strong>§3 플레이어 스탯</strong>으로 한정한다. 무기 공격력 계수와 모션별 데미지 배율은 대상이 아니다.</li>
-<li>활성 판정은 <strong>보유 색 수치 기준</strong>이며 실시간이다. 색 수치가 요구치 아래로 떨어지면 그 즉시 효과가 꺼진다(단계는 유지). 단, 축복 시련의 자격을 채운 효과는 시련이 끝날 때까지 꺼지지 않는다(<a class="xref" href="blessing.html#s8">축복 8장</a>).</li>
+<li>활성 판정은 <strong>보유한 영구 색 수치와 임시 색 수치의 합</strong>을 기준으로 하며 실시간이다. 임시 색 수치는 <a class="xref" href="content.html#s3-5">콘텐츠 3.5</a>에 있다. 색 수치가 요구치 아래로 떨어지면 그 즉시 효과가 꺼진다(단계는 유지). 단, 축복 시련의 자격을 채운 효과는 시련이 끝날 때까지 꺼지지 않는다(<a class="xref" href="blessing.html#s8">축복 8장</a>).</li>
 <li>분화 무기의 효과 10종은 기본 무기 효과를 물려받는다. 갈래 효과로 바꿀 슬롯은 플레이 테스트 후 정한다 (콘텐츠 8.3).</li>
 </ul>
 <h3 id="s4-2">4.2 슬롯 요구치 배치 규격</h3>
@@ -969,6 +969,7 @@ flowchart TD
 <section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
 <div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>v1.13.0</td><td>변경</td><td>활성 판정 (4.1)</td><td>보유 색 수치</td><td>영구 색 수치 + 임시 색 수치</td><td>콘텐츠 3.5</td></tr>
 <tr><td>v1.12.0</td><td>변경</td><td>런당 소울의 근거 (3.3)</td><td>방당 몹 10마리 기준</td><td>난이도 점수 기준. 계산은 경제 기획서로 옮김</td><td>값 560은 그대로</td></tr>
 <tr><td>v1.11.0</td><td>변경</td><td>파쇄 (4.4)</td><td>−8% (+30에서 −20%)</td><td>−16% (+30에서 −40%)</td><td>무기효과.xlsx</td></tr>
 <tr><td>v1.11.0</td><td>확정</td><td>분화 무기 id (6.3 · 6.4 · 6.6)</td><td>검토필요</td><td>기본 무기_분화</td><td>—</td></tr>

@@ -259,6 +259,10 @@
     ["dungeon_resident.png", "게임 내 모습", "미제작"],
     ["portrait.png", "대화 초상", "미제작"]
   ]},
+  {"path": "assets/sprite/character/npc/dyer", "name": "염색공", "files": [
+    ["dyer.png", "게임 내 모습", "미제작"],
+    ["portrait.png", "대화 초상", "미제작"]
+  ]},
   {"path": "assets/sprite/character/npc/priest", "name": "사제장", "files": [
     ["potrait.png", "대화 초상", "적용 완료"],
     ["priest.png", "게임 내 모습", "적용 완료"]
@@ -834,7 +838,11 @@
     ["multi_stack.png", "다단중첩", "미제작"],
     ["rigged_scale.png", "조작된 저울", "미제작"],
     ["butcher_nail.png", "도살자의 못", "미제작"],
-    ["sharpened_butter_knife.png", "날 세운 버터나이프", "미제작"]
+    ["sharpened_butter_knife.png", "날 세운 버터나이프", "미제작"],
+    ["paint_blue.png", "파랑 물감", "미제작"],
+    ["paint_green.png", "초록 물감", "미제작"],
+    ["paint_orange.png", "오렌지 물감", "미제작"],
+    ["paint_red.png", "레드 물감", "미제작"]
   ]},
   {"path": "assets/sprite/ui/title", "name": "시작 화면", "files": [
     ["background.png", "배경", "적용 완료"],
