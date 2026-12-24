@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 스킬 기획서 v1.6.0</title>
+<title>버킷헤드 스킬 기획서 v1.6.1</title>
 <meta name="description" content="무기마다 하나씩 가지는 고유 능력 &quot;스킬&quot;의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 전투 기획서를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html" aria-current=page>스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.6.0</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
-<div class="doc-meta"><span class="version">v1.6.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.6.1</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
+<div class="doc-meta"><span class="version">v1.6.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -33,7 +33,7 @@
             <thead><tr><th>문서</th><th>연결</th></tr></thead>
             <tbody>
               <tr><td><a class="xref" href="combat.html">전투 기획서</a></td><td>데미지 연산식(2장) · 스탯(3장) · 상태이상(5장) · 전투 상태 · 콤보 · 대시 · 모션 구간(6장).</td></tr>
-              <tr><td><a class="xref" href="content.html">콘텐츠 기획서</a></td><td>스킬트리의 배치 · 비용 · 노드 전체(9장). 이 문서 9장은 그중 분화와 스킬에 관한 부분을 다룬다</td></tr>
+              <tr><td><a class="xref" href="content.html">콘텐츠 기획서</a></td><td>스킬트리의 배치 · 비용 · 노드 전체(8장). 이 문서 9장은 그중 분화와 스킬에 관한 부분을 다룬다</td></tr>
               <tr><td><a class="xref" href="blacksmith.html">대장장이 기획서</a></td><td>기본 스킬의 수치 강화</td></tr>
             </tbody>
           </table>
@@ -361,7 +361,7 @@ flowchart LR
           <tr><td>기본 공격</td><td>갈래 전용 콤보로 바뀐다. 강화 전 DPS는 기본 무기의 <strong>1.4배(280)</strong></td></tr>
           <tr><td>강화 단계</td><td>분화 무기는 +0에서 시작하고, 무기마다 따로 보존된다</td></tr>
         </tbody></table></div>
-        <p class="ref">해금 비용 · 잇기 규칙 · 초기화는 <a class="xref" href="content.html#s9-3">콘텐츠 기획서 9.3</a>부터.</p>
+        <p class="ref">해금 비용 · 잇기 규칙 · 초기화는 <a class="xref" href="content.html#s8-3">콘텐츠 기획서 8.3</a>부터.</p>
         <h3 id="s9-3">9.3 스킬을 바꾸는 스킬트리 노드</h3>
         <div class="table-wrapper"><table><thead><tr><th>분화 무기</th><th>노드</th><th>스킬에 주는 변화</th></tr></thead><tbody>
           <tr><td rowspan="1">스태프</td><td>분출된 마력</td><td>마력 폭발이 6방향으로 마력탄을 쏜다</td></tr>
@@ -377,7 +377,7 @@ flowchart LR
           <tr><td rowspan="2">방패</td><td>최선의 공격 <small>1차 핵심</small></td><td>패링하면 적에게 망치가 떨어진다</td></tr>
           <tr><td>속독 <small>2차 핵심</small></td><td>패링에 성공하면 공격 속도가 오르고, 실패하면 쿨타임이 줄어든다</td></tr>
         </tbody></table></div>
-        <p class="ref">노드 전체와 세부 규칙은 <a class="xref" href="content.html#s9-8">콘텐츠 기획서 9.8</a>.</p>
+        <p class="ref">노드 전체와 세부 규칙은 <a class="xref" href="content.html#s8-8">콘텐츠 기획서 8.8</a>.</p>
       </section>
             <!-- ════════ 10. 미정 항목 ════════ -->
       <section>
@@ -435,7 +435,7 @@ flowchart LR
         <h2 id="s12">12. 분화 무기 스킬</h2>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>무기가 분화하면 기본 무기 스킬 대신 분화 무기의 스킬을 쓴다. 동작은 <a class="xref" href="content.html#s9-8">콘텐츠 기획서 9.8</a>이 정본이고, 이 장은 쿨 · 계수 · 범위 같은 수치를 정한다. 공통 규칙(2장 — 입력 · 우선순위 · 쿨 속도 · 콤보 · 데미지 산정 · 재시작 잠금)은 분화 스킬에도 그대로 적용한다.</p>
+          <p>무기가 분화하면 기본 무기 스킬 대신 분화 무기의 스킬을 쓴다. 동작은 <a class="xref" href="content.html#s8-8">콘텐츠 기획서 8.8</a>이 정본이고, 이 장은 쿨 · 계수 · 범위 같은 수치를 정한다. 공통 규칙(2장 — 입력 · 우선순위 · 쿨 속도 · 콤보 · 데미지 산정 · 재시작 잠금)은 분화 스킬에도 그대로 적용한다.</p>
         </div><h3 id="s12-1">12.1 스킬 8종 요약</h3>
         <div class="table-wrapper"><table><thead><tr><th>기본</th><th>분화</th><th>스킬</th><th>쿨</th><th>계수</th><th>범위 · 기타</th></tr></thead><tbody><tr><td>창</td><td>스태프</td><td><strong>마력 폭발</strong> — 자기 주변 원형 피해. 시전하는 순간 3초간 주는 피해 ×1.5</td><td>5.0초</td><td>1.5</td><td>반경 2.5칸 · 넉백 1칸</td></tr><tr><td>창</td><td>봉</td><td><strong>대시 3회 타격</strong> — 입력 방향으로 짧게 돌진, 경로의 적에게 3회씩</td><td>4.0초</td><td>0.6 × 3타</td><td>돌진 2칸 · 무적 없음 · 넉백 0.1칸 · 공중 가능</td></tr><tr><td>도</td><td>롱소드</td><td><strong>받아치기</strong> — 패링 성공 시 피해를 막고 반격, 빈틈 표식</td><td>1.7초</td><td>반격 1.5</td><td>판정 0.25초 · 실패 후딜 0.4초 · 넉백 1칸</td></tr><tr><td>도</td><td>발톱</td><td><strong>일섬</strong> — 입력 방향 돌진 베기. 광기가 가득이면 유일섬</td><td>4.0초</td><td>1.2 → 홀드 2.4</td><td>돌진 3~6칸 · 1초 · 세로 1칸</td></tr><tr><td>대검</td><td>에고소드</td><td><strong>포식</strong> — 전방 큰 범위 피해, 약간 전진. 처치 시 살점 확정</td><td><strong>4.0초</strong></td><td>2.0</td><td>전방 2.5칸 · 전진 0.5칸. 50 · 100 · 150중첩에서 강화</td></tr><tr><td>대검</td><td>너클</td><td><strong>지면 폭발</strong> — 열기 최대 10 소모, 발밑 원형 피해</td><td>4.0초</td><td>1.0 + 열기 1당 0.1 (최대 2.0)</td><td>반경 2칸. 공중이면 즉시 하강 후 폭발</td></tr><tr><td>망치</td><td>모닝스타</td><td><strong>내려찍기</strong> — 바라보는 쪽 먼저, 이어서 반대쪽. 출혈 100%</td><td>4.0초</td><td>1.0 × 2타</td><td>좌우 각 1.5칸 · 위쪽 2칸</td></tr><tr><td>망치</td><td>방패</td><td><strong>패링</strong> — 성공하면 스킬 쿨 초기화, 초당 3 회복 버프</td><td>4.0초</td><td>반격 1.0</td><td>판정 0.30초 · 실패 후딜 0.5초</td></tr></tbody></table></div>
         <p class="ref"><span class="arb">임의</span>가 붙은 값은 제안값이며 플레이 테스트 후 조정한다.</p>
@@ -456,7 +456,8 @@ flowchart LR
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.6.0</td><td>추가</td><td>무기 분화 (9장)</td><td>빈 번호</td><td>갈래별 스킬 · 달라지는 규칙 · 스킬을 바꾸는 노드</td><td>—</td></tr>
+            <tbody><tr><td>v1.6.1</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호</td><td>새 절 번호</td><td>—</td></tr>
+<tr><td>v1.6.0</td><td>추가</td><td>무기 분화 (9장)</td><td>빈 번호</td><td>갈래별 스킬 · 달라지는 규칙 · 스킬을 바꾸는 노드</td><td>—</td></tr>
 <tr><td>v1.5.0</td><td>변경</td><td>문서 구성</td><td>본문에 이력·근거 서술 혼재</td><td>규칙만 남기고 정리. 9장 비움</td><td>—</td></tr>
 <tr><td>v1.4.0</td><td>확정</td><td>분화 스킬 8종 상세 (12장)</td><td>요약 표만 있고 수치는 임의 초기값</td><td>요약 표 확정. 스킬별 상세 규칙 · 포식 단계표 · 패링 비교표 신설</td><td>임의 표시는 제안값</td></tr><tr><td>v1.4.0</td><td>수정</td><td>포식 쿨타임 (12장)</td><td>5.0초</td><td>4.0초로 통일</td><td>—</td></tr><tr><td>v1.4.0</td><td>수정</td><td>다타 스킬 판정 (2.4)</td><td>스킬 1회 = 효과 1번</td><td>타격마다 각각 판정</td><td>—</td></tr><tr><td>v1.4.0</td><td>수정</td><td>보스 규칙 (2.6 · 11장)</td><td>예외 없음</td><td>넉백 · 둔화 · 끌어모으기 면역</td><td>—</td></tr><tr><td>v1.4.0</td><td>추가</td><td>기본 스킬 세부 (4~6장)</td><td>버서커 전환 · 패링 반격 · 도 대쉬 시간 미정</td><td>버서커 전환 0.2초, 패링 반격 중 무적, 도 대쉬 0.7초 · 세로 3칸 · 후딜 없음</td><td>—</td></tr><tr><td>v1.4.0</td><td>정정</td><td>비교표 (7장) · 닭 돌진 (4.3)</td><td>방어 60 · 닭 공격력 510 기준</td><td>현재 게임 값(방어 30 · 닭 320)으로 다시 계산</td><td>현재 게임과 대조</td></tr>
 <tr><td>v1.3.0</td><td>추가</td><td>분화 무기 스킬 (12장 신설)</td><td>분화 스킬 8종 쿨 · 계수 [TBD]</td><td>스태프 · 봉 · 롱소드 · 발톱 · 에고소드 · 너클 · 모닝스타 · 방패 스킬 수치 · 정체성 구분. 롱소드 받아치기만 쿨 1.7초(공통 쿨 예외)</td><td>임의 초기값</td></tr>

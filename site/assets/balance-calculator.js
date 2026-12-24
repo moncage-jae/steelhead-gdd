@@ -1,4 +1,4 @@
-// 전투 기획서 11장 밸런스 계산기
+// 전투 기획서 10장 밸런스 계산기
 (function balanceCalculator() {
   // 2026-12-24 게임 데이터 스냅샷 (몬스터 = 현재 게임 값, 무기 = 6.3 모션별 계수)
   const CONST = { minGuaranteeRatio: 0.15, bgorCoef: 0.001 };

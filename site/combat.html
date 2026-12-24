@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.17.1</title>
+<title>버킷헤드 전투 기획서 v2.17.2</title>
 <meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.17.1</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
-<div class="doc-meta"><span class="version">v2.17.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.17.2</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
+<div class="doc-meta"><span class="version">v2.17.2</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -27,7 +27,7 @@
           <li><span class="status status-wip">[WIP]</span> 작업 중</li>
           <li><span class="status status-review">[검토필요]</span> 확인·주의 필요</li>
         </ul>
-        <p class="ref">관련 문서: <a class="xref" href="content.html">콘텐츠 기획서</a>(4장 무기 · 5장 몬스터 · 9장 스킬트리) / <a class="xref" href="skill.html">스킬 기획서</a>(스킬 규칙과 수치의 정본) / <a class="xref" href="blacksmith.html">대장장이 기획서</a>(무기 효과 10종) / <a class="xref" href="blessing.html">축복 기획서</a>(3.1 축복 연동 변수) / 밸런싱시트 v1.6(콤보모션 시트 = 6.5 모션 구간 수치의 정본).</p>
+        <p class="ref">관련 문서: <a class="xref" href="content.html">콘텐츠 기획서</a>(4장 무기 · 5장 몬스터 · 8장 스킬트리) / <a class="xref" href="skill.html">스킬 기획서</a>(스킬 규칙과 수치의 정본) / <a class="xref" href="blacksmith.html">대장장이 기획서</a>(무기 효과 10종) / <a class="xref" href="blessing.html">축복 기획서</a>(3.1 축복 연동 변수) / 밸런싱시트 v1.6(콤보모션 시트 = 6.5 모션 구간 수치의 정본).</p>
       </section>
 
       <!-- ════════ 1. 컨셉 / 기획 의도 ════════ -->
@@ -75,7 +75,7 @@
           <li><strong>체력 · 공격력 ×1.4</strong> (등비). 난이도는 이 두 값으로만 조절한다.</li>
           <li><strong>방어력 ×1.1</strong>. 평면 차감 방어(2장)는 타격당 빠지므로 1.4배씩 올리면 다타 무기의 피해가 15% 최소 보장까지 급격히 무너진다 (1.2).</li>
           <li>투사체 개수 · 몹 배치는 챕터에 따라 바꾸지 않는다.</li>
-          <li>플레이어 쪽은 중대 강화 지점마다 ×1.4 (<a class="xref" href="content.html#s9-10">콘텐츠 기획서 9.10</a>).</li>
+          <li>플레이어 쪽은 중대 강화 지점마다 ×1.4 (<a class="xref" href="content.html#s8-10">콘텐츠 기획서 8.10</a>).</li>
         </ul>
       </section>
 
@@ -140,7 +140,7 @@ flowchart TD
         <p class="ref">스킬은 쿨타임만 쓴다 (6.6). 스킬별 수치 변수는 <a class="xref" href="skill.html#s8">스킬 기획서 8장</a>.</p>
 
         <h3 id="s3-1">3.1 축복 연동 변수</h3>
-        <p>축복(<a class="xref" href="content.html#s8">콘텐츠 기획서 8장</a> · <a class="xref" href="blessing.html">축복 기획서</a>)의 GIFT · PAIN 8종이 쓰는 변수다. 모두 <strong>기본값 0</strong>이며, 던전 입장 시 축복이 값을 넣고 런 종료 시 0으로 되돌린다. 값 자체는 <code>blessing_datatable.xlsx</code>의 <code>blessing_effect</code> · <code>blessing_tier</code>가 정본이다.</p>
+        <p>축복(<a class="xref" href="content.html#s7">콘텐츠 기획서 7장</a> · <a class="xref" href="blessing.html">축복 기획서</a>)의 GIFT · PAIN 8종이 쓰는 변수다. 모두 <strong>기본값 0</strong>이며, 던전 입장 시 축복이 값을 넣고 런 종료 시 0으로 되돌린다. 값 자체는 <code>blessing_datatable.xlsx</code>의 <code>blessing_effect</code> · <code>blessing_tier</code>가 정본이다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>변수명</th><th>소유</th><th>타입 · 단위</th><th>적용 위치 · 공식</th><th>범위 (단계 I~IV)</th><th>출처</th></tr></thead>
@@ -337,7 +337,7 @@ flowchart TD
           <ul>
             <li><strong>타당 데미지</strong>: 평균 계수 0.98 (평균 196, 창의 약 3.3배). 공격1 100 · 공격2 220 · 공격3 220</li>
             <li><strong>범위:</strong> 공격3은 전방·후방 동시 판정 — 다수전 이점</li>
-            <li><strong>부가 효과:</strong> 기절·넉백을 망치 효과군(<a class="xref" href="content.html">콘텐츠 기획서</a> 4.4)에 배치</li>
+            <li><strong>부가 효과:</strong> 기절·넉백을 망치 효과군(<a class="xref" href="content.html">콘텐츠 기획서</a> 4.3)에 배치</li>
           </ul>
         </div>
         <div class="note">
@@ -809,7 +809,8 @@ func cancel_motion(to):
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v2.17.1</td><td>정리</td><td>문구</td><td>이력 · 근거 서술을 빼고 규칙만 남김</td><td>—</td></tr>
+            <tbody><tr><td>v2.17.2</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호를 새 절 번호로 바꿈</td><td>—</td></tr>
+<tr><td>v2.17.1</td><td>정리</td><td>문구</td><td>이력 · 근거 서술을 빼고 규칙만 남김</td><td>—</td></tr>
 <tr><td>v2.17.0</td><td>확정</td><td>모션별 피해 배분 · 공격 속도 · 방어력 감소 (2.4 · 5.2 · 6.3)</td><td>제안한 계산식대로 확정</td><td>—</td></tr>
 <tr><td>v2.17.0</td><td>변경</td><td>문서 구성</td><td>규칙만 남기고 정리. 무기별 콤보 그림 추가. 밸런스 계산기를 10장으로 이동</td><td>—</td></tr>
 <tr><td>v2.16.0</td><td>확정</td><td>밸런스 계산기 (11장)</td><td>램프 공격력 60에서 505로 수정</td><td>2026-12-24 확정</td></tr>

@@ -136,7 +136,7 @@ main p.shot { max-width: 1000px; margin: 16px 0 22px; } .shot img, .shots img { 
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; max-width: 1000px; }
 .pics { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 12px; } main .pics li { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; max-width: 100%; min-width: 112px; padding: 12px 12px 8px; border-radius: 6px; background: #181a1f; color: #c6cbd2; font-size: 13.5px; text-align: center; }
 .pics img { display: block; margin: auto; } .pics span { display: block; margin-top: 8px; }
-td.pic { min-width: 6.5em; } td.pic img { display: block; width: auto; max-width: 76px; max-height: 76px; margin-bottom: 6px; padding: 4px; border-radius: 6px; background: #181a1f; } .ico { width: 22px; height: 22px; object-fit: contain; vertical-align: -5px; margin-right: 6px; }
+td.pic { min-width: 8.5em; vertical-align: middle; text-align: center; color: #fff; background: #17191c; border-bottom-color: #34383f; } td.pic img { display: block; width: auto; max-width: 84px; max-height: 84px; margin: 0 auto 6px; } td.pic img:last-child { margin-bottom: 0; } .ico { width: 22px; height: 22px; object-fit: contain; vertical-align: -5px; margin-right: 6px; }
 
 /* 에셋 리스트 */
 .st { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 13px; font-weight: 650; white-space: nowrap; }

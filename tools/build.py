@@ -4,7 +4,8 @@
 하는 일
   1. data/assets.json 으로 에셋 리스트 페이지(site/assets.html)를 만든다.
   2. 검색용 목록(site/assets/search-index.js)을 만든다.
-  3. 깨진 링크, 없는 그림, 중복된 주소(id), 잘못 적은 제작 상태를 찾는다. 하나라도 있으면 실패로 끝난다.
+  3. 깨진 링크, 없는 그림, 중복된 주소(id), 잘못 적은 제작 상태를 찾는다.
+     제목 번호가 건너뛰거나, 링크에 적은 번호가 도착하는 제목의 번호와 다른 곳도 찾는다. 하나라도 있으면 실패로 끝난다.
 
 쓰는 법 (추가 설치 필요 없음)
   python tools/build.py          만들고 검사
@@ -192,6 +193,34 @@ def check(pages):
     return problems
 
 
+def check_numbers():
+    """제목 번호가 1씩 이어지는지, 링크 글자의 번호가 도착하는 제목과 같은지 본다."""
+    problems, titles = [], {}
+    pages = {f'{k}.html': (SITE / f'{k}.html').read_text(encoding='utf-8') for k, _ in DOCS}
+    for name, text in pages.items():
+        chapter, section = -1, 0
+        for tag, anchor, title in re.findall(r'<(h[23])[^>]*\bid="(s\d[^"]*)"[^>]*>(.*?)</h[23]>', text, re.S):
+            number = re.match(r'\d+(?:\.\d+)?', re.sub(r'<[^>]+>', '', title).strip())
+            number = number[0] if number else ''
+            titles[name, anchor] = number
+            if tag == 'h2':
+                chapter, section = chapter + 1, 0
+                expected = str(chapter)
+            else:
+                section += 1
+                expected = f'{chapter}.{section}'
+            if number != expected:
+                problems.append(f'{name}: 제목 번호 {number or "없음"} 자리는 {expected}이어야 함 (#{anchor})')
+                chapter, section = [int(n) for n in (number + '.0').split('.')[:2]] if number else (chapter, section)
+    for name, text in pages.items():
+        for page, anchor, label in re.findall(r'<a [^>]*href="([a-z]*(?:\.html)?)#(s\d[^"]*)"[^>]*>(.*?)</a>', text, re.S):
+            written = re.search(r'(\d+(?:\.\d+)?)장?$', re.sub(r'<[^>]+>', '', label).strip())
+            real = titles.get((page or name, anchor))
+            if written and real and written[1] != real:
+                problems.append(f'{name}: 링크에는 {written[1]}, 도착한 제목은 {real} ({page}#{anchor})')
+    return problems
+
+
 def main():
     check_only = '--check' in sys.argv
     assets = json.loads((ROOT / 'data' / 'assets.json').read_text(encoding='utf-8'))
@@ -211,7 +240,7 @@ def main():
         else:
             path.write_text(text, encoding='utf-8', newline='\n')
     pages = {p: Doc(p.read_text(encoding='utf-8')) for p in sorted(SITE.rglob('*.html'))}
-    problems += check(pages)
+    problems += check(pages) + check_numbers()
     for p in problems:
         print('문제:', p)
     links = sum(len(d.links) for d in pages.values())
