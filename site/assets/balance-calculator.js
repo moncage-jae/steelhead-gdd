@@ -26,7 +26,7 @@
     '닭':     { hp: 500,   atk: 320, def: 15, cycle: 2.5 },
     '소라게': { hp: 1000,  atk: 0,   def: 0,  cycle: null },
     '보스':   { hp: 42000, atk: 300, def: 30, cycle: 1.2 },
-    '램프':   { hp: 75,    atk: 60,  def: 0,  cycle: null },
+    '램프':   { hp: 75,    atk: 505, def: 0,  cycle: null },
   };
   const POISON = { dmgPerStack: 10, tick: 1, maxStacks: 10 };
   const colorField = { B: 'b', G: 'g', O: 'o', R: 'r' };

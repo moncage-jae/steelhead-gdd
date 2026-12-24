@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 대장장이 기획서 v1.4.0</title>
+<title>버킷헤드 대장장이 기획서 v1.5.0</title>
 <meta name="description" content="로비 대장장이 NPC가 제공하는 두 서비스 — 무기 강화와 무기 교체 — 의 데이터 테이블 기반 명세. 모든 엔진 데이터는 blacksmith_datatable.xlsx가 정본이다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="qa.html">문답 대조</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.4.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
+<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.5.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
       모든 엔진 데이터는 <code>blacksmith_datatable.xlsx</code>가 정본이다.</p>
-<div class="doc-meta"><span class="version">v1.4.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.5.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><label><input type="checkbox" id="showUpd"> 이번에 바뀐 줄 강조</label><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -26,7 +26,7 @@
 <p>강화는 <strong>무기 공격력 계수를 수정하지 않는다.</strong> 계수(평균 계수 창 0.3 / 망치 0.98 / 도 0.3857 / 대검 1.2, 모션별 값은 <a class="xref" href="combat.html#s6-3">전투 기획서 6.3</a>)는 밸런싱시트가 정본이며,
 강화가 여기에 손을 대면 <a class="xref" href="combat.html#s8-1">전투 기획서 §8.1</a>의 무기별 DPS 표가 전부 무효화된다. 강화는 <strong>효과 10종의 수치</strong>만 올린다.</p></div>
 <h3 id="s0-2">0.2 확정된 설계 결정</h3>
-<div class="table-wrapper"><table><thead><tr><th>항목</th><th>확정 내용</th><th>확정 경위</th></tr></thead><tbody><tr><td>강화 단위</td><td>무기 단위 +0~+30. 단계 상승 시 활성 효과 10종이 함께 상승</td><td>v1.0.0 확정</td></tr><tr><td>실패 처리</td><td>단계 유지, 재화만 소모. 파괴적 강화 폐기</td><td>v1.0.0 확정</td></tr><tr><td>무기 교체</td><td>무기별 강화 단계 독립 보존</td><td>v1.0.0 확정</td></tr><tr><td>확률 곡선 구간</td><td>1~5 / 6~10 / 11~17 / 18~20 4구간 점진적 과부하</td><td>v1.1.0 지시</td></tr><tr class="upd"><td>비용 기준</td><td>v1.1.0 곡선의 숫자(845~1,500)를 <strong>그대로 소울로</strong> 쓴다</td><td>2026-12-09 재현 결정</td></tr><tr><td>판정 연출</td><td>3초 · 클릭·키 입력으로 스킵</td><td>v1.1.0 지시</td></tr><tr><td>로컬라이즈</td><td>별도 키 체계를 두지 않고 테이블에 표시 문자열을 직접 기입</td><td>v1.1.0 지시</td></tr><tr><td>소모 재화</td><td><strong>소울</strong>. 골드는 사용하지 않는다</td><td>v1.2.0 재현 지시</td></tr><tr><td>분화 무기</td><td>기본 무기와 별개의 무기로 취급. 강화 단계를 분화끼리 공유하지 않는다</td><td>v1.2.0 재현 지시</td></tr><tr><td>분화 시작 단계</td><td>+0. 기본 무기의 강화 단계는 분화로 넘어가지 않는다</td><td>v1.2.0 재현 지시</td></tr><tr><td>스킬트리 초기화 후 단계</td><td>이전 분화의 강화 단계는 보존·저장. 같은 분화를 다시 고르면 저장된 단계로 복원</td><td>v1.2.0 재현 지시</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>확정 내용</th><th>확정 경위</th></tr></thead><tbody><tr><td>강화 단위</td><td>무기 단위 +0~+30. 단계 상승 시 활성 효과 10종이 함께 상승</td><td>v1.0.0 확정</td></tr><tr><td>실패 처리</td><td>단계 유지, 재화만 소모. 파괴적 강화 폐기</td><td>v1.0.0 확정</td></tr><tr><td>무기 교체</td><td>무기별 강화 단계 독립 보존</td><td>v1.0.0 확정</td></tr><tr><td>확률 곡선 구간</td><td>1~5 / 6~10 / 11~17 / 18~20 4구간 점진적 과부하</td><td>v1.1.0 지시</td></tr><tr class="upd"><td>비용 기준</td><td><strong>+5까지 3런</strong> 목표에 맞춰 비용을 낮춘다. 320~570소울, 증가율은 1.02 그대로</td><td>2026-12-24 재현 결정 (인하). 숫자는 제안값</td></tr><tr><td>판정 연출</td><td>3초 · 클릭·키 입력으로 스킵</td><td>v1.1.0 지시</td></tr><tr><td>로컬라이즈</td><td>별도 키 체계를 두지 않고 테이블에 표시 문자열을 직접 기입</td><td>v1.1.0 지시</td></tr><tr><td>소모 재화</td><td><strong>소울</strong>. 골드는 사용하지 않는다</td><td>v1.2.0 재현 지시</td></tr><tr><td>분화 무기</td><td>기본 무기와 별개의 무기로 취급. 강화 단계를 분화끼리 공유하지 않는다</td><td>v1.2.0 재현 지시</td></tr><tr><td>분화 시작 단계</td><td>+0. 기본 무기의 강화 단계는 분화로 넘어가지 않는다</td><td>v1.2.0 재현 지시</td></tr><tr><td>스킬트리 초기화 후 단계</td><td>이전 분화의 강화 단계는 보존·저장. 같은 분화를 다시 고르면 저장된 단계로 복원</td><td>v1.2.0 재현 지시</td></tr></tbody></table></div>
 <h3 id="s0-3">0.3 표기 규칙</h3>
 <ul>
 <li><span class="arb">임의</span> — 정본·지시에 근거가 없어 이 문서에서 처음 정한 값. <span class="status status-review">[검토필요]</span>와 함께 쓰고 3장 총괄표에 등재한다.</li>
@@ -82,7 +82,7 @@
 <section><h2 id="s3">3. 임의 작성 항목 총괄</h2>
 <p>v1.0.0에서 임의로 작성했던 10건의 처리 결과와, v1.1.0에서 새로 발생한 임의 항목이다.</p>
 <h3 id="s3-1">3.1 v1.0.0 임의 항목 처리 결과</h3>
-<div class="table-wrapper"><table><thead><tr><th>#</th><th>항목</th><th>결과</th><th>확정값</th></tr></thead><tbody><tr><td>1</td><td>강화 기본 비용 / 증가율</td><td><strong>지시 기반 역산으로 대체</strong></td><td>기본 845 G · 증가율 1.02 (§4.4)</td></tr><tr><td>2</td><td>단계별 성공 확률 곡선</td><td><strong>지시 구간으로 대체</strong></td><td>4구간 점진적 과부하 (§4.4)</td></tr><tr><td>3</td><td>효과 수치 상승률</td><td><span class="ok-tag">승인</span></td><td>단계당 기반값의 +4% · +30에서 ×2.20</td></tr><tr><td>4</td><td>슬롯 1·2의 색 요구치 0</td><td><span class="ok-tag">승인</span></td><td>무기 4종 전부 슬롯 1·2는 요구 0</td></tr><tr><td>5</td><td>망치 효과 10종 구성</td><td><span class="ok-tag">승인</span> · 확정</td><td>§5.4</td></tr><tr><td>6</td><td>정수형 효과의 계단 규칙</td><td><span class="ok-tag">승인</span> · 규칙 정교화</td><td>행별 <code>step_unit</code>/<code>step_max</code> 지정, 기본 10단계마다 +1 · 상한 3</td></tr><tr><td>7</td><td>런당 골드 수급 추정</td><td><strong>지시 기반 재산출</strong></td><td>방당 몹 10마리 기준 (§4.3)</td></tr><tr><td>8</td><td>판정 연출 길이</td><td><strong>지시로 변경</strong></td><td>0.8초 → 3초 + 클릭 스킵</td></tr><tr><td>9</td><td>무기 교체 비용</td><td><span class="ok-tag">승인</span></td><td>무료</td></tr><tr><td>10</td><td>던전 내 대장장이 미배치</td><td><span class="ok-tag">승인</span></td><td>로비 전용</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>#</th><th>항목</th><th>결과</th><th>확정값</th></tr></thead><tbody><tr><td>1</td><td>강화 기본 비용 / 증가율</td><td><strong>지시 기반 역산으로 대체</strong></td><td>기본 320소울 · 증가율 1.02 (§4.4)</td></tr><tr><td>2</td><td>단계별 성공 확률 곡선</td><td><strong>지시 구간으로 대체</strong></td><td>4구간 점진적 과부하 (§4.4)</td></tr><tr><td>3</td><td>효과 수치 상승률</td><td><span class="ok-tag">승인</span></td><td>단계당 기반값의 +4% · +30에서 ×2.20</td></tr><tr><td>4</td><td>슬롯 1·2의 색 요구치 0</td><td><span class="ok-tag">승인</span></td><td>무기 4종 전부 슬롯 1·2는 요구 0</td></tr><tr><td>5</td><td>망치 효과 10종 구성</td><td><span class="ok-tag">승인</span> · 확정</td><td>§5.4</td></tr><tr><td>6</td><td>정수형 효과의 계단 규칙</td><td><span class="ok-tag">승인</span> · 규칙 정교화</td><td>행별 <code>step_unit</code>/<code>step_max</code> 지정, 기본 10단계마다 +1 · 상한 3</td></tr><tr><td>7</td><td>런당 골드 수급 추정</td><td><strong>지시 기반 재산출</strong></td><td>방당 몹 10마리 기준 (§4.3)</td></tr><tr><td>8</td><td>판정 연출 길이</td><td><strong>지시로 변경</strong></td><td>0.8초 → 3초 + 클릭 스킵</td></tr><tr><td>9</td><td>무기 교체 비용</td><td><span class="ok-tag">승인</span></td><td>무료</td></tr><tr><td>10</td><td>던전 내 대장장이 미배치</td><td><span class="ok-tag">승인</span></td><td>로비 전용</td></tr></tbody></table></div>
 <h3 id="s3-2">3.2 v1.1.0 신규 임의 항목</h3>
 <div class="table-wrapper"><table><thead><tr><th>#</th><th>항목</th><th>임의 설정값</th><th>설정 근거</th><th>틀렸을 때 영향</th></tr></thead><tbody><tr><td>11</td><td>21~30 단계 확률 구간 <span class="arb">임의</span></td><td>4차 과부하 — 단계당 −6.0% (감쇠율 0.940)</td><td>지시된 구간 구분이 1~20까지만 주어졌고 최대 단계는 30이므로, 3차 과부하(−5.5%)보다 한 단계 더 가파른 감쇠를 연장 적용</td><td>+21~+30 구간의 기대 비용과 총 런 수. +30 도달 런 수가 직접 변동</td></tr><tr><td>12</td><td>창 · 도 · 대검 효과 30칸 <span class="arb">임의</span></td><td>§5.3 · §5.5 · §5.6</td><td>각 무기의 기존 컨셉(창=다타·상태이상, 도=연속공격·치명타, 대검=버서커·흡혈)과 서브 색 분기 후보를 그대로 따랐다</td><td>슬롯 구성은 교체 가능. 요구치 패턴(§5.2)과 스키마는 유지되므로 데이터 구조 변경은 없음</td></tr><tr><td>13</td><td>효과별 파라미터 배정 <span class="arb">임의</span></td><td>DPS 직결 효과(타수·공속·투사체)를 무기당 최대 2개로 제한</td><td>강화만으로 DPS 곡선이 무너지지 않게 하기 위한 상한</td><td><a class="xref" href="combat.html#s8-1">전투 기획서 §8.1</a> DPS 표와의 정합. 초과 시 무기 간 격차가 강화 단계에 종속됨</td></tr></tbody></table></div>
 <p class="ref">위 3건 모두 v1.3.0에서 <span class="ok-tag">승인</span> — 21~30 구간 −6.0% 유지, 30칸 승인, DPS 직결 효과 상한 2개는 유지하되 도의 실질 3개 배정을 허용한다.</p></section>
@@ -110,10 +110,11 @@ flowchart LR
 </div>
 <div class="table-wrapper"><table><thead><tr><th>순서</th><th>규칙</th><th>이유</th></tr></thead><tbody><tr><td>1. 소울 차감</td><td>판정 <strong>전</strong>에 차감</td><td>판정 후 차감하면 연출 중 이탈로 무료 강화가 가능해진다</td></tr><tr><td>2. 난수 굴림</td><td>차감 직후 <strong>즉시 1회</strong>. 결과를 변수에 보관</td><td>연출 종료 시점에 굴리면 이탈 타이밍 조작이 가능하다</td></tr><tr><td>3. 연출</td><td>3초. 클릭·키로 스킵 가능하나 결과는 바뀌지 않음</td><td>애니메이션 제작 여유 확보 + 반복 강화 템포 유지</td></tr><tr><td>4. 세이브</td><td>성공·실패 <strong>모두</strong> 기록</td><td>실패도 소울 차감이라는 상태 변화다</td></tr></tbody></table></div>
 <h3 id="s4-3">4.3 런당 재화 수급</h3>
-<div class="note"><span class="label">소울로 바꾼 뒤의 실제 부담 (v1.4.0) — 확인 필요</span>
-<p>비용 숫자는 그대로인데 벌이는 골드보다 소울이 훨씬 적다. 현재 게임의 드롭 평균(몹 1마리 약 2.9소울, 보스 50)에 아래와 같은 "방당 10마리 · 전투방 18개" 가정을 넣으면 <strong>한 런에 약 560소울</strong>이다. 소울은 사망해도 잃지 않는다.</p>
-<div class="table-wrapper"><table><thead><tr><th>목표</th><th>누적 기대비용</th><th>골드 기준 (구값)</th><th>소울 기준 (추정)</th></tr></thead><tbody><tr><td>+1</td><td>845</td><td>0.6런</td><td><strong>1.5런</strong></td></tr><tr><td>+5</td><td>4,395</td><td>3.2런</td><td><strong>7.8런</strong></td></tr><tr><td>+10</td><td>10,009</td><td>7.3런</td><td><strong>17.9런</strong></td></tr><tr><td>+20</td><td>29,299</td><td>21.3런</td><td><strong>52.3런</strong></td></tr><tr><td>+30</td><td>71,669</td><td>52.2런</td><td><strong>128런</strong></td></tr></tbody></table></div>
-<p>소울은 스킬트리와 로비 상인도 함께 쓴다. "5강 3런"이라는 원래 목표와 멀어졌으므로, 실제 런의 소울을 재 본 뒤 비용을 낮출지 드롭을 늘릴지 정해야 한다. <span class="status status-review">[검토필요]</span></p></div>
+<div class="note"><span class="label">소울 비용 인하 (v1.5.0)</span>
+<p>"+5까지 3런" 목표를 지키도록 비용을 낮췄다(2026-12-24 재현 결정). 기본 비용 320은 아래 추정에서 거꾸로 계산한 제안값이다 <span class="arb">임의</span>.</p>
+<p>현재 게임의 드롭 평균(몹 1마리 약 2.9소울, 보스 50)에 "방당 10마리 · 전투방 18개" 가정을 넣으면 <strong>한 런에 약 560소울</strong>이다. 소울은 사망해도 잃지 않는다.</p>
+<div class="table-wrapper"><table><thead><tr><th>목표</th><th>인하 전 비용 · 런 수</th><th>누적 기대비용 (소울)</th><th>누적 런 수 (추정)</th><th>지시 목표 (누적)</th></tr></thead><tbody><tr class="upd"><td>+1</td><td>845 · 1.5런</td><td>320</td><td><strong>0.6런</strong></td><td>—</td></tr><tr class="upd"><td>+5</td><td>4,395 · 7.8런</td><td>1,665</td><td><strong>3.0런</strong></td><td>3런</td></tr><tr class="upd"><td>+10</td><td>10,009 · 17.9런</td><td>3,792</td><td><strong>6.8런</strong></td><td>8런</td></tr><tr class="upd"><td>+20</td><td>29,299 · 52.3런</td><td>11,097</td><td><strong>19.8런</strong></td><td>21런</td></tr><tr class="upd"><td>+30</td><td>71,669 · 128런</td><td>27,147</td><td><strong>48.5런</strong></td><td>지시 없음</td></tr></tbody></table></div>
+<p>런 수는 번 소울을 모두 이 강화에 썼을 때의 값이다. 스킬트리와 로비 상인에도 나눠 쓰면 더 걸리므로, 실제 런의 소울을 재서 맞춘다 <span class="status status-review">[검토필요]</span></p></div>
 <p class="ref">아래 표는 곡선을 처음 만들 때 쓴 골드 기준 계산이며 기록으로 남긴다.</p>
 <p>재현 지시에 따라 <strong>방당 몬스터 10마리</strong>를 전제로 재산출했다. 몹 골드 드롭값은 밸런싱시트 몬스터 시트의 7종
 (나무 15, 개 10, 박쥐 10, 돌벌레 20, 닭 18, 소라게 16, 램프 10)을 사용하고, 방 구성에 따라 최소·평균·최대의 세 경우로 범위를 잡는다.</p>
@@ -129,20 +130,20 @@ flowchart LR
 <h3 id="s4-4">4.4 강화 단계 테이블</h3>
 <p>데이터 정본은 <code>blacksmith_datatable.xlsx → blacksmith_upgrade_level</code> 시트다.
 전 무기가 이 표 하나를 공유한다(무기별 별도 곡선 없음, 분화 무기 포함).</p>
-<p class="ref">비용 공식: <code>soul_cost = ROUND(845 × 1.02^(level−1) / 5) × 5</code> — 5 단위 반올림으로 표기 가독성 확보</p>
+<p class="ref">비용 공식: <code>soul_cost = ROUND(320 × 1.02^(level−1) / 5) × 5</code> — 5 단위 반올림으로 표기 가독성 확보</p>
 <div class="note"><span class="label">검토 — 소울 기준 확률 강화</span>
-<p>v1.3.0 확정: <strong>확률 강화를 유지</strong>한다. 확정 강화 · 천장 보정은 두지 않는다. 비용은 골드 때의 숫자를 그대로 소울로 쓴다.</p></div>
+<p>v1.3.0 확정: <strong>확률 강화를 유지</strong>한다. 확정 강화 · 천장 보정은 두지 않는다. 비용은 v1.5.0에서 낮췄다(4.3).</p></div>
 <div class="table-wrapper"><table><thead><tr><th>구간</th><th>단계</th><th>감쇠율</th><th>단계당 확률 변화</th><th>설계 역할</th></tr></thead><tbody><tr><td>도입</td><td>1~5</td><td>—</td><td>100% 고정</td><td>학습 마찰 제거 — 강화라는 행위 자체를 먼저 익힌다</td></tr><tr><td>1차 과부하</td><td>6~10</td><td>0.955</td><td>−4.5%</td><td>실패가 처음 등장. 손실이 재화뿐임을 학습</td></tr><tr><td>2차 과부하</td><td>11~17</td><td>0.950</td><td>−5.0%</td><td>가장 긴 구간. 중반 성장의 본체</td></tr><tr><td>3차 과부하</td><td>18~20</td><td>0.945</td><td>−5.5%</td><td>20강 도달을 하나의 목표점으로 세운다</td></tr><tr><td>4차 과부하 <span class="arb">임의</span></td><td>21~30</td><td>0.940</td><td>−6.0%</td><td>엔드 구간. 지시 범위 밖이므로 연장 적용</td></tr></tbody></table></div>
-<div class="table-wrapper"><table><thead><tr><th>단계</th><th>구간</th><th>성공 확률</th><th>비용 (소울)</th><th>기대 비용</th><th>누적 기대비용</th><th>누적 런 수 (골드 구값)</th><th>효과 배율</th></tr></thead><tbody><tr><td>1</td><td>도입 — 확정 성공</td><td>100%</td><td>845</td><td>845</td><td>845</td><td>0.6</td><td>×1.04</td></tr><tr><td>2</td><td>도입 — 확정 성공</td><td>100%</td><td>860</td><td>860</td><td>1,705</td><td>1.2</td><td>×1.08</td></tr><tr><td>3</td><td>도입 — 확정 성공</td><td>100%</td><td>880</td><td>880</td><td>2,585</td><td>1.9</td><td>×1.12</td></tr><tr><td>4</td><td>도입 — 확정 성공</td><td>100%</td><td>895</td><td>895</td><td>3,480</td><td>2.5</td><td>×1.16</td></tr><tr><td>5</td><td>도입 — 확정 성공</td><td>100%</td><td>915</td><td>915</td><td>4,395</td><td>3.2</td><td>×1.20</td></tr><tr><td>6</td><td>1차 과부하</td><td>95%</td><td>935</td><td>984</td><td>5,379</td><td>3.9</td><td>×1.24</td></tr><tr><td>7</td><td>1차 과부하</td><td>91%</td><td>950</td><td>1,044</td><td>6,423</td><td>4.7</td><td>×1.28</td></tr><tr><td>8</td><td>1차 과부하</td><td>87%</td><td>970</td><td>1,115</td><td>7,538</td><td>5.5</td><td>×1.32</td></tr><tr><td>9</td><td>1차 과부하</td><td>83%</td><td>990</td><td>1,193</td><td>8,731</td><td>6.4</td><td>×1.36</td></tr><tr><td>10</td><td>1차 과부하</td><td>79%</td><td>1,010</td><td>1,278</td><td>10,009</td><td>7.3</td><td>×1.40</td></tr><tr><td>11</td><td>2차 과부하</td><td>75%</td><td>1,030</td><td>1,373</td><td>11,383</td><td>8.3</td><td>×1.44</td></tr><tr><td>12</td><td>2차 과부하</td><td>72%</td><td>1,050</td><td>1,458</td><td>12,841</td><td>9.4</td><td>×1.48</td></tr><tr><td>13</td><td>2차 과부하</td><td>68%</td><td>1,070</td><td>1,574</td><td>14,415</td><td>10.5</td><td>×1.52</td></tr><tr><td>14</td><td>2차 과부하</td><td>65%</td><td>1,095</td><td>1,685</td><td>16,099</td><td>11.7</td><td>×1.56</td></tr><tr><td>15</td><td>2차 과부하</td><td>61%</td><td>1,115</td><td>1,828</td><td>17,927</td><td>13.1</td><td>×1.60</td></tr><tr><td>16</td><td>2차 과부하</td><td>58%</td><td>1,135</td><td>1,957</td><td>19,884</td><td>14.5</td><td>×1.64</td></tr><tr><td>17</td><td>2차 과부하</td><td>55%</td><td>1,160</td><td>2,109</td><td>21,993</td><td>16.0</td><td>×1.68</td></tr><tr><td>18</td><td>3차 과부하</td><td>52%</td><td>1,185</td><td>2,279</td><td>24,272</td><td>17.7</td><td>×1.72</td></tr><tr><td>19</td><td>3차 과부하</td><td>50%</td><td>1,205</td><td>2,410</td><td>26,682</td><td>19.4</td><td>×1.76</td></tr><tr><td>20</td><td>3차 과부하</td><td>47%</td><td>1,230</td><td>2,617</td><td>29,299</td><td>21.3</td><td>×1.80</td></tr><tr><td>21</td><td>4차 과부하 (임의 연장)</td><td>44%</td><td>1,255</td><td>2,852</td><td>32,151</td><td>23.4</td><td>×1.84</td></tr><tr><td>22</td><td>4차 과부하 (임의 연장)</td><td>41%</td><td>1,280</td><td>3,122</td><td>35,273</td><td>25.7</td><td>×1.88</td></tr><tr><td>23</td><td>4차 과부하 (임의 연장)</td><td>39%</td><td>1,305</td><td>3,346</td><td>38,619</td><td>28.1</td><td>×1.92</td></tr><tr><td>24</td><td>4차 과부하 (임의 연장)</td><td>37%</td><td>1,330</td><td>3,595</td><td>42,214</td><td>30.7</td><td>×1.96</td></tr><tr><td>25</td><td>4차 과부하 (임의 연장)</td><td>34%</td><td>1,360</td><td>4,000</td><td>46,214</td><td>33.7</td><td>×2.00</td></tr><tr><td>26</td><td>4차 과부하 (임의 연장)</td><td>32%</td><td>1,385</td><td>4,328</td><td>50,542</td><td>36.8</td><td>×2.04</td></tr><tr><td>27</td><td>4차 과부하 (임의 연장)</td><td>30%</td><td>1,415</td><td>4,717</td><td>55,259</td><td>40.3</td><td>×2.08</td></tr><tr><td>28</td><td>4차 과부하 (임의 연장)</td><td>29%</td><td>1,440</td><td>4,966</td><td>60,224</td><td>43.9</td><td>×2.12</td></tr><tr><td>29</td><td>4차 과부하 (임의 연장)</td><td>27%</td><td>1,470</td><td>5,444</td><td>65,669</td><td>47.8</td><td>×2.16</td></tr><tr><td>30</td><td>4차 과부하 (임의 연장)</td><td>25%</td><td>1,500</td><td>6,000</td><td>71,669</td><td>52.2</td><td>×2.20</td></tr></tbody></table></div>
-<p class="ref">기대 비용 = 비용 ÷ 성공 확률. 누적 런 수 = 누적 기대비용 ÷ 1런 반입 골드(1,373 G). 비용은 소울로 그대로 유효하고, 런 수만 골드 기준 구값이다(소울 추정은 4.3).</p>
+<div class="table-wrapper"><table><thead><tr><th>단계</th><th>구간</th><th>성공 확률</th><th>비용 (소울)</th><th>기대 비용</th><th>누적 기대비용</th><th>누적 런 수 (소울 추정)</th><th>효과 배율</th></tr></thead><tbody><tr><td>1</td><td>도입 — 확정 성공</td><td>100%</td><td>320</td><td>320</td><td>320</td><td>0.6</td><td>×1.04</td></tr><tr><td>2</td><td>도입 — 확정 성공</td><td>100%</td><td>325</td><td>325</td><td>645</td><td>1.2</td><td>×1.08</td></tr><tr><td>3</td><td>도입 — 확정 성공</td><td>100%</td><td>335</td><td>335</td><td>980</td><td>1.8</td><td>×1.12</td></tr><tr><td>4</td><td>도입 — 확정 성공</td><td>100%</td><td>340</td><td>340</td><td>1,320</td><td>2.4</td><td>×1.16</td></tr><tr><td>5</td><td>도입 — 확정 성공</td><td>100%</td><td>345</td><td>345</td><td>1,665</td><td>3.0</td><td>×1.20</td></tr><tr><td>6</td><td>1차 과부하</td><td>95%</td><td>355</td><td>374</td><td>2,039</td><td>3.6</td><td>×1.24</td></tr><tr><td>7</td><td>1차 과부하</td><td>91%</td><td>360</td><td>396</td><td>2,434</td><td>4.3</td><td>×1.28</td></tr><tr><td>8</td><td>1차 과부하</td><td>87%</td><td>370</td><td>425</td><td>2,860</td><td>5.1</td><td>×1.32</td></tr><tr><td>9</td><td>1차 과부하</td><td>83%</td><td>375</td><td>452</td><td>3,311</td><td>5.9</td><td>×1.36</td></tr><tr><td>10</td><td>1차 과부하</td><td>79%</td><td>380</td><td>481</td><td>3,792</td><td>6.8</td><td>×1.40</td></tr><tr><td>11</td><td>2차 과부하</td><td>75%</td><td>390</td><td>520</td><td>4,312</td><td>7.7</td><td>×1.44</td></tr><tr><td>12</td><td>2차 과부하</td><td>72%</td><td>400</td><td>556</td><td>4,868</td><td>8.7</td><td>×1.48</td></tr><tr><td>13</td><td>2차 과부하</td><td>68%</td><td>405</td><td>596</td><td>5,464</td><td>9.8</td><td>×1.52</td></tr><tr><td>14</td><td>2차 과부하</td><td>65%</td><td>415</td><td>638</td><td>6,102</td><td>10.9</td><td>×1.56</td></tr><tr><td>15</td><td>2차 과부하</td><td>61%</td><td>420</td><td>689</td><td>6,791</td><td>12.1</td><td>×1.60</td></tr><tr><td>16</td><td>2차 과부하</td><td>58%</td><td>430</td><td>741</td><td>7,532</td><td>13.4</td><td>×1.64</td></tr><tr><td>17</td><td>2차 과부하</td><td>55%</td><td>440</td><td>800</td><td>8,332</td><td>14.9</td><td>×1.68</td></tr><tr><td>18</td><td>3차 과부하</td><td>52%</td><td>450</td><td>865</td><td>9,197</td><td>16.4</td><td>×1.72</td></tr><tr><td>19</td><td>3차 과부하</td><td>50%</td><td>455</td><td>910</td><td>10,107</td><td>18.0</td><td>×1.76</td></tr><tr><td>20</td><td>3차 과부하</td><td>47%</td><td>465</td><td>989</td><td>11,097</td><td>19.8</td><td>×1.80</td></tr><tr><td>21</td><td>4차 과부하 (임의 연장)</td><td>44%</td><td>475</td><td>1,080</td><td>12,176</td><td>21.7</td><td>×1.84</td></tr><tr><td>22</td><td>4차 과부하 (임의 연장)</td><td>41%</td><td>485</td><td>1,183</td><td>13,359</td><td>23.9</td><td>×1.88</td></tr><tr><td>23</td><td>4차 과부하 (임의 연장)</td><td>39%</td><td>495</td><td>1,269</td><td>14,628</td><td>26.1</td><td>×1.92</td></tr><tr><td>24</td><td>4차 과부하 (임의 연장)</td><td>37%</td><td>505</td><td>1,365</td><td>15,993</td><td>28.6</td><td>×1.96</td></tr><tr><td>25</td><td>4차 과부하 (임의 연장)</td><td>34%</td><td>515</td><td>1,515</td><td>17,508</td><td>31.3</td><td>×2.00</td></tr><tr><td>26</td><td>4차 과부하 (임의 연장)</td><td>32%</td><td>525</td><td>1,641</td><td>19,149</td><td>34.2</td><td>×2.04</td></tr><tr><td>27</td><td>4차 과부하 (임의 연장)</td><td>30%</td><td>535</td><td>1,783</td><td>20,932</td><td>37.4</td><td>×2.08</td></tr><tr><td>28</td><td>4차 과부하 (임의 연장)</td><td>29%</td><td>545</td><td>1,879</td><td>22,811</td><td>40.7</td><td>×2.12</td></tr><tr><td>29</td><td>4차 과부하 (임의 연장)</td><td>27%</td><td>555</td><td>2,056</td><td>24,867</td><td>44.4</td><td>×2.16</td></tr><tr><td>30</td><td>4차 과부하 (임의 연장)</td><td>25%</td><td>570</td><td>2,280</td><td>27,147</td><td>48.5</td><td>×2.20</td></tr></tbody></table></div>
+<p class="ref">기대 비용 = 비용 ÷ 성공 확률. 누적 런 수 = 누적 기대비용 ÷ 한 런에 버는 소울(약 560, 4.3의 추정).</p>
 <h3 id="s4-5">4.5 예상 총 런 수</h3>
-<div class="table-wrapper"><table><thead><tr><th>목표 단계</th><th>누적 기대비용</th><th>누적 런 수 (평균 반입)</th><th>지시 목표 (누적 해석)</th><th>차이</th></tr></thead><tbody><tr><td>+5</td><td>4,395 G</td><td>3.2 런</td><td>3 런</td><td>+0.2</td></tr><tr><td>+10</td><td>10,009 G</td><td>7.3 런</td><td>8 런</td><td>-0.7</td></tr><tr><td>+20</td><td>29,299 G</td><td>21.3 런</td><td>21 런</td><td>+0.3</td></tr><tr><td><strong>+30 (최종)</strong></td><td><strong>71,669 G</strong></td><td><strong>52.2 런</strong></td><td>지시 없음</td><td>—</td></tr></tbody></table></div>
-<div class="table-wrapper"><table><thead><tr><th>플레이 패턴</th><th>1런 반입 골드</th><th>+30 도달 런 수</th></tr></thead><tbody><tr><td>최소 수급 (전부 10 G 몹 방 · 클리어)</td><td>1,000 G</td><td>71.7 런</td></tr><tr><td><strong>평균 수급 (클리어)</strong></td><td><strong>1,373 G</strong></td><td><strong>52.2 런</strong></td></tr><tr><td>최대 수급 (전부 20 G 몹 방 · 클리어)</td><td>1,900 G</td><td>37.7 런</td></tr><tr><td>사망만 반복 (70% 손실 · 평균)</td><td>824 G</td><td>87.0 런</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>목표 단계</th><th>누적 기대비용 (소울)</th><th>누적 런 수 (추정)</th><th>지시 목표 (누적 해석)</th><th>차이</th></tr></thead><tbody><tr class="upd"><td>+5</td><td>1,665</td><td>3.0런</td><td>3런</td><td>−0.0</td></tr><tr class="upd"><td>+10</td><td>3,792</td><td>6.8런</td><td>8런</td><td>−1.2</td></tr><tr class="upd"><td>+20</td><td>11,097</td><td>19.8런</td><td>21런</td><td>−1.2</td></tr><tr class="upd"><td><strong>+30 (최종)</strong></td><td><strong>27,147</strong></td><td><strong>48.5런</strong></td><td>지시 없음</td><td>—</td></tr></tbody></table></div>
+<p class="ref">한 런 약 560소울 기준이다. 골드로 계산하던 수급 범위 표는 소울 전환으로 쓰지 않으므로 뺐다.</p>
 <div class="note"><span class="label">4무기 전부 +30까지</span>
-<p>286,676 G · 평균 수급 기준 약 <strong>208.8 런</strong>. 다만 이것은 컴플리션 목표이고, 한 런에는 무기 1종만 장착하므로
-실제 플레이 목표는 "주력 무기 1종 +30"인 52.2 런이다 (v1.3.0 확정).</p>
+<p>108,587소울 · 약 <strong>194런</strong>. 다만 이것은 컴플리션 목표이고, 한 런에는 무기 1종만 장착하므로
+실제 플레이 목표는 "주력 무기 1종 +30"인 약 48.5런이다 (v1.3.0 확정).</p>
 <p>분화 무기가 별도 강화 단계를 가지므로, 컴플리션 대상은 기본 4종 + 분화 8종 = 최대 12종으로 늘어난다. 분화 무기를 쓰는 경우 엔드 목표는 <strong>"주력 분화 무기 1종 +30"</strong>이다 (v1.3.0 확정).</p>
-<p>조정 레버는 두 개다: 기본 비용 845 G(전 구간 비례 이동) 또는 증가율 1.02(후반 집중 이동). 확률 곡선은 구간 구분이 지시로 확정되었으므로 건드리지 않는다.</p></div>
+<p>조정 레버는 두 개다: 기본 비용 320소울(전 구간 비례 이동) 또는 증가율 1.02(후반 집중 이동). 확률 곡선은 구간 구분이 지시로 확정되었으므로 건드리지 않는다.</p></div>
 <h3 id="s4-6">4.6 효과 수치 상승 규칙</h3>
 <div class="table-wrapper"><table><thead><tr><th>값 유형</th><th><code>value_type</code></th><th>상승 방식</th><th>예시</th></tr></thead><tbody><tr><td>비율</td><td><code>ratio</code></td><td>단계당 <code>base × 0.04</code> 가산</td><td>공격 범위 +6% → +30에서 +13.2%</td></tr><tr><td>정수 스탯</td><td><code>int_stat</code></td><td>단계당 <code>base × 0.04</code> 가산, 최종 적용 시 내림</td><td>방어력 +3 → +30에서 +6 (6.6 내림)</td></tr><tr><td>거리 (칸)</td><td><code>tile</code></td><td>단계당 <code>base × 0.04</code> 가산, 소수 2자리 유지</td><td>넉백 +0.10칸 → +30에서 +0.22칸</td></tr><tr><td>정수 카운트</td><td><code>int_count</code></td><td><code>MIN(step_max, INT(단계 / step_unit))</code> — 계단형</td><td>step_unit 10 · step_max 3 → +10에서 +1, +20에서 +2, +30에서 +3</td></tr></tbody></table></div>
 <div class="note"><span class="label">정수 카운트를 계단형으로 둔 이유</span>
@@ -233,7 +234,7 @@ erDiagram
 </div>
 <h3 id="s7-2">7.2 blacksmith_upgrade_level</h3>
 <p class="ref">전 무기 공용 · 30행 고정 · 엔진용 3열만 유지 (기대 비용 등 분석 열은 밸런싱시트에 둔다)</p>
-<div class="table-wrapper"><table><thead><tr><th>컬럼</th><th>타입</th><th>설명</th><th>예시</th></tr></thead><tbody><tr><td><code>level</code></td><td>int</td><td>목표 단계 (1~30). 정렬 키</td><td>12</td></tr><tr><td><code>success_rate</code></td><td>float</td><td>성공 확률 (0.0~1.0)</td><td>0.72</td></tr><tr class="upd"><td><code>soul_cost</code></td><td>int</td><td>시도 1회 소울 비용. 실패해도 소모. 게임 데이터의 열 이름은 아직 <code>gold_cost</code> — datatable 미반영 <span class="status status-review">[검토필요]</span></td><td>1050 (골드 기준 구값)</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>컬럼</th><th>타입</th><th>설명</th><th>예시</th></tr></thead><tbody><tr><td><code>level</code></td><td>int</td><td>목표 단계 (1~30). 정렬 키</td><td>12</td></tr><tr><td><code>success_rate</code></td><td>float</td><td>성공 확률 (0.0~1.0)</td><td>0.72</td></tr><tr class="upd"><td><code>soul_cost</code></td><td>int</td><td>시도 1회 소울 비용. 실패해도 소모. 게임 데이터의 열 이름은 아직 <code>gold_cost</code> — datatable 미반영 <span class="status status-review">[검토필요]</span></td><td>400</td></tr></tbody></table></div>
 <h3 id="s7-3">7.3 blacksmith_effect_[weapon]</h3>
 <p class="ref">무기별로 시트가 분리되어 있다. 스키마는 4개 시트 모두 동일하며, 각 10행. 분화 무기도 같은 스키마로 시트를 추가한다(예: <code>blacksmith_effect_spear_staff</code>) <span class="status status-review">[검토필요]</span></p>
 <div class="table-wrapper"><table><thead><tr><th>컬럼</th><th>타입</th><th>설명</th><th>예시</th></tr></thead><tbody><tr><td><code>effect_id</code></td><td>string</td><td>고유 키. <code>[weapon]_s[슬롯2자리]_[약칭]</code></td><td>hammer_s07_lifesteal</td></tr><tr><td><code>weapon_id</code></td><td>string</td><td>소속 무기</td><td>hammer</td></tr><tr><td><code>slot</code></td><td>int</td><td>슬롯 번호 (1~10). UI 표시 순서</td><td>7</td></tr><tr><td><code>effect_name</code></td><td>string</td><td>표시명 (한국어 직접 기입)</td><td>피의 망치</td></tr><tr><td><code>description</code></td><td>string</td><td>설명문 (한국어 직접 기입)</td><td>최종 데미지 대비 흡혈량이 증가한다</td></tr><tr><td><code>param_target</code></td><td>string</td><td>적용 대상 변수명 또는 파라미터 키</td><td>player_lifesteal</td></tr><tr><td><code>value_type</code></td><td>enum</td><td><code>ratio</code> / <code>int_stat</code> / <code>tile</code> / <code>int_count</code></td><td>ratio</td></tr><tr><td><code>base_value</code></td><td>float</td><td>단계 0 기준값</td><td>0.01</td></tr><tr><td><code>per_level_value</code></td><td>float</td><td>단계당 가산량. <code>int_count</code>는 미사용</td><td>0.0004</td></tr><tr><td><code>step_unit</code></td><td>int</td><td><code>int_count</code> 전용. N단계마다 +1</td><td>10</td></tr><tr><td><code>step_max</code></td><td>int</td><td><code>int_count</code> 전용. 가산 상한</td><td>3</td></tr><tr><td><code>req_main_color</code></td><td>enum</td><td>B / G / O / R</td><td>G</td></tr><tr><td><code>req_main_value</code></td><td>int</td><td>메인 색 요구 수치. 0이면 항상 활성</td><td>30</td></tr><tr><td><code>req_sub_color</code></td><td>enum</td><td>서브 색. 없으면 공란</td><td>R</td></tr><tr><td><code>req_sub_value</code></td><td>int</td><td>서브 색 요구 수치. 없으면 0</td><td>60</td></tr><tr><td><code>note</code></td><td>string</td><td>기획 메모 (엔진 미사용)</td><td>빨강 갈래</td></tr></tbody></table></div>
@@ -301,7 +302,7 @@ flowchart TD
 예: <code>[soul_cost]</code>는 <code>blacksmith_upgrade_level.soul_cost</code>, <code>[player_soul]</code>는 세이브의 보유 소울,
 <code>[eff_value]</code>는 <code>base_value + per_level_value × upgrade_level</code>의 계산 결과다.
 레이아웃·좌표·폰트 크기는 원본과 완전히 동일하므로 두 버전을 겹쳐 보면 어느 자리가 데이터 바인딩 대상인지 바로 확인된다.</div>
-<p class="ref">색 · 폰트 · 아트는 확정 아님. 정보 위계와 데이터 바인딩 위치 검증용이다. 게임 내 표시 텍스트는 영어 단일로 결정되었으므로, 목업의 한국어 문구는 의미 확인용이다. 수치(1,050 등)는 현재 소울 비용과 같다.</p>
+<p class="ref">색 · 폰트 · 아트는 확정 아님. 정보 위계와 데이터 바인딩 위치 검증용이다. 게임 내 표시 텍스트는 영어 단일로 결정되었으므로, 목업의 한국어 문구는 의미 확인용이다. 강화 비용 숫자는 4.4의 현재 비용과 같다.</p>
 <h4 id="h-목업-1-서비스-선택-대화">목업 1 — 서비스 선택 대화</h4>
 <div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="250" fill="#14161c"/>
 <text x="24" y="30" fill="#6b6f7a" font-size="13">로비 · 대장장이방 — 상호작용 진입</text>
@@ -375,7 +376,7 @@ flowchart TD
 <text x="44" y="376" fill="#9aa0ac" font-size="13">성공 확률</text>
 <text x="294" y="376" fill="#e8e8ea" font-size="15" font-weight="700" text-anchor="end">72%</text>
 <text x="44" y="404" fill="#9aa0ac" font-size="13">소모 소울</text>
-<text x="294" y="404" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end">1,050</text>
+<text x="294" y="404" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end">400</text>
 <rect x="44" y="420" width="250" height="30" rx="6" fill="#23262f"/>
 <text x="56" y="440" fill="#9aa0ac" font-size="12">실패해도 단계는 내려가지 않습니다</text>
 <rect x="44" y="474" width="250" height="46" rx="8" fill="#d9a13b"/>
@@ -541,7 +542,7 @@ flowchart TD
 <text x="480" y="140" fill="#9aa0ac" font-size="13" text-anchor="middle">망치질 3회 · 총 3초</text>
 <rect x="240" y="156" width="480" height="10" rx="5" fill="#23262f"/>
 <rect x="240" y="156" width="300" height="10" rx="5" fill="#d9a13b"/>
-<text x="240" y="190" fill="#6b6f7a" font-size="12">소울은 이미 차감되었습니다 — 1,050</text>
+<text x="240" y="190" fill="#6b6f7a" font-size="12">소울은 이미 차감되었습니다 — 400</text>
 <text x="720" y="190" fill="#6b6f7a" font-size="12" text-anchor="end">판정 결과는 이미 결정되어 있습니다</text>
 <rect x="360" y="204" width="240" height="24" rx="12" fill="#23262f" stroke="#3a3f4d"/>
 <text x="480" y="221" fill="#9aa0ac" font-size="12" text-anchor="middle">화면 클릭 · 아무 키 → 연출 스킵</text>
@@ -576,7 +577,7 @@ flowchart TD
 <text x="500" y="116" fill="#4caf7d" font-size="36" font-weight="700">+13</text>
 <line x1="150" y1="140" x2="810" y2="140" stroke="#3a3f4d"/>
 <text x="150" y="166" fill="#9aa0ac" font-size="13">활성 효과 변동</text>
-<text x="810" y="166" fill="#6b6f7a" font-size="12" text-anchor="end">잔여 소울 1,100</text>
+<text x="810" y="166" fill="#6b6f7a" font-size="12" text-anchor="end">잔여 소울 1,750</text>
 <g font-size="13">
 <text x="150" y="196" fill="#e8e8ea">무거운 머리</text>
 <text x="380" y="196" fill="#6b6f7a" text-anchor="end">+10.8%</text>
@@ -592,7 +593,7 @@ flowchart TD
 <text x="744" y="222" fill="#4caf7d">→ +1</text>
 </g>
 <rect x="640" y="238" width="170" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="725" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (1,070)</text>
+<text x="725" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (405)</text>
 <text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
 </svg></div>
 <p class="mock-cap">변동 없는 항목(정수 내림·계단 구간)도 숨기지 않고 그대로 표시한다. 숨기면 "성공했는데 왜 안 오르나"를 버그로 오해한다. 재시도 버튼을 팝업 안에 두어 연속 강화 동선을 짧게 만든다.</p>
@@ -635,16 +636,16 @@ flowchart TD
 <line x1="150" y1="164" x2="810" y2="164" stroke="#3a3f4d"/>
 <g font-size="14">
 <text x="150" y="194" fill="#9aa0ac">소모 소울</text>
-<text x="400" y="194" fill="#cf6a4e" text-anchor="end">− 1,050</text>
+<text x="400" y="194" fill="#cf6a4e" text-anchor="end">− 400</text>
 <text x="150" y="220" fill="#9aa0ac">잔여 소울</text>
-<text x="400" y="220" fill="#d9a13b" text-anchor="end">1,100</text>
+<text x="400" y="220" fill="#d9a13b" text-anchor="end">1,750</text>
 <text x="470" y="194" fill="#9aa0ac">효과 변동</text>
 <text x="700" y="194" fill="#6b6f7a" text-anchor="end">없음</text>
 <text x="470" y="220" fill="#9aa0ac">다음 시도 확률</text>
 <text x="700" y="220" fill="#e8e8ea" text-anchor="end">72% (동일)</text>
 </g>
 <rect x="600" y="238" width="210" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="705" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (1,050)</text>
+<text x="705" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (400)</text>
 <text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
 </svg></div>
 <p class="mock-cap">실패 화면의 목적은 손실 범위를 즉시 확정해 주는 것이다. "단계 유지 · 효과 변동 없음 · 확률 동일"을 명시하고 재시도 버튼을 바로 붙여, 실패가 좌절이 아니라 비용으로 읽히게 한다. 파괴 연출은 사용하지 않는다.</p>
@@ -678,11 +679,11 @@ flowchart TD
 <text x="480" y="94" fill="#cf6a4e" font-size="17" font-weight="700" text-anchor="middle">소울이 부족합니다</text>
 <g font-size="13">
 <text x="262" y="128" fill="#9aa0ac">소모 소울</text>
-<text x="698" y="128" fill="#e8e8ea" text-anchor="end">1,050</text>
+<text x="698" y="128" fill="#e8e8ea" text-anchor="end">400</text>
 <text x="262" y="152" fill="#9aa0ac">보유 소울</text>
-<text x="698" y="152" fill="#cf6a4e" text-anchor="end">680</text>
+<text x="698" y="152" fill="#cf6a4e" text-anchor="end">260</text>
 <text x="262" y="176" fill="#9aa0ac">부족액</text>
-<text x="698" y="176" fill="#cf8f3c" text-anchor="end">370</text>
+<text x="698" y="176" fill="#cf8f3c" text-anchor="end">140</text>
 </g>
 <rect x="360" y="192" width="240" height="30" rx="6" fill="#2d3140" stroke="#3a3f4d"/>
 <text x="480" y="212" fill="#e8e8ea" font-size="13" text-anchor="middle">확인</text>
@@ -981,7 +982,7 @@ datatable은 수식 없는 평면 표라 CSV로 그대로 나간다. 두 파일�
 <ol>
 <li><strong>확률 강화 유지</strong> — 확정 강화 · 천장 보정 없음 (§4.4)</li>
 <li><strong>런 수 목표 해석</strong> — "5강 3런 / 10강 5런 / 20강 13런" = 구간별 추가 런 수 (§4.3)</li>
-<li><strong>엔드 목표</strong> — 주력 무기 1종 +30 ≈ 52.2 런, 분화 무기는 주력 분화 무기 1종 +30</li>
+<li><strong>엔드 목표</strong> — 주력 무기 1종 +30 ≈ 48.5런, 분화 무기는 주력 분화 무기 1종 +30</li>
 <li><strong>21~30 확률 구간</strong> — 4차 과부하 −6.0% 유지</li>
 <li><strong>파쇄(hammer_s08)</strong> — 비율 감소로 변경. 구현 완료 (§5.4)</li>
 <li><strong>창 · 도 · 대검 효과 30칸</strong> 승인, 도의 DPS 직결 효과 3개 허용</li>
@@ -994,7 +995,7 @@ datatable은 수식 없는 평면 표라 CSV로 그대로 나간다. 두 파일�
 </ol>
 <h3 id="s12-2">12.2 남은 항목</h3>
 <ol>
-<li><strong>소울 비용 검증</strong> — 비용은 골드 때 숫자로 확정했다. 실제 런의 소울 수입을 재서 §4.3 추정과 비교한다 <span class="status status-review">[검토필요]</span></li>
+<li><strong>소울 비용 검증</strong> — +5까지 3런에 맞춰 기본 320소울로 낮췄다. 게임 데이터(<code>gold_cost</code> 열)를 4.4 표로 바꾸고, 실제 런의 소울 수입으로 다시 맞춘다 <span class="status status-review">[검토필요]</span></li>
 <li><strong>데이터 이름 정리</strong> — <code>gold_cost</code> · <code>gold_table</code>을 소울 이름으로 바꾸고, 원본 엑셀의 파쇄 값을 CSV와 맞춘다 <span class="status status-review">[검토필요]</span></li>
 <li><strong>분화 무기 교체 슬롯</strong> — 어떤 슬롯을 갈래 효과로 바꿀지, 플레이 테스트 후 <span class="status status-tbd">[TBD]</span></li>
 </ol>
@@ -1005,7 +1006,8 @@ datatable은 수식 없는 평면 표라 CSV로 그대로 나간다. 두 파일�
 <li>망치 +0 / +15 / +30 세 상태로 방 클리어 시간을 측정한다 (앵커는 방당 20초)</li>
 </ol></section>
 <section class="history"><h2 id="changes">변경 이력</h2>
-<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr class="upd"><td>v1.4.0</td><td>확정</td><td>강화 비용 (§0.2 · §4.3 · §4.4)</td><td>골드 구값, 소울 재산출 대기</td><td>같은 숫자를 소울로 사용(845~1,500). 소울 기준 런 수 추정 추가</td><td>2026-12-09 결정 · 구현 완료</td></tr><tr class="upd"><td>v1.4.0</td><td>변경</td><td>무기 교체 (§6 · §6.1)</td><td>분화하면 기본 무기 카드가 바뀜</td><td>기본 · 분화 모두 선택 가능, 분화 직후 자동 장착</td><td>문답 17번</td></tr><tr class="upd"><td>v1.4.0</td><td>정정</td><td>파쇄 (§5.4)</td><td>보스 방어 200 기준 · 반영 대기</td><td>방어 30 기준으로 다시 계산, 구현 완료</td><td>현재 게임과 대조</td></tr><tr class="upd"><td>v1.4.0</td><td>표시</td><td>마나 효과 3칸 (§5.3~5.5)</td><td>타격 시 마나 회복</td><td>스태미너로 바뀐 뒤 꺼진 상태임을 표시하고 대체 효과 제안</td><td>현재 게임과 대조</td></tr><tr class="upd"><td>v1.4.0</td><td>정정</td><td>참조 · 계수 (§0.1 · §7.4)</td><td>창 0.30 / 망치 0.75 / 도 0.50 / 대검 1.30</td><td>창 0.3 / 망치 0.98 / 도 0.3857 / 대검 1.2</td><td>전투 기획서 6.3</td></tr>
+<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr class="upd"><td>v1.5.0</td><td>변경</td><td>강화 비용 (§0.2 · §4.3~4.5 · 목업)</td><td>기본 845 · +5까지 약 7.8런</td><td>기본 320 · 320~570소울 · +5까지 약 3.0런. 증가율과 확률은 그대로</td><td>2026-12-24 재현 결정. 숫자는 제안값</td></tr>
+<tr class="upd"><td>v1.4.0</td><td>확정</td><td>강화 비용 (§0.2 · §4.3 · §4.4)</td><td>골드 구값, 소울 재산출 대기</td><td>같은 숫자를 소울로 사용(845~1,500). 소울 기준 런 수 추정 추가</td><td>2026-12-09 결정 · 구현 완료</td></tr><tr class="upd"><td>v1.4.0</td><td>변경</td><td>무기 교체 (§6 · §6.1)</td><td>분화하면 기본 무기 카드가 바뀜</td><td>기본 · 분화 모두 선택 가능, 분화 직후 자동 장착</td><td>문답 17번</td></tr><tr class="upd"><td>v1.4.0</td><td>정정</td><td>파쇄 (§5.4)</td><td>보스 방어 200 기준 · 반영 대기</td><td>방어 30 기준으로 다시 계산, 구현 완료</td><td>현재 게임과 대조</td></tr><tr class="upd"><td>v1.4.0</td><td>표시</td><td>마나 효과 3칸 (§5.3~5.5)</td><td>타격 시 마나 회복</td><td>스태미너로 바뀐 뒤 꺼진 상태임을 표시하고 대체 효과 제안</td><td>현재 게임과 대조</td></tr><tr class="upd"><td>v1.4.0</td><td>정정</td><td>참조 · 계수 (§0.1 · §7.4)</td><td>창 0.30 / 망치 0.75 / 도 0.50 / 대검 1.30</td><td>창 0.3 / 망치 0.98 / 도 0.3857 / 대검 1.2</td><td>전투 기획서 6.3</td></tr>
 <tr><td>v1.3.0</td><td>확정</td><td>오픈 이슈 정리 (12장)</td><td>검토필요 14건 · TBD 4건</td><td>확률 강화 유지 · 런 수 해석 · 엔드 목표 · 21~30 구간 · 30칸 승인 · 도 DPS 3개 허용 · 분화 효과 계승 · 기본 무기 초기 해금 · 색 상한 100 · BGOR 런 밖 유지. 특수공격 ×2.5 항목 삭제 · 무기 스킨 범위 밖</td><td>사용자 결정</td></tr>
 <tr><td>v1.3.0</td><td>수정</td><td>파쇄 (§5.4)</td><td>방어력 정수 −6.0 / −0.24 / +30 −13.2</td><td>비율 −8% / −0.4%p / +30 −20%. 보스 상대 DPS 기여 회복</td><td>임의값</td></tr>
 <tr><td>v1.3.0</td><td>수정</td><td>교체 화면 (§6)</td><td>분화 무기 표시 방식 [TBD]</td><td>분화 선택 시 기본 무기 카드를 분화 무기 카드로 교체</td><td>사용자 결정</td></tr>
