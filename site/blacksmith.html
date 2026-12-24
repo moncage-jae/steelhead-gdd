@@ -115,7 +115,7 @@ flowchart LR
 <p class="ref">비용 공식: <code>soul_cost = ROUND(<span data-x="up.base">320</span> × <span data-x="up.growth">1.02</span>^(level−1) / 5) × 5</code> — 5 단위 반올림으로 표기 가독성 확보. <span data-x="up.odd"></span></p>
 <div class="rule">확률 강화를 쓴다. 확정 강화와 천장 보정은 두지 않는다.</div>
 <div class="table-wrapper"><table><thead><tr><th>구간</th><th>단계</th><th>감쇠율</th><th>단계당 확률 변화</th><th>설계 역할</th></tr></thead><tbody><tr><td>도입</td><td>1~5</td><td>—</td><td>100% 고정</td><td>학습 마찰 제거 — 강화라는 행위 자체를 먼저 익힌다</td></tr><tr><td>1차 과부하</td><td>6~10</td><td data-x="up.decay1">0.955</td><td data-x="up.drop1">−4.5%</td><td>실패가 처음 등장. 손실이 재화뿐임을 학습</td></tr><tr><td>2차 과부하</td><td>11~17</td><td data-x="up.decay2">0.950</td><td data-x="up.drop2">−5.0%</td><td>가장 긴 구간. 중반 성장의 본체</td></tr><tr><td>3차 과부하</td><td>18~20</td><td data-x="up.decay3">0.945</td><td data-x="up.drop3">−5.5%</td><td>20강 도달을 하나의 목표점으로 세운다</td></tr><tr><td>4차 과부하</td><td>21~30</td><td data-x="up.decay4">0.940</td><td data-x="up.drop4">−6.0%</td><td>엔드 구간</td></tr></tbody></table></div>
-<div class="table-wrapper"><table><thead><tr><th>단계</th><th>구간</th><th>성공 확률</th><th>비용 (소울)</th><th>기대 비용</th><th>누적 기대비용</th><th>누적 런 수 (소울 추정)</th><th>효과 배율</th></tr></thead><tbody data-x="up.rows"><tr><td>1</td><td>도입 — 확정 성공</td><td>100%</td><td>320</td><td>320</td><td>320</td><td>0.6</td><td>×1.04</td></tr><tr><td>2</td><td>도입 — 확정 성공</td><td>100%</td><td>325</td><td>325</td><td>645</td><td>1.2</td><td>×1.08</td></tr><tr><td>3</td><td>도입 — 확정 성공</td><td>100%</td><td>335</td><td>335</td><td>980</td><td>1.8</td><td>×1.12</td></tr><tr><td>4</td><td>도입 — 확정 성공</td><td>100%</td><td>340</td><td>340</td><td>1,320</td><td>2.4</td><td>×1.16</td></tr><tr><td>5</td><td>도입 — 확정 성공</td><td>100%</td><td>345</td><td>345</td><td>1,665</td><td>3.0</td><td>×1.20</td></tr><tr><td>6</td><td>1차 과부하</td><td>95%</td><td>355</td><td>374</td><td>2,039</td><td>3.6</td><td>×1.24</td></tr><tr><td>7</td><td>1차 과부하</td><td>91%</td><td>360</td><td>396</td><td>2,434</td><td>4.3</td><td>×1.28</td></tr><tr><td>8</td><td>1차 과부하</td><td>87%</td><td>370</td><td>425</td><td>2,860</td><td>5.1</td><td>×1.32</td></tr><tr><td>9</td><td>1차 과부하</td><td>83%</td><td>375</td><td>452</td><td>3,311</td><td>5.9</td><td>×1.36</td></tr><tr><td>10</td><td>1차 과부하</td><td>79%</td><td>380</td><td>481</td><td>3,792</td><td>6.8</td><td>×1.40</td></tr><tr><td>11</td><td>2차 과부하</td><td>75%</td><td>390</td><td>520</td><td>4,312</td><td>7.7</td><td>×1.44</td></tr><tr><td>12</td><td>2차 과부하</td><td>72%</td><td>400</td><td>556</td><td>4,868</td><td>8.7</td><td>×1.48</td></tr><tr><td>13</td><td>2차 과부하</td><td>68%</td><td>405</td><td>596</td><td>5,464</td><td>9.8</td><td>×1.52</td></tr><tr><td>14</td><td>2차 과부하</td><td>65%</td><td>415</td><td>638</td><td>6,102</td><td>10.9</td><td>×1.56</td></tr><tr><td>15</td><td>2차 과부하</td><td>61%</td><td>420</td><td>689</td><td>6,791</td><td>12.1</td><td>×1.60</td></tr><tr><td>16</td><td>2차 과부하</td><td>58%</td><td>430</td><td>741</td><td>7,532</td><td>13.4</td><td>×1.64</td></tr><tr><td>17</td><td>2차 과부하</td><td>55%</td><td>440</td><td>800</td><td>8,332</td><td>14.9</td><td>×1.68</td></tr><tr><td>18</td><td>3차 과부하</td><td>52%</td><td>450</td><td>865</td><td>9,197</td><td>16.3</td><td>×1.72</td></tr><tr><td>19</td><td>3차 과부하</td><td>50%</td><td>455</td><td>910</td><td>10,107</td><td>18.0</td><td>×1.76</td></tr><tr><td>20</td><td>3차 과부하</td><td>47%</td><td>465</td><td>989</td><td>11,097</td><td>19.8</td><td>×1.80</td></tr><tr><td>21</td><td>4차 과부하</td><td>44%</td><td>475</td><td>1,080</td><td>12,176</td><td>21.7</td><td>×1.84</td></tr><tr><td>22</td><td>4차 과부하</td><td>41%</td><td>485</td><td>1,183</td><td>13,359</td><td>23.9</td><td>×1.88</td></tr><tr><td>23</td><td>4차 과부하</td><td>39%</td><td>495</td><td>1,269</td><td>14,628</td><td>26.1</td><td>×1.92</td></tr><tr><td>24</td><td>4차 과부하</td><td>37%</td><td>505</td><td>1,365</td><td>15,993</td><td>28.6</td><td>×1.96</td></tr><tr><td>25</td><td>4차 과부하</td><td>34%</td><td>515</td><td>1,515</td><td>17,508</td><td>31.3</td><td>×2.00</td></tr><tr><td>26</td><td>4차 과부하</td><td>32%</td><td>525</td><td>1,641</td><td>19,149</td><td>34.2</td><td>×2.04</td></tr><tr><td>27</td><td>4차 과부하</td><td>30%</td><td>535</td><td>1,783</td><td>20,932</td><td>37.4</td><td>×2.08</td></tr><tr><td>28</td><td>4차 과부하</td><td>29%</td><td>545</td><td>1,879</td><td>22,811</td><td>40.7</td><td>×2.12</td></tr><tr><td>29</td><td>4차 과부하</td><td>27%</td><td>555</td><td>2,056</td><td>24,867</td><td>44.4</td><td>×2.16</td></tr><tr><td>30</td><td>4차 과부하</td><td>25%</td><td>570</td><td>2,280</td><td>27,147</td><td>48.5</td><td>×2.20</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>단계</th><th>구간</th><th>성공 확률</th><th>비용 (소울)</th><th>기대 비용</th><th>누적 기대비용</th><th>누적 런 수 (소울 추정)</th><th>효과 배율</th></tr></thead><tbody data-x="up.rows"><tr><td>1</td><td>도입 — 확정 성공</td><td>100%</td><td>320</td><td>320</td><td>320</td><td>0.6</td><td>×1.04</td></tr><tr><td>2</td><td>도입 — 확정 성공</td><td>100%</td><td>325</td><td>325</td><td>645</td><td>1.2</td><td>×1.08</td></tr><tr><td>3</td><td>도입 — 확정 성공</td><td>100%</td><td>335</td><td>335</td><td>980</td><td>1.8</td><td>×1.12</td></tr><tr><td>4</td><td>도입 — 확정 성공</td><td>100%</td><td>340</td><td>340</td><td>1,320</td><td>2.4</td><td>×1.16</td></tr><tr><td>5</td><td>도입 — 확정 성공</td><td>100%</td><td>345</td><td>345</td><td>1,665</td><td>3.0</td><td>×1.20</td></tr><tr><td>6</td><td>1차 과부하</td><td>95%</td><td>355</td><td>374</td><td>2,039</td><td>3.6</td><td>×1.24</td></tr><tr><td>7</td><td>1차 과부하</td><td>91%</td><td>360</td><td>396</td><td>2,434</td><td>4.3</td><td>×1.28</td></tr><tr><td>8</td><td>1차 과부하</td><td>87%</td><td>370</td><td>425</td><td>2,860</td><td>5.1</td><td>×1.32</td></tr><tr><td>9</td><td>1차 과부하</td><td>83%</td><td>375</td><td>452</td><td>3,311</td><td>5.9</td><td>×1.36</td></tr><tr><td>10</td><td>1차 과부하</td><td>79%</td><td>380</td><td>481</td><td>3,792</td><td>6.8</td><td>×1.40</td></tr><tr><td>11</td><td>2차 과부하</td><td>75%</td><td>390</td><td>520</td><td>4,312</td><td>7.7</td><td>×1.44</td></tr><tr><td>12</td><td>2차 과부하</td><td>72%</td><td>400</td><td>556</td><td>4,868</td><td>8.7</td><td>×1.48</td></tr><tr><td>13</td><td>2차 과부하</td><td>68%</td><td>405</td><td>596</td><td>5,464</td><td>9.8</td><td>×1.52</td></tr><tr><td>14</td><td>2차 과부하</td><td>65%</td><td>415</td><td>638</td><td>6,102</td><td>10.9</td><td>×1.56</td></tr><tr><td>15</td><td>2차 과부하</td><td>61%</td><td>420</td><td>689</td><td>6,791</td><td>12.1</td><td>×1.60</td></tr><tr><td>16</td><td>2차 과부하</td><td>58%</td><td>430</td><td>741</td><td>7,532</td><td>13.4</td><td>×1.64</td></tr><tr><td>17</td><td>2차 과부하</td><td>55%</td><td>440</td><td>800</td><td>8,332</td><td>14.9</td><td>×1.68</td></tr><tr><td>18</td><td>3차 과부하</td><td>52%</td><td>450</td><td>865</td><td>9,197</td><td>16.4</td><td>×1.72</td></tr><tr><td>19</td><td>3차 과부하</td><td>50%</td><td>455</td><td>910</td><td>10,107</td><td>18.0</td><td>×1.76</td></tr><tr><td>20</td><td>3차 과부하</td><td>47%</td><td>465</td><td>989</td><td>11,097</td><td>19.8</td><td>×1.80</td></tr><tr><td>21</td><td>4차 과부하</td><td>44%</td><td>475</td><td>1,080</td><td>12,176</td><td>21.7</td><td>×1.84</td></tr><tr><td>22</td><td>4차 과부하</td><td>41%</td><td>485</td><td>1,183</td><td>13,359</td><td>23.9</td><td>×1.88</td></tr><tr><td>23</td><td>4차 과부하</td><td>39%</td><td>495</td><td>1,269</td><td>14,628</td><td>26.1</td><td>×1.92</td></tr><tr><td>24</td><td>4차 과부하</td><td>37%</td><td>505</td><td>1,365</td><td>15,993</td><td>28.6</td><td>×1.96</td></tr><tr><td>25</td><td>4차 과부하</td><td>34%</td><td>515</td><td>1,515</td><td>17,508</td><td>31.3</td><td>×2.00</td></tr><tr><td>26</td><td>4차 과부하</td><td>32%</td><td>525</td><td>1,641</td><td>19,149</td><td>34.2</td><td>×2.04</td></tr><tr><td>27</td><td>4차 과부하</td><td>30%</td><td>535</td><td>1,783</td><td>20,932</td><td>37.4</td><td>×2.08</td></tr><tr><td>28</td><td>4차 과부하</td><td>29%</td><td>545</td><td>1,879</td><td>22,811</td><td>40.7</td><td>×2.12</td></tr><tr><td>29</td><td>4차 과부하</td><td>27%</td><td>555</td><td>2,056</td><td>24,867</td><td>44.4</td><td>×2.16</td></tr><tr><td>30</td><td>4차 과부하</td><td>25%</td><td>570</td><td>2,280</td><td>27,147</td><td>48.5</td><td>×2.20</td></tr></tbody></table></div>
 <p class="ref">기대 비용 = 비용 ÷ 성공 확률. 누적 런 수 = 누적 기대비용 ÷ 한 런에 버는 소울(약 <span data-x="up.income">560</span>, 3.3의 추정).</p>
 <h3 id="s3-5">3.5 예상 총 런 수</h3>
 <div class="table-wrapper"><table><thead><tr><th>목표 단계</th><th>누적 기대비용 (소울)</th><th>누적 런 수 (추정)</th></tr></thead><tbody><tr><td>+5</td><td data-x="up.total5">1,665</td><td><span data-x="up.run5">3.0</span>런</td></tr><tr><td>+10</td><td data-x="up.total10">3,792</td><td><span data-x="up.run10">6.8</span>런</td></tr><tr><td>+20</td><td data-x="up.total20">11,097</td><td><span data-x="up.run20">19.8</span>런</td></tr><tr><td><strong>+30 (최종)</strong></td><td><strong data-x="up.total30">27,147</strong></td><td><strong><span data-x="up.run30">48.5</span>런</strong></td></tr></tbody></table></div>
@@ -363,9 +363,9 @@ flowchart TD
 <text x="294" y="330" fill="#4caf7d" font-size="24" font-weight="700" text-anchor="end">+13</text>
 <line x1="44" y1="348" x2="294" y2="348" stroke="#3a3f4d"/>
 <text x="44" y="376" fill="#9aa0ac" font-size="13">성공 확률</text>
-<text x="294" y="376" fill="#e8e8ea" font-size="15" font-weight="700" text-anchor="end" data-x="up.rate13">72%</text>
+<text x="294" y="376" fill="#e8e8ea" font-size="15" font-weight="700" text-anchor="end" data-x="up.rate13">68%</text>
 <text x="44" y="404" fill="#9aa0ac" font-size="13">소모 소울</text>
-<text x="294" y="404" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end" data-x="up.cost13">400</text>
+<text x="294" y="404" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end" data-x="up.cost13">405</text>
 <rect x="44" y="420" width="250" height="30" rx="6" fill="#23262f"/>
 <text x="56" y="440" fill="#9aa0ac" font-size="12">실패해도 단계는 내려가지 않습니다</text>
 <rect x="44" y="474" width="250" height="46" rx="8" fill="#d9a13b"/>
@@ -531,7 +531,7 @@ flowchart TD
 <text x="480" y="140" fill="#9aa0ac" font-size="13" text-anchor="middle">망치질 3회 · 총 3초</text>
 <rect x="240" y="156" width="480" height="10" rx="5" fill="#23262f"/>
 <rect x="240" y="156" width="300" height="10" rx="5" fill="#d9a13b"/>
-<text x="240" y="190" fill="#6b6f7a" font-size="12">소울은 이미 차감되었습니다 — <tspan data-x="up.cost13">400</tspan></text>
+<text x="240" y="190" fill="#6b6f7a" font-size="12">소울은 이미 차감되었습니다 — <tspan data-x="up.cost13">405</tspan></text>
 <text x="720" y="190" fill="#6b6f7a" font-size="12" text-anchor="end">판정 결과는 이미 결정되어 있습니다</text>
 <rect x="360" y="204" width="240" height="24" rx="12" fill="#23262f" stroke="#3a3f4d"/>
 <text x="480" y="221" fill="#9aa0ac" font-size="12" text-anchor="middle">화면 클릭 · 아무 키 → 연출 스킵</text>
@@ -582,7 +582,7 @@ flowchart TD
 <text x="744" y="222" fill="#4caf7d">→ +1</text>
 </g>
 <rect x="640" y="238" width="170" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="725" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (<tspan data-x="up.cost14">405</tspan>)</text>
+<text x="725" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (<tspan data-x="up.cost14">415</tspan>)</text>
 <text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
 </svg></div>
 <p class="mock-cap">변동 없는 항목(정수 내림·계단 구간)도 숨기지 않고 그대로 표시한다. 숨기면 "성공했는데 왜 안 오르나"를 버그로 오해한다. 재시도 버튼을 팝업 안에 두어 연속 강화 동선을 짧게 만든다.</p>
@@ -625,16 +625,16 @@ flowchart TD
 <line x1="150" y1="164" x2="810" y2="164" stroke="#3a3f4d"/>
 <g font-size="14">
 <text x="150" y="194" fill="#9aa0ac">소모 소울</text>
-<text x="400" y="194" fill="#cf6a4e" text-anchor="end">− <tspan data-x="up.cost13">400</tspan></text>
+<text x="400" y="194" fill="#cf6a4e" text-anchor="end">− <tspan data-x="up.cost13">405</tspan></text>
 <text x="150" y="220" fill="#9aa0ac">잔여 소울</text>
 <text x="400" y="220" fill="#d9a13b" text-anchor="end">1,745</text>
 <text x="470" y="194" fill="#9aa0ac">효과 변동</text>
 <text x="700" y="194" fill="#6b6f7a" text-anchor="end">없음</text>
 <text x="470" y="220" fill="#9aa0ac">다음 시도 확률</text>
-<text x="700" y="220" fill="#e8e8ea" text-anchor="end"><tspan data-x="up.rate13">72%</tspan> (동일)</text>
+<text x="700" y="220" fill="#e8e8ea" text-anchor="end"><tspan data-x="up.rate13">68%</tspan> (동일)</text>
 </g>
 <rect x="600" y="238" width="210" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="705" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (<tspan data-x="up.cost13">400</tspan>)</text>
+<text x="705" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (<tspan data-x="up.cost13">405</tspan>)</text>
 <text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
 </svg></div>
 <p class="mock-cap">실패 화면의 목적은 손실 범위를 즉시 확정해 주는 것이다. "단계 유지 · 효과 변동 없음 · 확률 동일"을 명시하고 재시도 버튼을 바로 붙여, 실패가 좌절이 아니라 비용으로 읽히게 한다. 파괴 연출은 사용하지 않는다.</p>
@@ -668,11 +668,11 @@ flowchart TD
 <text x="480" y="94" fill="#cf6a4e" font-size="17" font-weight="700" text-anchor="middle">소울이 부족합니다</text>
 <g font-size="13">
 <text x="262" y="128" fill="#9aa0ac">소모 소울</text>
-<text x="698" y="128" fill="#e8e8ea" text-anchor="end" data-x="up.cost13">400</text>
+<text x="698" y="128" fill="#e8e8ea" text-anchor="end" data-x="up.cost13">405</text>
 <text x="262" y="152" fill="#9aa0ac">보유 소울</text>
 <text x="698" y="152" fill="#cf6a4e" text-anchor="end" data-x="mock.own">260</text>
 <text x="262" y="176" fill="#9aa0ac">부족액</text>
-<text x="698" y="176" fill="#cf8f3c" text-anchor="end" data-x="mock.short">140</text>
+<text x="698" y="176" fill="#cf8f3c" text-anchor="end" data-x="mock.short">145</text>
 </g>
 <rect x="360" y="192" width="240" height="30" rx="6" fill="#2d3140" stroke="#3a3f4d"/>
 <text x="480" y="212" fill="#e8e8ea" font-size="13" text-anchor="middle">확인</text>
