@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 대장장이 기획서 v1.10.0</title>
+<title>버킷헤드 대장장이 기획서 v1.10.1</title>
 <meta name="description" content="로비 대장장이 NPC가 제공하는 두 서비스 — 무기 강화와 무기 교체 — 의 데이터 테이블 기반 명세.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.10.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
+<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.10.1</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
       수치는 엑셀에서 읽는다(9.4).</p>
-<div class="doc-meta"><span class="version">v1.10.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.10.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -76,7 +76,7 @@
 <div class="rule">구분 규칙: 대장장이 = 수치(무기의 효과가 얼마나 센가), 스킬트리 = 형태(무기를 어떻게 쓰는가).</div>
 <h3 id="s2-3">2.3 이 문서의 범위 밖</h3>
 <ul>
-<li>대장장이 NPC 대사 — 초안은 <a class="xref" href="content.html#s11-2">콘텐츠 기획서 11.2</a>, 초상은 <code>assets/sprite/character/npc/blacksmith/portrait.png</code></li>
+<li>대장장이 NPC 대사 — 대사는 <a class="xref" href="content.html#s11-2">콘텐츠 기획서 11.2</a>, 초상은 <code>assets/sprite/character/npc/blacksmith/portrait.png</code></li>
 <li>무기 해금 조건 — 기본 무기 4종은 <strong>처음부터 해금</strong></li>
 <li>강화 이펙트 · 사운드 에셋 — 요청 목록은 <a class="xref" href="content.html#s14-3">콘텐츠 기획서 14.3</a></li>
 <li>분화 무기의 효과 10종 — 기본 무기 효과를 물려받는다<strong></strong> (콘텐츠 8.3)</li>
@@ -230,7 +230,7 @@ erDiagram
 한 행이 둘 다 채워져 있으면 <code>value_type</code>을 우선하고 경고 로그를 남긴다. <code>param_target</code>이 <code>enemy_defense</code>인 행은 값이 음수다.</div>
 <h3 id="s6-4">6.4 weapon</h3>
 <p class="ref"><strong>계수 · 타수 · 주기는 <a class="xref" href="combat.html#s6-3">전투 기획서 6.3</a>이 정본</strong>이며 대장장이는 읽기만 한다. 분화 무기도 이 시트에 행으로 추가한다.</p>
-<div class="table-wrapper"><table><thead><tr><th>컬럼</th><th>타입</th><th>설명</th><th>망치 값</th></tr></thead><tbody><tr><td><code>weapon_id</code></td><td>string</td><td>고유 키</td><td>hammer</td></tr><tr><td><code>weapon_name</code></td><td>string</td><td>표시명 (직접 기입)</td><td>망치</td></tr><tr><td><code>color</code></td><td>enum</td><td>대응 색</td><td>G</td></tr><tr><td><code>atk_coef</code></td><td>float</td><td>공격력 계수 — <strong>강화 대상 아님</strong></td><td data-x="wp.망치.coef|r4">0.98</td></tr><tr><td><code>cycle_hits</code></td><td>int</td><td>1주기 총 타수</td><td data-x="wp.망치.hits">5</td></tr><tr><td><code>cycle_time</code></td><td>float</td><td>1주기 길이(초)</td><td data-x="wp.망치.len|.1">4.9</td></tr><tr><td><code>is_unlocked_default</code></td><td>bool</td><td>초기 해금 여부</td><td>true <span class="status status-review">[검토필요]</span></td></tr><tr><td><code>concept</code></td><td>string</td><td>컨셉 요약 (UI 교체 화면 표시용)</td><td>광역 · 재생 · 맞딜</td></tr><tr><td><code>base_weapon_id</code></td><td>string</td><td>분화 무기의 기본 무기. 기본 무기는 공란 <span class="status status-review">[검토필요]</span></td><td>(공란)</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>컬럼</th><th>타입</th><th>설명</th><th>망치 값</th></tr></thead><tbody><tr><td><code>weapon_id</code></td><td>string</td><td>고유 키</td><td>hammer</td></tr><tr><td><code>weapon_name</code></td><td>string</td><td>표시명 (직접 기입)</td><td>망치</td></tr><tr><td><code>color</code></td><td>enum</td><td>대응 색</td><td>G</td></tr><tr><td><code>atk_coef</code></td><td>float</td><td>공격력 계수 — <strong>강화 대상 아님</strong></td><td data-x="wp.망치.coef|r4">0.98</td></tr><tr><td><code>cycle_hits</code></td><td>int</td><td>1주기 총 타수</td><td data-x="wp.망치.hits">5</td></tr><tr><td><code>cycle_time</code></td><td>float</td><td>1주기 길이(초)</td><td data-x="wp.망치.len|.1">4.9</td></tr><tr><td><code>is_unlocked_default</code></td><td>bool</td><td>초기 해금 여부</td><td>true</td></tr><tr><td><code>concept</code></td><td>string</td><td>컨셉 요약 (UI 교체 화면 표시용)</td><td>광역 · 재생 · 맞딜</td></tr><tr><td><code>base_weapon_id</code></td><td>string</td><td>분화 무기의 기본 무기. 기본 무기는 공란 <span class="status status-review">[검토필요]</span></td><td>(공란)</td></tr></tbody></table></div>
 <h3 id="s6-5">6.5 blacksmith_service</h3>
 <div class="table-wrapper"><table><thead><tr><th><code>service_id</code></th><th><code>type</code></th><th><code>label</code></th><th><code>ui_scene</code></th><th><code>cost_type</code></th><th><code>is_enabled</code></th></tr></thead><tbody><tr><td>bs_upgrade</td><td>upgrade</td><td>무기 강화</td><td>UI_WeaponUpgrade.tscn</td><td>soul_table</td><td>true</td></tr><tr><td>bs_swap</td><td>swap</td><td>무기 교체</td><td>UI_WeaponSwap.tscn</td><td>free</td><td>true</td></tr><tr><td>bs_exit</td><td>exit</td><td>나가기</td><td>(없음)</td><td>none</td><td>true</td></tr></tbody></table></div>
 <p class="ref">서비스를 테이블로 둔 이유: 이후 "무기 스킨"·"효과 재배치" 같은 기능을 추가할 때 행 1개 추가로 대응하고 대화 UI 코드를 건드리지 않기 위함이다.</p>
@@ -931,7 +931,7 @@ flowchart TD
 <p>홀드 반복을 허용하면 소울이 순식간에 소진되어 실패 손실을 인지하지 못한 채 잔액이 사라진다. 소울은 대장장이 · 마법사 · 로비 상인이 함께 쓰는 재화라 손실이 다른 성장까지 막는다. 1회씩만 허용하되,
 결과 팝업 안에 재시도 버튼을 두고 연출을 스킵 가능하게 해 반복 강화 템포를 확보한다.</p></div></section>
 <section><h2 id="s8">8. 예외 처리</h2>
-<div class="table-wrapper"><table><thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead><tbody><tr><td>판정 연출 중 화면 이탈 · 강제 종료</td><td>소울은 이미 차감된 상태로 유지. 재진입 시 결과 없음(실패 취급)</td><td>차감을 판정 전에 두는 규칙(§3.2)의 직접 결과. 무료 강화 시도 방지</td></tr><tr><td>연출 스킵 입력</td><td>결과를 즉시 표시. 판정 결과는 바뀌지 않음</td><td>난수를 차감 직후 1회만 굴리기 때문</td></tr><tr><td>강화 후 색 수치가 요구치 아래로 하락</td><td>효과는 즉시 비활성. <strong>단계는 유지</strong></td><td>단계와 활성은 서로 별개(§3.1). 색을 되찾으면 즉시 복구</td></tr><tr><td>세이브 기록 실패</td><td>소울 · 단계를 판정 전 상태로 롤백하고 경고 표시</td><td>소울만 사라지고 단계가 안 오른 상태가 가장 나쁜 결과</td></tr><tr><td>효과 시트에 슬롯 누락 (10행 미만)</td><td>누락 슬롯은 UI에 "미구현"으로 표시하고 연산에서 제외. 경고 로그</td><td>부분 데이터로도 실행 가능해야 함</td></tr><tr><td><code>upgrade_level</code>이 테이블 범위 초과 (세이브 손상)</td><td>30으로 클램프하고 로그 기록</td><td>—</td></tr><tr><td>미해금 무기가 <code>equipped_weapon_id</code>에 기록됨</td><td>기본 무기로 폴백 <span class="status status-tbd">[TBD]</span></td><td>해금 조건 미확정으로 폴백 대상도 미정</td></tr><tr><td>잠긴 분화 무기가 <code>equipped_weapon_id</code>에 기록됨 (스킬트리 초기화 직후 등)</td><td>그 분화의 기본 무기로 폴백. 분화 무기의 단계는 삭제하지 않음</td><td>초기화 후 단계 보존 규칙(§5.1)</td></tr><tr><td>정수형 효과가 내림으로 0이 되는 구간</td><td>0으로 표시하되 슬롯은 활성 유지</td><td>"활성인데 효과가 0" 구간이 존재함을 UI가 숨기지 않는다</td></tr><tr><td><code>int_count</code> 효과가 상한에 도달한 이후 강화</td><td>해당 슬롯만 변동 없음. 결과 팝업에 값 그대로 표시</td><td>변동 없는 항목을 숨기면 성공을 버그로 오해한다</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead><tbody><tr><td>판정 연출 중 화면 이탈 · 강제 종료</td><td>소울은 이미 차감된 상태로 유지. 재진입 시 결과 없음(실패 취급)</td><td>차감을 판정 전에 두는 규칙(§3.2)의 직접 결과. 무료 강화 시도 방지</td></tr><tr><td>연출 스킵 입력</td><td>결과를 즉시 표시. 판정 결과는 바뀌지 않음</td><td>난수를 차감 직후 1회만 굴리기 때문</td></tr><tr><td>강화 후 색 수치가 요구치 아래로 하락</td><td>효과는 즉시 비활성. <strong>단계는 유지</strong></td><td>단계와 활성은 서로 별개(§3.1). 색을 되찾으면 즉시 복구</td></tr><tr><td>세이브 기록 실패</td><td>소울 · 단계를 판정 전 상태로 롤백하고 경고 표시</td><td>소울만 사라지고 단계가 안 오른 상태가 가장 나쁜 결과</td></tr><tr><td>효과 시트에 슬롯 누락 (10행 미만)</td><td>누락 슬롯은 UI에 "미구현"으로 표시하고 연산에서 제외. 경고 로그</td><td>부분 데이터로도 실행 가능해야 함</td></tr><tr><td><code>upgrade_level</code>이 테이블 범위 초과 (세이브 손상)</td><td>30으로 클램프하고 로그 기록</td><td>—</td></tr><tr><td>미해금 무기가 <code>equipped_weapon_id</code>에 기록됨</td><td>그 분화의 기본 무기로 폴백</td><td>기본 무기 4종은 처음부터 열려 있어 분화 무기에서만 생긴다</td></tr><tr><td>잠긴 분화 무기가 <code>equipped_weapon_id</code>에 기록됨 (스킬트리 초기화 직후 등)</td><td>그 분화의 기본 무기로 폴백. 분화 무기의 단계는 삭제하지 않음</td><td>초기화 후 단계 보존 규칙(§5.1)</td></tr><tr><td>정수형 효과가 내림으로 0이 되는 구간</td><td>0으로 표시하되 슬롯은 활성 유지</td><td>"활성인데 효과가 0" 구간이 존재함을 UI가 숨기지 않는다</td></tr><tr><td><code>int_count</code> 효과가 상한에 도달한 이후 강화</td><td>해당 슬롯만 변동 없음. 결과 팝업에 값 그대로 표시</td><td>변동 없는 항목을 숨기면 성공을 버그로 오해한다</td></tr></tbody></table></div>
 </section>
 <section><h2 id="s9">9. 구현 메모 (Godot)</h2>
 <h3 id="s9-1">9.1 데이터 로드</h3>
@@ -968,7 +968,8 @@ flowchart TD
 </section>
 <section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
-<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.10.0</td><td>추가</td><td>엑셀 연동 (0.1 · 3.6 · 4.2~4.6 · 6.4 · 7.2)</td><td>효과 수치를 문서에 직접 기입</td><td><code>무기효과.xlsx</code>와 <code>전투수치.xlsx</code>에서 읽어 채움</td><td>값은 그대로</td></tr>
+<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.10.1</td><td>정리</td><td>기본 무기 해금 · 미해금 폴백 (6.4 · 8장)</td><td>검토필요 · TBD</td><td>기본 무기 4종은 처음부터 해금. 폴백은 그 분화의 기본 무기</td><td>—</td></tr>
+<tr><td>v1.10.0</td><td>추가</td><td>엑셀 연동 (0.1 · 3.6 · 4.2~4.6 · 6.4 · 7.2)</td><td>효과 수치를 문서에 직접 기입</td><td><code>무기효과.xlsx</code>와 <code>전투수치.xlsx</code>에서 읽어 채움</td><td>값은 그대로</td></tr>
 <tr><td>v1.10.0</td><td>정정</td><td>목업 2 · 4의 효과 수치 (7.2)</td><td>무거운 머리 +10.8%, 파쇄 −8.9, 마력 전도 +3.0</td><td>4장 표로 계산한 +12 값: +8.9%, −12.8%, 66.6%</td><td>4장과 같게 맞춤</td></tr>
 <tr><td>v1.9.1</td><td>패치</td><td>제목 (2.2)</td><td>비유로 쓴 제목</td><td>다른 성장 수단과의 역할 구분</td><td>—</td></tr>
 <tr><td>v1.9.1</td><td>패치</td><td>본문 문장</td><td>비유로 쓴 표현</td><td>사실을 그대로 쓴 문장. 규칙과 수치는 그대로</td><td>—</td></tr>

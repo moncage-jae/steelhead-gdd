@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.19.0</title>
+<title>버킷헤드 전투 기획서 v2.20.0</title>
 <meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.19.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
-<div class="doc-meta"><span class="version">v2.19.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.20.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
+<div class="doc-meta"><span class="version">v2.20.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -70,7 +70,7 @@
 
         <h3 id="s1-3">1.3 챕터 난이도 배율</h3>
         <p>게임은 챕터 0(에스카톤 클리어까지)부터 챕터 4까지 5개 챕터다. 챕터 1~4는 <strong>초록 → 오렌지 → 파랑 → 레드</strong> 보스 순서다(콘텐츠 기획서 6장). 챕터 n의 적 스탯 = 기준 스탯 × 배율<sup>n</sup>.</p>
-        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.def|xr2">×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.def|xr2">×1.1</td><td>초록 보스</td></tr><tr><td>챕터 2</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.def|xr2">×1.21</td><td>오렌지 보스</td></tr><tr><td>챕터 3</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.def|xr2">×1.33</td><td>파랑 보스</td></tr><tr><td>챕터 4</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.def|xr2">×1.46</td><td>레드 보스(최종) <span class="status status-review">[검토필요]</span><span class="status status-review"></span></td></tr></tbody></table></div>
+        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.def|xr2">×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.def|xr2">×1.1</td><td>초록 보스</td></tr><tr><td>챕터 2</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.def|xr2">×1.21</td><td>오렌지 보스</td></tr><tr><td>챕터 3</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.def|xr2">×1.33</td><td>파랑 보스</td></tr><tr><td>챕터 4</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.def|xr2">×1.46</td><td>레드 보스(최종) <span class="status status-review">[검토필요]</span></td></tr></tbody></table></div>
         <ul>
           <li><strong>체력 · 공격력 <span data-x="p.chhp|x">×1.4</span></strong> (등비). 난이도는 이 두 값으로만 조절한다.</li>
           <li><strong>방어력 <span data-x="p.chdef|x">×1.1</span></strong>. 평면 차감 방어(2장)는 타격당 빠지므로 <span data-x="p.chhp">1.4</span>배씩 올리면 다타 무기의 피해가 <span data-x="p.floor|%">15%</span> 최소 보장까지 급격히 무너진다 (1.2).</li>
@@ -113,7 +113,7 @@ flowchart TD
         <p class="ref">축복이 적용 중이면 위 결과에 축복 배율을 곱한다(플레이어 저체력 피해 배율 · 적 피해 배율). 적용 위치는 3.1 표를 따른다. 축복이 없으면 모든 항이 0이라 위 식과 같다.</p>
       <h3 id="s2-4">2.4 증가 · 감소 효과의 계산 순서</h3>
 <p>스킬트리 · 대장간 · 축복 · 버서커가 주는 증가 효과를 어디에 어떻게 곱하는지 정한다. 이 절이 모든 문서의 공통 기준이다.</p>
-<div class="table-wrapper"><table><thead><tr><th>효과</th><th>계산</th><th>적용 위치</th></tr></thead><tbody><tr><td>같은 종류의 +%</td><td>출처와 관계없이 <strong>모두 더한 뒤 한 번 곱한다</strong>. 예: 스킬트리 +10% · 대장간 +5% · 버서커 +30% = ×1.45</td><td>—</td></tr><tr><td>공격력 +%</td><td>기본 공격력 <span data-x="p.atk">200</span>에 곱한다. "창 공격력 +%"처럼 무기를 지정한 것과 일반 "공격력 +%"는 같은 합에 넣는다</td><td>① 기본값</td></tr><tr><td>피해 +% · 주는 피해 +% · 모든 피해 +%</td><td>② 단계에 곱한다. "모든 피해"는 독 · 출혈의 틱 피해에도 적용한다</td><td>② BGOR 보정과 같은 단계</td></tr><tr><td>받는 피해 −%</td><td>방어력을 뺀 뒤 남은 피해에 곱한다</td><td>③ 뒤</td></tr><tr><td>치명타 확률 · 흡혈 +N%</td><td>%p로 더한다. 예: 5% + 1% = 6%</td><td>④ · ⑤</td></tr><tr><td>치명타 피해 +N%</td><td>기본 배율에 곱한다. 예: 1.5 × 1.04 = 1.56</td><td>④</td></tr><tr><td>공격 속도 +N%</td><td>선딜 · 판정 · 후딜을 같은 비율로 줄인다. <strong>실제 길이 = 기본 길이 ÷ (1 + 합)</strong>, 상한 없음. 콤보 유지 1초는 줄지 않는다<span class="status status-review"></span></td><td>6.5 모션 길이</td></tr><tr><td>공격 범위 · 크기 +N%</td><td>넓이 기준이다. 가로 · 세로는 각각 √(1+N%)배. 판정 위치(오프셋)도 함께 이동한다 <span class="status status-review">[검토필요]</span></td><td>판정 상자</td></tr><tr><td>넉백 +N칸 · +N%</td><td><strong>(기본 + 더하는 칸) × (1 + %)</strong>. 기본 넉백이 0인 모션 · 스킬 · 투사체에도 적용한다</td><td>7.1</td></tr><tr><td>회복 +N%</td><td>"회복 · 모든 회복 · 모든 체력 회복 효과"는 같은 스탯 하나다. 초당 재생 · 흡혈 · 처치 회복 · 스킬 회복 · 회복 아이템 전부에 적용한다. "체력 N% 회복"은 최대 체력 기준</td><td>⑤</td></tr><tr><td>초당 체력 재생</td><td>"초당 체력 회복"과 같은 스탯이다. 스킬트리 노드 값은 정수로 통일한다</td><td>3장 player_hp_regen</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>효과</th><th>계산</th><th>적용 위치</th></tr></thead><tbody><tr><td>같은 종류의 +%</td><td>출처와 관계없이 <strong>모두 더한 뒤 한 번 곱한다</strong>. 예: 스킬트리 +10% · 대장간 +5% · 버서커 +30% = ×1.45</td><td>—</td></tr><tr><td>공격력 +%</td><td>기본 공격력 <span data-x="p.atk">200</span>에 곱한다. "창 공격력 +%"처럼 무기를 지정한 것과 일반 "공격력 +%"는 같은 합에 넣는다</td><td>① 기본값</td></tr><tr><td>피해 +% · 주는 피해 +% · 모든 피해 +%</td><td>② 단계에 곱한다. "모든 피해"는 독 · 출혈의 틱 피해에도 적용한다</td><td>② BGOR 보정과 같은 단계</td></tr><tr><td>받는 피해 −%</td><td>방어력을 뺀 뒤 남은 피해에 곱한다</td><td>③ 뒤</td></tr><tr><td>치명타 확률 · 흡혈 +N%</td><td>%p로 더한다. 예: 5% + 1% = 6%</td><td>④ · ⑤</td></tr><tr><td>치명타 피해 +N%</td><td>기본 배율에 곱한다. 예: 1.5 × 1.04 = 1.56</td><td>④</td></tr><tr><td>공격 속도 +N%</td><td>선딜 · 판정 · 후딜을 같은 비율로 줄인다. <strong>실제 길이 = 기본 길이 ÷ (1 + 합)</strong>, 상한 없음. 콤보 유지 1초는 줄지 않는다</td><td>6.5 모션 길이</td></tr><tr><td>공격 범위 · 크기 +N%</td><td>넓이 기준이다. 가로 · 세로는 각각 √(1+N%)배. 판정 위치(오프셋)도 함께 이동한다</td><td>판정 상자</td></tr><tr><td>넉백 +N칸 · +N%</td><td><strong>(기본 + 더하는 칸) × (1 + %)</strong>. 기본 넉백이 0인 모션 · 스킬 · 투사체에도 적용한다</td><td>7.1</td></tr><tr><td>회복 +N%</td><td>"회복 · 모든 회복 · 모든 체력 회복 효과"는 같은 스탯 하나다. 초당 재생 · 흡혈 · 처치 회복 · 스킬 회복 · 회복 아이템 전부에 적용한다. "체력 N% 회복"은 최대 체력 기준</td><td>⑤</td></tr><tr><td>초당 체력 재생</td><td>"초당 체력 회복"과 같은 스탯이다. 스킬트리 노드 값은 정수로 통일한다</td><td>3장 player_hp_regen</td></tr></tbody></table></div>
 </section>
 
       <!-- ════════ 3. 스탯 정의 ════════ -->
@@ -148,7 +148,7 @@ flowchart TD
               <tr><td><code>player_dmg_mult_low_hp</code></td><td>플레이어</td><td>ratio</td><td>연산 ④ 뒤 최종값 × (1 + v). <code>player_health ≤ player_max_health × <span data-x="c.low_hp_threshold">0.5</span></code>일 때만. 흡혈은 이 값을 반영한 최종값 기준</td><td><span data-x="bless.RAVOK.GIFT.I|.2">0.08</span> ~ <span data-x="bless.RAVOK.GIFT.IV|.2">0.20</span></td><td>RAVOK GIFT</td></tr>
               <tr><td><code>enemy_damage_mult</code></td><td>몬스터 공통</td><td>ratio</td><td>몹 → 플레이어: max(atk − 방어력, atk × <span data-x="p.floor">0.15</span>) × (1 + v)</td><td><span data-x="bless.RAVOK.PAIN.I|.2">0.05</span> ~ <span data-x="bless.RAVOK.PAIN.IV|.2">0.18</span></td><td>RAVOK PAIN</td></tr>
               <tr><td><code>player_gold_on_crit</code></td><td>플레이어</td><td>int</td><td>연산 ④에서 치명타 판정 성공 1회마다 골드 +v. 다타 모션은 타격마다 판정</td><td><span data-x="bless.GROLM.GIFT.I">2</span> ~ <span data-x="bless.GROLM.GIFT.IV">5</span></td><td>GROLM GIFT</td></tr>
-              <tr><td><code>shop_price_mult</code></td><td>런 상태</td><td>ratio</td><td>던전 상점 판매가 × (1 + v), 올림. 로비 대장장이 비용 미적용. 이번 빌드는 상점이 없어 참조처 없음</td><td><span data-x="bless.GROLM.PAIN.I|.2">0.08</span> ~ <span data-x="bless.GROLM.PAIN.IV|.2">0.27</span></td><td>GROLM PAIN</td></tr>
+              <tr><td><code>shop_price_mult</code></td><td>런 상태</td><td>ratio</td><td>던전 상점 판매가 × (1 + v), 반올림 (<a class="xref" href="content.html#s9-3">콘텐츠 9.3</a>). 로비 대장장이 비용 미적용</td><td><span data-x="bless.GROLM.PAIN.I|.2">0.08</span> ~ <span data-x="bless.GROLM.PAIN.IV|.2">0.27</span></td><td>GROLM PAIN</td></tr>
               <tr><td><code>player_hp_regen_idle</code></td><td>플레이어</td><td>float · HP/초</td><td>이동 입력 없이 <span data-x="c.idle_regen_delay_sec">1</span>초 경과 후 초당 회복. <code>player_hp_regen</code>과 합산. 회복불가 시 0</td><td><span data-x="bless.DROMBO.GIFT.I">0.5</span> ~ <span data-x="bless.DROMBO.GIFT.IV">1.25</span></td><td>DROMBO GIFT</td></tr>
               <tr><td><code>player_move_speed_mult</code></td><td>플레이어</td><td>ratio (음수)</td><td>이동속도 × (1 + v). 축복 기여분 하한 <span data-x="c.move_speed_mult_floor|.2">−0.15</span>, 다른 감속과는 곱연산. 곱한 결과는 전체 하한 0.6을 따른다</td><td><span data-x="bless.DROMBO.PAIN.I|.2">−0.04</span> ~ <span data-x="bless.DROMBO.PAIN.IV|.2">−0.14</span></td><td>DROMBO PAIN</td></tr>
               <tr><td><code>player_status_duration_mult</code></td><td>플레이어</td><td>ratio</td><td>플레이어가 적에게 거는 상태이상(5장) 지속시간 × (1 + v). 독은 지속 <span data-x="p.last">3</span>초에만 곱하고 틱 피해 · 중첩 상한(<span data-x="p.stacks">10</span>)은 불변</td><td><span data-x="bless.VEYRA.GIFT.I|.2">0.08</span> ~ <span data-x="bless.VEYRA.GIFT.IV|.2">0.20</span></td><td>VEYRA GIFT</td></tr>
@@ -204,7 +204,7 @@ flowchart TD
               <tr><td>회복불가</td><td>모든 회복 차단</td><td>흡혈·생명력 재생·회복 아이템 무효</td></tr>
               <tr><td>스킬사용불가 (침묵)</td><td>스킬(우클릭 · K) 사용 봉쇄. 몬스터는 특수 패턴 봉쇄</td><td>일반 공격은 가능하고 쿨타임은 계속 돈다. 몬스터에게 막히는 것: <strong>닭 돌진 · 램프 폭발 · 박쥐 투사체 · 소라게 웅크리기</strong></td></tr>
               <tr><td>실명</td><td>치명타 미발동</td><td>연산 ④에서 치명타 확률 = 0</td></tr>
-              <tr><td>넉백</td><td>피격 시 밀려남</td><td>무기 넉백 파라미터와 연동</td></tr><tr><td>둔화</td><td>−30%, 2초. 다시 걸리면 시간만 갱신</td><td>걷기 · 돌진 이동 · 공격 선후딜 속도를 모두 늦춘다. 모닝스타 「녹슨 가시」는 예외로 −20%</td></tr><tr><td>방어력 감소</td><td>적의 방어력을 −N 또는 −N% 낮춘다</td><td>챕터 배율을 곱한 방어력에서 <strong>고정 수치(−N)를 먼저 빼고 퍼센트를 마지막에 곱한다</strong>. 퍼센트끼리는 대장간 파쇄가 먼저. 하한 0<span class="status status-review"></span></td></tr>
+              <tr><td>넉백</td><td>피격 시 밀려남</td><td>무기 넉백 파라미터와 연동</td></tr><tr><td>둔화</td><td>−30%, 2초. 다시 걸리면 시간만 갱신</td><td>걷기 · 돌진 이동 · 공격 선후딜 속도를 모두 늦춘다. 모닝스타 「녹슨 가시」는 예외로 −20%</td></tr><tr><td>방어력 감소</td><td>적의 방어력을 −N 또는 −N% 낮춘다</td><td>챕터 배율을 곱한 방어력에서 <strong>고정 수치(−N)를 먼저 빼고 퍼센트를 마지막에 곱한다</strong>. 퍼센트끼리는 대장간 파쇄가 먼저. 하한 0</td></tr>
             </tbody>
           </table>
         </div>
@@ -810,7 +810,9 @@ func cancel_motion(to):
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v2.19.0</td><td>추가</td><td>엑셀 연동 (1~4장 · 6.3 · 6.5 · 7.1 · 8 · 8.1 · 10장)</td><td><code>전투수치.xlsx</code>에서 읽어 표 · 구간 막대 · 계산기를 채움</td><td>값은 그대로</td></tr>
+            <tbody><tr><td>v2.20.0</td><td>변경</td><td>상점 가격 배율 (3장)</td><td>던전 상점 가격에 적용, 올림 → 반올림</td><td>—</td></tr>
+<tr><td>v2.20.0</td><td>정리</td><td>공격 범위 (2.4)</td><td>넓이 기준 확정 표시</td><td>—</td></tr>
+<tr><td>v2.19.0</td><td>추가</td><td>엑셀 연동 (1~4장 · 6.3 · 6.5 · 7.1 · 8 · 8.1 · 10장)</td><td><code>전투수치.xlsx</code>에서 읽어 표 · 구간 막대 · 계산기를 채움</td><td>값은 그대로</td></tr>
 <tr><td>v2.19.0</td><td>정정</td><td>분화 무기 평균 계수 (6.3)</td><td>모닝스타 1.29 → 1.295, 방패 1.01 → 1.015</td><td>반올림하지 않은 값으로 표기</td></tr>
 <tr><td>v2.18.1</td><td>패치</td><td>제목 (2.1 · 4.3)</td><td>비유로 쓴 제목</td><td>1타 계산 순서 · 독 (방어력 무시 피해)</td></tr>
 <tr><td>v2.18.1</td><td>패치</td><td>본문 문장</td><td>비유로 쓴 표현</td><td>사실을 그대로 쓴 문장. 규칙과 수치는 그대로</td></tr>
