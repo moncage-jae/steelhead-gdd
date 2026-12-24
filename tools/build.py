@@ -2,7 +2,7 @@
 """스틸헤드 기획서 사이트 만들기와 검사.
 
 하는 일
-  1. data/sheets 의 엑셀을 읽어 기획서의 연결된 수치를 채운다(tools/sheets.py).
+  1. data/sheets 의 엑셀을 읽어 기획서의 연결된 수치를 채운다(tools/sheets.py, tools/rules.py).
   2. data/assets.json 으로 에셋 리스트 페이지(site/assets.html)를 만든다.
   3. 검색용 목록(site/assets/search-index.js)을 만든다.
   4. 깨진 링크, 없는 그림, 중복된 주소(id), 잘못 적은 제작 상태를 찾는다.
@@ -21,6 +21,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import rules
 import sheets
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +36,7 @@ STATES = {
     '참고 · 이전 버전': ('st-ref', '', '시안이거나 더는 쓰지 않는 파일이다'),
 }
 MISSING = ('미제작', '대체 에셋 사용 중')
+SHOWN = 15  # 실행 화면에 보여 줄 확인할 문장 수
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
@@ -225,7 +227,7 @@ def check_numbers():
     return problems
 
 
-def report(problems, changes):
+def report(problems, changes, lines_to_check):
     """GitHub Actions 실행 화면에 결과를 적는다. 내 컴퓨터에서는 아무 일도 하지 않는다."""
     path = os.environ.get('GITHUB_STEP_SUMMARY')
     if not path:
@@ -234,6 +236,11 @@ def report(problems, changes):
     lines += [f'- {p}' for p in problems]
     if changes and not problems:
         lines += ['엑셀에서 바뀐 값', ''] + [f'- {c}' for c in changes]
+    if lines_to_check and not problems:
+        lines += ['', '## 직접 확인할 문장', '엑셀과 연결되지 않은 문장에 예전 숫자가 남아 있습니다. 우연히 같은 숫자일 수도 있습니다.', '']
+        lines += [f'- {c}' for c in lines_to_check[:SHOWN]]
+        if len(lines_to_check) > SHOWN:
+            lines.append(f'- 그 밖에 {len(lines_to_check) - SHOWN}곳')
     with open(path, 'a', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
 
@@ -242,7 +249,7 @@ def main():
     check_only = '--check' in sys.argv
     assets = json.loads((ROOT / 'data' / 'assets.json').read_text(encoding='utf-8'))
     sources = {k: (SITE / f'{k}.html').read_text(encoding='utf-8') for k, _ in DOCS}
-    filled, sheet_problems, changes = sheets.apply(ROOT / 'data' / 'sheets', sources)
+    filled, values, sheet_problems, changes, check_lines = sheets.apply(ROOT / 'data' / 'sheets', sources, rules.BOOKS)
     docs = {k: Doc(text) for k, text in filled.items()}
     home = build_home((SITE / 'index.html').read_text(encoding='utf-8'), docs)
     assets_page, problems = build_assets(assets, home)
@@ -253,6 +260,8 @@ def main():
         SITE / 'assets' / 'search-index.js': build_index(docs, assets),
         SITE / 'index.html': home,
     }
+    if values:
+        made[SITE / 'assets' / 'game-data.js'] = rules.game_data(values)
     for path, text in made.items():
         if path.is_file() and path.read_text(encoding='utf-8') == text:
             continue
@@ -264,9 +273,11 @@ def main():
     problems += check(pages) + check_numbers()
     for c in changes:
         print('바뀐 값:', c)
+    for c in check_lines:
+        print('확인할 문장:', c)
     for p in problems:
         print('문제:', p)
-    report(problems, changes)
+    report(problems, changes, check_lines)
     links = sum(len(d.links) for d in pages.values())
     print(f'페이지 {len(pages)}개, 링크와 그림 {links}개, 문제 {len(problems)}건')
     return 1 if problems else 0

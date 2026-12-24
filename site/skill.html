@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 스킬 기획서 v1.6.1</title>
+<title>버킷헤드 스킬 기획서 v1.7.0</title>
 <meta name="description" content="무기마다 하나씩 가지는 고유 능력 &quot;스킬&quot;의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 전투 기획서를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html" aria-current=page>스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.6.1</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
-<div class="doc-meta"><span class="version">v1.6.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.7.0</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
+<div class="doc-meta"><span class="version">v1.7.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -222,7 +222,7 @@ flowchart LR
         </div>
 
         <h3 id="s4-3">4.3 주의 — 다른 시스템과 부딪히는 곳</h3>
-        <div class="rule"><strong></strong>버서커 중 닭 돌진. 닭 돌진의 피해는 310이다. 버서커 중 체력이 가득(500)이면 한 번은 버티고 두 번째에 쓰러진다. 받는 피해 감소는 주지 않는다.<span class="status status-review"></span></div>
+        <div class="rule"><strong></strong>버서커 중 닭 돌진. 닭 돌진의 피해는 <span data-x="mon.닭.hit">310</span>이다. 버서커 중 체력이 가득(500)이면 한 번은 버티고 두 번째에 쓰러진다. 받는 피해 감소는 주지 않는다.<span class="status status-review"></span></div>
         <div class="rule">쿨타임이 사용 시점부터 4초라 버서커는 거의 항상 켜 둘 수 있고, 껐다 켜기를 반복해도 된다. 종료 회복은 <strong>버서커 중 입힌 피해</strong>에서만 나오므로, 때리지 않고 껐다 켜는 것으로는 아무것도 얻지 못한다. 반복 사용은 허용한다.</div>
         <div class="note">
           <span class="label">축복 RAVOK GIFT와의 관계</span>
@@ -311,8 +311,8 @@ flowchart LR
       <section>
         <h2 id="s7">7. 스킬 4종 비교</h2>
         <p>공격력 200 · 치명타 · BGOR 보정 제외, 쿨타임(4초)마다 쓴다고 가정한 단일 대상 기준이다. 일반 공격 DPS는 <a class="xref" href="combat.html#s8-1">전투 기획서 8.1</a>.</p>
-        <div class="table-wrapper"><table><thead><tr><th>무기 · 스킬</th><th>1회 피해 (방어 0)</th><th>초당 추가 (방어 0)</th><th>1회 피해 (방어 30)</th><th>초당 추가 (방어 30)</th><th>일반 공격 DPS (방어 0 / 30)</th></tr></thead><tbody><tr><td>창 · 투사체</td><td>300</td><td>75</td><td>270</td><td>67.5</td><td>200 / 100</td></tr><tr><td>대검 · 버서커</td><td>—</td><td>+60 (피해 +30%)</td><td>—</td><td>+52</td><td>200 / 175</td></tr><tr><td>망치 · 패링 (성공 시)</td><td>400</td><td>100</td><td>370</td><td>92.5</td><td>200 / 169</td></tr><tr><td>도 · 대쉬 (탭)</td><td>200</td><td>50</td><td>170</td><td>42.5</td><td>200 / 122</td></tr><tr><td>도 · 대쉬 (1초 홀드)</td><td>500</td><td>125</td><td>470</td><td>117.5</td><td>200 / 122</td></tr></tbody></table></div>
-        <p>스킬은 한 번에 크게 들어가 평면 방어의 손해가 작다. 현재 게임에서 가장 단단한 적(방어 30)을 기준으로 계산했다. 창은 일반 공격 100에 투사체 67.5가 더해져 스킬 비중이 가장 크다. 이것이 의도한 "방어를 뚫는 색별 답"(<a class="xref" href="combat.html#s1-2">전투 기획서 1.2</a>)에 맞는지 플레이 테스트로 본다. <span class="status status-review">[검토필요]</span></p>
+        <div class="table-wrapper"><table><thead><tr><th>무기 · 스킬</th><th>1회 피해 (방어 0)</th><th>초당 추가 (방어 0)</th><th>1회 피해 (방어 30)</th><th>초당 추가 (방어 30)</th><th>일반 공격 DPS (방어 0 / 30)</th></tr></thead><tbody><tr><td>창 · 투사체</td><td>300</td><td>75</td><td>270</td><td>67.5</td><td><span data-x="dps.창.0|r0">200</span> / <span data-x="dps.창.top|r0">100</span></td></tr><tr><td>대검 · 버서커</td><td>—</td><td>+60 (피해 +30%)</td><td>—</td><td>+52</td><td><span data-x="dps.대검.0|r0">200</span> / <span data-x="dps.대검.top|r0">175</span></td></tr><tr><td>망치 · 패링 (성공 시)</td><td>400</td><td>100</td><td>370</td><td>92.5</td><td><span data-x="dps.망치.0|r0">200</span> / <span data-x="dps.망치.top|r0">169</span></td></tr><tr><td>도 · 대쉬 (탭)</td><td>200</td><td>50</td><td>170</td><td>42.5</td><td><span data-x="dps.도.0|r0">200</span> / <span data-x="dps.도.top|r0">122</span></td></tr><tr><td>도 · 대쉬 (1초 홀드)</td><td>500</td><td>125</td><td>470</td><td>117.5</td><td><span data-x="dps.도.0|r0">200</span> / <span data-x="dps.도.top|r0">122</span></td></tr></tbody></table></div>
+        <p>스킬은 한 번에 크게 들어가 평면 방어의 손해가 작다. 현재 게임에서 가장 단단한 적(방어 30)을 기준으로 계산했다. 창은 일반 공격 <span data-x="dps.창.top|r0">100</span>에 투사체 67.5가 더해져 스킬 비중이 가장 크다. 이것이 의도한 "방어를 뚫는 색별 답"(<a class="xref" href="combat.html#s1-2">전투 기획서 1.2</a>)에 맞는지 플레이 테스트로 본다. <span class="status status-review">[검토필요]</span></p>
         <p class="ref">버서커의 초당 추가는 유지율 100% 기준이다(4.3). 패링은 실패하면 0이다. 도 대쉬는 다수 타격이라 적이 많을수록 커진다.</p>
       </section>
 
@@ -358,7 +358,7 @@ flowchart LR
           <tr><td>분화 시점</td><td>스킬트리 15단계 분화 노드. 두 갈래 중 하나만 고르며 반대쪽은 잠긴다</td></tr>
           <tr><td>장착</td><td>기본 무기를 들고 있었다면 바로 분화 무기로 바뀐다. 대장간에서 기본 무기로 되돌릴 수 있다</td></tr>
           <tr><td>스킬</td><td>들고 있는 무기의 스킬 하나만 쓴다. 분화 무기를 들면 기본 무기 스킬은 쓸 수 없다</td></tr>
-          <tr><td>기본 공격</td><td>갈래 전용 콤보로 바뀐다. 강화 전 DPS는 기본 무기의 <strong>1.4배(280)</strong></td></tr>
+          <tr><td>기본 공격</td><td>갈래 전용 콤보로 바뀐다. 강화 전 DPS는 기본 무기의 <strong>1.4배(<span data-x="dps.스태프.0|r0">280</span>)</strong></td></tr>
           <tr><td>강화 단계</td><td>분화 무기는 +0에서 시작하고, 무기마다 따로 보존된다</td></tr>
         </tbody></table></div>
         <p class="ref">해금 비용 · 잇기 규칙 · 초기화는 <a class="xref" href="content.html#s8-3">콘텐츠 기획서 8.3</a>부터.</p>
@@ -456,7 +456,8 @@ flowchart LR
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.6.1</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호</td><td>새 절 번호</td><td>—</td></tr>
+            <tbody><tr><td>v1.7.0</td><td>추가</td><td>엑셀 연동 (7장)</td><td>일반 공격 DPS를 직접 기입</td><td><code>전투수치.xlsx</code>에서 계산한 값으로 채움</td><td>값은 그대로</td></tr>
+<tr><td>v1.6.1</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호</td><td>새 절 번호</td><td>—</td></tr>
 <tr><td>v1.6.0</td><td>추가</td><td>무기 분화 (9장)</td><td>빈 번호</td><td>갈래별 스킬 · 달라지는 규칙 · 스킬을 바꾸는 노드</td><td>—</td></tr>
 <tr><td>v1.5.0</td><td>변경</td><td>문서 구성</td><td>본문에 이력·근거 서술 혼재</td><td>규칙만 남기고 정리. 9장 비움</td><td>—</td></tr>
 <tr><td>v1.4.0</td><td>확정</td><td>분화 스킬 8종 상세 (12장)</td><td>요약 표만 있고 수치는 임의 초기값</td><td>요약 표 확정. 스킬별 상세 규칙 · 포식 단계표 · 패링 비교표 신설</td><td>임의 표시는 제안값</td></tr><tr><td>v1.4.0</td><td>수정</td><td>포식 쿨타임 (12장)</td><td>5.0초</td><td>4.0초로 통일</td><td>—</td></tr><tr><td>v1.4.0</td><td>수정</td><td>다타 스킬 판정 (2.4)</td><td>스킬 1회 = 효과 1번</td><td>타격마다 각각 판정</td><td>—</td></tr><tr><td>v1.4.0</td><td>수정</td><td>보스 규칙 (2.6 · 11장)</td><td>예외 없음</td><td>넉백 · 둔화 · 끌어모으기 면역</td><td>—</td></tr><tr><td>v1.4.0</td><td>추가</td><td>기본 스킬 세부 (4~6장)</td><td>버서커 전환 · 패링 반격 · 도 대쉬 시간 미정</td><td>버서커 전환 0.2초, 패링 반격 중 무적, 도 대쉬 0.7초 · 세로 3칸 · 후딜 없음</td><td>—</td></tr><tr><td>v1.4.0</td><td>정정</td><td>비교표 (7장) · 닭 돌진 (4.3)</td><td>방어 60 · 닭 공격력 510 기준</td><td>현재 게임 값(방어 30 · 닭 320)으로 다시 계산</td><td>현재 게임과 대조</td></tr>

@@ -1,34 +1,11 @@
 // 전투 기획서 10장 밸런스 계산기
 (function balanceCalculator() {
-  // 2026-12-24 게임 데이터 스냅샷 (몬스터 = 현재 게임 값, 무기 = 6.3 모션별 계수)
-  const CONST = { minGuaranteeRatio: 0.15, bgorCoef: 0.001 };
-  const PLAYER = { atk: 200, critChance: 0.05, critMult: 1.5, lifesteal: 0.05, def: 10, hp: 1000, b: 0, g: 0, o: 0, r: 0 };
-  // motions = 콤보 1주기의 [모션 길이(초), 타수] 목록. 타당 계수 = mult × 길이 ÷ 타수 (6.3)
-  const WEAPONS = {
-    '창': { color: 'B', mult: 1, motions: [[1.0, 4], [1.0, 4], [1.0, 2]], poisonStacks: 1 },
-    '도': { color: 'O', mult: 1, motions: [[0.5, 1], [1.0, 2], [0.5, 1], [0.7, 3]], poisonStacks: 0 },
-    '망치': { color: 'G', mult: 1, motions: [[0.5, 1], [1.1, 1], [1.1, 1], [1.1, 1], [1.1, 1]], poisonStacks: 0 },
-    '대검': { color: 'R', mult: 1, motions: [[1.0, 1], [1.1, 1], [1.5, 1]], poisonStacks: 0 },
-    '스태프': { color: 'B', mult: 1.4, motions: [[0.6, 1]], poisonStacks: 0 },
-    '봉': { color: 'B', mult: 1.4, motions: [[0.5, 2], [0.5, 2], [0.8, 4], [0.9, 1]], poisonStacks: 0 },
-    '롱소드': { color: 'O', mult: 1.4, motions: [[0.6, 1], [0.7, 2], [0.9, 1]], poisonStacks: 0 },
-    '발톱': { color: 'O', mult: 1.4, motions: [[0.4, 2]], poisonStacks: 0 },
-    '에고소드': { color: 'R', mult: 1.4, motions: [[0.9, 1], [0.9, 1], [1.2, 2]], poisonStacks: 0 },
-    '너클': { color: 'R', mult: 1.4, motions: [[0.6, 3], [0.6, 3], [0.8, 1]], poisonStacks: 0 },
-    '모닝스타': { color: 'G', mult: 1.4, motions: [[0.5, 1], [1.0, 1], [1.0, 1], [1.2, 1]], poisonStacks: 0 },
-    '방패': { color: 'G', mult: 1.4, motions: [[0.6, 1], [0.6, 1], [0.6, 1], [1.1, 1]], poisonStacks: 0 },
-  };
-  const MONSTERS = {
-    '나무':   { hp: 480,   atk: 120, def: 30, cycle: 2 },
-    '개':     { hp: 200,   atk: 75,  def: 10, cycle: 1 },
-    '박쥐':   { hp: 120,   atk: 75,  def: 0,  cycle: 2.5 },
-    '돌벌레': { hp: 300,   atk: 120, def: 30, cycle: 1.5 },
-    '닭':     { hp: 500,   atk: 320, def: 15, cycle: 2.5 },
-    '소라게': { hp: 1000,  atk: 0,   def: 0,  cycle: null },
-    '보스':   { hp: 42000, atk: 300, def: 30, cycle: 1.2 },
-    '램프':   { hp: 75,    atk: 505, def: 0,  cycle: null },
-  };
-  const POISON = { dmgPerStack: 10, tick: 1, maxStacks: 10 };
+  // 값은 game-data.js 에서 온다. 엑셀(전투수치.xlsx)을 바꾸면 그 파일이 다시 만들어진다
+  if (!window.GDD_DATA) return;
+  const { player: P, weapons: WEAPONS, monsters: MONSTERS } = window.GDD_DATA;
+  const CONST = { minGuaranteeRatio: P.floor, bgorCoef: P.bgor };
+  const PLAYER = { atk: P.atk, critChance: P.crit, critMult: P.critx, lifesteal: P.steal, def: P.def, hp: P.hp, b: 0, g: 0, o: 0, r: 0 };
+  const POISON = { dmgPerStack: P.poison, tick: P.tick, maxStacks: P.stacks };
   const colorField = { B: 'b', G: 'g', O: 'o', R: 'r' };
   const fmt = (n) => (typeof n === 'number' ? (Math.round(n * 100) / 100).toLocaleString('ko-KR') : n);
 
@@ -53,9 +30,9 @@
     const base = PLAYER.atk * w.mult * cycleLen / hits; // 1주기 평균 타당 값
     const bgor = base * (1 + appliedColor * CONST.bgorCoef);
     const defApplied = els.ignoreDef.checked ? 0 : m.def;
-    // 모션마다 방어를 따로 뺀 뒤 타수로 평균낸다
+    // motions = 콤보 1주기의 [모션 길이(초), 타수, 타당 계수]. 모션마다 방어를 따로 뺀 뒤 타수로 평균낸다
     const hit1 = w.motions.reduce((a, m) => {
-      const v = PLAYER.atk * w.mult * m[0] / m[1] * (1 + appliedColor * CONST.bgorCoef);
+      const v = PLAYER.atk * m[2] * (1 + appliedColor * CONST.bgorCoef);
       return a + m[1] * Math.max(v - defApplied, v * CONST.minGuaranteeRatio);
     }, 0) / hits; // B31
     const hit1Crit = hit1 * PLAYER.critMult;
@@ -63,7 +40,7 @@
     const hitExpected = hit1 * (1 + effCrit * (PLAYER.critMult - 1));
     const hitAll = hitExpected * hits;
     const weaponDps = hitExpected * hits / cycleLen;
-    const poisonDps = (els.poison.checked && w.poisonStacks > 0)
+    const poisonDps = (els.poison.checked && w.poison > 0)
       ? POISON.dmgPerStack * POISON.maxStacks / POISON.tick : 0;
     const totalDps = weaponDps + poisonDps;
     const hitsToKill = Math.ceil(m.hp / hitAll);

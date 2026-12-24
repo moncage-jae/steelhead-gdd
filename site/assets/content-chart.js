@@ -1,11 +1,12 @@
 // 콘텐츠 기획서: 성장 곡선(8.10)과 챕터 난이도(12.7) 그래프
 (function () {
-  if (!window.Chart) return;
+  if (!window.Chart || !window.GDD_DATA) return;
   // 구간 비용(8.10 표)의 큰 쪽을 더한 누적 소울과, 지점마다 1.4배씩 오르는 성능
   const STEPS = [['시작', 0], ['분화', 1820], ['1차 핵심', 1480], ['2차 핵심', 2200], ['3차 핵심', 2920], ['최종', 3480]];
   let soul = 0;
   const growth = STEPS.map(([name, cost], i) => ({ name, x: (soul += cost), y: 1.4 ** i }));
   const CHAPTERS = [0, 1, 2, 3, 4];
+  const RATE = window.GDD_DATA.player; // 챕터 배율은 전투수치.xlsx 에서 온다
   const times = (n) => '×' + Number(n.toFixed(2));
   let charts = [];
 
@@ -65,8 +66,8 @@
       data: {
         labels: CHAPTERS.map((n) => `챕터 ${n}`),
         datasets: [
-          line(c('--blue'), { label: '체력 · 공격력', data: CHAPTERS.map((n) => 1.4 ** n) }),
-          line(c('--muted'), { label: '방어력', data: CHAPTERS.map((n) => 1.1 ** n), borderDash: [5, 4] }),
+          line(c('--blue'), { label: '체력 · 공격력', data: CHAPTERS.map((n) => RATE.chhp ** n) }),
+          line(c('--muted'), { label: '방어력', data: CHAPTERS.map((n) => RATE.chdef ** n), borderDash: [5, 4] }),
         ],
       },
       options: options((set, i) => i === 4 ? { text: `${set.label} ${times(set.data[i])}`, align: 'right', dx: -10, dy: -8 } : null, {
@@ -75,7 +76,7 @@
         tooltip: { callbacks: { label: (p) => `${p.dataset.label} ${times(p.parsed.y)}` } },
         scales: {
           x: axis('', { grid: { display: false } }),
-          y: axis('', { min: 0, max: 4, grid: { color: c('--line-soft') }, ticks: { stepSize: 1, callback: times } }),
+          y: axis('', { min: 0, suggestedMax: 4, grid: { color: c('--line-soft') }, ticks: { maxTicksLimit: 6, callback: times } }),
         },
       }),
     });

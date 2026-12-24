@@ -1,8 +1,13 @@
 """data/sheets 의 엑셀을 읽어 기획서의 연결된 수치를 채운다. build.py 가 불러 쓴다.
 
-기획서에서 data-x="이름" 이 붙은 태그의 안쪽 글자는 여기서 계산한 값으로 바뀐다.
-새 엑셀을 연결하려면 값을 만드는 함수를 하나 쓰고 맨 아래 SHEETS 에 더한다.
+엑셀 파일마다 어떤 값을 만드는지는 rules.py 에 있고, 여기에는 읽기, 표시 형식, 채우기만 있다.
+
+기획서에서 값이 들어가는 자리는 두 가지로 적는다.
+  <td data-x="mon.개.hp">200</td>            태그 안쪽 글자가 바뀐다
+  <!--x:mo.timeline-->...<!--/x-->          두 표시 사이의 HTML 이 통째로 바뀐다
+이름 뒤에 | 를 붙이면 숫자의 표시 형식을 정한다. show() 참고.
 """
+import html
 import math
 import posixpath
 import re
@@ -63,7 +68,7 @@ def read_sheet(path, name):
 def round_half(value, digits=0):
     """엑셀의 ROUND 와 같은 반올림. 파이썬의 round 는 .5를 짝수로 보낸다."""
     scale = 10 ** digits
-    return math.floor(value * scale + 0.5 + 1e-9) / scale
+    return math.copysign(math.floor(abs(value) * scale + 0.5 + 1e-9) / scale, value)
 
 
 def comma(value):
@@ -78,124 +83,160 @@ def percent(value):
     return plain(value * 100) + '%'
 
 
-def levels_text(levels):
-    return '·'.join(str(n) for n in levels)
+FORMAT = re.compile(r'(\+?)(x?)(,?)(%?)(?:r(\d)|\.(\d))?$')
 
 
-# 강화 구간: 이름, 첫 단계, 마지막 단계, 엑셀에서 감쇠율이 있는 칸
-UPGRADE_BANDS = [('도입 — 확정 성공', 1, 5, None), ('1차 과부하', 6, 10, 'C11'), ('2차 과부하', 11, 17, 'C12'),
-                 ('3차 과부하', 18, 20, 'C13'), ('4차 과부하', 21, 30, 'C14')]
-UPGRADE_FIRST_ROW = 18
-EFFECT_PER_LEVEL = 0.04  # 대장장이 3.6의 효과 상승률. 4장의 효과 표와 함께 움직여야 해서 엑셀에 두지 않는다
+def show(value, form=''):
+    """값을 기획서에 적을 글자로 바꾼다. 문자열은 그대로 둔다.
 
-
-def weapon_upgrade(path):
-    """대장장이 기획서의 강화 확률, 비용, 예상 런 수."""
-    cells = read_sheet(path, '강화단계')
-
-    def number(cell, what, low, high, fallback=None, whole=False):
-        value = cells.get(cell)
-        if value is None and cell in cells and fallback is not None:
-            return fallback
-        if not isinstance(value, float):
-            raise SheetError(f'{cell} 칸({what})에 숫자가 없습니다' + (f'. 지금 값: {value}' if value else ''))
-        if not low <= value <= high or (whole and value != int(value)):
-            if '확률' in what:
-                raise SheetError(f'{cell} 칸({what})의 값 {plain(value)}이(가) 범위를 벗어났습니다. 0%보다 크고 100% 이하여야 합니다. 95%라면 95% 또는 0.95로 적어 주세요')
-            raise SheetError(f'{cell} 칸({what})의 값 {plain(value)}이(가) 범위를 벗어났습니다. '
-                             f'{plain(low)}~{plain(high)} 사이의 {"정수" if whole else "수"}여야 합니다')
+    + 부호를 붙인다   x 곱하기 기호   , 천 단위 쉼표   % 백분율   .2 소수 둘째 자리까지 항상   r2 소수 둘째 자리에서 반올림
+    """
+    if isinstance(value, str):
         return value
-
-    base = number('C5', '1단계 비용', 1, 1_000_000, whole=True)
-    growth = number('C6', '단계당 비용 증가율', 1, 2)
-    income = number('C7', '한 런에 버는 소울', 1, 1_000_000)
-    decay = [number(cell, f'{name} 감쇠율', 0.5, 1) if cell else 1 for name, _, _, cell in UPGRADE_BANDS]
-
-    rows, costs, rates, runs, total = [], {}, {}, {}, {}
-    odd_costs, odd_rates, exact, spent = [], [], 1.0, 0.0
-    for (band, first, last, _), factor in zip(UPGRADE_BANDS, decay):
-        for level in range(first, last + 1):
-            row = UPGRADE_FIRST_ROW + level - 1
-            if cells.get(f'A{row}') != level:
-                raise SheetError(f'A{row} 칸은 {level}단계여야 합니다. 줄을 넣거나 지우거나 순서를 바꾸지 말아 주세요')
-            exact *= factor
-            curve_rate = round_half(exact - 1e-6, 2)  # 95.5%는 95%로 내린다. 엑셀 수식과 같다
-            curve_cost = round_half(base * growth ** (level - 1) / 5) * 5
-            rate = rates[level] = number(f'C{row}', f'{level}단계 성공 확률', 0.0001, 1, curve_rate)
-            cost = costs[level] = number(f'D{row}', f'{level}단계 비용', 1, 10_000_000, curve_cost, whole=True)
-            if abs(rate - curve_rate) > 1e-9:
-                odd_rates.append(level)
-            if cost != curve_cost:
-                odd_costs.append(level)
-            spent += cost / rate
-            total[level], runs[level] = spent, spent / income
-            cols = (level, band, percent(rate), comma(cost), comma(cost / rate), comma(spent),
-                    f'{round_half(runs[level], 1):.1f}', f'×{1 + EFFECT_PER_LEVEL * level:.2f}')
-            rows.append('<tr>' + ''.join(f'<td>{c}</td>' for c in cols) + '</tr>')
-
-    notes = [f'{levels_text(odd)}단계의 {what} 곡선을 따르지 않고 따로 정한 값이다.'
-             for odd, what in ((odd_costs, '비용은'), (odd_rates, '성공 확률은')) if odd]
-    values = {
-        'up.rows': ''.join(rows), 'up.odd': ' '.join(notes),
-        'up.base': comma(base), 'up.growth': plain(growth), 'up.income': comma(income),
-        'up.min': comma(min(costs.values())), 'up.max': comma(max(costs.values())),
-        'up.runs5': plain(round_half(runs[5])), 'up.all4': comma(total[30] * 4), 'up.allruns4': comma(runs[30] * 4),
-        # 목업: +12에서 +13으로 올리는 화면이라 13단계 값을 쓴다. 보유 소울은 비용에 맞춰 함께 움직인다
-        'mock.have': comma(costs[13] + 1745), 'mock.own': comma(max(costs[13] - 145, 0)),
-        'mock.short': comma(min(costs[13], 145)),
-        'ex.rate12': plain(rates[12]), 'ex.cost12': plain(costs[12]),
-    }
-    for i, factor in enumerate(decay[1:], 1):
-        values[f'up.decay{i}'] = f'{factor:.3f}' if round_half(factor, 3) == factor else plain(factor)
-        values[f'up.drop{i}'] = f'−{(1 - factor) * 100:.1f}%'
-    for level in (5, 10, 20, 30):
-        values[f'up.total{level}'] = comma(total[level])
-        values[f'up.run{level}'] = f'{round_half(runs[level], 1):.1f}'
-    for level in (13, 14):
-        values[f'up.cost{level}'] = comma(costs[level])
-        values[f'up.rate{level}'] = percent(rates[level])
-    return values
+    plus, times, thousands, ratio, near, fixed = FORMAT.match(form).groups()
+    value = value * 100 if ratio else value
+    if thousands and near is None and fixed is None:
+        near = 0
+    if near is not None or fixed is not None:
+        value = round_half(value, int(near or fixed or 0))
+    size = f'{abs(value):{thousands}.{fixed}f}' if fixed is not None else f'{abs(value):{thousands}.10g}'
+    sign = '−' if value < 0 else plus
+    return ('×' if times else '') + sign + size + ratio
 
 
-# 엑셀 파일, 채울 기획서, 값을 만드는 함수
-SHEETS = [('무기강화.xlsx', 'blacksmith', weapon_upgrade)]
-SLOT = re.compile(r'(<([a-z]+)\b[^>]*\bdata-x="([^"]+)"[^>]*>)(.*?)(</\2>)', re.S)
+def escape(text):
+    """엑셀에 적힌 글자를 HTML 로 바꾼다. 칸 안의 줄바꿈은 <br> 이 된다."""
+    return html.escape(text.strip(), quote=False).replace('\r', '').replace('\n', '<br>')
 
 
-def apply(folder, pages):
-    """pages(문서 이름 -> HTML)의 연결된 칸을 채운다. (바뀐 pages, 문제, 바뀐 값 목록)을 돌려준다."""
-    pages, problems, changes, known = dict(pages), [], [], {}
+def table(path, sheet, columns, keys=1):
+    """제목 줄이 있는 시트를 읽어 {줄 이름: {열: 값}} 으로 돌려준다. 줄 이름은 앞쪽 keys 개 열이다.
+
+    columns 는 {엑셀 제목: (이름, 최소, 최대)} 또는 글자 열이면 {엑셀 제목: 이름}. 이름이 ? 로 끝나면 빈칸이어도 된다.
+    """
+    grid = {}
+    for ref, value in read_sheet(path, sheet).items():
+        letters, row = re.fullmatch(r'([A-Z]+)(\d+)', ref).groups()
+        grid.setdefault(int(row), {})[letters] = value
+    heads = list(columns)
+    top = next((r for r in sorted(grid) if grid[r].get('A') == heads[0] and len(grid[r]) > 1), None)  # 시트 맨 위 큰 제목은 한 칸뿐이다
+    if top is None:
+        raise SheetError(f'"{sheet}" 시트에서 제목 줄을 찾을 수 없습니다. A열에 "{heads[0]}"이(가) 있어야 합니다')
+    where = {v.strip(): c for c, v in grid[top].items() if isinstance(v, str)}
+    lost = [h for h in heads if h not in where]
+    if lost:
+        raise SheetError(f'"{sheet}" 시트에 "{lost[0]}" 열이 없습니다. 제목을 원래대로 되돌려 주세요')
+
+    rows = {}
+    for r in sorted(r for r in grid if r > top):
+        cells = {h: grid[r].get(where[h]) for h in heads}
+        cells = {h: None if isinstance(v, str) and not v.strip() else v for h, v in cells.items()}
+        if all(v is None for v in cells.values()):
+            continue
+        label = ' '.join(show(cells[h]) if cells[h] is not None else '' for h in heads[:keys]).strip()
+        row = {}
+        for head, spec in columns.items():
+            name, *limits = spec if isinstance(spec, tuple) else (spec,)
+            value, spot = cells[head], f'"{sheet}" 시트 {where[head]}{r} 칸({label} {head})'
+            if value is None:
+                if not name.endswith('?'):
+                    raise SheetError(f'{spot}이 비어 있거나 계산 결과가 없습니다. 값을 적고 엑셀에서 저장해 주세요')
+            elif limits:
+                if not isinstance(value, float):
+                    raise SheetError(f'{spot}에 숫자가 아닌 값이 있습니다. 지금 값: {value}')
+                if not limits[0] <= value <= limits[1]:
+                    raise SheetError(f'{spot}의 값 {plain(value)}이(가) 범위를 벗어났습니다. {plain(limits[0])}~{plain(limits[1])} 사이여야 합니다')
+            elif isinstance(value, float):
+                value = plain(value)
+            else:
+                value = value.strip()
+            row[name.rstrip('?')] = value
+        key = tuple(row[columns[h].rstrip('?') if isinstance(columns[h], str) else columns[h][0]] for h in heads[:keys])
+        key = key[0] if keys == 1 else key
+        if key in rows:
+            raise SheetError(f'"{sheet}" 시트에 "{label}" 줄이 두 번 있습니다')
+        rows[key] = row
+    return rows
+
+
+SLOT = re.compile(r'(?P<open><(?P<tag>[a-z]+)\b[^>]*\bdata-x="(?P<key>[^"]+)"[^>]*>)(?P<old>.*?)(?P<close></(?P=tag)>)'
+                  r'|(?P<open2><!--x:(?P<key2>\S+?)-->)(?P<old2>.*?)(?P<close2><!--/x-->)', re.S)
+NUMBER = re.compile(r'(?<![\d.,])\d[\d,]*(?:\.\d+)?')
+
+
+def words(text):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', text))).strip()
+
+
+def leftovers(page, text, moved):
+    """연결되지 않은 본문에 예전 숫자가 남은 문장을 찾는다. 우연히 같은 숫자일 수 있어 사람이 판단한다."""
+    text = text.split('<section class="history">')[0].split('id="changes"')[0]
+    text = re.sub(r'<(script|style|svg)\b.*?</\1>|<div class="mermaid">.*?</div>', ' ', text, flags=re.S)
+    text = SLOT.sub(lambda m: '\x00', text)
+    found = []
+    for block in re.split(r'</(?:p|li|td|div|h\d|figcaption|pre)>|<(?:p|li|td|div|pre)\b[^>]*>', text):
+        line = words(block)
+        for old, new in moved.items():
+            # 100은 상한이나 백분율로 자주 나와서 찾아도 도움이 되지 않는다
+            if old != '100' and any(n[0] == old and line[n.end():n.end() + 1] != '%' for n in NUMBER.finditer(line)):
+                found.append(f'{page}.html "{line.replace(chr(0), "…")[:90]}" (예전 값 {old}, 새 값 {new})')
+                break
+    return found
+
+
+def apply(folder, pages, books):
+    """pages(문서 이름 -> HTML)의 연결된 칸을 채운다.
+
+    books 는 [(엑셀 이름, 값을 만드는 함수)]. 뒤의 함수는 앞에서 만든 값을 함께 받는다.
+    하나라도 잘못되면 아무것도 채우지 않는다. (바뀐 pages, 값, 문제, 바뀐 값 목록, 확인할 문장)을 돌려준다.
+    """
+    problems, values, places = [], {}, {}
+    names = [name for name, _ in books]
     found = {unicodedata.normalize('NFC', p.name): p for p in folder.glob('*') if not p.name.startswith(('~$', '.'))}
-    for name in sorted(set(found) - {s[0] for s in SHEETS}):
-        problems.append(f'data/sheets/{name}: 연결되지 않은 파일입니다. 파일 이름은 {", ".join(s[0] for s in SHEETS)} 이어야 합니다'
+    for name in sorted(set(found) - set(names)):
+        problems.append(f'data/sheets/{name}: 연결되지 않은 파일입니다. 파일 이름은 {", ".join(names)} 이어야 합니다'
                         ' (내려받을 때 붙은 "(1)" 같은 글자를 지워 주세요)')
-    failed = set()
-    for name, page, make in SHEETS:
+    for name, make in books:
         try:
             if name not in found:
                 raise SheetError('파일이 없습니다')
-            known.setdefault(page, {}).update(make(found[name]))
+            made = make(found[name], values)
+            places.update(made.pop('_rows', {}))
+            values.update(made)
         except SheetError as e:
             problems.append(f'data/sheets/{name}: {e}')
-            failed.add(page)
+            return pages, {}, problems, [], []
 
+    filled, changes, moved, used = {}, {}, {}, set()
     for page, text in pages.items():
-        if page in failed:
-            continue
-
         def fill(m):
-            key = m[3]
-            if key not in known.get(page, {}):
-                problems.append(f'{page}.html: data-x="{key}"에 넣을 값이 엑셀에 없음')
+            start, old, end = (m['open'], m['old'], m['close']) if m['key'] else (m['open2'], m['old2'], m['close2'])
+            key, _, form = (m['key'] or m['key2']).partition('|')
+            used.add(key)
+            if values.get(key) is None:
+                row = '.'.join(key.split('.')[:-1])  # 한 줄이 통째로 없으면 한 번만 알린다
+                problems.append(f'기획서가 쓰는 "{row}" 줄이 엑셀에 없습니다. 줄을 지우거나 이름을 바꿨다면 되돌려 주세요')
                 return m[0]
-            new = known[page][key]
-            if new != m[4]:
-                if key.endswith('.rows'):
-                    old_rows, new_rows = (re.findall(r'<tr>.*?</tr>', t) for t in (m[4], new))
-                    count = sum(a != b for a, b in zip(old_rows, new_rows)) + abs(len(old_rows) - len(new_rows))
-                    changes.append(f'{page}.html 표 {count}줄')
+            new = show(values[key], form)
+            if new != old:
+                if '<tr' in new:
+                    a, b = (re.findall(r'<tr>.*?</tr>', t) for t in (old, new))
+                    what = f'{key}: 표 {sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))}줄'
+                elif '<div' in new:
+                    what = f'{key}: 그림'
                 else:
-                    changes.append(f'{page}.html {key}: {m[4] or "없음"} → {new or "없음"}')
-            return m[1] + new + m[5]
-        pages[page] = SLOT.sub(fill, text)
-    return pages, problems, list(dict.fromkeys(changes))
+                    what = f'{key}: {words(old) or "없음"} → {words(new) or "없음"}'
+                    pair = [NUMBER.findall(words(t)) for t in (old, new)]
+                    if len(pair[0]) == len(pair[1]):
+                        moved.update({x: y for x, y in zip(*pair) if x != y and len(re.sub(r'\D', '', x)) >= 3})
+                changes.setdefault(what, {})[page] = True
+            return start + new + end
+        filled[page] = SLOT.sub(fill, text)
+    # 엑셀에 새로 넣은 줄은 기획서에 자리가 없으면 조용히 빠지므로 알려 준다
+    for prefix, label in places.items():
+        if not any(k.startswith(prefix + '.') for k in used):
+            problems.append(f'{label}은(는) 기획서에 자리가 없습니다. 줄을 지우거나, 기획서에 자리를 먼저 만들어 주세요')
+    if problems:
+        return pages, {}, list(dict.fromkeys(problems)), [], []
+    check = [line for page, text in filled.items() for line in leftovers(page, text, moved)] if moved else []
+    return filled, values, problems, [f'{what} ({", ".join(where)})' for what, where in changes.items()], check
