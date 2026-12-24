@@ -5,6 +5,7 @@ _rows 는 {"이름의 앞부분": 설명} 이다. 기획서에 자리가 없는 
 """
 import json
 import math
+import re
 
 from sheets import SheetError, comma, escape, percent, plain, read_sheet, round_half, show, table
 
@@ -426,6 +427,100 @@ def blessing(path, known):
     return v
 
 
+ITEM_FORMS = {'비율': percent, '배율': percent, '배': lambda x: plain(x) + '배', '계수': lambda x: '공격력의 ' + percent(x), '초': lambda x: plain(x) + '초',
+              '횟수': lambda x: plain(x) + '회', '칸': lambda x: plain(x) + '칸', '각도': lambda x: f'초당 {plain(x)}도'}  # 효과 유형의 값 형식
+
+
+def items(path, _):
+    """콘텐츠 9장의 아이템, 태그, 효과 표. 줄 수가 달라져도 되도록 표를 통째로 만든다."""
+    def split(text):
+        return [t.strip() for t in (text or '').split(',') if t.strip()]
+
+    def grid(heads, rows):
+        return ('<div class="table-wrapper"><table><thead><tr>' + ''.join(f'<th>{h}</th>' for h in heads) + '</tr></thead><tbody>\n'
+                + '\n'.join('<tr>' + ''.join(c if c.startswith('<td') else f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '\n</tbody></table></div>')
+
+    tags = table(path, '태그', {'태그': 'name', '뜻': 'text'})
+    triggers = table(path, '발동', {'발동': 'id', '시점': 'when', '판정 규칙': 'rule'})
+    kinds = table(path, '효과 유형', {'효과': 'id', '값 형식': 'value', '보조값 형식': 'param', '계산': 'rule'})
+    const = table(path, '상수', {'key': 'key', '값': 'value', '설명': 'note'})
+    goods = table(path, '아이템', {'id': 'id', 'name': 'name', 'disc': 'text', 'gold': ('gold', 0, 9999), 'tag': 'tag?', 'icon': 'icon', '임의': 'draft?'})
+    if 'debuff_status' not in const:
+        raise SheetError('"상수" 시트에 "debuff_status" 줄이 없습니다')
+    for k in kinds.values():
+        for part in ('value', 'param'):
+            if k[part] not in (*ITEM_FORMS, '태그', '없음'):
+                raise SheetError(f'"효과 유형" 시트의 {k["id"]}: 형식 "{k[part]}"을(를) 알 수 없습니다. {", ".join(ITEM_FORMS)}, 태그, 없음 중 하나여야 합니다')
+    for g in goods.values():
+        g['tags'], g['fx'] = split(g['tag']), []
+        lost = [t for t in g['tags'] if t not in tags]
+        if lost:
+            raise SheetError(f'"아이템" 시트의 {g["id"]}: 태그 "{lost[0]}"이(가) "태그" 시트에 없습니다')
+
+    # 한 아이템이 여러 줄을 가질 수 있어 id, 발동, 효과를 묶어 줄 이름으로 쓴다
+    effects = table(path, '효과', {'id': 'id', '발동': 'trigger', '효과': 'kind', 'name': 'name', '조건': 'when?', '확률': ('chance?', 0, 1),
+                                 '값': 'value?', '보조값': 'param?', '임의': 'draft?'}, keys=3)
+    for e in effects.values():
+        spot = f'"효과" 시트의 {e["id"]} {e["kind"]}'
+        if e['id'] not in goods or goods[e['id']]['name'] != e['name']:
+            raise SheetError(f'{spot}: id와 name이 "아이템" 시트와 맞지 않습니다')
+        if e['trigger'] not in triggers or e['kind'] not in kinds:
+            raise SheetError(f'{spot}: 발동과 효과는 "발동", "효과 유형" 시트에 있는 이름이어야 합니다')
+        if e['when'] and not re.fullmatch(r'상태:.+|디버프 수:[1-9]', e['when']):
+            raise SheetError(f'{spot}: 조건 "{e["when"]}"은(는) "상태:침묵"이나 "디버프 수:2"처럼 적어야 합니다')
+        for part, label in (('value', '값'), ('param', '보조값')):
+            form, raw = kinds[e['kind']][part], e[part]
+            if (form == '없음') != (raw is None):
+                raise SheetError(f'{spot}: {label} 칸을 {"비워 두어야" if form == "없음" else "채워야"} 합니다')
+            if form == '태그' and raw not in tags:
+                raise SheetError(f'{spot}: 태그 "{raw}"이(가) "태그" 시트에 없습니다')
+            if form in ITEM_FORMS:
+                try:
+                    number = float(raw)
+                except ValueError:
+                    raise SheetError(f'{spot}: {label} "{raw}"은(는) 숫자여야 합니다') from None
+                if form == '비율' and abs(number) > 1:
+                    raise SheetError(f'{spot}: {label} {raw}은(는) {percent(number)}라는 뜻이 됩니다. 30%라면 30% 또는 0.3으로 적어 주세요')
+                e[part + '_raw'], e[part] = number, ITEM_FORMS[form](number)
+        e['chance'] = None if e['chance'] is None else percent(e['chance'])
+        goods[e['id']]['fx'].append(e)
+
+    draft = ' <span class="arb">임의</span>'
+    art = path.parents[2] / 'site' / 'assets' / 'img' / 'art'
+    rows = []
+    for g in goods.values():
+        first = g['fx'][0] if g['fx'] else {}
+        text = g['text']
+        for slot, value in {'확률': first.get('chance'), '값': first.get('value'), '보조값': first.get('param'), '조건': (first.get('when') or '').partition(':')[2]}.items():
+            if '{' + slot + '}' in text:
+                if not value:
+                    raise SheetError(f'"아이템" 시트의 {g["id"]}: disc가 {{{slot}}}을(를) 쓰는데 "효과" 시트에 그 값이 없습니다')
+                text = text.replace('{' + slot + '}', value)
+        picture = next((f for f in (f'item_{g["icon"][:-4]}.webp', f'goods_{g["icon"][:-4]}.webp') if (art / f).is_file()), None)
+        shown = f'<img src="assets/img/art/{picture}" alt="" loading="lazy">' if picture else '<span class="status status-tbd">미제작</span><br>'
+        rows.append([f'<code>{escape(g["id"])}</code>', f'<td class="pic">{shown}{escape(g["name"])}</td>',
+                     escape(text) + ('' if g['fx'] else ' <span class="status status-tbd">[TBD]</span>'),
+                     comma(g['gold']) + (draft if 'gold' in split(g['draft']) else ''), ' · '.join(map(escape, g['tags'])) or '—'])
+    v = {'item.list': grid(['id', 'name', 'disc', 'gold', 'tag'], rows)}
+    v['item.tags'] = grid(['태그', '뜻', '아이템'], [[f'<strong>{escape(t["name"])}</strong>', escape(t['text']),
+                          ' · '.join(escape(g['name']) for g in goods.values() if t['name'] in g['tags']) or '—'] for t in tags.values()])
+
+    def cell(e, part, label):
+        return '—' if e[part] is None else escape(e[part]) + (draft if label in split(e['draft']) else '')
+    v['item.effects'] = grid(['아이템', '발동', '조건', '효과', '확률', '값', '보조값'], [
+        [escape(e['name']), f'<code>{e["trigger"]}</code>', escape(e['when'] or '—'), f'<code>{e["kind"]}</code>',
+         cell(e, 'chance', '확률'), cell(e, 'value', '값'), cell(e, 'param', '보조값')] for g in goods.values() for e in g['fx']])
+    v['item.triggers'] = grid(['발동', '시점', '판정 규칙'], [[f'<code>{t["id"]}</code>', escape(t['when']), escape(t['rule'])] for t in triggers.values()])
+    v['item.kinds'] = grid(['효과', '값', '보조값', '계산'], [[f'<code>{k["id"]}</code>', *(k[p] if k[p] != '없음' else '—' for p in ('value', 'param')), escape(k['rule'])] for k in kinds.values()])
+    v['item.debuffs'] = ' · '.join(map(escape, split(const['debuff_status']['value'])))
+    v['item.total'], v['item.passive'] = len(goods), sum(g['gold'] for g in goods.values() if g['fx'])
+    for e in effects.values():
+        if e['kind'] == 'attack_add_per_tag':
+            count = sum(e['param'] in g['tags'] for g in goods.values())
+            v['item.pertag.count'], v['item.pertag.max'] = count, count * e['value_raw']
+    return v
+
+
 def game_data(values):
     """계산기와 그래프가 읽는 자바스크립트 파일."""
     def tidy(x):
@@ -439,4 +534,5 @@ def game_data(values):
 
 
 # 엑셀 파일과 값을 만드는 함수. 뒤의 함수는 앞에서 만든 값을 쓸 수 있으므로 순서를 지킨다
-BOOKS = [('전투수치.xlsx', combat), ('무기강화.xlsx', weapon_upgrade), ('무기효과.xlsx', weapon_effects), ('축복.xlsx', blessing)]
+BOOKS = [('전투수치.xlsx', combat), ('무기강화.xlsx', weapon_upgrade), ('무기효과.xlsx', weapon_effects), ('축복.xlsx', blessing),
+         ('아이템.xlsx', items)]

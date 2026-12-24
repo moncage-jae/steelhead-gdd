@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.20.0</title>
+<title>버킷헤드 전투 기획서 v2.20.1</title>
 <meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.20.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
-<div class="doc-meta"><span class="version">v2.20.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.20.1</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
+<div class="doc-meta"><span class="version">v2.20.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -214,7 +214,7 @@ flowchart TD
 <h3 id="s5-2">5.2 방어력 감소 계산 예</h3>
 
 <h3 id="s5-3">5.3 디버프로 세는 것</h3>
-<p>모닝스타 「합병증」「2차 감염」처럼 "디버프"를 세는 노드는 <strong>출혈 · 독 · 둔화 · 속박 · 방어력 감소 · 파쇄</strong>만 센다. 기절 · 넉백 · 경직은 세지 않는다.</p>
+<p>모닝스타 「합병증」「2차 감염」처럼 "디버프"를 세는 노드는 <strong>출혈 · 독 · 둔화 · 속박 · 방어력 감소 · 파쇄</strong>만 센다. 기절 · 넉백 · 경직은 세지 않는다. 아이템이 세는 디버프는 <a class="xref" href="content.html#s9-5">콘텐츠 9.5</a>를 따른다.</p>
       </section>
 
       <!-- ════════ 6. 전투 상태 정의 ════════ -->
@@ -810,7 +810,8 @@ func cancel_motion(to):
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v2.20.0</td><td>변경</td><td>상점 가격 배율 (3장)</td><td>던전 상점 가격에 적용, 올림 → 반올림</td><td>—</td></tr>
+            <tbody><tr><td>v2.20.1</td><td>추가</td><td>디버프로 세는 것 (5.3)</td><td>—</td><td>아이템 기준은 콘텐츠 9.5로 연결</td><td>—</td></tr>
+<tr><td>v2.20.0</td><td>변경</td><td>상점 가격 배율 (3장)</td><td>던전 상점 가격에 적용, 올림 → 반올림</td><td>—</td></tr>
 <tr><td>v2.20.0</td><td>정리</td><td>공격 범위 (2.4)</td><td>넓이 기준 확정 표시</td><td>—</td></tr>
 <tr><td>v2.19.0</td><td>추가</td><td>엑셀 연동 (1~4장 · 6.3 · 6.5 · 7.1 · 8 · 8.1 · 10장)</td><td><code>전투수치.xlsx</code>에서 읽어 표 · 구간 막대 · 계산기를 채움</td><td>값은 그대로</td></tr>
 <tr><td>v2.19.0</td><td>정정</td><td>분화 무기 평균 계수 (6.3)</td><td>모닝스타 1.29 → 1.295, 방패 1.01 → 1.015</td><td>반올림하지 않은 값으로 표기</td></tr>
