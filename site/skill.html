@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 스킬 기획서 v1.7.2</title>
+<title>버킷헤드 스킬 기획서 v1.8.0</title>
 <meta name="description" content="무기마다 하나씩 가지는 고유 능력 &quot;스킬&quot;의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 전투 기획서를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html" aria-current=page>스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.7.2</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
-<div class="doc-meta"><span class="version">v1.7.2</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.8.0</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
+<div class="doc-meta"><span class="version">v1.8.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -142,7 +142,7 @@ stateDiagram-v2
             </tbody>
           </table>
         </div>
-        <p class="ref">대장장이 강화 항목(무기 효과 10종에 스킬 항목을 넣을지, 별도 슬롯을 둘지)과 스킬트리의 스킬 추가 효과 노드는 아직 없다 <span class="status status-tbd">[TBD]</span></p>
+        <p class="ref">대장장이의 스킬 강화는 데모 이후에 넣는다. 칸을 늘리지 않고 무기 효과 10칸 중 일부를 스킬 항목으로 바꾼다.</p>
 
         <h3 id="s2-6">2.6 해금 · 분화 · UI · 보스</h3>
         <ul>
@@ -163,7 +163,7 @@ stateDiagram-v2
             <tbody>
               <tr><td>투사체</td><td>1발, 차지 없음</td><td>—</td></tr>
               <tr><td>속도 · 사거리 · 크기 · 관통</td><td>현재 구현값</td><td>special_greatsword2.gd의 값</td></tr>
-              <tr><td>스킬 계수</td><td><strong>1.5</strong> (공격력 200 기준 300)</td><td><span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>스킬 계수</td><td><strong>1.5</strong> (공격력 200 기준 300)</td><td></td></tr>
               <tr><td>쿨타임</td><td>4.0초</td><td>공통</td></tr>
             </tbody>
           </table>
@@ -193,11 +193,11 @@ stateDiagram-v2
               <tr><td>지속시간</td><td><strong>15초</strong></td><td>15초가 지나면 자동 종료</td></tr>
               <tr><td>최대 체력</td><td>× 0.5 (기본 1000 → 500)</td><td>—</td></tr>
               <tr><td>켤 때 현재 체력</td><td>새 최대 체력보다 높으면 <strong>깎는다</strong>, 낮으면 그대로</td><td>—</td></tr>
-              <tr><td>피해 증가</td><td>최종 피해 <strong>+30%</strong></td><td><span class="status status-review">[검토필요]</span></td></tr>
-              <tr><td>흡혈</td><td><strong>+8%p</strong> (기본 5% → 13%)</td><td><span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>피해 증가</td><td>최종 피해 <strong>+30%</strong></td><td></td></tr>
+              <tr><td>흡혈</td><td><strong>+8%p</strong> (기본 5% → 13%)</td><td></td></tr>
               <tr><td>흡혈 대상</td><td><strong>모든 피해</strong> — 일반타 · 스킬 · 독 · 장판 · 폭발 · 상태이상 피해 포함</td><td>—</td></tr>
               <tr><td>종료 시 최대 체력</td><td>원래대로 (현재 체력은 그대로 두고 아래 회복을 더한다)</td><td>—</td></tr>
-              <tr><td>종료 회복</td><td>버서커 중 입힌 최종 피해 합 × <strong>15%</strong>, 최대 체력을 넘지 않음</td><td><span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>종료 회복</td><td>버서커 중 입힌 최종 피해 합 × <strong>15%</strong>, 최대 체력을 넘지 않음</td><td></td></tr>
             </tbody>
           </table>
         </div>
@@ -244,14 +244,14 @@ flowchart LR
           <table>
             <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
             <tbody>
-              <tr><td>선딜</td><td>0.05초</td><td><span class="status status-review">[검토필요]</span></td></tr>
-              <tr><td>패링 판정</td><td><strong>0.30초</strong></td><td>롱소드 분화의 패링(0.25초)보다 조금 넉넉하게 <span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>선딜</td><td>0.05초</td><td></td></tr>
+              <tr><td>패링 판정</td><td><strong>0.20초</strong> <span class="arb">임의</span></td><td>롱소드 분화의 패링(0.25초)보다 짧다</td></tr>
               <tr><td>패링 가능한 공격</td><td><strong>모든 공격</strong> — 근접 · 투사체 · 돌진 · 자폭 · 보스 패턴</td><td>—</td></tr>
               <tr><td>성공 시 피해</td><td>들어온 공격의 피해를 <strong>무시</strong></td><td>성공했을 때만</td></tr>
               <tr><td>성공 시 반격</td><td><strong>즉시</strong> 범위 피해 + 넉백, 자세 종료</td><td>—</td></tr><tr><td>반격 중 상태</td><td><strong>조작 불가 · 무적</strong></td><td>반격 동작이 끝날 때까지. 막은 공격의 피해 · 넉백 · 상태이상도 모두 무시한다</td></tr>
-              <tr><td>범위</td><td>반경 3칸 원형</td><td><span class="status status-review">[검토필요]</span></td></tr>
-              <tr><td>스킬 계수</td><td><strong>2.0</strong> (공격력 200 기준 400)</td><td><span class="status status-review">[검토필요]</span></td></tr>
-              <tr><td>넉백</td><td>1.5칸</td><td>망치 공격3(1.2칸)보다 크게 <span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>범위</td><td>반경 3칸 원형</td><td></td></tr>
+              <tr><td>스킬 계수</td><td><strong>2.0</strong> (공격력 200 기준 400)</td><td></td></tr>
+              <tr><td>넉백</td><td>1.5칸</td><td>망치 공격3(1.2칸)보다 크게</td></tr>
               <tr><td>실패 (판정 중 공격 없음)</td><td>후딜 <strong>0.5초</strong>, 쿨타임은 그대로 돈다</td><td>0.5초는 임의값</td></tr>
               <tr><td>쿨타임</td><td>4.0초 — 성공해도 같다</td><td>—</td></tr>
             </tbody>
@@ -260,7 +260,7 @@ flowchart LR
         <div class="mermaid">
 flowchart LR
     IN["스킬 입력"] --> ST["선딜 0.05초"]
-    ST --> PW["패링 판정 0.30초"]
+    ST --> PW["패링 판정 0.20초"]
     PW -->|"공격 들어옴"| OK["성공 - 피해 무시, 반경 3칸 범위 피해 + 넉백"]
     PW -->|"공격 없음"| NG["실패 - 후딜 0.5초"]
     OK --> END["종료"]
@@ -286,9 +286,9 @@ flowchart LR
             <tbody>
               <tr><td>입력</td><td>누르면 홀드 시작, <strong>떼면 돌진</strong></td><td>—</td></tr>
               <tr><td>최대 홀드 시간</td><td>없음 — 원하는 만큼 누르고 있을 수 있다</td><td>—</td></tr>
-              <tr><td>효과 상한 도달</td><td>홀드 <strong>1.0초</strong></td><td>그 뒤로는 더 눌러도 거리 · 데미지가 늘지 않는다 <span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>효과 상한 도달</td><td>홀드 <strong>1.0초</strong></td><td>그 뒤로는 더 눌러도 거리 · 데미지가 늘지 않는다</td></tr>
               <tr><td>돌진 거리</td><td>탭 <strong>4칸</strong> → 1초 홀드 <strong>8칸</strong> (선형)</td><td>기본 대시(3칸)보다 항상 멀다</td></tr><tr><td>돌진 시간</td><td>거리와 관계없이 <strong>0.7초</strong></td><td>멀리 갈수록 빠르다</td></tr><tr><td>판정 세로폭</td><td><strong>3칸</strong></td><td>—</td></tr><tr><td>후딜</td><td>없음</td><td>돌진이 끝나면 바로 다음 행동</td></tr><tr><td>홀드 중 행동</td><td>모두 불가</td><td>버튼을 떼서 발사하는 것만 가능</td></tr>
-              <tr><td>스킬 계수</td><td>탭 <strong>1.0</strong> (200) → 1초 홀드 <strong>2.5</strong> (500) (선형)</td><td>상한 있음, 값은 임의 <span class="status status-review">[검토필요]</span></td></tr>
+              <tr><td>스킬 계수</td><td>탭 <strong>1.0</strong> (200) → 1초 홀드 <strong>2.5</strong> (500) (선형)</td><td>상한 있음</td></tr>
               <tr><td>무적</td><td>돌진 <strong>전체</strong></td><td>—</td></tr>
               <tr><td>타격</td><td>경로의 적 <strong>전부</strong>, 적마다 1회. 치명타 적용</td><td>—</td></tr>
               <tr><td>적 · 지형</td><td>적은 통과, 지형은 통과 못 함 (벽에 닿으면 그 자리에서 멈춤)</td><td>—</td></tr>
@@ -319,7 +319,7 @@ flowchart LR
       <!-- ════════ 8. 데이터 ════════ -->
       <section>
         <h2 id="s8">8. 데이터 변수</h2>
-        <p>변수명은 코드 규칙을 따른다. 무기별 값은 스킬 데이터 테이블(신규)에 둔다 <span class="status status-tbd">[TBD]</span>.</p>
+        <p>변수명은 코드 규칙을 따른다. 무기별 값은 스킬 데이터 테이블(신규)에 둔다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>변수명</th><th>소유</th><th>설명</th><th>초기값</th></tr></thead>
@@ -384,15 +384,12 @@ flowchart LR
         <h2 id="s10">10. 남은 항목</h2>
 <h3 id="s10-1">10.1 수치 튜닝 (임의 초기값)</h3>
         <ul>
-          <li>스킬 계수 — 창 1.5 · 망치 2.0 · 도 1.0~2.5</li>
-          <li>버서커 — 피해 +30% · 흡혈 +8%p · 종료 회복 15%</li>
-          <li>패링 — 선딜 0.05 · 판정 0.30 · 실패 후딜 0.5초 · 반경 3칸 · 넉백 1.5칸</li>
-          <li>대쉬 — 거리 4~8칸 · 상한 홀드 1.0초</li>
+          <li>망치 패링 — 판정 0.20초 · 실패 후딜 0.5초</li>
           <li>분화 스킬 8종 전부 (12장)</li>
         </ul>
         <h3 id="s10-2">10.2 이후 단계</h3>
         <ul>
-          <li>대장장이 스킬 강화 항목 · 스킬트리 스킬 추가 효과 노드</li>
+          <li>대장장이 스킬 강화 항목 (데모 이후)</li>
           <li>궁극기 정의 (데모 이후)</li>
         </ul>
       </section>
@@ -417,7 +414,7 @@ flowchart LR
               <tr><td>버서커 흡혈이 독 피해에도 적용되는가</td><td>독 틱 피해 × 13% 회복</td></tr>
               <tr><td>버서커 15초 자동 종료와 회복</td><td>최대 체력 1000 복귀, 입힌 피해 × 15% 회복 (최대 체력 초과 없음)</td></tr>
               <tr><td>버서커 끄기에 쿨이 걸리는가</td><td>켜고 4초 안에는 끌 수 없음</td></tr><tr><td>버서커 켜기 · 끄기 중 행동</td><td>0.2초 동안 이동 · 대시 · 공격 입력 무시</td></tr><tr><td>다타 스킬의 적중 효과</td><td>봉 대시 3회 타격 → 치명타 판정 3번, 연격 +3</td></tr>
-              <tr><td>패링 성공</td><td>판정 0.30초 안에 들어온 공격 피해 0, 즉시 반경 3칸 400 피해 + 넉백 1.5칸</td></tr>
+              <tr><td>패링 성공</td><td>판정 0.20초 안에 들어온 공격 피해 0, 즉시 반경 3칸 400 피해 + 넉백 1.5칸</td></tr>
               <tr><td>패링이 투사체 · 보스 패턴에도 통하는가</td><td>모든 공격에서 성공 처리</td></tr>
               <tr><td>패링 실패</td><td>후딜 0.5초, 쿨 4초 정상 진행</td></tr>
               <tr><td>도 대쉬 탭 / 1초 홀드</td><td>4칸 · 200 / 8칸 · 500. 2초 홀드도 8칸 · 500</td></tr><tr><td>도 대쉬 돌진 시간</td><td>4칸이든 8칸이든 0.7초, 세로 3칸 판정, 끝난 뒤 후딜 0</td></tr>
@@ -440,7 +437,7 @@ flowchart LR
         <div class="table-wrapper"><table><thead><tr><th>기본</th><th>분화</th><th>스킬</th><th>쿨</th><th>계수</th><th>범위 · 기타</th></tr></thead><tbody><tr><td>창</td><td>스태프</td><td><strong>마력 폭발</strong> — 자기 주변 원형 피해. 시전하는 순간 3초간 주는 피해 ×1.5</td><td>5.0초</td><td>1.5</td><td>반경 2.5칸 · 넉백 1칸</td></tr><tr><td>창</td><td>봉</td><td><strong>대시 3회 타격</strong> — 입력 방향으로 짧게 돌진, 경로의 적에게 3회씩</td><td>4.0초</td><td>0.6 × 3타</td><td>돌진 2칸 · 무적 없음 · 넉백 0.1칸 · 공중 가능</td></tr><tr><td>도</td><td>롱소드</td><td><strong>받아치기</strong> — 패링 성공 시 피해를 막고 반격, 빈틈 표식</td><td>1.7초</td><td>반격 1.5</td><td>판정 0.25초 · 실패 후딜 0.4초 · 넉백 1칸</td></tr><tr><td>도</td><td>발톱</td><td><strong>일섬</strong> — 입력 방향 돌진 베기. 광기가 가득이면 유일섬</td><td>4.0초</td><td>1.2 → 홀드 2.4</td><td>돌진 3~6칸 · 1초 · 세로 1칸</td></tr><tr><td>대검</td><td>에고소드</td><td><strong>포식</strong> — 전방 큰 범위 피해, 약간 전진. 처치 시 살점 확정</td><td><strong>4.0초</strong></td><td>2.0</td><td>전방 2.5칸 · 전진 0.5칸. 50 · 100 · 150중첩에서 강화</td></tr><tr><td>대검</td><td>너클</td><td><strong>지면 폭발</strong> — 열기 최대 10 소모, 발밑 원형 피해</td><td>4.0초</td><td>1.0 + 열기 1당 0.1 (최대 2.0)</td><td>반경 2칸. 공중이면 즉시 하강 후 폭발</td></tr><tr><td>망치</td><td>모닝스타</td><td><strong>내려찍기</strong> — 바라보는 쪽 먼저, 이어서 반대쪽. 출혈 100%</td><td>4.0초</td><td>1.0 × 2타</td><td>좌우 각 1.5칸 · 위쪽 2칸</td></tr><tr><td>망치</td><td>방패</td><td><strong>패링</strong> — 성공하면 스킬 쿨 초기화, 초당 3 회복 버프</td><td>4.0초</td><td>반격 1.0</td><td>판정 0.30초 · 실패 후딜 0.5초</td></tr></tbody></table></div>
         <p class="ref"><span class="arb">임의</span>가 붙은 값은 제안값이며 플레이 테스트 후 조정한다.</p>
 <h3 id="s12-2">12.2 스킬별 상세 규칙</h3>
-<h4 id="h-스태프-마력-폭발">스태프 — 마력 폭발</h4><ul><li>피해 ×1.5 버프는 적을 맞혔는지와 관계없이 <strong>시전 즉시</strong> 켜진다.</li><li>"원거리" 효과는 기본 마력탄(차지 포함) · 착탄 폭발 · 6방향 마력탄 · 마력 폭발에 모두 적용한다.</li></ul><h4 id="h-봉-대시-3회-타격">봉 — 대시 3회 타격</h4><ul><li>돌진 시간 0.3초 · 타격 간격 0.1초 · 판정 세로 1.5칸 <span class="arb">임의</span></li><li>돌진하는 동안 적 투사체를 지운다. 「이연격」을 찍으면 2회까지 충전하고 연달아 쓸 수 있다.</li></ul><h4 id="h-롱소드-받아치기">롱소드 — 받아치기</h4><ul><li>막는 공격: <strong>근접 · 돌진 · 투사체</strong>. 독 · 장판 같은 지속 피해는 막지 못한다.</li><li>한 번 성공하면 판정이 끝날 때까지 뒤따르는 공격도 모두 무시한다. "패링 성공 시" 효과는 시전 1회에 1번만 발동한다.</li><li>반격은 <strong>막은 적</strong>을 때리고 1칸 밀어낸다. 투사체를 막으면 쏜 적에게 멀리서 빈틈 표식을 남긴다.</li><li>기절은 「반격」 노드를 찍어야 생긴다. 기본 상태에서는 표식만 남긴다.</li><li>선딜 0.05초 — 망치 패링과 같다 <span class="arb">임의</span></li></ul><h4 id="h-발톱-일섬과-유일섬">발톱 — 일섬과 유일섬</h4><ul><li>최대 홀드 4.0초, 홀드 중 이동 불가, 맞아도 끊기지 않음, 공중에서는 수평 돌진.</li><li>「끝까지 당기기」는 피해만 3.0까지 늘리고 거리는 6칸 그대로다. 「달려들기」는 최소 · 최대 거리 모두 +0.3칸.</li><li><strong>유일섬</strong>은 돌진하지 않고 <strong>방 안의 모든 적</strong>을 친다. 홀드 배율은 그대로 적용한다. 계수 1.8 → 홀드 3.6 <span class="arb">임의</span></li><li>분신은 본체 피해의 0.6배이고 침묵 · 광기 충전 · 출혈을 모두 적용한다. 일반 일섬에서만 생긴다.</li><li>「목 긋기」의 침묵 시간은 1.5초다 <span class="arb">임의</span></li></ul><h4 id="h-에고소드-포식의-단계">에고소드 — 포식의 단계</h4><div class="table-wrapper"><table><thead><tr><th>단계</th><th>살점</th><th>계수</th><th>범위</th><th>모션 (선딜 / 판정 / 후딜)</th><th>처치 회복</th></tr></thead><tbody><tr><td>포식</td><td>0~49</td><td>2.0</td><td>전방 2.5칸</td><td>0.35 / 0.15 / 0.40초 <span class="arb">임의</span></td><td>—</td></tr><tr><td>포식2</td><td>50~99</td><td><strong>2.4</strong></td><td>전방 2.5칸</td><td>포식과 같음</td><td>적당 5</td></tr><tr><td>포식3</td><td>100~149</td><td>0.8 + 0.8 + 1.6 = 3.2 <span class="arb">임의</span></td><td>원형 반경 3칸 <span class="arb">임의</span></td><td>0.40 / 0.60 / 0.50초, 0.2초 간격 3타 <span class="arb">임의</span></td><td>적당 10</td></tr><tr><td>글러트니</td><td>150 이상 (최종 노드)</td><td>4.0 <span class="arb">임의</span></td><td>원형 반경 4칸 <span class="arb">임의</span></td><td>0.60 / 0.20 / 0.60초 <span class="arb">임의</span></td><td>—</td></tr></tbody></table></div><ul><li>포식3은 앞 두 타보다 마지막 타가 강하다. 1 · 2단계는 같은 모션, 3단계만 따로 만든다.</li><li>글러트니는 살점 150을 유지하는 동안 포식을 완전히 대신하고 쿨마다 쓸 수 있다.</li><li>글러트니 버프 8초: 공격 속도 +30% · 공격력 +30% · 흡혈 +5%p <span class="arb">임의</span>. 쿨이 4초라 살점을 지키면 항상 켜져 있다 <span class="status status-review">[검토필요]</span></li></ul><h4 id="h-너클-지면-폭발">너클 — 지면 폭발</h4><ul><li>선딜 0.30 / 판정 0.10 / 후딜 0.40초 · 넉백 0.5칸 <span class="arb">임의</span></li><li>적중하면 타박상도 1중첩 쌓는다.</li></ul><h4 id="h-모닝스타-내려찍기와-다발성-외상">모닝스타 — 내려찍기와 다발성 외상</h4><ul><li>내려찍기: 선딜 0.30초, 두 타 간격 0.35초, 후딜 0.40초, 넉백 0.8칸 <span class="arb">임의</span></li><li>「다발성 외상」 회전: 3초 동안 0.5초마다 1타(6타), 타당 1.0, 반경 2.5칸, 넉백 없음 <span class="arb">임의</span></li><li>회전 중에는 <strong>느리게 이동</strong>할 수 있고(평소의 40% <span class="arb">임의</span>) 대시로 바로 끊을 수 있다.</li></ul><h4 id="h-방패-패링">방패 — 패링</h4><ul><li>판정 규칙은 망치 패링과 같아 지속 피해도 막는다. 성공하면 5초 <span class="arb">임의</span> 동안 초당 체력 3을 회복한다.</li><li>반격 범위 반경 2칸 · 넉백 1칸 <span class="arb">임의</span></li></ul><h3 id="s12-3">12.3 패링 3종 비교</h3><div class="table-wrapper"><table><thead><tr><th></th><th>망치 패링</th><th>롱소드 받아치기</th><th>방패 패링</th></tr></thead><tbody><tr><td>쿨타임</td><td>4.0초</td><td>1.7초</td><td>4.0초, 성공 시 초기화</td></tr><tr><td>판정 / 실패 후딜</td><td>0.30 / 0.5초</td><td>0.25 / 0.4초</td><td>0.30 / 0.5초</td></tr><tr><td>지속 피해</td><td>막는다</td><td>막지 못한다</td><td>막는다</td></tr><tr><td>반격 대상</td><td>반경 3칸 전부</td><td>막은 적</td><td>반경 2칸 <span class="arb">임의</span></td></tr><tr><td>얻는 것</td><td>큰 범위 피해 2.0</td><td>빈틈 표식</td><td>체력 회복 버프</td></tr></tbody></table></div>
+<h4 id="h-스태프-마력-폭발">스태프 — 마력 폭발</h4><ul><li>피해 ×1.5 버프는 적을 맞혔는지와 관계없이 <strong>시전 즉시</strong> 켜진다.</li><li>"원거리" 효과는 기본 마력탄(차지 포함) · 착탄 폭발 · 6방향 마력탄 · 마력 폭발에 모두 적용한다.</li></ul><h4 id="h-봉-대시-3회-타격">봉 — 대시 3회 타격</h4><ul><li>돌진 시간 0.3초 · 타격 간격 0.1초 · 판정 세로 1.5칸 <span class="arb">임의</span></li><li>돌진하는 동안 적 투사체를 지운다. 「이연격」을 찍으면 2회까지 충전하고 연달아 쓸 수 있다.</li></ul><h4 id="h-롱소드-받아치기">롱소드 — 받아치기</h4><ul><li>막는 공격: <strong>근접 · 돌진 · 투사체</strong>. 독 · 장판 같은 지속 피해는 막지 못한다.</li><li>한 번 성공하면 판정이 끝날 때까지 뒤따르는 공격도 모두 무시한다. "패링 성공 시" 효과는 시전 1회에 1번만 발동한다.</li><li>반격은 <strong>막은 적</strong>을 때리고 1칸 밀어낸다. 투사체를 막으면 쏜 적에게 멀리서 빈틈 표식을 남긴다.</li><li>기절은 「반격」 노드를 찍어야 생긴다. 기본 상태에서는 표식만 남긴다.</li><li>선딜 0.05초 — 망치 패링과 같다 <span class="arb">임의</span></li></ul><h4 id="h-발톱-일섬과-유일섬">발톱 — 일섬과 유일섬</h4><ul><li>최대 홀드 4.0초, 홀드 중 이동 불가, 맞아도 끊기지 않음, 공중에서는 수평 돌진.</li><li>「끝까지 당기기」는 피해만 3.0까지 늘리고 거리는 6칸 그대로다. 「달려들기」는 최소 · 최대 거리 모두 +0.3칸.</li><li><strong>유일섬</strong>은 돌진하지 않고 <strong>방 안의 모든 적</strong>을 친다. 홀드 배율은 그대로 적용한다. 계수 1.8 → 홀드 3.6 <span class="arb">임의</span></li><li>분신은 본체 피해의 0.6배이고 침묵 · 광기 충전 · 출혈을 모두 적용한다. 일반 일섬에서만 생긴다.</li><li>「목 긋기」의 침묵 시간은 1.5초다 <span class="arb">임의</span></li></ul><h4 id="h-에고소드-포식의-단계">에고소드 — 포식의 단계</h4><div class="table-wrapper"><table><thead><tr><th>단계</th><th>살점</th><th>계수</th><th>범위</th><th>모션 (선딜 / 판정 / 후딜)</th><th>처치 회복</th></tr></thead><tbody><tr><td>포식</td><td>0~49</td><td>2.0</td><td>전방 2.5칸</td><td>0.35 / 0.15 / 0.40초 <span class="arb">임의</span></td><td>—</td></tr><tr><td>포식2</td><td>50~99</td><td><strong>2.4</strong></td><td>전방 2.5칸</td><td>포식과 같음</td><td>적당 5</td></tr><tr><td>포식3</td><td>100~149</td><td>0.8 + 0.8 + 1.6 = 3.2 <span class="arb">임의</span></td><td>원형 반경 3칸 <span class="arb">임의</span></td><td>0.40 / 0.60 / 0.50초, 0.2초 간격 3타 <span class="arb">임의</span></td><td>적당 10</td></tr><tr><td>글러트니</td><td>150 이상 (최종 노드)</td><td>4.0 <span class="arb">임의</span></td><td>원형 반경 4칸 <span class="arb">임의</span></td><td>0.60 / 0.20 / 0.60초 <span class="arb">임의</span></td><td>—</td></tr></tbody></table></div><ul><li>포식3은 앞 두 타보다 마지막 타가 강하다. 1 · 2단계는 같은 모션, 3단계만 따로 만든다.</li><li>글러트니는 살점 150을 유지하는 동안 포식을 완전히 대신하고 쿨마다 쓸 수 있다.</li><li>글러트니 버프 8초: 공격 속도 +30% · 공격력 +30% · 흡혈 +5%p <span class="arb">임의</span>. 쿨이 4초라 살점을 지키면 항상 켜져 있다</li></ul><h4 id="h-너클-지면-폭발">너클 — 지면 폭발</h4><ul><li>선딜 0.30 / 판정 0.10 / 후딜 0.40초 · 넉백 0.5칸 <span class="arb">임의</span></li><li>적중하면 타박상도 1중첩 쌓는다.</li></ul><h4 id="h-모닝스타-내려찍기와-다발성-외상">모닝스타 — 내려찍기와 다발성 외상</h4><ul><li>내려찍기: 선딜 0.30초, 두 타 간격 0.35초, 후딜 0.40초, 넉백 0.8칸 <span class="arb">임의</span></li><li>「다발성 외상」 회전: 3초 동안 0.5초마다 1타(6타), 타당 1.0, 반경 2.5칸, 넉백 없음 <span class="arb">임의</span></li><li>회전 중에는 <strong>느리게 이동</strong>할 수 있고(평소의 40% <span class="arb">임의</span>) 대시로 바로 끊을 수 있다.</li></ul><h4 id="h-방패-패링">방패 — 패링</h4><ul><li>판정 규칙은 망치 패링과 같아 지속 피해도 막는다. 성공하면 5초 <span class="arb">임의</span> 동안 초당 체력 3을 회복한다.</li><li>반격 범위 반경 2칸 · 넉백 1칸 <span class="arb">임의</span></li></ul><h3 id="s12-3">12.3 패링 3종 비교</h3><div class="table-wrapper"><table><thead><tr><th></th><th>망치 패링</th><th>롱소드 받아치기</th><th>방패 패링</th></tr></thead><tbody><tr><td>쿨타임</td><td>4.0초</td><td>1.7초</td><td>4.0초, 성공 시 초기화</td></tr><tr><td>판정 / 실패 후딜</td><td>0.20 / 0.5초</td><td>0.25 / 0.4초</td><td>0.30 / 0.5초</td></tr><tr><td>지속 피해</td><td>막는다</td><td>막지 못한다</td><td>막는다</td></tr><tr><td>반격 대상</td><td>반경 3칸 전부</td><td>막은 적</td><td>반경 2칸 <span class="arb">임의</span></td></tr><tr><td>얻는 것</td><td>큰 범위 피해 2.0</td><td>빈틈 표식</td><td>체력 회복 버프</td></tr></tbody></table></div>
         <h4 id="h-정체성-구분">패링 3종의 차이</h4>
         <ul>
           <li><strong>롱소드 · 방패 · 망치 패링:</strong> 롱소드는 자주 받아쳐 표식을 쌓고, 방패는 연속으로 받아치며 회복하고, 망치는 한 번에 주변의 적을 모두 친다 (12.3).</li>
@@ -456,7 +453,10 @@ flowchart LR
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.7.2</td><td>확정</td><td>궁극기 (2.1 · 10.2)</td><td>TBD</td><td>데모 이후에 정함</td><td>—</td></tr>
+            <tbody><tr><td>v1.8.0</td><td>변경</td><td>망치 패링 판정 (5장 · 12.3)</td><td>0.30초</td><td>0.20초</td><td>길이는 임의</td></tr>
+<tr><td>v1.8.0</td><td>확정</td><td>기본 스킬 4종 수치 · 글러트니 버프 (3~6장 · 12.2)</td><td>검토필요</td><td>적힌 값으로 확정</td><td>—</td></tr>
+<tr><td>v1.8.0</td><td>확정</td><td>대장장이 스킬 강화 (2.5)</td><td>TBD</td><td>데모 이후. 기존 10칸 중 일부를 교체</td><td>—</td></tr>
+<tr><td>v1.7.2</td><td>확정</td><td>궁극기 (2.1 · 10.2)</td><td>TBD</td><td>데모 이후에 정함</td><td>—</td></tr>
 <tr><td>v1.7.1</td><td>정리</td><td>포식2 계수 (12.2)</td><td>검토필요</td><td>2.4 확정</td><td>—</td></tr>
 <tr><td>v1.7.0</td><td>추가</td><td>엑셀 연동 (7장)</td><td>일반 공격 DPS를 직접 기입</td><td><code>전투수치.xlsx</code>에서 계산한 값으로 채움</td><td>값은 그대로</td></tr>
 <tr><td>v1.6.2</td><td>패치</td><td>제목 (4.3 · 12.3)</td><td>비유로 쓴 제목</td><td>다른 시스템과 충돌하는 상황의 처리 · 패링 3종의 차이</td><td>—</td></tr>

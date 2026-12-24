@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 축복 기획서 v1.8.0</title>
+<title>버킷헤드 축복 기획서 v1.9.0</title>
 <meta name="description" content="로비 사제장이 내려 주는 런 1회 한정 축복. 색을 대변하는 옛 신 4종 중 하나를 골라 GIFT(은총)와 PAIN(대가)을 함께 받고, 선택적으로 시련 하나를 받아 그 신의 색을 번다. 모든 엔진 데이터는 blessing_datatable.xlsx가 정본이며, 수치는 플레이 후 확정한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,10 +15,10 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html" aria-current=page>축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>축복 기획서 <span class="ver">v1.8.0</span></h1><p class="lede">로비 <strong>사제장</strong>이 내려 주는 런 1회 한정 축복. 색을 대변하는 옛 신 4종 중 하나를 골라 <strong>GIFT(은총)와 PAIN(대가)</strong>을 함께 받고,
+<main id="main"><header class="doc-head"><h1>축복 기획서 <span class="ver">v1.9.0</span></h1><p class="lede">로비 <strong>사제장</strong>이 내려 주는 런 1회 한정 축복. 색을 대변하는 옛 신 4종 중 하나를 골라 <strong>GIFT(은총)와 PAIN(대가)</strong>을 함께 받고,
       선택적으로 <strong>시련</strong> 하나를 짊어져 그 신의 색을 번다. 수치와 문구는
       <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>축복.xlsx</code></a>에서 읽으며, 플레이 후 확정한다.</p>
-<div class="doc-meta"><span class="version">v1.8.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.9.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -162,7 +162,8 @@ digits = ratio 2 · float 2 · int 0          (Excel ROUND와 같은 반올림)<
 <h3 id="s5-1">5.1 규칙</h3>
 <ul>
 <li>TAKE를 누르면 그 신의 시련 선택 화면이 열린다. 시련은 <strong>난이도별 1개씩 3개</strong>를 위에서부터 중하 · 중 · 최상 순으로 나열한다.</li>
-<li>시련은 신의 풀에서 난이도마다 2개 중 1개를 무작위로 뽑는다. 단 <code>req_tag</code> 자격이 없는 시련은 추첨에서 뺀다 <span class="arb">임의</span></li>
+<li>시련은 신의 풀에서 난이도마다 2개 중 1개를 무작위로 뽑는다. 단 <code>req_tag</code> 자격이 없는 시련은 추첨에서 뺀다 <span class="arb">임의</span>. 자격이 필요한 시련은 24종 중 4종이고, 적에게 상태이상을 거는 수단이 있어야 나온다.
+<div class="table-wrapper"><table><thead><tr><th>시련</th><th>필요한 상태이상</th><th>채우는 무기</th></tr></thead><tbody><tr><td>Evil Eye · Plague</td><td>독</td><td>창(기본 공격의 독) · 도(대장간 9번 「서린 칼날」, +10부터)</td></tr><tr><td>Cursed Symbol · Hex Collector</td><td>아무 상태이상</td><td>위의 무기 · 망치(대장간 8번 「파쇄」) · 모닝스타(기본 공격의 출혈) · 방패(기본 공격의 둔화)</td></tr></tbody></table></div></li>
 <li>한 번 뽑힌 3개는 <strong>로비를 떠날 때까지 고정</strong>이며 세이브에도 남는다. 같은 신을 다시 열면 같은 3개가 나온다 <span class="arb">임의</span></li>
 <li>시련 행을 클릭하면 선택된다(한 번에 1개). 다른 행을 누르면 선택이 옮겨 간다.</li>
 <li>ACCEPT — 선택된 시련이 있으면 축복 확정. 없으면 경고 팝업(S3b).</li>
@@ -283,7 +284,7 @@ run_state.blessing = {                  # 던전 입장 ~ 런 종료
 <div class="table-wrapper"><table><thead><tr><th>필드</th><th>기록 시점</th><th>비고</th></tr></thead><tbody><tr><td><code>pending_blessing</code></td><td>ACCEPT · DENY · 자동 축복 확정 시</td><td>던전 입장 시 run_state로 옮기고 비운다</td></tr><tr><td><code>trial_cache</code></td><td>신의 시련 선택 화면을 처음 열 때</td><td>로비를 떠나면 비운다 <span class="arb">임의</span></td></tr><tr><td><code>run_state.blessing.tier</code></td><td>던전 입장 시</td><td>§3.2 확정 시점 규칙 — 이후 불변</td></tr><tr><td><code>progress</code> · <code>done</code></td><td>진행 이벤트마다</td><td>런 세이브에 포함</td></tr></tbody></table></div>
 <div class="info-box">GIFT · PAIN 실효값은 <strong>저장하지 않는다.</strong> god_id와 tier로 매번 다시 계산한다(대장장이 §6.6과 같은 원칙).</div>
 </section><section><h2 id="s8">8. 예외 처리</h2>
-<div class="table-wrapper"><table><thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead><tbody><tr><td>4색 수치 동점</td><td><code>sort_order</code>가 작은 신</td><td>§3.4</td></tr><tr><td>모든 색 0</td><td>단계 I, 자동 축복은 RAVOK</td><td>동점 규칙의 직접 결과</td></tr><tr><td>한 난이도의 시련 2개가 모두 자격 미달</td><td>그 칸을 비우고 2개만 제시</td><td>데이터상 각 난이도에 자격 없는 시련을 1개 이상 두어 실제로는 발생하지 않음</td></tr><tr><td>런 중 무기 효과가 꺼져 <code>req_tag</code> 자격 상실</td><td>시련은 유지. 달성이 막힐 수 있음</td><td>자격은 추첨 시점에만 검사 <span class="status status-review">[검토필요]</span></td></tr><tr><td>시련 보상으로 상한 초과</td><td><code>color_cap</code>으로 클램프, 초과분 소멸</td><td>—</td></tr><tr><td>경고 팝업이 열린 상태에서 ESC</td><td>팝업만 닫힘</td><td>아무 입력이나 닫기와 같은 규칙</td></tr><tr><td>시련 선택 중 강제 종료</td><td><code>trial_cache</code>와 직전 확정 축복 유지, 선택 중이던 시련은 버림</td><td>확정은 ACCEPT · DENY에서만 일어남</td></tr><tr><td>로비에서 강제 종료 후 재실행</td><td><code>pending_blessing</code> 복원, 추첨 결과도 복원</td><td>재실행으로 시련을 다시 뽑는 우회 차단</td></tr><tr><td><code>hold_gold_at_boss</code> — 보스방 재진입</td><td>첫 진입만 판정</td><td>—</td></tr><tr><td><code>take_hit</code> 중 사망</td><td>런 종료로 시련 소멸</td><td>—</td></tr><tr><td>축복 이동속도 감소와 다른 감속이 겹침</td><td>축복 기여분만 하한 <span data-x="c.move_speed_mult_floor|%">−15%</span>를 적용하고, 다른 감속과는 곱연산</td><td>전체 하한 0.6은 <a class="xref" href="combat.html#s3-1">전투 기획서 3.1</a></td></tr><tr><td>데이터에 GIFT 또는 PAIN 행 누락</td><td>누락된 쪽을 0으로 처리하고 카드에 “—” 표시, 경고 로그</td><td>부분 데이터로도 실행 가능해야 함</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead><tbody><tr><td>4색 수치 동점</td><td><code>sort_order</code>가 작은 신</td><td>§3.4</td></tr><tr><td>모든 색 0</td><td>단계 I, 자동 축복은 RAVOK</td><td>동점 규칙의 직접 결과</td></tr><tr><td>한 난이도의 시련 2개가 모두 자격 미달</td><td>그 칸을 비우고 2개만 제시</td><td>데이터상 각 난이도에 자격 없는 시련을 1개 이상 두어 실제로는 발생하지 않음</td></tr><tr><td>런 중 색 수치가 줄어 시련의 자격을 채운 무기 효과가 꺼질 때</td><td>시련을 받은 뒤에는 색 수치가 모자라도 그 효과를 끄지 않는다. 시련을 완료하거나 런이 끝나면 원래 규칙으로 돌아간다</td><td>시련을 깰 수 없게 되는 상황 방지</td></tr><tr><td>시련 보상으로 상한 초과</td><td><code>color_cap</code>으로 클램프, 초과분 소멸</td><td>—</td></tr><tr><td>경고 팝업이 열린 상태에서 ESC</td><td>팝업만 닫힘</td><td>아무 입력이나 닫기와 같은 규칙</td></tr><tr><td>시련 선택 중 강제 종료</td><td><code>trial_cache</code>와 직전 확정 축복 유지, 선택 중이던 시련은 버림</td><td>확정은 ACCEPT · DENY에서만 일어남</td></tr><tr><td>로비에서 강제 종료 후 재실행</td><td><code>pending_blessing</code> 복원, 추첨 결과도 복원</td><td>재실행으로 시련을 다시 뽑는 우회 차단</td></tr><tr><td><code>hold_gold_at_boss</code> — 보스방 재진입</td><td>첫 진입만 판정</td><td>—</td></tr><tr><td><code>take_hit</code> 중 사망</td><td>런 종료로 시련 소멸</td><td>—</td></tr><tr><td>축복 이동속도 감소와 다른 감속이 겹침</td><td>축복 기여분만 하한 <span data-x="c.move_speed_mult_floor|%">−15%</span>를 적용하고, 다른 감속과는 곱연산</td><td>전체 하한 0.6은 <a class="xref" href="combat.html#s3-1">전투 기획서 3.1</a></td></tr><tr><td>데이터에 GIFT 또는 PAIN 행 누락</td><td>누락된 쪽을 0으로 처리하고 카드에 “—” 표시, 경고 로그</td><td>부분 데이터로도 실행 가능해야 함</td></tr></tbody></table></div>
 </section><section><h2 id="s9">9. 구현 메모 (Godot)</h2>
 <h3 id="s9-1">9.1 구조</h3>
 <ul>
@@ -314,7 +315,9 @@ run_state.blessing = {                  # 던전 입장 ~ 런 종료
 <p>축복 선택 화면 · GIFT · PAIN · 시련 추적까지 구현되어 있다. GROLM의 상점 가격 PAIN은 던전 상점(<a class="xref" href="content.html#s9-3">콘텐츠 9.3</a>)을 구현하면 효과가 생긴다.</p>
 </section><section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
-<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.8.0</td><td>확정</td><td>VEYRA 방향 (0.2 · 4.5 · 11.1)</td><td>대시 · 보조공격 강화형으로 전환 예정</td><td>상태이상형으로 확정. 전환하지 않음</td><td>—</td></tr>
+<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.9.0</td><td>변경</td><td>시련 중 무기 효과 (8장)</td><td>효과가 꺼져도 시련 유지, 달성이 막힐 수 있음</td><td>시련이 끝날 때까지 그 효과를 끄지 않음</td><td>—</td></tr>
+<tr><td>v1.9.0</td><td>추가</td><td>자격이 필요한 시련 (5.1)</td><td>—</td><td>시련 4종과 채우는 무기 표</td><td>—</td></tr>
+<tr><td>v1.8.0</td><td>확정</td><td>VEYRA 방향 (0.2 · 4.5 · 11.1)</td><td>대시 · 보조공격 강화형으로 전환 예정</td><td>상태이상형으로 확정. 전환하지 않음</td><td>—</td></tr>
 <tr><td>v1.7.1</td><td>변경</td><td>GROLM PAIN (4.3 · 8장 · 11.1)</td><td>이번 빌드에서 작동하지 않음</td><td>던전 상점이 데모에 들어가 작동</td><td>—</td></tr>
 <tr><td>v1.7.0</td><td>추가</td><td>엑셀 연동 (1.3 · 3.2 · 3.3 · 4장 · 5장 · 6.6 · 7.2 · 10장)</td><td>수치와 문구를 문서에 직접 기입</td><td><code>축복.xlsx</code>에서 읽어 표와 그래프를 채움</td><td>값은 그대로</td></tr>
 <tr><td>v1.7.0</td><td>정정</td><td>Bat Catcher 부하 (5.4)</td><td>38%</td><td>39% (10 ÷ 25.7마리)</td><td>다른 시련과 같은 식으로 계산</td></tr>
