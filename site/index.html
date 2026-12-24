@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" data-accent="gray">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스틸헤드 기획서</title>
+<meta name="description" content="스틸헤드의 콘텐츠, 전투, 스킬, 대장장이, 축복 기획서를 모은 곳입니다.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body data-root="" data-page="home">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="qa.html">문답 대조</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
+<main id="main" class="home">
+<h1>스틸헤드 기획서</h1>
+<p class="lede">게임의 규칙과 수치를 확인하는 곳이다. 2026년 12월 24일 문답 120건을 모두 반영했다.</p>
+<ul class="doc-list">
+<li><a href="content.html" data-doc="content" style="--c:var(--prism-raw)"><i aria-hidden="true"></i><b>콘텐츠 기획서</b><span>무엇을 채우는가. 세계관, 무기, 몬스터, 스킬트리, 재화</span><small>v1.12.0</small></a></li>
+<li><a href="combat.html" data-doc="combat" style="--c:var(--red-raw)"><i aria-hidden="true"></i><b>전투 기획서</b><span>피해 계산, 상태이상, 콤보, 대시, 모션 수치</span><small>v2.15.0</small></a></li>
+<li><a href="skill.html" data-doc="skill" style="--c:var(--blue-raw)"><i aria-hidden="true"></i><b>스킬 기획서</b><span>기본 4종과 분화 8종의 스킬 규칙과 수치</span><small>v1.4.0</small></a></li>
+<li><a href="blacksmith.html" data-doc="blacksmith" style="--c:var(--orange-raw)"><i aria-hidden="true"></i><b>대장장이 기획서</b><span>무기 강화, 효과 40칸, 무기 교체 화면</span><small>v1.4.0</small></a></li>
+<li><a href="blessing.html" data-doc="blessing" style="--c:var(--green-raw)"><i aria-hidden="true"></i><b>축복 기획서</b><span>옛 신 4종의 은총과 대가, 시련</span><small>v1.3.0</small></a></li>
+</ul>
+<section id="asks"><h2>확인이 필요한 결정</h2>
+<p>답변끼리 어긋나거나 게임의 현재 값과 다른 항목 중 영향이 큰 것이다. 나머지는 각 문서에 <span class="status status-review">[검토필요]</span>로 표시했다.</p>
+<ol class="asks">
+<li><strong>램프 폭발 피해: 60인가요, 505인가요?</strong>문서는 60으로 확정되어 있지만 현재 게임에는 505가 들어 있습니다. 문서는 60을 적었습니다. <a href="content.html#s5-6">콘텐츠 5.6</a></li>
+<li><strong>무기 강화 소울 비용이 의도한 값인가요?</strong>한 번 플레이에 약 560소울을 번다고 추정하면 +5까지 약 8번, +30까지 약 128번 걸립니다. 원래 목표는 +5까지 3번이었습니다. <a href="blacksmith.html#s4-3">대장장이 4.3</a></li>
+<li><strong>꺼져 있는 스태미너 회복 효과 3칸을 무엇으로 바꿀까요?</strong>스킬 쿨 속도 +4%를 제안값으로 적었습니다. <a href="blacksmith.html#s5-3">대장장이 5.3</a></li>
+<li><strong>모션마다 다른 피해량을 이 방식으로 나눠도 될까요?</strong>동작이 길고 타수가 적을수록 한 타가 아프게 나눴습니다. 무기별 초당 피해는 이전과 같습니다. <a href="combat.html#h-체인-1주기-요약">전투 6.3</a></li>
+<li><strong>무작위 상태이상의 시간 짝이 맞나요?</strong>후보는 8개인데 받은 시간은 7개라, 순서대로 맞추고 독만 기본값 3초를 넣었습니다. <a href="content.html#h-창-파랑-B-스태프-원거리-마력탄">콘텐츠 9.8</a></li>
+<li><strong>녹슨 가시의 감속은 20%인가요, 30%인가요?</strong>문답 14번과 129번의 답이 다릅니다. 이 노드를 직접 적은 14번의 20%를 썼습니다. <a href="content.html#h-망치-초록-G-모닝스타-출혈-디버프">콘텐츠 9.8</a></li>
+<li><strong>공격 속도 공식과 방어력 감소 순서를 이렇게 읽어도 될까요?</strong>한 답변 안에 두 방식이 함께 있었습니다. 공격 속도는 길이 ÷ (1 + 합), 방어력 감소는 퍼센트를 마지막에 곱하는 쪽을 골랐습니다. <a href="combat.html#s2-4">전투 2.4</a>, <a href="combat.html#s5-2">전투 5.2</a></li>
+</ol></section>
+<section id="rules"><h2>값이 서로 다를 때</h2>
+<p>가장 최근 문답, 주제를 맡은 기획서, 현재 게임의 값, 임의 제안값 순서로 따른다. 본문의 <span class="q">Q46</span> 같은 표시는 그 내용을 정한 문답 번호이며, 누르면 <a href="qa.html">문답 대조</a>의 원래 답변으로 간다.</p>
+<div class="table-wrapper"><table><thead><tr><th>찾는 내용</th><th>맡은 문서</th></tr></thead><tbody>
+<tr><td>스킬트리 노드, 무기 분화, 몬스터, 재화, 챕터</td><td><a href="content.html">콘텐츠 기획서</a></td></tr>
+<tr><td>피해 공식, 상태이상, 모션 길이와 계수</td><td><a href="combat.html">전투 기획서</a></td></tr>
+<tr><td>스킬의 동작과 수치</td><td><a href="skill.html">스킬 기획서</a></td></tr>
+<tr><td>무기 강화 비용과 확률, 효과 40칸</td><td><a href="blacksmith.html">대장장이 기획서</a></td></tr>
+<tr><td>축복의 은총과 대가, 시련</td><td><a href="blessing.html">축복 기획서</a></td></tr></tbody></table></div></section>
+<section id="archive"><h2>보관 문서</h2>
+<p>2026년 4월에 쓴 초기 문서다. 지금 규칙과 다른 내용이 많아 기록으로만 남긴다.</p>
+<ul><li><a href="archive/system-plan.html">시스템 기획서 v2.0.0</a></li><li><a href="archive/dev-workplan.html">프로그래머 작업 계획서 v1.0.1</a></li></ul></section>
+</main>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

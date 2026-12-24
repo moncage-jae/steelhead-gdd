@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[보관] BUCKET HEAD — 프로그래머 작업 계획서 v1.0.1</title>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #f0f0f0; color: #111; line-height: 1.75;
+}
+.layout { display: flex; min-height: 100vh; align-items: flex-start; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 248px; min-width: 248px; background: #0d0d0d; color: #bbb;
+  padding: 0 0 2rem; position: sticky; top: 0; height: 100vh;
+  overflow-y: auto; flex-shrink: 0;
+  scrollbar-width: thin; scrollbar-color: #333 #0d0d0d;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: #0d0d0d; }
+.sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+.sidebar-brand { padding: 1.4rem 1.4rem 1.2rem; border-bottom: 1px solid #1e1e1e; margin-bottom: 0.5rem; }
+.sidebar-brand-game { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; margin-bottom: 0.15rem; }
+.sidebar-brand-doc { font-size: 0.72rem; color: #555; }
+.toc { list-style: none; }
+.toc-label { padding: 0.9rem 1.4rem 0.2rem; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.15em; color: #3a3a3a; text-transform: uppercase; }
+.toc li a { display: block; padding: 0.28rem 1.4rem; font-size: 0.82rem; color: #888; text-decoration: none; border-left: 2px solid transparent; transition: all 0.12s ease; }
+.toc li a:hover { color: #fff; background: #1a1a1a; border-left-color: #fff; }
+.toc li.h3 > a { padding-left: 2.2rem; font-size: 0.76rem; color: #555; }
+.toc li.h3 > a:hover { color: #bbb; }
+
+/* MAIN */
+.main { flex: 1; min-width: 0; max-width: 920px; background: #fff; padding: 2.5rem 2.8rem 4rem; }
+
+/* HEADER */
+.doc-header { border-bottom: 3px solid #111; padding-bottom: 1.4rem; margin-bottom: 1.8rem; }
+.doc-eyebrow { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #888; margin-bottom: 0.3rem; }
+.doc-title { font-size: 1.75rem; font-weight: 900; color: #0d0d0d; line-height: 1.2; margin-bottom: 0.7rem; letter-spacing: -0.02em; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.9rem; }
+.doc-meta .version { font-size: 0.75rem; font-weight: 800; background: #0d0d0d; color: #fff; padding: 0.18rem 0.65rem; border-radius: 3px; }
+.doc-meta span { font-size: 0.8rem; color: #555; }
+.doc-notice { background: #f5f5f5; border-left: 3px solid #999; padding: 0.65rem 1rem; font-size: 0.8rem; color: #555; border-radius: 0 3px 3px 0; }
+
+/* HEADINGS */
+h2 { font-size: 1.1rem; font-weight: 800; color: #0d0d0d; border-bottom: 2px solid #111; padding-bottom: 0.35rem; margin: 2.8rem 0 1rem; }
+h3 { font-size: 0.95rem; font-weight: 700; color: #111; margin: 1.6rem 0 0.6rem; padding-left: 0.65rem; border-left: 3px solid #555; }
+h4 { font-size: 0.87rem; font-weight: 700; color: #222; margin: 1.1rem 0 0.45rem; }
+p { font-size: 0.86rem; color: #222; margin: 0.35rem 0 0.8rem; }
+
+/* TABLES */
+.table-wrap { overflow-x: auto; margin: 0.7rem 0 1.2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+thead th { background: #111; color: #fff; padding: 0.5rem 0.85rem; text-align: left; font-weight: 700; font-size: 0.77rem; white-space: nowrap; }
+tbody td { padding: 0.42rem 0.85rem; border-bottom: 1px solid #ebebeb; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafafa; }
+tbody tr:hover td { background: #f4f4f4; }
+
+/* PRIORITY PHASE BADGES */
+.phase {
+  display: inline-block; font-size: 0.7rem; font-weight: 800;
+  padding: 0.12rem 0.65rem; border-radius: 3px;
+  white-space: nowrap; vertical-align: middle; letter-spacing: 0.03em;
+}
+.phase-1 { background: #111; color: #fff; }
+.phase-2 { background: #444; color: #fff; }
+.phase-3 { background: #888; color: #fff; }
+.phase-future { background: #f0f0f0; color: #888; border: 1px solid #ccc; }
+
+/* EFFORT BADGE */
+.effort {
+  display: inline-block; font-size: 0.69rem; font-weight: 700;
+  padding: 0.08rem 0.5rem; border-radius: 20px; white-space: nowrap;
+  vertical-align: middle;
+}
+.effort-s  { background: #ebebeb; color: #444; }
+.effort-m  { background: #d0d0d0; color: #333; }
+.effort-l  { background: #aaa;    color: #fff; }
+.effort-xl { background: #555;    color: #fff; }
+
+/* STATUS */
+.status-done     { display: inline-block; font-size: 0.69rem; font-weight: 800; padding: 0.1rem 0.55rem; border-radius: 3px; background: #111; color: #fff; white-space: nowrap; }
+.status-wip      { display: inline-block; font-size: 0.69rem; font-weight: 800; padding: 0.1rem 0.55rem; border-radius: 3px; background: #fff; color: #111; border: 1.5px solid #111; white-space: nowrap; }
+.status-planned  { display: inline-block; font-size: 0.69rem; font-weight: 800; padding: 0.1rem 0.55rem; border-radius: 3px; background: #1a1a1a; color: #bbb; border: 1.5px dashed #777; white-space: nowrap; }
+.status-excluded { display: inline-block; font-size: 0.69rem; font-weight: 800; padding: 0.1rem 0.55rem; border-radius: 3px; background: #f0f0f0; color: #999; border: 1px solid #ccc; white-space: nowrap; }
+
+/* TASK CARD */
+.task-block { border: 1px solid #ddd; border-radius: 6px; margin: 0.7rem 0 1.4rem; overflow: hidden; }
+.task-block-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+  padding: 0.75rem 1.1rem; background: #f7f7f7;
+  border-bottom: 1px solid #e0e0e0;
+}
+.task-block-title { font-weight: 800; font-size: 0.88rem; color: #0d0d0d; flex: 1; }
+.task-block-body { padding: 0.9rem 1.1rem; }
+
+/* DOC LINK */
+.doc-ref {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  background: #f0f0f0; border: 1px solid #ccc; border-radius: 3px;
+  padding: 0.08rem 0.55rem; color: #333; font-family: monospace;
+  white-space: nowrap;
+}
+.doc-ref-new {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  background: #111; border: 1px solid #111; border-radius: 3px;
+  padding: 0.08rem 0.55rem; color: #fff; font-family: monospace;
+  white-space: nowrap;
+}
+
+/* MERMAID */
+.mermaid-wrap { background: #f8f8f8; border: 1px solid #ddd; border-radius: 5px; padding: 1rem; margin: 0.8rem 0 1.2rem; overflow-x: auto; text-align: center; }
+
+/* INFO BOX */
+.info-box { background: #f5f5f5; border: 1px solid #ddd; border-left: 3px solid #888; border-radius: 0 4px 4px 0; padding: 0.7rem 1rem; font-size: 0.82rem; color: #444; margin: 0.5rem 0 1rem; }
+
+code { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: 0.8rem; background: #efefef; border: 1px solid #ddd; padding: 0.1em 0.45em; border-radius: 3px; color: #111; }
+ul, ol { padding-left: 1.5rem; margin: 0.4rem 0 0.8rem; }
+li { font-size: 0.85rem; margin: 0.22rem 0; color: #222; }
+hr { border: none; border-top: 1px solid #ebebeb; margin: 1.5rem 0; }
+
+/* PHASE SUMMARY BOARD */
+.phase-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+.phase-card { border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.1rem; background: #fdfdfd; }
+.phase-card-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.4rem; }
+.phase-card-count { font-size: 2rem; font-weight: 900; color: #111; line-height: 1; }
+.phase-card-sub { font-size: 0.75rem; color: #666; margin-top: 0.2rem; }
+
+/* CHANGELOG */
+.changelog-table thead th { background: #333; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; min-width: 0; height: auto; position: static; max-height: 280px; }
+  .main { padding: 1.4rem 1rem 3rem; }
+  .doc-title { font-size: 1.35rem; }
+  .phase-board { grid-template-columns: 1fr 1fr; }
+  .mermaid-wrap { padding: 0.5rem; }
+  thead th, tbody td { padding: 0.35rem 0.55rem; }
+}
+</style>
+<meta name="robots" content="noindex">
+<style>.gdd-archive{padding:14px 20px;background:#fff4d6;color:#4d3500;font:15px/1.6 system-ui,sans-serif;border-bottom:1px solid #d9b95c}.gdd-archive a{color:#7a3d00}.gdd-archive table{border-collapse:collapse;margin:8px 0;background:#fff;color:#222;min-width:560px}.gdd-archive th,.gdd-archive td{border:1px solid #ddd;padding:6px 10px;text-align:left;background:#fff;color:#222}.gdd-archive summary{cursor:pointer}</style>
+</head>
+<body>
+<aside class="gdd-archive"><strong>보관 문서입니다. 구현할 때 따르지 마세요.</strong> 2026년 4월의 기록이며 본문은 고치지 않았습니다. <a href="../index.html">현재 기획서로 가기</a>
+<details><summary>지금과 달라진 점</summary><div style="overflow-x:auto"><table><thead><tr><th>항목</th><th>이 문서</th><th>현재 기준</th><th>볼 곳</th></tr></thead><tbody><tr><td>무기</td><td>대검 1종만 사용, 무기 교체 제외</td><td>창 · 도 · 망치 · 대검 4종과 분화 8종</td><td><a href="../content.html#s4">콘텐츠 4장</a></td></tr><tr><td>BGOR</td><td>4색 분화는 기획 예정</td><td>4색이 무기 · 보스 · 고대신과 1:1로 묶임</td><td><a href="../content.html#s3">콘텐츠 3장</a></td></tr><tr><td>스킬 해금</td><td>가안만 있고 빌드 제외</td><td>스킬트리 규칙과 비용 확정</td><td><a href="../content.html#s9">콘텐츠 9장</a></td></tr><tr><td>소울의 용도</td><td>상세 용도 미정</td><td>스킬트리와 무기 강화에 사용</td><td><a href="../blacksmith.html#s4">대장장이 4장</a></td></tr><tr><td>보스</td><td>전용 AI와 구성 기획 예정</td><td>보스 4종 순서와 챕터 배율 확정</td><td><a href="../content.html#s6">콘텐츠 6장</a></td></tr></tbody></table></div></details></aside>
+
+<div class="layout">
+
+  <!-- ════════════ SIDEBAR ════════════ -->
+  <nav class="sidebar" aria-label="목차">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-game">BUCKET HEAD</div>
+      <div class="sidebar-brand-doc">프로그래머 작업 계획서</div>
+    </div>
+    <ul class="toc">
+      <li class="toc-label">개요</li>
+      <li><a href="#overview">문서 개요</a></li>
+      <li><a href="#legend">범례</a></li>
+      <li><a href="#roadmap">전체 로드맵</a></li>
+
+      <li class="toc-label">Phase 1 — 현재 빌드</li>
+      <li><a href="#p1-save">1-A 저장/로드 완성</a></li>
+      <li><a href="#p1-realm">1-B 영역 전개 안정화</a></li>
+      <li><a href="#p1-quest">1-C 퀘스트 패널티 연결</a></li>
+      <li><a href="#p1-hud">1-D HUD 완성</a></li>
+      <li><a href="#p1-gameover">1-E 게임오버 UI</a></li>
+      <li><a href="#p1-balance">1-F 밸런스 테이블</a></li>
+
+      <li class="toc-label">Phase 2 — 다음 빌드</li>
+      <li><a href="#p2-bgor">2-A BGOR 4색 수치 체계</a></li>
+      <li><a href="#p2-questbgor">2-B 의뢰-BGOR 연동</a></li>
+      <li><a href="#p2-realm4">2-C 영역 전개 4색 확장</a></li>
+      <li><a href="#p2-weapon">2-D 무기 확장</a></li>
+      <li><a href="#p2-boss">2-E 보스 AI</a></li>
+
+      <li class="toc-label">Phase 3 — 미래 빌드</li>
+      <li><a href="#p3-meta">3-A 메타 성장</a></li>
+      <li><a href="#p3-skill">3-B 스킬 해금 체계</a></li>
+      <li><a href="#p3-pillar">3-C 기둥 오브젝트</a></li>
+      <li><a href="#p3-boss-realm">3-D 보스 영역 충돌</a></li>
+
+      <li class="toc-label">관리</li>
+      <li><a href="#pending">보류 항목</a></li>
+      <li><a href="#changelog">변경 이력</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════ MAIN ════════════ -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <header class="doc-header">
+      <div class="doc-eyebrow">DNB · BUCKET HEAD · 1인 개발</div>
+      <div class="doc-title">프로그래머 작업 계획서</div>
+      <div class="doc-meta">
+        <span class="version">v1.0.1</span>
+        <span class="doc-date">📅 2026-04-10</span>
+        <span class="doc-author">✍️ 기획서 v2.0.0 기반 검수 완료</span>
+        <span class="doc-summary">⚠️ 미완성 항목 포함 (기획 확정 대기 5건 — §7 보류 항목 참조)</span>
+      </div>
+      <div class="doc-notice">
+        본 문서는 <strong>시스템기획서 v1.2.0</strong>을 토대로 수립된 프로그래머 작업 계획입니다.
+        각 작업 항목에 기획서 섹션 참조 링크를 명시합니다.
+        기획서에 해당 내용이 없는 경우 <span class="doc-ref-new">제작예정</span>으로 표기합니다.
+      </div>
+    </header>
+
+    <!-- ════════════════════════════════
+         1. 문서 개요
+    ════════════════════════════════════ -->
+    <section id="overview">
+      <h2>1. 문서 개요</h2>
+      <p>
+        이 문서는 BUCKET HEAD 시스템기획서 v1.2.0의 전체 내용을 바탕으로,
+        <strong>무엇을 어떤 순서로 구현해야 하는지</strong>를 Phase 단위로 정리한 작업 계획서입니다.
+        Phase 1은 현재 진행 빌드 완성 목표, Phase 2는 다음 빌드 확장, Phase 3은 미래 빌드 로드맵입니다.
+      </p>
+
+      <div class="phase-board">
+        <div class="phase-card">
+          <div class="phase-card-title">Phase 1 — 현재 빌드</div>
+          <div class="phase-card-count">6</div>
+          <div class="phase-card-sub">지금 당장 완성해야 할 항목</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-card-title">Phase 2 — 다음 빌드</div>
+          <div class="phase-card-count">5</div>
+          <div class="phase-card-sub">BGOR·무기 확장 등 핵심 기획 구현</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-card-title">Phase 3 — 미래 빌드</div>
+          <div class="phase-card-count">4</div>
+          <div class="phase-card-sub">메타 성장·스킬 해금·고급 시스템</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         2. 범례
+    ════════════════════════════════════ -->
+    <section id="legend">
+      <h2>2. 범례</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>표기</th><th>의미</th></tr></thead>
+          <tbody>
+            <tr><td><span class="phase phase-1">Phase 1</span></td><td>현재 빌드 완성 필수 — 지금 작업</td></tr>
+            <tr><td><span class="phase phase-2">Phase 2</span></td><td>다음 빌드 핵심 — BGOR·무기 확장 중심</td></tr>
+            <tr><td><span class="phase phase-3">Phase 3</span></td><td>미래 빌드 고급 시스템</td></tr>
+            <tr><td><span class="phase phase-future">보류</span></td><td>기획 미확정 또는 자료 대기 중</td></tr>
+            <tr><td><span class="effort effort-s">S</span></td><td>소규모 — 반나절 이내</td></tr>
+            <tr><td><span class="effort effort-m">M</span></td><td>중규모 — 1~3일</td></tr>
+            <tr><td><span class="effort effort-l">L</span></td><td>대규모 — 4~7일</td></tr>
+            <tr><td><span class="effort effort-xl">XL</span></td><td>초대규모 — 1주 이상</td></tr>
+            <tr><td><span class="doc-ref">§ 4.1</span></td><td>기획서 해당 섹션 참조</td></tr>
+            <tr><td><span class="doc-ref-new">제작예정</span></td><td>기획서에 해당 섹션 없음 — 기획 문서 제작 필요</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         3. 전체 로드맵
+    ════════════════════════════════════ -->
+    <section id="roadmap">
+      <h2>3. 전체 작업 로드맵</h2>
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+flowchart TD
+    subgraph P1["🔴 Phase 1 — 현재 빌드 완성"]
+        A["1-A 저장/로드 완성"] --> B["1-B 영역 전개 안정화"]
+        A --> C["1-C 퀘스트 패널티 연결"]
+        A --> D["1-D HUD 완성"]
+        D --> E["1-E 게임오버 UI"]
+        B --> F["1-F 밸런스 테이블"]
+        C --> F
+    end
+    subgraph P2["🟡 Phase 2 — 다음 빌드"]
+        G["2-A BGOR 4색 수치 체계"] --> H["2-B 의뢰-BGOR 연동"]
+        G --> I["2-C 영역 전개 4색 확장"]
+        G --> J["2-D 무기 확장"]
+        J --> K["2-E 보스 AI"]
+    end
+    subgraph P3["⚪ Phase 3 — 미래 빌드"]
+        L["3-A 메타 성장"]
+        M["3-B 스킬 해금 체계"]
+        N["3-C 기둥 오브젝트"]
+        O["3-D 보스 영역 충돌"]
+    end
+    P1 --> P2
+    P2 --> P3
+        </div>
+      </div>
+
+      <h3>전체 작업 목록 요약</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>작업명</th><th>Phase</th><th>규모</th><th>기획서 참조</th><th>선행 작업</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1-A</td><td>저장/로드 시스템 완성</td><td><span class="phase phase-1">Phase 1</span></td><td><span class="effort effort-m">M</span></td><td><span class="doc-ref">§ 6.2</span></td><td>—</td></tr>
+            <tr><td>1-B</td><td>영역 전개 1종 안정화 및 문서화</td><td><span class="phase phase-1">Phase 1</span></td><td><span class="effort effort-s">S</span></td><td><span class="doc-ref">§ 4.8.2</span></td><td>—</td></tr>
+            <tr><td>1-C</td><td>퀘스트 거절 패널티 코드 연결</td><td><span class="phase phase-1">Phase 1</span></td><td><span class="effort effort-m">M</span></td><td><span class="doc-ref">§ 4.6</span></td><td>—</td></tr>
+            <tr><td>1-D</td><td>HUD 궁극기 게이지 UI 완성</td><td><span class="phase phase-1">Phase 1</span></td><td><span class="effort effort-s">S</span></td><td><span class="doc-ref">§ 5.1</span></td><td>—</td></tr>
+            <tr><td>1-E</td><td>게임오버 전용 UI 구현</td><td><span class="phase phase-1">Phase 1</span></td><td><span class="effort effort-m">M</span></td><td><span class="doc-ref-new">제작예정</span></td><td>1-A</td></tr>
+            <tr><td>1-F</td><td>대검 밸런스 테이블 정의</td><td><span class="phase phase-1">Phase 1</span></td><td><span class="effort effort-m">M</span></td><td><span class="doc-ref-new">제작예정</span></td><td>1-B, 1-C</td></tr>
+            <tr><td>2-A</td><td>BGOR 4색 수치 체계 구현</td><td><span class="phase phase-2">Phase 2</span></td><td><span class="effort effort-xl">XL</span></td><td><span class="doc-ref">§ 4.8.3</span></td><td>Phase 1 완료</td></tr>
+            <tr><td>2-B</td><td>의뢰 수락/거절 → BGOR 수치 연동</td><td><span class="phase phase-2">Phase 2</span></td><td><span class="effort effort-l">L</span></td><td><span class="doc-ref">§ 4.6</span></td><td>2-A</td></tr>
+            <tr><td>2-C</td><td>영역 전개 4색 확장 (2~4종)</td><td><span class="phase phase-2">Phase 2</span></td><td><span class="effort effort-xl">XL</span></td><td><span class="doc-ref">§ 4.8.2</span></td><td>2-A</td></tr>
+            <tr><td>2-D</td><td>무기 확장 (대검 이후)</td><td><span class="phase phase-2">Phase 2</span></td><td><span class="effort effort-l">L</span></td><td><span class="doc-ref">§ 4.4</span></td><td>2-A</td></tr>
+            <tr><td>2-E</td><td>보스 AI 완성</td><td><span class="phase phase-2">Phase 2</span></td><td><span class="effort effort-l">L</span></td><td><span class="doc-ref">§ 4.2</span></td><td>2-D</td></tr>
+            <tr><td>3-A</td><td>메타 성장 시스템</td><td><span class="phase phase-3">Phase 3</span></td><td><span class="effort effort-xl">XL</span></td><td><span class="doc-ref-new">제작예정</span></td><td>Phase 2 완료</td></tr>
+            <tr><td>3-B</td><td>스킬 해금 체계</td><td><span class="phase phase-3">Phase 3</span></td><td><span class="effort effort-l">L</span></td><td><span class="doc-ref">§ 4.5</span> <span class="doc-ref-new">가안 미확보</span></td><td>2-A</td></tr>
+            <tr><td>3-C</td><td>기둥 오브젝트 BGOR 시각화</td><td><span class="phase phase-3">Phase 3</span></td><td><span class="effort effort-m">M</span></td><td><span class="doc-ref">§ 4.8.3</span></td><td>2-A</td></tr>
+            <tr><td>3-D</td><td>보스 영역 충돌 메커니즘</td><td><span class="phase phase-3">Phase 3</span></td><td><span class="effort effort-l">L</span></td><td><span class="doc-ref">§ 4.8.3</span></td><td>2-A, 2-E</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         PHASE 1
+    ════════════════════════════════════ -->
+    <h2>4. Phase 1 — 현재 빌드 완성 작업</h2>
+    <p>현재 진행 중인 빌드를 플레이 가능한 완성 상태로 만들기 위한 필수 작업들입니다.</p>
+
+    <!-- 1-A -->
+    <div class="task-block" id="p1-save">
+      <div class="task-block-head">
+        <span class="phase phase-1">Phase 1</span>
+        <span class="task-block-title">1-A &nbsp;저장 / 로드 시스템 완성</span>
+        <span class="effort effort-m">M</span>
+        <span class="doc-ref">§ 6.2 저장/로드 구조</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          <code>GlobalVarManager.get_save_data()</code>와 <code>load_from_data()</code>가 구현되어 있으나,
+          <code>player_soul</code>, <code>realm_skill_point</code>, <code>story_flag</code>가 저장 대상에서 누락되어 있습니다.
+          영구 저장 파일 방식(FileAccess 등)은 미확인입니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li><code>get_save_data()</code>에 <code>player_soul</code>, <code>realm_skill_point</code>, <code>story_flag</code>, <code>active_quests</code>, <code>relics</code> 추가</li>
+          <li>FileAccess 또는 동등한 방식으로 영구 저장 파일 기록/읽기 구현</li>
+          <li>게임 시작 시 저장 파일 존재 여부 확인 → 자동 로드 흐름 연결</li>
+          <li>상점 재고 복원 (<code>ShopKeeper.is_restored_from_save</code>) 정상 동작 확인</li>
+        </ul>
+        <div class="info-box">
+          ⚠️ <strong>기획서 미기재 항목:</strong> 저장 파일 구조 상세(포맷, 경로, 슬롯 수)는 기획서에 없습니다. 결정 후 <span class="doc-ref-new">§ 6.2 갱신 필요</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-B -->
+    <div class="task-block" id="p1-realm">
+      <div class="task-block-head">
+        <span class="phase phase-1">Phase 1</span>
+        <span class="task-block-title">1-B &nbsp;영역 전개 1종 안정화 및 효과 문서화</span>
+        <span class="effort effort-s">S</span>
+        <span class="doc-ref">§ 4.8.2 영역 전개</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          영역 전개 1종(화면 전체 몹 동시 공격)이 구현 완료되었습니다.
+          배경 색상 쉐이더·컷인 연출·몬스터 실루엣 쉐이더도 동작 확인되었습니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>현재 구현된 1종의 정확한 효과 범위와 지속 시간 수치 확정</li>
+          <li>영역 전개 중 게이지 재적립 방지 로직 동작 확인 (<code>is_ultimate_active</code> 가드)</li>
+          <li>영역 전개 종료 후 쉐이더 원복이 모든 케이스에서 정상 동작하는지 엣지케이스 테스트</li>
+          <li>확정된 수치를 기획서 § 4.8.2에 반영 요청 (기획 담당)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 1-C -->
+    <div class="task-block" id="p1-quest">
+      <div class="task-block-head">
+        <span class="phase phase-1">Phase 1</span>
+        <span class="task-block-title">1-C &nbsp;퀘스트 거절 패널티 코드 연결</span>
+        <span class="effort effort-m">M</span>
+        <span class="doc-ref">§ 4.6 퀘스트/NPC 시스템</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          <code>Quest.gd</code>에 <code>refusal_debuff_id</code> 필드가 존재하고, 영상 UI에서
+          "체력 2pt 감소 + 몬스터 랜덤 추가" 패널티가 표시됩니다.
+          그러나 실제 패널티를 플레이어에게 적용하는 코드의 존재 여부는 미확인입니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>퀘스트 거절 시 <code>refusal_debuff_id</code>를 읽어 체력 감소 및 몬스터 스폰 호출 로직 구현</li>
+          <li>패널티 적용 후 플레이어 피드백(화면 이펙트, 사운드) 연결 확인</li>
+          <li><code>failure_debuff_id</code>(퀘스트 실패 시 디버프) 동작 여부도 함께 확인</li>
+        </ul>
+        <div class="info-box">
+          ⚠️ <strong>기획서 미기재 항목:</strong> 디버프 종류별 효과 테이블이 기획서에 없습니다. <span class="doc-ref-new">디버프 데이터 정의서 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-D -->
+    <div class="task-block" id="p1-hud">
+      <div class="task-block-head">
+        <span class="phase phase-1">Phase 1</span>
+        <span class="task-block-title">1-D &nbsp;HUD 궁극기 게이지 UI 완성</span>
+        <span class="effort effort-s">S</span>
+        <span class="doc-ref">§ 5.1 확인된 화면 목록</span>
+        <span class="doc-ref">§ 4.5 스킬/궁극기 시스템</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          HUD는 HP바·골드·소울·미니맵이 구현되어 있습니다.
+          <code>SkillPointIndicator.gd</code>가 존재하고 <code>ultimate_gauge_changed</code> 시그널에 연결되어 있으나,
+          플레이 영상에서 Q 게이지의 실제 시각적 충전 상태가 명확히 확인되지 않았습니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li><code>SkillPointIndicator</code>가 HUD에 올바르게 표시되는지 플레이 중 확인</li>
+          <li>게이지 0 → 100 증가 → 발동 → 0 리셋 시각 피드백 전체 흐름 테스트</li>
+          <li>발동 가능 상태(게이지 100) 시 시각적 강조 표시 추가 여부 기획 확인</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 1-E -->
+    <div class="task-block" id="p1-gameover">
+      <div class="task-block-head">
+        <span class="phase phase-1">Phase 1</span>
+        <span class="task-block-title">1-E &nbsp;게임오버 전용 UI 구현</span>
+        <span class="effort effort-m">M</span>
+        <span class="doc-ref-new">제작예정 — 기획서 § 5.1에 TBD로 표기</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          현재 사망 시 <code>start_respawn_sequence()</code>가 페이드 아웃 → 리스폰 → 페이드 인으로 바로 처리됩니다.
+          별도의 게임오버 화면은 구현되지 않았으며, 기획서에도 항목이 없습니다.
+          일시정지 메뉴에 Restart가 이미 존재합니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>기획과 협의하여 게임오버 화면 표시 여부 및 내용 결정 (결과 표시 / 재시작 / 타이틀로 이동)</li>
+          <li>결정 후 UI 씬 제작 및 <code>player_died</code> 시그널 흐름에 삽입</li>
+          <li>일시정지 Restart와 게임오버 Restart의 동작 차이 명확히 구분</li>
+        </ul>
+        <div class="info-box">
+          📋 <strong>기획 결정 필요:</strong> 게임오버 화면 표시 내용(런 통계, 재시작 버튼 등)을 기획서에 추가해야 합니다. <span class="doc-ref-new">§ 5 게임오버 UI 항목 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-F -->
+    <div class="task-block" id="p1-balance">
+      <div class="task-block-head">
+        <span class="phase phase-1">Phase 1</span>
+        <span class="task-block-title">1-F &nbsp;대검 밸런스 테이블 정의</span>
+        <span class="effort effort-m">M</span>
+        <span class="doc-ref">§ 4.4 무기/전투 시스템</span>
+        <span class="doc-ref-new">밸런스 데이터 문서 제작예정</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          대검 단일 빌드로 확정되었으나, 공격력 수치·적 체력·골드 드롭량 등
+          밸런스 기준 수치가 기획서에 정의되어 있지 않습니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>대검 스킬 1~3 + 특수 스킬 1~2의 데미지 수치 확정</li>
+          <li>몬스터별(Batty/Doggo/StoneBug/Stump) 체력·공격력·드롭 골드 수치 확정</li>
+          <li>상점 아이템 가격 기준 확정</li>
+          <li>영역 전개 1종 강화 배율 수치 확정</li>
+        </ul>
+        <div class="info-box">
+          📋 <strong>기획 결정 필요:</strong> 전용 밸런스/데이터 문서가 현재 없습니다. 스프레드시트 또는 별도 HTML 데이터 문서로 제작 후 기획서 § 6.3에 연결하는 것을 권장합니다. <span class="doc-ref-new">밸런스 문서 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PHASE 2
+    ════════════════════════════════════ -->
+    <h2>5. Phase 2 — 다음 빌드 확장 작업</h2>
+    <p>Phase 1 빌드 완성 이후 시작하는 BGOR 및 콘텐츠 확장 작업입니다.</p>
+
+    <!-- 2-A -->
+    <div class="task-block" id="p2-bgor">
+      <div class="task-block-head">
+        <span class="phase phase-2">Phase 2</span>
+        <span class="task-block-title">2-A &nbsp;BGOR 4색 수치 체계 구현</span>
+        <span class="effort effort-xl">XL</span>
+        <span class="doc-ref">§ 4.8.3 BGOR 기획 목표</span>
+        <span class="doc-ref">§ 3.2 확장 루프</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          GlobalVarManager에 단일 <code>realm_skill_point</code>만 존재합니다.
+          파(B)·초(G)·주(O)·빨(R) 4색 수치는 현재 코드에 없으며, 4색 분화 전체가 미래 작업 대상입니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>GlobalVarManager에 <code>player_b</code>, <code>player_g</code>, <code>player_o</code>, <code>player_r</code> 4개 변수 추가 (각 0~100 범위)</li>
+          <li>색별 수치 변경 신호(<code>bgor_changed</code>) 정의 및 HUD 연결</li>
+          <li>전투/탐험/의뢰 행동 → 색 수치 증감 규칙 구현 (기획 수치 확정 필요)</li>
+          <li>기존 단일 <code>realm_skill_point</code>와의 공존 또는 대체 방향 결정</li>
+          <li>저장/로드에 4색 수치 포함 (1-A 이후)</li>
+        </ul>
+        <div class="info-box">
+          ⚠️ <strong>선행 기획 결정 필요:</strong> 각 행동별 색 수치 증감 수치표가 기획서에 없습니다. <span class="doc-ref-new">BGOR 수치 규칙 문서 제작예정</span>. 이 문서 없이는 구현 시작 불가입니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-B -->
+    <div class="task-block" id="p2-questbgor">
+      <div class="task-block-head">
+        <span class="phase phase-2">Phase 2</span>
+        <span class="task-block-title">2-B &nbsp;의뢰 수락/거절 → BGOR 수치 연동</span>
+        <span class="effort effort-l">L</span>
+        <span class="doc-ref">§ 4.6 퀘스트/NPC 시스템</span>
+        <span class="doc-ref">§ 4.8.3 BGOR 기획 목표</span>
+      </div>
+      <div class="task-block-body">
+        <h4>선행 작업</h4>
+        <p>2-A (BGOR 4색 수치 체계) 완료 후 진행.</p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>의뢰 수락 시 해당 의뢰 유형에 연결된 색 수치 증가 로직 구현</li>
+          <li>의뢰 거절 시 색 수치 변화 + 기존 패널티(체력 감소·몬스터 추가) 동시 적용</li>
+          <li>의뢰 완료 시 보상 골드 + 색 수치 증가 동시 처리</li>
+          <li>Quest 리소스에 관련 색 타입 필드 추가 여부 결정</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2-C -->
+    <div class="task-block" id="p2-realm4">
+      <div class="task-block-head">
+        <span class="phase phase-2">Phase 2</span>
+        <span class="task-block-title">2-C &nbsp;영역 전개 4색 확장 (2~4종)</span>
+        <span class="effort effort-xl">XL</span>
+        <span class="doc-ref">§ 4.8.2 영역 전개</span>
+        <span class="doc-ref">§ 4.8.3 BGOR 기획 목표</span>
+      </div>
+      <div class="task-block-body">
+        <h4>선행 작업</h4>
+        <p>2-A (BGOR 4색 수치 체계) 완료 후 진행.</p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>파/초/주/빨 각 색에 대응하는 영역 전개 효과 구현 (기획 효과 확정 필요)</li>
+          <li>색별 발동 조건: 해당 색 수치 ≥ 100</li>
+          <li>기존 1종(전체 몹 공격)을 특정 색에 배정하고 나머지 3종 신규 제작</li>
+          <li><code>try_activate_ultimate(user, color, duration)</code>의 <code>color</code> 파라미터를 4색과 연결</li>
+        </ul>
+        <div class="info-box">
+          ⚠️ <strong>기획 결정 필요:</strong> 색별 영역 전개 효과 내용이 기획서 § 4.8.3에 TBD로 남아 있습니다. <span class="doc-ref-new">색별 영역 효과 정의서 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-D -->
+    <div class="task-block" id="p2-weapon">
+      <div class="task-block-head">
+        <span class="phase phase-2">Phase 2</span>
+        <span class="task-block-title">2-D &nbsp;무기 확장 (대검 이후)</span>
+        <span class="effort effort-l">L</span>
+        <span class="doc-ref">§ 4.4 무기/전투 시스템</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          현재 빌드는 대검(Greatsword) 단일입니다.
+          검(Sword) 스크립트는 코드에 존재하지만 현재 빌드에서 비활성화 상태입니다.
+          무기군 기획안이 존재하나 문서로 확보되지 않은 상태입니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>기획안의 무기군 목록 확보 후 추가 무기 스크립트 및 애니메이션 제작</li>
+          <li>무기 교체 타이밍 및 방식 기획 확정 후 구현</li>
+          <li>무기별 BGOR 색 연동 여부 결정 (2-A 이후)</li>
+          <li>기존 <code>WeaponData.gd</code> 구조를 확장하여 신규 무기 수용</li>
+        </ul>
+        <div class="info-box">
+          📋 <strong>자료 필요:</strong> 무기군 기획안을 제공받아 기획서 § 4.4에 반영해야 합니다. 기획안 없이는 작업 규모 산정 불가입니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-E -->
+    <div class="task-block" id="p2-boss">
+      <div class="task-block-head">
+        <span class="phase phase-2">Phase 2</span>
+        <span class="task-block-title">2-E &nbsp;보스 AI 완성</span>
+        <span class="effort effort-l">L</span>
+        <span class="doc-ref">§ 4.2 몬스터/적 시스템</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          <code>BossPrototype.gd</code>에 Idle/Charge/Die 3개 상태가 존재합니다.
+          공격 패턴 수·보스 체력·페이즈 전환 등은 미확정입니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>보스 공격 패턴 기획 확정 후 State 추가 구현</li>
+          <li>보스 체력 페이즈 전환 로직 구현</li>
+          <li>보스 전용 룸 연결 및 클리어 조건 처리</li>
+          <li>보스 처치 시 BGOR 수치 대량 획득 처리 (2-A 이후)</li>
+        </ul>
+        <div class="info-box">
+          📋 <strong>기획 결정 필요:</strong> 보스 공격 패턴 및 페이즈 구조가 기획서에 없습니다. <span class="doc-ref-new">보스 설계서 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PHASE 3
+    ════════════════════════════════════ -->
+    <h2>6. Phase 3 — 미래 빌드 고급 시스템</h2>
+    <p>Phase 2 이후 단계적으로 추가되는 고급 시스템입니다.</p>
+
+    <!-- 3-A -->
+    <div class="task-block" id="p3-meta">
+      <div class="task-block-head">
+        <span class="phase phase-3">Phase 3</span>
+        <span class="task-block-title">3-A &nbsp;메타 성장 시스템</span>
+        <span class="effort effort-xl">XL</span>
+        <span class="doc-ref-new">제작예정 — 기획서 미기재</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          런 간 영구 성장 여부 자체가 미확인 상태입니다.
+          성장 유형(런 중 성장 vs 영구 성장) 관련 파일 확보가 필요합니다.
+        </p>
+        <h4>필요한 사전 작업</h4>
+        <ul>
+          <li>Godot 프로젝트 내 <code>upgrade/</code>, <code>meta/</code>, <code>persist</code> 키워드 관련 파일 확보</li>
+          <li>영구 성장 기획 확정 → 기획서 신규 섹션 추가</li>
+          <li>영구 저장 데이터 구조에 성장 수치 포함 (1-A 이후)</li>
+        </ul>
+        <div class="info-box">
+          📋 이 항목은 <strong>기획 결정이 선행되어야</strong> 규모 산정과 구현이 가능합니다. <span class="doc-ref-new">메타 성장 기획서 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-B -->
+    <div class="task-block" id="p3-skill">
+      <div class="task-block-head">
+        <span class="phase phase-3">Phase 3</span>
+        <span class="task-block-title">3-B &nbsp;스킬 해금 체계</span>
+        <span class="effort effort-l">L</span>
+        <span class="doc-ref">§ 4.5 스킬/궁극기 시스템</span>
+        <span class="doc-ref-new">해금 조건 기획가안 미확보</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          스킬 해금 가안이 존재하나 문서로 확보되지 않았고, 현재 빌드 범위에서 제외되었습니다.
+        </p>
+        <h4>필요한 사전 작업</h4>
+        <ul>
+          <li>스킬 해금 가안 문서 확보 및 기획서 반영</li>
+          <li>BGOR 수치 기반 해금인지, story_flag 기반인지, 별도 포인트 기반인지 결정</li>
+          <li>2-A (BGOR 체계) 완료 후 구현 착수</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3-C -->
+    <div class="task-block" id="p3-pillar">
+      <div class="task-block-head">
+        <span class="phase phase-3">Phase 3</span>
+        <span class="task-block-title">3-C &nbsp;기둥 오브젝트 BGOR 시각화</span>
+        <span class="effort effort-m">M</span>
+        <span class="doc-ref">§ 4.8.3 BGOR 기획 목표</span>
+        <span class="doc-ref">§ 4.3 맵/룸 시스템</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          기획 명시 항목으로, 맵 내 4개 기둥이 파/초/주/빨 각 수치를 높이로 시각화합니다.
+          현재 코드에 존재하지 않으며 BGOR 4색 구현 이후 가능합니다.
+        </p>
+        <h4>작업 내용</h4>
+        <ul>
+          <li>허브/마을 맵에 4개 기둥 오브젝트 배치</li>
+          <li>BGOR 수치 변화 → 기둥 높이 변화 애니메이션 연결</li>
+          <li>각 기둥에 색상 대응 시각 표현 (파/초/주/빨)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3-D -->
+    <div class="task-block" id="p3-boss-realm">
+      <div class="task-block-head">
+        <span class="phase phase-3">Phase 3</span>
+        <span class="task-block-title">3-D &nbsp;보스 영역 충돌 메커니즘</span>
+        <span class="effort effort-l">L</span>
+        <span class="doc-ref">§ 4.8.3 BGOR 기획 목표</span>
+        <span class="doc-ref-new">충돌 규칙 상세 제작예정</span>
+      </div>
+      <div class="task-block-body">
+        <h4>현재 상태</h4>
+        <p>
+          기획 PDF에 "보스 영역과 충돌" 메커니즘이 명시되어 있으나,
+          구체적인 충돌 규칙이 기획서에 정의되지 않았습니다.
+        </p>
+        <h4>필요한 사전 작업</h4>
+        <ul>
+          <li>플레이어 영역 전개 vs 보스 영역 전개 충돌 시 어떤 일이 벌어지는지 기획 확정</li>
+          <li>2-A, 2-C, 2-E 모두 완료 후 구현 착수</li>
+        </ul>
+        <div class="info-box">
+          📋 <strong>기획 결정 필요:</strong> 이 메커니즘은 가장 많은 선행 시스템이 완성된 이후 설계 가능합니다. 지금 당장 구체적인 규칙을 정하지 않아도 됩니다. <span class="doc-ref-new">보스 영역 충돌 규칙 제작예정</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         보류 항목
+    ════════════════════════════════════ -->
+    <section id="pending">
+      <h2>7. 보류 항목 — 기획 결정 대기</h2>
+      <p>기획이 확정되어야 작업 착수 가능한 항목들입니다. 아래 항목은 기획자와 우선 논의가 필요합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>항목</th><th>현재 상태</th><th>필요한 결정</th><th>기획서 참조</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Soul 화폐 용도</td>
+              <td><span class="phase phase-future">보류</span></td>
+              <td>소울을 어디에 쓸지 기획 확정 필요</td>
+              <td><span class="doc-ref">§ 4.7</span> <span class="doc-ref-new">용도 정의 제작예정</span></td>
+            </tr>
+            <tr>
+              <td>레벨업 선택 UI</td>
+              <td><span class="phase phase-future">보류</span></td>
+              <td>레벨업 시스템 존재 여부 및 구조 결정</td>
+              <td><span class="doc-ref-new">제작예정</span></td>
+            </tr>
+            <tr>
+              <td>스테이지 테마 수</td>
+              <td><span class="phase phase-future">보류</span></td>
+              <td>테마 종류 및 적용 방식 구상 필요</td>
+              <td><span class="doc-ref">§ 4.3</span> <span class="doc-ref-new">테마 정의 제작예정</span></td>
+            </tr>
+            <tr>
+              <td>BGOR 행동별 수치 증감표</td>
+              <td><span class="phase phase-future">보류</span></td>
+              <td>2-A 착수 전 필수 결정</td>
+              <td><span class="doc-ref-new">BGOR 수치 규칙 문서 제작예정</span></td>
+            </tr>
+            <tr>
+              <td>색별 영역 전개 효과 내용</td>
+              <td><span class="phase phase-future">보류</span></td>
+              <td>2-C 착수 전 필수 결정</td>
+              <td><span class="doc-ref-new">색별 영역 효과 정의서 제작예정</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         변경 이력
+    ════════════════════════════════════ -->
+    <section id="changelog">
+      <h2>8. 변경 이력</h2>
+      <div class="table-wrap">
+        <table class="changelog-table">
+          <thead>
+            <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>v1.0.1</td><td>2026-04-10</td><td>indiegame-html-gdd 스킬 검수 — doc-summary 추가, 버전 패치, 기획서 참조 기준 v2.0.0으로 업데이트</td></tr>
+            <tr><td>v1.0.0</td><td>2026-04-10</td><td>시스템기획서 v1.2.0 기반 최초 작업 계획서 작성</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'loose',
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#e0e0e0',
+      primaryTextColor: '#111',
+      primaryBorderColor: '#555',
+      lineColor: '#444',
+      secondaryColor: '#f5f5f5',
+      tertiaryColor: '#f8f8f8',
+      background: '#fff',
+      mainBkg: '#ebebeb',
+      nodeBorder: '#444',
+      clusterBkg: '#f0f0f0',
+      titleColor: '#111',
+      edgeLabelBackground: '#fff',
+      fontFamily: 'Pretendard, Noto Sans KR, Apple SD Gothic Neo, sans-serif',
+      fontSize: '13px'
+    }
+  });
+</script>
+</body>
+</html>
+<!-- tags: 일정, 시스템, 루프 -->
