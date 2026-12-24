@@ -513,7 +513,7 @@ def items(path, _):
     v['item.triggers'] = grid(['발동', '시점', '판정 규칙'], [[f'<code>{t["id"]}</code>', escape(t['when']), escape(t['rule'])] for t in triggers.values()])
     v['item.kinds'] = grid(['효과', '값', '보조값', '계산'], [[f'<code>{k["id"]}</code>', *(k[p] if k[p] != '없음' else '—' for p in ('value', 'param')), escape(k['rule'])] for k in kinds.values()])
     v['item.debuffs'] = ' · '.join(map(escape, split(const['debuff_status']['value'])))
-    v['item.total'], v['item.passive'] = len(goods), sum(g['gold'] for g in goods.values() if g['fx'])
+    v['item.total'], v['item.passive'] = len(goods), sum(g['gold'] for g in goods.values() if g['fx'] and '소모품' not in g['tags'])
     for e in effects.values():
         if e['kind'] == 'attack_add_per_tag':
             count = sum(e['param'] in g['tags'] for g in goods.values())

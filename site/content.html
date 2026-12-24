@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 콘텐츠 기획서 v1.21.0</title>
+<title>버킷헤드 콘텐츠 기획서 v1.22.0</title>
 <meta name="description" content="BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html" aria-current=page>콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.21.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
-<div class="doc-meta"><span class="version">v1.21.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.22.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
+<div class="doc-meta"><span class="version">v1.22.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -864,16 +864,16 @@ flowchart LR
         <h3 id="s9-2">9.2 아이템 테이블</h3>
         <p>아이템은 표의 한 줄이 하나다. <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>아이템.xlsx</code></a>의 「아이템」 시트에서 읽는다. disc의 숫자는 「효과」 시트의 값으로 채운다.</p>
 <!--x:item.list--><div class="table-wrapper"><table><thead><tr><th>id</th><th>name</th><th>disc</th><th>gold</th><th>tag</th></tr></thead><tbody>
-<tr><td><code>item_0</code></td><td class="pic"><img src="assets/img/art/goods_gold1.webp" alt="" loading="lazy">반짝이는 금화</td><td>갓 주조한 듯 반짝이는 금화 한 닢. <span class="status status-tbd">[TBD]</span></td><td>10</td><td>—</td></tr>
-<tr><td><code>item_1</code></td><td class="pic"><img src="assets/img/art/goods_gold2.webp" alt="" loading="lazy">빛바랜 금화</td><td>오래 굴러다녀 빛이 바랜 금화 한 닢. <span class="status status-tbd">[TBD]</span></td><td>20</td><td>—</td></tr>
-<tr><td><code>item_2</code></td><td class="pic"><img src="assets/img/art/goods_soul.webp" alt="" loading="lazy">영혼의 파편</td><td>푸르게 빛나는 영혼의 조각. <span class="status status-tbd">[TBD]</span></td><td>30</td><td>—</td></tr>
-<tr><td><code>item_3</code></td><td class="pic"><img src="assets/img/art/item_small_recovery_potions.webp" alt="" loading="lazy">소형 회복 물약</td><td>작은 병에 담긴 회복 물약. <span class="status status-tbd">[TBD]</span></td><td>30</td><td>소모품 · 회복</td></tr>
-<tr><td><code>item_4</code></td><td class="pic"><img src="assets/img/art/item_big_recovery_potions.webp" alt="" loading="lazy">대형 회복 물약</td><td>큰 병에 가득 담긴 회복 물약. <span class="status status-tbd">[TBD]</span></td><td>60</td><td>소모품 · 회복</td></tr>
-<tr><td><code>item_5</code></td><td class="pic"><img src="assets/img/art/item_carrot.webp" alt="" loading="lazy">당근</td><td>신선한 당근 한 개. <span class="status status-tbd">[TBD]</span></td><td>15</td><td>소모품 · 회복</td></tr>
-<tr><td><code>item_6</code></td><td class="pic"><img src="assets/img/art/item_chicken.webp" alt="" loading="lazy">구운 닭고기</td><td>노릇하게 구운 닭고기 요리. <span class="status status-tbd">[TBD]</span></td><td>40</td><td>소모품 · 회복</td></tr>
-<tr><td><code>item_7</code></td><td class="pic"><img src="assets/img/art/item_fishdish.webp" alt="" loading="lazy">생선 요리</td><td>접시에 담긴 생선 요리. <span class="status status-tbd">[TBD]</span></td><td>45</td><td>소모품 · 회복</td></tr>
-<tr><td><code>item_8</code></td><td class="pic"><img src="assets/img/art/item_pastry.webp" alt="" loading="lazy">페이스트리</td><td>바삭하게 구운 빵. <span class="status status-tbd">[TBD]</span></td><td>25</td><td>소모품 · 회복</td></tr>
-<tr><td><code>item_9</code></td><td class="pic"><img src="assets/img/art/item_turkey.webp" alt="" loading="lazy">칠면조 구이</td><td>푸짐한 칠면조 통구이. <span class="status status-tbd">[TBD]</span></td><td>70</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_0</code></td><td class="pic"><img src="assets/img/art/goods_gold1.webp" alt="" loading="lazy">반짝이는 금화</td><td>갓 주조한 듯 반짝이는 금화 한 닢. 획득하는 골드가 2% 증가합니다.</td><td>10</td><td>재화</td></tr>
+<tr><td><code>item_1</code></td><td class="pic"><img src="assets/img/art/goods_gold2.webp" alt="" loading="lazy">빛바랜 금화</td><td>오래 굴러다녀 빛이 바랜 금화 한 닢. 던전 상점의 가격이 2% 감소합니다.</td><td>20</td><td>재화</td></tr>
+<tr><td><code>item_2</code></td><td class="pic"><img src="assets/img/art/goods_soul.webp" alt="" loading="lazy">영혼의 파편</td><td>푸르게 빛나는 영혼의 조각. 획득하는 소울이 3% 증가합니다.</td><td>30</td><td>재화</td></tr>
+<tr><td><code>item_3</code></td><td class="pic"><img src="assets/img/art/item_small_recovery_potions.webp" alt="" loading="lazy">소형 회복 물약</td><td>작은 병에 담긴 회복 물약. 최대 체력의 10%를 회복합니다.</td><td>30</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_4</code></td><td class="pic"><img src="assets/img/art/item_big_recovery_potions.webp" alt="" loading="lazy">대형 회복 물약</td><td>큰 병에 가득 담긴 회복 물약. 최대 체력의 22%를 회복합니다.</td><td>60</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_5</code></td><td class="pic"><img src="assets/img/art/item_carrot.webp" alt="" loading="lazy">당근</td><td>신선한 당근 한 개. 최대 체력의 5%를 회복합니다.</td><td>15</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_6</code></td><td class="pic"><img src="assets/img/art/item_chicken.webp" alt="" loading="lazy">구운 닭고기</td><td>노릇하게 구운 닭고기 요리. 최대 체력의 14%를 회복합니다.</td><td>40</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_7</code></td><td class="pic"><img src="assets/img/art/item_fishdish.webp" alt="" loading="lazy">생선 요리</td><td>접시에 담긴 생선 요리. 최대 체력의 16%를 회복합니다.</td><td>45</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_8</code></td><td class="pic"><img src="assets/img/art/item_pastry.webp" alt="" loading="lazy">페이스트리</td><td>바삭하게 구운 빵. 최대 체력의 8%를 회복합니다.</td><td>25</td><td>소모품 · 회복</td></tr>
+<tr><td><code>item_9</code></td><td class="pic"><img src="assets/img/art/item_turkey.webp" alt="" loading="lazy">칠면조 구이</td><td>푸짐한 칠면조 통구이. 최대 체력의 26%를 회복합니다.</td><td>70</td><td>소모품 · 회복</td></tr>
 <tr><td><code>item_10</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>금간 탱탱볼</td><td>투사체가 적 사이를 튕깁니다.</td><td>250 <span class="arb">임의</span></td><td>투사체</td></tr>
 <tr><td><code>item_11</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>삼안경</td><td>투사체가 적을 추적합니다.</td><td>250 <span class="arb">임의</span></td><td>투사체</td></tr>
 <tr><td><code>item_12</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>광선검</td><td>투사체가 30% 확률로 적을 관통합니다.</td><td>250 <span class="arb">임의</span></td><td>투사체</td></tr>
@@ -890,9 +890,9 @@ flowchart LR
 <tr><td><code>item_23</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>다단중첩</td><td>모든 중첩 효과는 2배 빠르게 중첩됩니다.</td><td>400 <span class="arb">임의</span></td><td>중첩</td></tr>
 <tr><td><code>item_24</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>조작된 저울</td><td>적의 방어력을 감소시키면, 감소량의 50%만큼 방어력이 증가합니다.</td><td>250 <span class="arb">임의</span></td><td>디버프 · 방어</td></tr>
 <tr><td><code>item_25</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>도살자의 못</td><td>공격력이 30% 증가하지만, 부활 효과가 발동하지 않습니다.</td><td>400 <span class="arb">임의</span></td><td>공격력</td></tr>
-<tr><td><code>item_26</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>이름 미정</td><td>기본 공격은 10%의 추가 데미지를 입힙니다.</td><td>150 <span class="arb">임의</span></td><td>기본 공격</td></tr>
+<tr><td><code>item_26</code></td><td class="pic"><span class="status status-tbd">미제작</span><br>날 세운 버터나이프</td><td>기본 공격은 10%의 추가 데미지를 입힙니다.</td><td>150 <span class="arb">임의</span></td><td>기본 공격</td></tr>
 </tbody></table></div><!--/x-->
-        <p>게임의 <code>Item</code>에서는 disc가 <code>description</code>, gold가 <code>price</code>다. 골드 가격은 런당 획득 골드 <span data-x="c.run_gold|,">2,746</span>을 기준으로, 효과가 있는 아이템 전부의 합(<span data-x="item.passive|,">4,600</span>)을 한 런에 다 살 수 없게 정했다. <span class="status status-review">[검토필요]</span></p>
+        <p>게임의 <code>Item</code>에서는 disc가 <code>description</code>, gold가 <code>price</code>다. 골드 가격은 런당 획득 골드 <span data-x="c.run_gold|,">2,746</span>을 기준으로, 소모품을 뺀 아이템 전부의 합(<span data-x="item.passive|,">4,660</span>)을 한 런에 다 살 수 없게 정했다. <span class="status status-review">[검토필요]</span></p>
         <h3 id="s9-3">9.3 던전 상점</h3>
         <p>던전 안에서 골드를 쓰는 곳이다. 가게 이름은 「산치의 잡화점」이고 데모에 포함한다. 로비 상인 산치가 던전에서도 장사한다.</p>
 <div class="mock" data-screen="store_dungeon"><svg role="img" aria-label="던전 상점 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0f1116"/><rect x="12" y="240" width="404" height="468" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="214.0" y="474.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">산치 일러스트</text><path d="M46 40l-14 14l14 14M34 54h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><path d="M100 34L120 54L100 74L80 54Z" fill="#d9a13b"/><text x="134" y="68" font-size="40" fill="#e8e8ea" font-weight="700">1240</text><text x="262" y="64" font-size="18" fill="#9aa0ac">보유 골드</text><rect x="154" y="82" width="258" height="68" rx="9" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="2"/><text x="168" y="110" font-size="17" fill="#111">골라라, 컹컹! 등에 멘 것도</text><text x="168" y="134" font-size="17" fill="#111">다 판다.</text><rect x="74" y="168" width="318" height="72" rx="9" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="2"/><text x="90" y="196" font-size="20" fill="#111" font-weight="700">페이스트리</text><rect x="194" y="180" width="46" height="22" rx="3" fill="#333"/><text x="217" y="196" font-size="14" fill="#fff" text-anchor="middle">효과</text><text x="90" y="226" font-size="17" fill="#444">선택한 물건의 설명</text><text x="846" y="64" font-size="42" fill="#e8e8ea" text-anchor="middle" font-weight="700">산치의 잡화점</text><path d="M548 88H1144" fill="none" stroke="#9aa0ac" stroke-width="3"/><rect x="428" y="104" width="28" height="506" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="1226" y="104" width="28" height="506" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="434" y="226" width="816" height="14" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="485" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="531" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="469" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#d9a13b" stroke-width="3"/><text x="531" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">페이스트리</text><path d="M511 272L517 278L511 284L505 278Z" fill="#d9a13b"/><text x="523" y="284" font-size="17" fill="#e8e8ea" font-weight="700">25</text><rect x="585" y="166" width="72" height="30" rx="0" fill="#0b0b0b" stroke="#e8e8ea" stroke-width="2"/><text x="621" y="187" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">구매</text><rect x="667" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="713" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="651" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="713" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">구운 닭고기</text><path d="M693 272L699 278L693 284L687 278Z" fill="#d9a13b"/><text x="705" y="284" font-size="17" fill="#e8e8ea" font-weight="700">40</text><rect x="828" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="874" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="812" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="874" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">소형 회복 물약</text><path d="M854 272L860 278L854 284L848 278Z" fill="#d9a13b"/><text x="866" y="284" font-size="17" fill="#e8e8ea" font-weight="700">30</text><rect x="1025" y="138" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="1071" y="186" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="1009" y="244" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="1071" y="263" font-size="16" fill="#e8e8ea" text-anchor="middle">영혼의 파편</text><path d="M1051 272L1057 278L1051 284L1045 278Z" fill="#d9a13b"/><text x="1063" y="284" font-size="17" fill="#e8e8ea" font-weight="700">30</text><rect x="434" y="386" width="816" height="14" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="514" y="298" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="560" y="346" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="498" y="404" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="560" y="423" font-size="16" fill="#e8e8ea" text-anchor="middle">생선 요리</text><path d="M540 432L546 438L540 444L534 438Z" fill="#d9a13b"/><text x="552" y="444" font-size="17" fill="#e8e8ea" font-weight="700">45</text><rect x="727" y="298" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="773" y="346" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="711" y="404" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="773" y="423" font-size="16" fill="#e8e8ea" text-anchor="middle">빛바랜 금화</text><path d="M753 432L759 438L753 444L747 438Z" fill="#d9a13b"/><text x="765" y="444" font-size="17" fill="#e8e8ea" font-weight="700">20</text><rect x="962" y="298" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="1008" y="346" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="946" y="404" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="1008" y="423" font-size="16" fill="#e8e8ea" text-anchor="middle">대형 회복 물약</text><path d="M988 432L994 438L988 444L982 438Z" fill="#d9a13b"/><text x="1000" y="444" font-size="17" fill="#e8e8ea" font-weight="700">60</text><rect x="434" y="546" width="816" height="14" rx="2" fill="#2d3140" stroke="#4a505f" stroke-width="1.5"/><rect x="478" y="458" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="524" y="506" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="462" y="564" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="524" y="583" font-size="16" fill="#e8e8ea" text-anchor="middle">반짝이는 금화</text><path d="M504 592L510 598L504 604L498 598Z" fill="#d9a13b"/><text x="516" y="604" font-size="17" fill="#e8e8ea" font-weight="700">10</text><rect x="681" y="458" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="727" y="506" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="665" y="564" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="727" y="583" font-size="16" fill="#e8e8ea" text-anchor="middle">당근</text><path d="M707 592L713 598L707 604L701 598Z" fill="#d9a13b"/><text x="719" y="604" font-size="17" fill="#e8e8ea" font-weight="700">15</text><rect x="918" y="458" width="92" height="86" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="964" y="506" font-size="17" fill="#6b6f7a" text-anchor="middle">물건</text><rect x="902" y="564" width="124" height="46" rx="3" fill="#3a3f4d" stroke="#6b6f7a" stroke-width="1.5"/><text x="964" y="583" font-size="16" fill="#e8e8ea" text-anchor="middle">칠면조 구이</text><path d="M944 592L950 598L944 604L938 598Z" fill="#d9a13b"/><text x="956" y="604" font-size="17" fill="#e8e8ea" font-weight="700">70</text><rect x="464" y="624" width="246" height="80" rx="6" fill="#3a3f4d" stroke="#d9a13b" stroke-width="3"/><text x="587" y="662" font-size="24" fill="#e8e8ea" text-anchor="middle" font-weight="700">새로고침 3 / 3</text><text x="587" y="688" font-size="16" fill="#9aa0ac" text-anchor="middle">남은 횟수 / 최대 횟수</text></svg></div>
@@ -917,7 +917,7 @@ flowchart LR
         <p>태그는 아이템을 묶는 이름이다. 다른 아이템이 태그를 세거나 조건으로 쓴다. 아이템 하나에 여러 개를 붙일 수 있다.</p>
 <!--x:item.tags--><div class="table-wrapper"><table><thead><tr><th>태그</th><th>뜻</th><th>아이템</th></tr></thead><tbody>
 <tr><td><strong>투사체</strong></td><td>플레이어가 쏘는 투사체를 바꾼다. 투사체가 있는 무기에서만 작동한다</td><td>금간 탱탱볼 · 삼안경 · 광선검</td></tr>
-<tr><td><strong>기본 공격</strong></td><td>기본 공격을 강화하거나 기본 공격이 맞을 때 발동한다</td><td>스크롤 종이비행기 · 돌 넣은 눈덩이 · 이름 미정</td></tr>
+<tr><td><strong>기본 공격</strong></td><td>기본 공격을 강화하거나 기본 공격이 맞을 때 발동한다</td><td>스크롤 종이비행기 · 돌 넣은 눈덩이 · 날 세운 버터나이프</td></tr>
 <tr><td><strong>스킬</strong></td><td>스킬(우클릭 · K)을 강화하거나 스킬이 맞을 때 발동한다</td><td>과충전된 배터리 · 강철 글러브</td></tr>
 <tr><td><strong>기절</strong></td><td>적을 기절시키거나, 기절을 길게 하거나, 기절시킬 때 발동한다</td><td>돌 넣은 눈덩이 · 두통약 · 강철 글러브 · 무량공처</td></tr>
 <tr><td><strong>침묵</strong></td><td>침묵 상태의 적에게 작용한다</td><td>철의 여인</td></tr>
@@ -927,6 +927,7 @@ flowchart LR
 <tr><td><strong>회복</strong></td><td>체력을 회복하거나 회복량을 늘린다</td><td>소형 회복 물약 · 대형 회복 물약 · 당근 · 구운 닭고기 · 생선 요리 · 페이스트리 · 칠면조 구이 · 맛좋은 빨간약</td></tr>
 <tr><td><strong>중첩</strong></td><td>중첩이 쌓이는 효과를 강화한다</td><td>다단중첩</td></tr>
 <tr><td><strong>소모품</strong></td><td>한 번 쓰면 사라진다</td><td>소형 회복 물약 · 대형 회복 물약 · 당근 · 구운 닭고기 · 생선 요리 · 페이스트리 · 칠면조 구이</td></tr>
+<tr><td><strong>재화</strong></td><td>골드나 소울의 획득량, 상점 가격을 바꾼다</td><td>반짝이는 금화 · 빛바랜 금화 · 영혼의 파편</td></tr>
 </tbody></table></div><!--/x-->
         <h3 id="s9-5">9.5 효과 작동</h3>
         <p>효과는 아이템마다 코드를 따로 만들지 않고 표를 읽어 실행한다. 「효과」 시트의 한 줄은 <strong>언제(발동) · 어떤 적에게(조건) · 몇 %로(확률) · 무엇을(효과) · 얼마나(값)</strong>를 적은 것이다. 게임은 아래의 발동과 효과 유형만 구현한다. 이미 있는 유형을 쓰는 아이템은 표에 줄을 넣으면 작동한다.</p>
@@ -937,6 +938,16 @@ flowchart LR
     D --> E["효과 유형에 값을 넣어 실행"]</div>
         <h4 id="h-아이템별-효과">아이템별 효과</h4>
 <!--x:item.effects--><div class="table-wrapper"><table><thead><tr><th>아이템</th><th>발동</th><th>조건</th><th>효과</th><th>확률</th><th>값</th><th>보조값</th></tr></thead><tbody>
+<tr><td>반짝이는 금화</td><td><code>always</code></td><td>—</td><td><code>gold_gain_add</code></td><td>—</td><td>2% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>빛바랜 금화</td><td><code>always</code></td><td>—</td><td><code>shop_discount</code></td><td>—</td><td>2% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>영혼의 파편</td><td><code>always</code></td><td>—</td><td><code>soul_gain_add</code></td><td>—</td><td>3% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>소형 회복 물약</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>10% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>대형 회복 물약</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>22% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>당근</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>5% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>구운 닭고기</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>14% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>생선 요리</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>16% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>페이스트리</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>8% <span class="arb">임의</span></td><td>—</td></tr>
+<tr><td>칠면조 구이</td><td><code>on_use</code></td><td>—</td><td><code>heal_max_hp</code></td><td>—</td><td>26% <span class="arb">임의</span></td><td>—</td></tr>
 <tr><td>금간 탱탱볼</td><td><code>on_projectile_hit</code></td><td>—</td><td><code>projectile_bounce</code></td><td>—</td><td>2회 <span class="arb">임의</span></td><td>5칸 <span class="arb">임의</span></td></tr>
 <tr><td>삼안경</td><td><code>always</code></td><td>—</td><td><code>projectile_homing</code></td><td>—</td><td>5칸 <span class="arb">임의</span></td><td>초당 180도 <span class="arb">임의</span></td></tr>
 <tr><td>광선검</td><td><code>on_projectile_hit</code></td><td>—</td><td><code>projectile_pierce</code></td><td>30% <span class="arb">임의</span></td><td>—</td><td>—</td></tr>
@@ -954,7 +965,7 @@ flowchart LR
 <tr><td>조작된 저울</td><td><code>on_defense_reduced</code></td><td>—</td><td><code>defense_from_reduction</code></td><td>—</td><td>50%</td><td>—</td></tr>
 <tr><td>도살자의 못</td><td><code>always</code></td><td>—</td><td><code>attack_add</code></td><td>—</td><td>30%</td><td>—</td></tr>
 <tr><td>도살자의 못</td><td><code>always</code></td><td>—</td><td><code>revive_block</code></td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>이름 미정</td><td><code>on_damage_calc</code></td><td>—</td><td><code>basic_damage_add</code></td><td>—</td><td>10%</td><td>—</td></tr>
+<tr><td>날 세운 버터나이프</td><td><code>on_damage_calc</code></td><td>—</td><td><code>basic_damage_add</code></td><td>—</td><td>10%</td><td>—</td></tr>
 </tbody></table></div><!--/x-->
         <h4 id="h-발동-시점">발동 시점</h4>
 <!--x:item.triggers--><div class="table-wrapper"><table><thead><tr><th>발동</th><th>시점</th><th>판정 규칙</th></tr></thead><tbody>
@@ -966,6 +977,7 @@ flowchart LR
 <tr><td><code>on_enemy_attack_try</code></td><td>적이 공격을 시작하려 할 때</td><td>침묵으로 막힌 특수 패턴도 시도로 본다. 적의 공격 주기마다 최대 한 번</td></tr>
 <tr><td><code>on_damage_calc</code></td><td>플레이어가 준 피해를 계산할 때</td><td>타격과 독 · 출혈의 틱마다. basic_damage_add는 기본 공격만</td></tr>
 <tr><td><code>on_defense_reduced</code></td><td>적의 방어력 감소가 걸리거나 풀릴 때</td><td>챕터 배율을 곱한 방어력에서 실제로 줄어든 양을 쓴다</td></tr>
+<tr><td><code>on_use</code></td><td>소모품을 살 때</td><td>사는 즉시 쓰고 사라진다. 보유 목록에 남지 않는다</td></tr>
 </tbody></table></div><!--/x-->
         <h4 id="h-효과-유형">효과 유형</h4>
 <!--x:item.kinds--><div class="table-wrapper"><table><thead><tr><th>효과</th><th>값</th><th>보조값</th><th>계산</th></tr></thead><tbody>
@@ -985,6 +997,10 @@ flowchart LR
 <tr><td><code>stack_gain_mult</code></td><td>배</td><td>—</td><td>중첩을 얻을 때 얻는 수에 곱한다. 최대 중첩과 유지 시간은 그대로다</td></tr>
 <tr><td><code>defense_from_reduction</code></td><td>비율</td><td>—</td><td>적의 방어력이 줄어든 양 × 값만큼 플레이어 방어력에 더한다. 여러 적이면 가장 큰 값 하나만 쓰고, 소수는 반올림한다. 감소가 풀리면 사라진다</td></tr>
 <tr><td><code>revive_block</code></td><td>—</td><td>—</td><td>플레이어의 부활 효과를 막는다. 부활에 드는 중첩도 소모하지 않는다</td></tr>
+<tr><td><code>gold_gain_add</code></td><td>비율</td><td>—</td><td>얻는 골드 +%의 합에 더한다. 소수는 버리지 않고 모아 1이 되면 더한다</td></tr>
+<tr><td><code>soul_gain_add</code></td><td>비율</td><td>—</td><td>얻는 소울 +%의 합에 더한다. 소수는 버리지 않고 모아 1이 되면 더한다</td></tr>
+<tr><td><code>shop_discount</code></td><td>비율</td><td>—</td><td>던전 상점의 shop_price_mult에서 값을 뺀다</td></tr>
+<tr><td><code>heal_max_hp</code></td><td>비율</td><td>—</td><td>최대 체력 × 값을 회복한다. 회복 +%를 적용하고 최대 체력을 넘지 않는다</td></tr>
 </tbody></table></div><!--/x-->
         <h4 id="h-아이템-공통-규칙">공통 규칙</h4>
         <div class="table-wrapper"><table><thead><tr><th>대상</th><th>규칙</th></tr></thead><tbody>
@@ -998,9 +1014,6 @@ flowchart LR
         </tbody></table></div>
         <h4 id="h-아이템-정할-것">정할 것</h4>
         <div class="table-wrapper"><table><thead><tr><th>항목</th><th>지금 상태</th><th>상태</th></tr></thead><tbody>
-          <tr><td>item_26 이름</td><td>효과만 있다. 기본 공격 피해 +10%</td><td><span class="status status-tbd">[TBD]</span></td></tr>
-          <tr><td>회복 음식 7종</td><td>회복량이 없다</td><td><span class="status status-tbd">[TBD]</span></td></tr>
-          <tr><td>금화 2종 · 영혼의 파편</td><td>효과가 없다</td><td><span class="status status-tbd">[TBD]</span></td></tr>
           <tr><td>장난감 구급차</td><td>디버프 태그 아이템 <span data-x="item.pertag.count">7</span>종을 모두 모으면 공격력 <span data-x="item.pertag.max|+%">+210%</span>. 상한이 없다</td><td><span class="status status-review">[검토필요]</span></td></tr>
           <tr><td>철의 여인</td><td>침묵을 거는 수단이 발톱 「목 긋기」와 스태프 「마법의 무작위성」뿐이라 다른 무기에서는 작동하지 않는다</td><td><span class="status status-review">[검토필요]</span></td></tr>
           <tr><td>투사체 아이템 3종</td><td>투사체가 없는 무기(도 · 망치 · 대검 · 롱소드 · 발톱 · 너클 · 모닝스타)에서는 작동하지 않는다</td><td><span class="status status-review">[검토필요]</span></td></tr>
@@ -1267,7 +1280,8 @@ flowchart TD
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.21.0</td><td>확정</td><td>던전 상점 위치와 상인 (9.3 · 11장 · 12.5 · 13.4)</td><td>미정</td><td>맵마다 1개, 보스방 바로 앞. 상인은 산치</td><td>—</td></tr>
+            <tbody><tr><td>v1.22.0</td><td>추가</td><td>아이템 (9.2 · 9.4 · 9.5)</td><td>이름 1개, 회복량 7개, 금화 2종과 영혼의 파편 효과 미정</td><td>「날 세운 버터나이프」, 음식 회복량, 재화 태그와 효과</td><td>임의값</td></tr>
+<tr><td>v1.21.0</td><td>확정</td><td>던전 상점 위치와 상인 (9.3 · 11장 · 12.5 · 13.4)</td><td>미정</td><td>맵마다 1개, 보스방 바로 앞. 상인은 산치</td><td>—</td></tr>
 <tr><td>v1.21.0</td><td>확정</td><td>난이도 점수 · 방 크기 · 챕터 4 배율 (5.8 · 12.5 · 12.7)</td><td>검토필요</td><td>적힌 값으로 확정. 대보다 큰 방 38개는 중 수준으로 축소</td><td>—</td></tr>
 <tr><td>v1.21.0</td><td>확정</td><td>숨통 끊기 대상 (8.8)</td><td>11칸 안의 적</td><td>11칸 안이면서 화면에 보이는 적</td><td>—</td></tr>
 <tr><td>v1.21.0</td><td>확정</td><td>VEYRA 방향 (7장)</td><td>이후 단계에서 전환 예정</td><td>상태이상형으로 확정</td><td>—</td></tr>
