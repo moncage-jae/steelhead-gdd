@@ -110,7 +110,6 @@
   const list = document.createElement('ol');
   dlg.append(input, list);
   document.body.append(dlg);
-  let selected = 0;
 
   function highlight(el, text, words) {
     const re = new RegExp('(' + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
@@ -118,53 +117,60 @@
       if (i % 2) { const m = document.createElement('mark'); m.textContent = part; el.append(m); } else el.append(part);
     });
   }
-  function select(i) {
-    const items = $$('a', list);
-    if (!items.length) return;
-    selected = (i + items.length) % items.length;
-    items.forEach((a, k) => a.setAttribute('aria-selected', k === selected));
-    items[selected].scrollIntoView({ block: 'nearest' });
-  }
-  function search() {
-    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    list.textContent = '';
-    if (!words.length) return;
-    const hits = [];
-    for (const e of window.GDD_INDEX || []) {
-      const title = e.h.toLowerCase(), body = e.t.toLowerCase();
-      if (!words.every((w) => title.includes(w) || body.includes(w))) continue;
-      let score = 0;
-      words.forEach((w) => { if (title.includes(w)) score += 20; score += Math.min(body.split(w).length - 1, 8); });
-      if (e.u.includes('#changes')) score -= 15;
-      hits.push([score, e]);
+  // 검색창(input)과 결과 목록(list)을 잇는다. 위쪽 검색 창과 첫 화면 검색창이 함께 쓴다.
+  function finder(input, list) {
+    let selected = 0;
+    function select(i) {
+      const items = $$('a', list);
+      if (!items.length) return;
+      selected = (i + items.length) % items.length;
+      items.forEach((a, k) => a.setAttribute('aria-selected', k === selected));
+      items[selected].scrollIntoView({ block: 'nearest' });
     }
-    hits.sort((a, b) => b[0] - a[0]);
-    if (!hits.length) {
-      const li = document.createElement('li'); li.className = 'empty'; li.textContent = '찾은 내용이 없습니다. 낱말을 줄여 보세요.'; list.append(li); return;
+    function search() {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      list.textContent = '';
+      if (!words.length) return;
+      const hits = [];
+      for (const e of window.GDD_INDEX || []) {
+        const title = e.h.toLowerCase(), body = e.t.toLowerCase();
+        if (!words.every((w) => title.includes(w) || body.includes(w))) continue;
+        let score = 0;
+        words.forEach((w) => { if (title.includes(w)) score += 20; score += Math.min(body.split(w).length - 1, 8); });
+        if (e.u.includes('#changes')) score -= 15;
+        hits.push([score, e]);
+      }
+      hits.sort((a, b) => b[0] - a[0]);
+      if (!hits.length) {
+        const li = document.createElement('li'); li.className = 'empty'; li.textContent = '찾은 내용이 없습니다. 낱말을 줄여 보세요.'; list.append(li); return;
+      }
+      hits.slice(0, 30).forEach(([, e]) => {
+        const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
+        a.href = root + e.u;
+        highlight(b, e.h, words);
+        const at = Math.max(0, e.t.toLowerCase().indexOf(words[0]) - 40);
+        s.append(e.d + ' · ');
+        highlight(s, (at ? '…' : '') + e.t.slice(at, at + 150), words);
+        a.append(b, s); li.append(a); list.append(li);
+      });
+      select(0);
     }
-    hits.slice(0, 30).forEach(([, e]) => {
-      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
-      a.href = root + e.u;
-      highlight(b, e.h, words);
-      const at = Math.max(0, e.t.toLowerCase().indexOf(words[0]) - 40);
-      s.append(e.d + ' · ');
-      highlight(s, (at ? '…' : '') + e.t.slice(at, at + 150), words);
-      a.append(b, s); li.append(a); list.append(li);
+    input.addEventListener('input', search);
+    input.parentElement.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); select(selected + 1); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); select(selected - 1); }
+      if (e.key === 'Enter' && e.target === input && !e.isComposing) { const a = $$('a', list)[selected]; if (a) a.click(); }
     });
-    select(0);
   }
+  finder(input, list);
+  const homeInput = $('.home-search input');
+  if (homeInput) finder(homeInput, $('.home-search ol'));
   const open = () => { if (!dlg.open) { dlg.showModal(); input.select(); } };
   $('.search-btn').addEventListener('click', open);
-  input.addEventListener('input', search);
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('a')) dlg.close(); });
-  dlg.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); select(selected + 1); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); select(selected - 1); }
-    if (e.key === 'Enter' && !e.isComposing) { const a = $$('a', list)[selected]; if (a) a.click(); }
-  });
   addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea, select')) return;
-    if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); open(); }
+    if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); if (homeInput) homeInput.focus(); else open(); }
   });
 
   // 6) 에셋 리스트: 모두 펼치기, 접기, 만들어야 할 것만 보기

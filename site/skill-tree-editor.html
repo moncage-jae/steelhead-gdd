@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스틸헤드 스킬트리 편집기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+
+:root{color-scheme:dark;--bg:#16171a;--panel:#1f2125;--panel2:#26292e;--line:#33363d;--ink:#e9eaec;--soft:#a3a8b1;--dim:#6b7079;--prism:#e9e3ff;--warn:#ffb36b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1480px;margin:0 auto;padding:clamp(14px,2.2vw,28px) max(2.5vw,12px)}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 4px}
+header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}header a{color:var(--soft)}.embed header{display:none}.embed .wrap{padding:12px}.embed .tools:first-of-type{margin-top:0}
+.lede{color:var(--soft);margin:0;font-size:14.5px;max-width:80ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.tools .sp{flex:1 1 auto}
+.grp{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grp button{border:0;border-radius:0;border-right:1px solid var(--line)}.grp button:last-child{border-right:0}
+.status{font-size:13px;color:var(--soft);white-space:nowrap}.status.bad{color:var(--warn)}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 13px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){background:var(--panel2)}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:#2e2a44;color:var(--prism)}
+button.pri{background:#2e2a44;border-color:#4a4370;color:var(--prism)}
+button.danger{color:#ff8f87}
+kbd{font:12px ui-monospace,monospace;color:var(--dim);margin-left:4px}
+:focus-visible{outline:2px solid var(--prism);outline-offset:2px}
+.sw{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sw button{width:36px;min-height:36px;height:36px;padding:0;border-radius:50%;background:var(--c);border:2px solid #0000;position:relative}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.sw input[type=color]{width:44px;height:36px;padding:2px;border-radius:10px}
+.lab{font-size:13px;color:var(--soft)}
+select.sm{min-height:44px;width:auto;padding:0 10px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);min-height:44px;cursor:pointer}
+.chk input{width:18px;height:18px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:16px;align-items:start;margin-top:12px}
+.stage{position:relative;background:#121315;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scroller{overflow:auto;height:min(78vh,900px);overscroll-behavior:contain}
+#cv{display:block;touch-action:none;user-select:none}
+#cv.m-node{cursor:crosshair}#cv.m-link{cursor:alias}
+.edge{fill:none;stroke-width:var(--sw,3);stroke-linecap:round;opacity:.7}
+.ehit{stroke:transparent;stroke-width:16;cursor:pointer;fill:none}
+.eSel{stroke:var(--prism);stroke-width:2;stroke-dasharray:6 6;fill:none;pointer-events:none}
+.node{cursor:pointer}.node .hit{fill:transparent}
+.core{stroke:#121315;stroke-width:2.5}
+.ring{fill:none;stroke:var(--prism);stroke-width:2.5;stroke-dasharray:4 4;pointer-events:none}
+.from{fill:none;stroke:var(--prism);stroke-width:3;pointer-events:none}
+.lbl{font-weight:700;paint-order:stroke;stroke:#121315;stroke-width:6px;stroke-linejoin:round}
+.nm{font-size:12px;fill:var(--soft);paint-order:stroke;stroke:#121315;stroke-width:4px;pointer-events:none}
+.ghost{stroke:var(--prism);stroke-width:2;stroke-dasharray:5 5;pointer-events:none}
+.cell{fill:var(--prism);opacity:.12;pointer-events:none}
+.tip{position:absolute;z-index:5;width:min(280px,78vw);background:#0f1012f0;border:1px solid var(--line);border-left:4px solid var(--c,#888);border-radius:10px;padding:10px 12px;pointer-events:none;opacity:0;transition:opacity .1s}
+.tip.show{opacity:1}.tip b{display:block;font-size:15px}.tip p{margin:4px 0 0;font-size:13.5px;color:#cfd2d6}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#2a2d33;color:var(--soft);margin:0 4px 4px 0}
+.chip.p{background:#2e2a44;color:var(--prism)}
+.side{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:17px;margin:0 0 4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.f input,.f select,.f textarea,dialog textarea{width:100%;background:#15161a;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:16px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.acts button{flex:1 1 auto}
+.help{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}.help li{margin:4px 0}
+.list{max-height:360px;overflow:auto;margin-top:8px}
+.list h3{font-size:12.5px;color:var(--dim);margin:10px 0 4px;font-weight:700}
+.list button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;min-height:36px;border-color:transparent;background:transparent;padding:0 8px}
+.list button[aria-current=true]{background:var(--panel2);border-color:var(--c)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.dot.d{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;background:var(--prism);border:2px solid var(--c)}
+.dot.e{background:transparent;border:3px solid var(--c)}.dot.l{border-radius:2px;width:12px;height:4px}
+.list .n{flex:1;overflow:hidden;text-overflow:ellipsis}.list .cst{font-size:12px;color:var(--dim)}
+.f input[type=search]{margin-top:6px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(640px,94vw);padding:18px}
+dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:20px}
+dialog textarea{min-height:240px;font-family:ui-monospace,monospace;font-size:13px}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tools .sp{display:none}.tools .status{order:9;flex-basis:100%;white-space:normal}kbd{display:none}.scroller{height:60vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>스킬트리 편집기</h1><a href="content.html#s8">콘텐츠 기획서 8장</a></header>
+  <div class="tools">
+    <div class="grp" role="group" aria-label="도구">
+      <button type="button" data-mode="sel" aria-pressed="true">선택·이동<kbd>V</kbd></button>
+      <button type="button" data-mode="node">점 찍기<kbd>N</kbd></button>
+      <button type="button" data-mode="link">선 잇기<kbd>L</kbd></button>
+    </div>
+    <button type="button" id="del" class="danger" disabled>삭제<kbd>Del</kbd></button>
+    <div class="grp" role="group" aria-label="되돌리기"><button type="button" id="undo" disabled>되돌리기</button><button type="button" id="redo" disabled>다시 실행</button></div>
+    <div class="grp" role="group" aria-label="확대"><button type="button" id="zout" aria-label="축소">−</button><button type="button" id="zlbl" aria-label="100%로">100%</button><button type="button" id="zin" aria-label="확대">+</button><button type="button" id="zfit">전체 보기</button></div>
+    <span class="sp"></span>
+    <span class="status" id="status" role="status">불러오는 중…</span>
+    <button type="button" id="exp" class="pri">내보내기</button>
+    <button type="button" id="imp">가져오기</button>
+  </div>
+  <div class="tools">
+    <span class="lab">새 점</span>
+    <select id="newType" class="sm" aria-label="새로 찍을 점의 종류"></select>
+    <span class="lab">색</span>
+    <div class="sw" id="pal" role="group" aria-label="색"></div>
+    <label class="chk"><input type="checkbox" id="chain" checked>이어 찍기</label>
+    <label class="chk"><input type="checkbox" id="names">이름 표시</label>
+  </div>
+
+  <div class="app">
+    <div class="stage" id="stage">
+      <div class="scroller" id="scroller"><svg id="cv" role="img" aria-label="스킬트리 캔버스"></svg></div>
+      <div class="tip" id="tip" role="tooltip"></div>
+    </div>
+    <div class="side">
+      <div class="card f" id="form"></div>
+      <div class="card f">
+        <h2>노드 목록</h2>
+        <input type="search" id="q" placeholder="이름 · 소속으로 찾기" aria-label="노드 찾기">
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlgExp">
+  <h2>내보내기</h2>
+  <p class="lede">JSON은 이 편집기로 다시 가져올 수 있고, CSV는 노드 표(좌표 · 연결 포함)로 시트나 엔진 데이터에 옮길 때 쓴다.</p>
+  <div class="tools" style="margin:12px 0">
+    <div class="grp"><button type="button" data-fmt="json" aria-pressed="true">JSON</button><button type="button" data-fmt="csv" aria-pressed="false">CSV</button></div>
+    <span class="sp"></span>
+    <button type="button" id="copyExp" class="pri">복사</button>
+    <button type="button" id="saveExp">파일로 저장</button>
+  </div>
+  <textarea id="expText" readonly aria-label="내보낼 데이터"></textarea>
+  <div class="acts"><button type="button" id="closeExp">닫기</button></div>
+</dialog>
+<dialog id="dlgImp">
+  <h2>가져오기</h2>
+  <p class="lede">내보내기로 받은 JSON을 붙여 넣는다. 지금 캔버스를 통째로 바꾸며, 되돌리기로 복구할 수 있다.</p>
+  <textarea id="impText" aria-label="가져올 JSON" style="margin-top:12px"></textarea>
+  <p class="status bad" id="impErr"></p>
+  <div class="acts"><button type="button" data-layout="weapon">무기 모양 배치</button><button type="button" data-layout="star">별자리 배치</button><button type="button" id="blank">빈 캔버스</button><button type="button" id="closeImp">취소</button><button type="button" id="doImp" class="pri">적용</button></div>
+</dialog>
+
+<script src="assets/skilltree-data.js"></script>
+<script>
+if(self!==top)document.documentElement.classList.add('embed');
+{
+const G=40,COLS=285,ROWS=285;
+const LAYOUTS=window.SKILLTREE_LAYOUTS,KEY='steelhead-skilltree';
+const BGN={B:'파랑',G:'초록',O:'오렌지',R:'레드',ALL:'4색 각각'};
+const TY={h:{n:'시작점',cur:''},s:{n:'소울 노드',cur:'소울'},e:{n:'분화 무기',cur:''},x:{n:'분화 노드',cur:'프리즘 조각'},c:{n:'핵심 변화',cur:'프리즘 조각'},f:{n:'최종 노드',cur:'프리즘 조각'},l:{n:'텍스트 라벨',cur:''}};
+const TYPES=['s','c','f','x','e','h','l'];
+const PAL=[['파랑','#4f8cff'],['오렌지','#ff9a3c'],['레드','#ff5a52'],['초록','#47c27c'],['회색','#9aa0a8'],['흰색','#e9eaec']];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const str=(v,d='')=>typeof v==='string'?v.slice(0,600):typeof v==='number'?String(v):d;
+const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():d;
+
+function normalize(d){
+  if(!d||typeof d!=='object')throw new Error('JSON 객체가 필요하다.');
+  if(!Array.isArray(d.nodes))throw new Error('nodes 배열이 필요하다.');
+  const ids=new Set(),nodes=[];
+  d.nodes.slice(0,1500).forEach(n=>{if(!n||typeof n!=='object')return;let id=str(n.id)||uid();if(ids.has(id))id=uid();ids.add(id);
+    const t=TYPES.includes(n.t)?n.t:'s';
+    nodes.push({id,x:Math.max(0,Math.min(COLS-1,Math.round(+n.x||0))),y:Math.max(0,Math.min(ROWS-1,Math.round(+n.y||0))),t,name:str(n.name),fx:str(n.fx),
+      cost:n.cost===''||n.cost==null||isNaN(+n.cost)?'':+n.cost,cur:['소울','프리즘 조각',''].includes(n.cur)?n.cur:TY[t].cur,col:hex(n.col,'#9aa0a8'),group:str(n.group),
+      bgc:['B','G','O','R','ALL'].includes(n.bgc)?n.bgc:'',bga:n.bga===''||n.bga==null||isNaN(+n.bga)?'':Math.max(0,+n.bga)})});
+  const seen=new Set(),edges=[];
+  (Array.isArray(d.edges)?d.edges:[]).slice(0,4000).forEach(e=>{if(!e||!ids.has(e.a)||!ids.has(e.b)||e.a===e.b)return;const k=[e.a,e.b].sort().join('|');if(seen.has(k))return;seen.add(k);edges.push({id:str(e.id)||uid(),a:e.a,b:e.b,col:hex(e.col,''),bend:Math.max(-20,Math.min(20,+e.bend||0))})});
+  return {version:2,nodes,edges};
+}
+
+/* ---------- 상태 ---------- */
+let ns=1,S=normalize(LAYOUTS.weapon),sel=null,mode='sel',zoom=1,curType='s',curCol='#4f8cff',linkFrom=null,hover=null,undo=[],redo=[],lastPush=0;
+const byId=id=>S.nodes.find(n=>n.id===id);
+const at=(x,y)=>S.nodes.find(n=>n.x===x&&n.y===y);
+const bgTxt=n=>n.bgc&&n.bga!==''&&n.bga!=null?`${BGN[n.bgc]} ${n.bga}`:'';
+const costTxt=n=>[n.cost===''||n.cost==null?'':`${n.cost} ${n.cur||''}`.trim(),bgTxt(n)].filter(Boolean).join(' + ');
+function push(force){const now=Date.now();if(!force&&now-lastPush<900)return;lastPush=now;undo.push(JSON.stringify(S));if(undo.length>100)undo.shift();redo=[];syncBtns()}
+function syncBtns(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;$('del').disabled=!sel}
+function validSel(){if(sel&&sel.k==='n'&&!byId(sel.id))sel=null;if(sel&&sel.k==='e'&&!S.edges.find(e=>e.id===sel.id))sel=null;if(linkFrom&&!byId(linkFrom))linkFrom=null}
+
+/* ---------- 캔버스 ---------- */
+const cv=$('cv'),tip=$('tip'),stage=$('stage'),sc=$('scroller');
+const W=(COLS-1)*G+2*G,H=(ROWS-1)*G+2*G;
+cv.setAttribute('viewBox',`${-G} ${-G} ${W} ${H}`);
+const px=n=>[n.x*G,n.y*G];
+const epath=(x1,y1,x2,y2,b)=>{if(!b)return `M${x1} ${y1} L${x2} ${y2}`;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;return `M${x1} ${y1} Q${(x1+x2)/2-dy/L*b*G} ${(y1+y2)/2+dx/L*b*G} ${x2} ${y2}`};
+function shape(n){
+  const c=n.col;
+  if(n.t==='s')return `<circle class="core" r="9" fill="${c}"/>`;
+  if(n.t==='e')return `<circle class="core" r="13" fill="#121315" style="stroke:${c};stroke-width:4"/><circle r="4.5" fill="${c}"/>`;
+  if(n.t==='h')return `<circle class="core" r="22" fill="#2a2d33" style="stroke:${c};stroke-width:2"/><text y="5" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#e9eaec">${esc(n.name).slice(0,4)}</text>`;
+  if(n.t==='l')return `<rect x="-14" y="-14" width="28" height="28" fill="transparent"/><text class="lbl" y="${n.fx?-2:6}" text-anchor="middle" style="font-size:17px;fill:${c}">${esc(n.name)||'라벨'}</text>${n.fx?`<text class="nm" y="15" text-anchor="middle">${esc(n.fx)}</text>`:''}`;
+  const z=n.t==='f'?16:n.t==='x'?13:11;
+  return `<rect class="core" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}" transform="rotate(45)" fill="var(--prism)" style="stroke:${c};stroke-width:2.5"/>`;
+}
+function draw(){
+  const showNames=$('names').checked;
+  let h=`<defs><pattern id="gd" width="${G}" height="${G}" patternUnits="userSpaceOnUse" x="${-G/2}" y="${-G/2}"><circle cx="${G/2}" cy="${G/2}" r="1.6" fill="#3a3e46"/></pattern></defs><rect x="${-G}" y="${-G}" width="${W}" height="${H}" fill="url(#gd)"/>`;
+  h+=`<rect x="${-G/2}" y="${-G/2}" width="${(COLS)*G}" height="${(ROWS)*G}" fill="none" stroke="#2a2d33" stroke-dasharray="2 6"/>`;
+  S.edges.forEach(e=>{const a=byId(e.a),b=byId(e.b);if(!a||!b)return;const [x1,y1]=px(a),[x2,y2]=px(b),col=e.col||a.col;
+    const d=epath(x1,y1,x2,y2,e.bend);h+=`<g data-e="${e.id}"><path class="edge" d="${d}" stroke="${col}"/><path class="ehit" d="${d}"/>${sel&&sel.k==='e'&&sel.id===e.id?`<path class="eSel" d="${d}"/>`:''}</g>`});
+  if(mode==='node'&&hover&&!at(hover[0],hover[1]))h+=`<rect class="cell" x="${hover[0]*G-G/2}" y="${hover[1]*G-G/2}" width="${G}" height="${G}" rx="6"/>`;
+  if(mode==='link'&&linkFrom&&hover){const a=byId(linkFrom);if(a)h+=`<line class="ghost" x1="${a.x*G}" y1="${a.y*G}" x2="${hover[0]*G}" y2="${hover[1]*G}"/>`}
+  S.nodes.forEach(n=>{const [x,y]=px(n),isSel=sel&&sel.k==='n'&&sel.id===n.id;
+    h+=`<g class="node" data-n="${n.id}" transform="translate(${x} ${y})${ns>1?` scale(${ns})`:''}"><circle class="hit" r="19"/>${shape(n)}${isSel?`<circle class="ring" r="${n.t==='h'?28:n.t==='l'?24:21}"/>`:''}${linkFrom===n.id?'<circle class="from" r="18"/>':''}${showNames&&!['l','h'].includes(n.t)&&n.name?`<text class="nm" x="15" y="4">${esc(n.name)}</text>`:''}</g>`});
+  cv.innerHTML=h;
+}
+function setZoom(z,cx,cy){const r=sc.getBoundingClientRect(),ox=cx??r.width/2,oy=cy??r.height/2,wx=(sc.scrollLeft+ox)/zoom,wy=(sc.scrollTop+oy)/zoom;
+  zoom=Math.max(.06,Math.min(2,Math.floor(z*100+1e-6)/100));const ns0=ns;ns=Math.round(Math.max(1,.36/zoom)*100)/100;cv.style.setProperty('--sw',Math.max(3,1.3/zoom));cv.style.width=W*zoom+'px';cv.style.height=H*zoom+'px';$('zlbl').textContent=Math.round(zoom*100)+'%';
+  sc.scrollLeft=wx*zoom-ox;sc.scrollTop=wy*zoom-oy;if(ns!==ns0)draw()}
+/* 점이 놓인 범위만 화면에 맞춘다 */
+function fit(){
+  const xs=S.nodes.map(n=>n.x),ys=S.nodes.map(n=>n.y),x0=xs.length?Math.min(...xs)-3:0,x1=xs.length?Math.max(...xs)+3:40,y0=ys.length?Math.min(...ys)-3:0,y1=ys.length?Math.max(...ys)+3:30;
+  setZoom(Math.min(1,sc.clientWidth/((x1-x0)*G),sc.clientHeight/((y1-y0)*G)));
+  sc.scrollLeft=((x0+x1)/2+1)*G*zoom-sc.clientWidth/2;sc.scrollTop=((y0+y1)/2+1)*G*zoom-sc.clientHeight/2}
+function pt(e){const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(cv.getScreenCTM().inverse());return [Math.max(0,Math.min(COLS-1,Math.round(q.x/G))),Math.max(0,Math.min(ROWS-1,Math.round(q.y/G)))]}
+function showTip(id){
+  const n=byId(id),el=cv.querySelector(`[data-n="${id}"]`);if(!n||!el||n.t==='l'){tip.classList.remove('show');return}
+  tip.style.setProperty('--c',n.col);
+  tip.innerHTML=`${n.group?`<span class="chip">${esc(n.group)}</span>`:''}<span class="chip ${n.cur==='프리즘 조각'?'p':''}">${TY[n.t].n}${costTxt(n)?' · '+esc(costTxt(n)):''}</span><b>${esc(n.name)||'(이름 없음)'}</b><p>${esc(n.fx)||'효과 미입력'}</p>`;
+  const sr=stage.getBoundingClientRect(),nr=el.getBoundingClientRect();tip.classList.add('show');
+  let x=nr.right-sr.left+8,y=nr.bottom-sr.top+4;const tw=tip.offsetWidth,th=tip.offsetHeight;
+  if(x+tw>sr.width)x=nr.left-sr.left-tw-8;if(x<0)x=4;if(y+th>sr.height)y=nr.top-sr.top-th-4;
+  tip.style.left=x+'px';tip.style.top=Math.max(4,y)+'px';
+}
+
+/* ---------- 조작 ---------- */
+let drag=null;
+function addEdge(a,b){if(a===b)return false;if(S.edges.some(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a)))return false;S.edges.push({id:uid(),a,b,col:'',bend:0});return true}
+function newNode(x,y){const n={id:uid(),x,y,t:curType,name:curType==='l'?'라벨':'새 노드',fx:'',cost:'',cur:TY[curType].cur,col:curCol,group:'',bgc:'',bga:''};
+  const pv=sel&&sel.k==='n'?byId(sel.id):null;if(pv&&pv.bgc&&curType!=='l'){n.bgc=pv.bgc}
+  const prev=sel&&sel.k==='n'?byId(sel.id):null;if(prev){n.group=prev.group}S.nodes.push(n);
+  if($('chain').checked&&prev&&prev.t!=='l'&&curType!=='l')addEdge(prev.id,n.id);return n}
+cv.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;const g=e.target.closest('.node'),eg=e.target.closest('[data-e]'),[x,y]=pt(e);
+  tip.classList.remove('show');
+  if(mode==='sel'){
+    if(g){sel={k:'n',id:g.dataset.n};drag={id:g.dataset.n,moved:false};cv.setPointerCapture(e.pointerId)}
+    else if(eg)sel={k:'e',id:eg.dataset.e};else sel=null;
+    renderAll();return}
+  if(mode==='node'){
+    if(g){sel={k:'n',id:g.dataset.n};renderAll();return}
+    push(true);const n=newNode(x,y);sel={k:'n',id:n.id};changed(true);return}
+  if(mode==='link'){
+    if(!g){linkFrom=null;if(eg)sel={k:'e',id:eg.dataset.e};renderAll();return}
+    const id=g.dataset.n;
+    if(linkFrom&&linkFrom!==id){push(true);addEdge(linkFrom,id);linkFrom=id;sel={k:'n',id};changed(true);return}
+    linkFrom=id;sel={k:'n',id};drag={link:true};cv.setPointerCapture(e.pointerId);renderAll();
+  }
+});
+cv.addEventListener('pointermove',e=>{
+  const [x,y]=pt(e),hv=hover;hover=[x,y];
+  if(drag&&drag.id){const n=byId(drag.id);if(n&&(n.x!==x||n.y!==y)&&!at(x,y)){if(!drag.moved){push(true);drag.moved=true}n.x=x;n.y=y;draw()}return}
+  if(mode!=='sel'&&(!hv||hv[0]!==x||hv[1]!==y))draw();
+  if(!drag&&e.pointerType==='mouse'){const g=e.target.closest('.node');if(g)showTip(g.dataset.n);else tip.classList.remove('show')}
+});
+cv.addEventListener('pointerup',e=>{
+  if(drag&&drag.link&&linkFrom){const t=document.elementFromPoint(e.clientX,e.clientY),g=t&&t.closest&&t.closest('.node');
+    if(g&&g.dataset.n!==linkFrom){push(true);addEdge(linkFrom,g.dataset.n);linkFrom=g.dataset.n;sel={k:'n',id:linkFrom};changed(true)}}
+  if(drag&&drag.moved)changed(true);
+  drag=null;
+});
+cv.addEventListener('pointerleave',()=>{hover=null;if(mode!=='sel')draw();tip.classList.remove('show')});
+function setMode(m){mode=m;linkFrom=null;cv.className='m-'+m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));draw()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function delSel(){if(!sel)return;push(true);
+  if(sel.k==='n'){S.edges=S.edges.filter(e=>e.a!==sel.id&&e.b!==sel.id);S.nodes=S.nodes.filter(n=>n.id!==sel.id)}else S.edges=S.edges.filter(e=>e.id!==sel.id);
+  sel=null;changed(true)}
+$('del').addEventListener('click',delSel);
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return;
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(k==='v')setMode('sel');else if(k==='n')setMode('node');else if(k==='l')setMode('link');
+  else if(k==='escape'){linkFrom=null;sel=null;renderAll()}
+  else if(k==='delete'||k==='backspace'){e.preventDefault();delSel()}
+  else if(sel&&sel.k==='n'&&k.startsWith('arrow')){const n=byId(sel.id),d={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k],nx=n.x+d[0],ny=n.y+d[1];
+    e.preventDefault();if(nx>=0&&ny>=0&&nx<COLS&&ny<ROWS&&!at(nx,ny)){push();n.x=nx;n.y=ny;changed(false)}}
+});
+$('zin').addEventListener('click',()=>setZoom(zoom*1.25));$('zout').addEventListener('click',()=>setZoom(zoom/1.25));$('zlbl').addEventListener('click',()=>zoom<.9?setZoom(1):fit());$('zfit').addEventListener('click',fit);
+sc.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=sc.getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('names').addEventListener('change',draw);
+
+/* ---------- 새 점 종류 · 팔레트 ---------- */
+$('newType').innerHTML=TYPES.map(t=>`<option value="${t}">${TY[t].n}</option>`).join('');
+$('newType').addEventListener('change',e=>{curType=e.target.value;if(mode!=='node')setMode('node')});
+function renderPal(){
+  const active=sel?(sel.k==='n'?byId(sel.id)?.col:(S.edges.find(x=>x.id===sel.id)?.col||'')):curCol;
+  $('pal').innerHTML=PAL.map(([nm,c])=>`<button type="button" style="--c:${c}" data-c="${c}" aria-label="${nm}" title="${nm}" aria-pressed="${active===c}"></button>`).join('')+`<input type="color" id="custom" value="${active||curCol}" aria-label="직접 고른 색" title="직접 고르기">`;
+}
+function applyColor(c){
+  curCol=c;
+  if(sel&&sel.k==='n'){const n=byId(sel.id);if(n&&n.col!==c){push(true);n.col=c}}
+  else if(sel&&sel.k==='e'){const ed=S.edges.find(x=>x.id===sel.id);if(ed&&ed.col!==c){push(true);ed.col=c}}
+  changed(true)}
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)applyColor(b.dataset.c)});
+$('pal').addEventListener('change',e=>{if(e.target.id==='custom')applyColor(e.target.value)});
+
+/* ---------- 속성 패널 ---------- */
+function renderForm(){
+  const f=$('form');
+  if(!sel){f.innerHTML=`<h2>사용법</h2><ul class="help"><li><b>점 찍기 (N)</b> — 빈 칸을 눌러 점을 찍는다. 이어 찍기가 켜져 있으면 직전에 고른 점과 자동으로 이어진다.</li><li><b>선 잇기 (L)</b> — 점을 누르고 다른 점을 누르거나 끌어다 놓는다. 계속 누르면 줄줄이 이어지고, 빈 곳이나 Esc로 끝낸다.</li><li><b>선택·이동 (V)</b> — 점을 끌어 옮긴다. 화살표 키로 한 칸씩 옮길 수도 있다. 선을 고르면 곡률로 휘게 만든다.</li><li><b>비용</b> — 소울 · 프리즘 조각과 함께 BGOR 색 소모량을 노드마다 적는다.</li><li><b>색</b> — 무언가 고른 상태에서 팔레트를 누르면 그 점 · 선의 색이 바뀌고, 아무것도 안 고르면 새로 찍을 점의 색이 된다.</li><li><b>Del</b> 삭제 · <b>Ctrl+Z</b> 되돌리기</li></ul>`;return}
+  if(sel.k==='e'){const ed=S.edges.find(x=>x.id===sel.id),a=byId(ed.a),b=byId(ed.b);
+    f.innerHTML=`<span class="chip">선</span><h2>${esc(a.name)||'(이름 없음)'} — ${esc(b.name)||'(이름 없음)'}</h2><p class="lab" style="margin:6px 0 0">색: ${ed.col?'직접 지정':'출발 점의 색을 따름'} · 팔레트로 바꾼다.</p><div style="margin-top:12px"><label for="eBend">곡률 <span id="eBendV">${ed.bend||0}</span> 칸 — 0은 직선, 부호는 휘는 방향</label><input id="eBend" type="range" min="-20" max="20" step="0.25" value="${ed.bend||0}"></div><div class="acts"><button type="button" id="eStraight" ${ed.bend?'':'disabled'}>직선으로</button><button type="button" id="eAuto" ${ed.col?'':'disabled'}>점 색 따르기</button><button type="button" id="eFlip">방향 뒤집기</button><button type="button" class="danger" id="eDel">선 삭제</button></div>`;return}
+  const n=byId(sel.id),deg=S.edges.filter(e=>e.a===n.id||e.b===n.id).length,lab=n.t==='l';
+  f.innerHTML=`<span class="chip" style="color:${n.col}">${TY[n.t].n} · (${n.x}, ${n.y}) · 연결 ${deg}</span><h2 id="fTitle">${esc(n.name)||'(이름 없음)'}</h2>
+  <div class="row"><div><label for="fName">${lab?'라벨 문구':'이름'}</label><input id="fName" value="${esc(n.name)}" autocomplete="off"></div><div><label for="fGroup">소속</label><input id="fGroup" value="${esc(n.group)}" placeholder="예: 창 · 스태프" list="groups" autocomplete="off"></div></div>
+  <div style="margin-top:10px"><label for="fFx">${lab?'보조 문구':'효과'}</label><textarea id="fFx" ${lab?'style="min-height:52px"':''}>${esc(n.fx)}</textarea></div>
+  <div class="row three"><div><label for="fT">종류</label><select id="fT">${TYPES.map(t=>`<option value="${t}" ${n.t===t?'selected':''}>${TY[t].n}</option>`).join('')}</select></div>
+  <div><label for="fCost">비용</label><input id="fCost" type="number" min="0" step="1" inputmode="numeric" value="${n.cost}" ${lab?'disabled':''}></div>
+  <div><label for="fCur">재화</label><select id="fCur" ${lab?'disabled':''}>${['소울','프리즘 조각',''].map(c=>`<option value="${c}" ${n.cur===c?'selected':''}>${c||'없음'}</option>`).join('')}</select></div></div>
+  <div class="row"><div><label for="fBgc">색 소모 (BGOR)</label><select id="fBgc" ${lab?'disabled':''}>${['','B','G','O','R','ALL'].map(c=>`<option value="${c}" ${n.bgc===c?'selected':''}>${c?BGN[c]+(c==='ALL'?'':' '+c):'없음'}</option>`).join('')}</select></div><div><label for="fBga">소모량</label><input id="fBga" type="number" min="0" step="1" inputmode="numeric" value="${n.bga??''}" ${lab?'disabled':''}></div></div>
+  <datalist id="groups">${[...new Set(S.nodes.map(x=>x.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+  <div class="acts"><button type="button" id="nLink">여기서 선 잇기</button><button type="button" class="danger" id="nDel">점 삭제</button></div>`;
+}
+$('form').addEventListener('input',e=>{
+  if(sel&&sel.k==='e'&&e.target.id==='eBend'){const ed=S.edges.find(x=>x.id===sel.id);push();ed.bend=+e.target.value;$('eBendV').textContent=ed.bend;draw();save();return}
+  if(!sel||sel.k!=='n')return;const n=byId(sel.id),id=e.target.id;push();
+  if(id==='fName'){n.name=e.target.value;$('fTitle').textContent=n.name||'(이름 없음)'}
+  else if(id==='fFx')n.fx=e.target.value;else if(id==='fGroup')n.group=e.target.value;
+  else if(id==='fCost')n.cost=e.target.value===''?'':Math.max(0,+e.target.value||0);
+  else if(id==='fBga')n.bga=e.target.value===''?'':Math.max(0,+e.target.value||0);else return;
+  changed(false)});
+$('form').addEventListener('change',e=>{
+  if(!sel||sel.k!=='n')return;const n=byId(sel.id);
+  if(e.target.id==='fT'){push(true);n.t=e.target.value;n.cur=n.cost===''&&!TY[n.t].cur?'':TY[n.t].cur;changed(true)}
+  if(e.target.id==='fCur'){push(true);n.cur=e.target.value;changed(true)}
+  if(e.target.id==='fBgc'){push(true);n.bgc=e.target.value;changed(true)}});
+$('form').addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='nDel'||id==='eDel')delSel();
+  if(id==='nLink'){setMode('link');linkFrom=sel.id;draw()}
+  if(id==='eStraight'){push(true);S.edges.find(x=>x.id===sel.id).bend=0;changed(true)}
+  if(id==='eAuto'){push(true);S.edges.find(x=>x.id===sel.id).col='';changed(true)}
+  if(id==='eFlip'){push(true);const ed=S.edges.find(x=>x.id===sel.id);[ed.a,ed.b]=[ed.b,ed.a];changed(true)}});
+function renderList(){
+  const q=$('q').value.trim().toLowerCase(),groups={};
+  S.nodes.filter(n=>!q||(n.name+' '+n.group).toLowerCase().includes(q)).forEach(n=>(groups[n.group||'(소속 없음)']=groups[n.group||'(소속 없음)']||[]).push(n));
+  const cls=t=>t==='s'||t==='h'?'dot':t==='e'?'dot e':t==='l'?'dot l':'dot d';
+  $('list').innerHTML=Object.keys(groups).sort().map(g=>`<h3>${esc(g)} · ${groups[g].length}</h3>`+groups[g].sort((a,b)=>a.y-b.y||a.x-b.x).map(n=>`<button type="button" data-n="${n.id}" style="--c:${n.col}" aria-current="${!!(sel&&sel.k==='n'&&sel.id===n.id)}"><span class="${cls(n.t)}"></span><span class="n">${esc(n.name)||'(이름 없음)'}</span><span class="cst">${esc(costTxt(n))}</span></button>`).join('')).join('')||'<p class="lab">노드가 없다.</p>';
+}
+$('q').addEventListener('input',renderList);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;sel={k:'n',id:b.dataset.n};renderAll();
+  const n=byId(sel.id),r=sc.getBoundingClientRect();sc.scrollTo({left:n.x*G*zoom+G*zoom-r.width/2,top:n.y*G*zoom+G*zoom-r.height/2,behavior:'smooth'})});
+
+function renderAll(){validSel();renderForm();renderList();renderPal();syncBtns();draw()}
+function changed(structural){if(structural)renderAll();else{renderList();draw()}save()}
+$('undo').addEventListener('click',()=>{if(!undo.length)return;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());syncBtns();renderAll();save()});
+$('redo').addEventListener('click',()=>{if(!redo.length)return;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());syncBtns();renderAll();save()});
+
+/* ---------- 저장 ---------- */
+function status(t,bad){const s=$('status');s.textContent=t;s.classList.toggle('bad',!!bad)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));status('이 브라우저에 저장됨')}catch(e){status('저장하지 못했다. 내보내기로 보관한다',1)}}
+status('고치면 이 브라우저에 저장된다');
+try{const l=localStorage.getItem(KEY);if(l){S=normalize(JSON.parse(l));status('이 브라우저에 저장된 트리')}}catch(e){}
+renderAll();fit();setMode('sel');
+
+/* ---------- 내보내기 / 가져오기 ---------- */
+let fmt='json';
+const csvCell=v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:String(v);
+function toCSV(){
+  const rows=[['id','x','y','group','type','type_name','name','effect','cost','currency','bgor_color','bgor_amount','color','connected_to']];
+  S.nodes.forEach(n=>{const nb=S.edges.filter(e=>e.a===n.id||e.b===n.id).map(e=>e.a===n.id?e.b:e.a).join(' ');
+    rows.push([n.id,n.x,n.y,n.group,n.t,TY[n.t].n,n.name,n.fx,n.cost,n.cur,n.bgc,n.bga,n.col,nb])});
+  return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\n');
+}
+const expData=()=>fmt==='json'?JSON.stringify({version:2,nodes:S.nodes,edges:S.edges},null,1):toCSV();
+$('exp').addEventListener('click',()=>{$('expText').value=expData();$('dlgExp').showModal()});
+$('dlgExp').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(!b)return;fmt=b.dataset.fmt;document.querySelectorAll('[data-fmt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('expText').value=expData()});
+$('copyExp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('expText').value);$('copyExp').textContent='복사됨'}catch(e){$('expText').select();$('copyExp').textContent='선택됨 — Ctrl+C'}setTimeout(()=>$('copyExp').textContent='복사',1600)});
+$('saveExp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('expText').value],{type:fmt==='json'?'application/json':'text/csv'}));a.download='steelhead_skilltree.'+fmt;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('closeExp').addEventListener('click',()=>$('dlgExp').close());
+$('imp').addEventListener('click',()=>{$('impErr').textContent='';$('impText').value='';$('dlgImp').showModal()});
+$('closeImp').addEventListener('click',()=>$('dlgImp').close());
+document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{$('impText').value=JSON.stringify(LAYOUTS[b.dataset.layout],null,1);$('impErr').textContent=b.textContent+'를 채웠다. 적용을 누르면 지금 캔버스를 바꾼다.'}));
+$('blank').addEventListener('click',()=>{$('impText').value=JSON.stringify({version:2,nodes:[],edges:[]});$('impErr').textContent='빈 캔버스. 적용을 누르면 모든 점과 선이 지워진다.'});
+$('doImp').addEventListener('click',()=>{
+  try{const d=normalize(JSON.parse($('impText').value));push(true);S=d;sel=null;linkFrom=null;$('dlgImp').close();changed(true);fit()}
+  catch(e){$('impErr').textContent='적용하지 못했다: '+(e.message||'JSON 형식 오류')}});
+}
+</script>
+</body>
+</html>

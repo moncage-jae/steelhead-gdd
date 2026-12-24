@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 대장장이 기획서 v1.7.0</title>
+<title>버킷헤드 대장장이 기획서 v1.8.0</title>
 <meta name="description" content="로비 대장장이 NPC가 제공하는 두 서비스 — 무기 강화와 무기 교체 — 의 데이터 테이블 기반 명세. 모든 엔진 데이터는 blacksmith_datatable.xlsx가 정본이다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.7.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
+<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.8.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
       모든 엔진 데이터는 <code>blacksmith_datatable.xlsx</code>가 정본이다.</p>
-<div class="doc-meta"><span class="version">v1.7.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.8.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -64,6 +64,7 @@
 </section>
 <section><h2 id="s2">2. 시스템 개요와 범위</h2><h3 id="s2-1">2.1 배치와 접근</h3>
 <p class="shot"><img src="assets/img/shot/blacksmith_room.webp" alt="대장장이방 화면" width="1280" height="720" loading="lazy"></p>
+<div class="mock" data-screen="blacksmith_room"><svg role="img" aria-label="대장장이방 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="522" width="1280" height="198" rx="0" fill="#1b1d24"/><path d="M0 522H1280" fill="none" stroke="#6b6f7a" stroke-width="3"/><rect x="32" y="28" width="76" height="64" rx="10" fill="#23262f" stroke="#6b6f7a" stroke-width="1.5"/><text x="70" y="66" font-size="17" fill="#9aa0ac" text-anchor="middle">얼굴</text><path d="M36 88L64 116L36 144L8 116Z" fill="#23262f" stroke="#6b6f7a" stroke-width="2"/><path d="M112 88L140 116L112 144L84 116Z" fill="#23262f" stroke="#6b6f7a" stroke-width="2"/><text x="36" y="122" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">Q</text><text x="112" y="122" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">K</text><text x="36" y="168" font-size="17" fill="#9aa0ac" text-anchor="middle">궁극기</text><text x="112" y="168" font-size="17" fill="#9aa0ac" text-anchor="middle">스킬</text><path d="M156 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M186 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M216 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M246 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M276 38h22l-6 16h-22Z" fill="#19BBFC"/><text x="320" y="53" font-size="17" fill="#9aa0ac">스태미너 5칸</text><rect x="144" y="62" width="250" height="16" rx="2" fill="#c23b45"/><text x="406" y="77" font-size="17" fill="#9aa0ac">체력</text><circle cx="1168" cy="46" r="8" fill="#d9a13b"/><text x="1186" y="52" font-size="18" fill="#e8e8ea" font-weight="700">320</text><text x="1148" y="52" font-size="17" fill="#9aa0ac" text-anchor="end">골드</text><path d="M1168 65L1177 74L1168 83L1159 74Z" fill="#2b8fe0"/><text x="1186" y="80" font-size="18" fill="#e8e8ea" font-weight="700">1240</text><text x="1148" y="80" font-size="17" fill="#9aa0ac" text-anchor="end">소울</text><path d="M1168 94L1176 102L1168 110L1160 102Z" fill="#19BBFC"/><text x="1168" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">60</text><path d="M1196 94L1204 102L1196 110L1188 102Z" fill="#8DFC19"/><text x="1196" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">30</text><path d="M1224 94L1232 102L1224 110L1216 102Z" fill="#FCA119"/><text x="1224" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">20</text><path d="M1252 94L1260 102L1252 110L1244 102Z" fill="#FC1933"/><text x="1252" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">45</text><text x="1148" y="108" font-size="17" fill="#9aa0ac" text-anchor="end">BGOR</text><rect x="350.0" y="322" width="140" height="200" rx="8" fill="#23262f" stroke="#6b6f7a" stroke-width="1.5"/><text x="420" y="428.0" font-size="17" fill="#e8e8ea" text-anchor="middle">대장장이</text><text x="306" y="480" font-size="40" fill="#e8e8ea" text-anchor="middle" font-weight="700">F</text><text x="306" y="508" font-size="17" fill="#9aa0ac" text-anchor="middle">대화하기</text><rect x="480.0" y="460" width="72" height="62" rx="8" fill="#23262f" stroke="#19BBFC" stroke-width="1.5"/><text x="516" y="497.0" font-size="17" fill="#e8e8ea" text-anchor="middle">주인공</text><rect x="580" y="170" width="210" height="350" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="685.0" y="345.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">화로</text><rect x="850" y="40" width="190" height="370" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="945.0" y="225.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">제련 설비</text></svg></div>
 <ul class="pics"><li><img src="assets/img/anim/npc_blacksmith.gif" alt="대장장이" width="184" height="220" loading="lazy"><span>대장장이</span></li><li><img src="assets/img/anim/forge.gif" alt="화로" width="138" height="200" loading="lazy"><span>화로</span></li><li><img src="assets/img/anim/anvil.gif" alt="모루" width="163" height="160" loading="lazy"><span>모루</span></li></ul>
 <div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>NPC 위치</td><td>로비 → 대장장이방</td></tr><tr><td>제공 서비스</td><td>무기 강화 · 무기 교체 (2종)</td></tr><tr><td>접근 가능 시점</td><td>런 시작 전 로비에서만. 던전 내 등장 없음</td></tr><tr><td>성장 지속성</td><td>영구 (런을 넘어 유지, 세이브 대상)</td></tr><tr><td>소모 재화</td><td>소울만. 골드는 사용하지 않음</td></tr><tr><td>강화 대상</td><td>기본 무기 4종 + 분화 무기. 분화 무기는 별도 단계를 가진다</td></tr><tr><td>판정 연출</td><td>3초 · 화면 클릭 또는 키 입력으로 스킵</td></tr></tbody></table></div>
 <div class="note"><span class="label">로비 전용인 이유</span>
@@ -82,6 +83,7 @@
 </ul></section>
 <section><h2 id="s3">3. 무기 강화 시스템</h2>
 <p class="shot"><img src="assets/img/shot/weapon_upgrade.webp" alt="무기 강화 화면" width="1280" height="720" loading="lazy"></p>
+<div class="mock" data-screen="weapon_upgrade"><svg role="img" aria-label="무기 강화 화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><use href="#mock-2"/></svg></div>
 <h3 id="s3-1">3.1 강화 단위 구조</h3>
 <div class="rule"><span class="label">핵심 구조</span>
 <p>무기마다 정수 강화 단계 <code>upgrade_level</code>(0~30)를 1개 가진다. 이 값이 오르면 <strong>그 무기의 효과 10종 전부</strong>의 실효 수치가 함께 오른다.
@@ -134,6 +136,7 @@ DPS 영향이 큰 투사체는 15단계마다 +1 · 상한 2로 더 조인다.</
 </section>
 <section><h2 id="s4">4. 무기 효과 슬롯과 색 게이팅</h2>
 <p class="shot"><img src="assets/img/shot/skill_preview.webp" alt="무기 효과 미리보기 화면" width="1280" height="720" loading="lazy"></p>
+<div class="mock" data-screen="skill_preview"><svg role="img" aria-label="무기 효과 미리보기 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0f1116"/><path d="M46 24l-14 14l14 14M34 38h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><rect x="272" y="104" width="736" height="512" rx="4" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/><path d="M300 92H560L574 114L560 136H300L286 114Z" fill="#14161c" stroke="#bdbdbd" stroke-width="1.5"/><text x="430" y="122" font-size="22" fill="#e8e8ea" text-anchor="middle" font-weight="700">스킬 미리보기</text><rect x="286" y="160" width="390" height="442" rx="4" fill="#14161c" stroke="#4a505f" stroke-width="1.5"/><rect x="690" y="160" width="304" height="442" rx="4" fill="#14161c" stroke="#4a505f" stroke-width="1.5"/><path d="M350 214H441" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 214V324" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 184L380 214L350 244L320 214Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="350" y="220" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">1</text><path d="M441 184L471 214L441 244L411 214Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="441" y="220" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">2</text><path d="M350 324H532" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 324V434" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 294L380 324L350 354L320 324Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="350" y="330" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">3</text><path d="M441 294L471 324L441 354L411 324Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="441" y="330" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">4</text><path d="M532 294L562 324L532 354L502 324Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="532" y="330" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">5</text><path d="M350 434H623" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 434V544" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 404L380 434L350 464L320 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="350" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">6</text><path d="M441 404L471 434L441 464L411 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="441" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">7</text><path d="M532 404L562 434L532 464L502 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="532" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">8</text><path d="M623 404L653 434L623 464L593 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="623" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">9</text><path d="M350 544H350" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 514L380 544L350 574L320 544Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="350" y="550" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">10</text><rect x="312" y="176" width="76" height="76" rx="4" fill="none" stroke="#d9a13b" stroke-width="3"/><path d="M842 184L882 224L842 264L802 224Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="842" y="231" font-size="24" fill="#e8e8ea" text-anchor="middle" font-weight="700">1</text><text x="842" y="308" font-size="26" fill="#e8e8ea" text-anchor="middle" font-weight="700">무게 중심</text><text x="842" y="338" font-size="18" fill="#4caf7d" text-anchor="middle">+0.19칸 → +0.20칸</text><text x="842" y="366" font-size="17" fill="#9aa0ac" text-anchor="middle">모든 모션의 넉백이 증가한다</text><text x="842" y="546" font-size="18" fill="#9aa0ac" text-anchor="middle">해금 조건</text><rect x="714" y="556" width="256" height="34" rx="2" fill="#23262f" stroke="#6b6f7a" stroke-width="1.5"/><text x="842" y="580" font-size="20" fill="#e8e8ea" text-anchor="middle" font-weight="700">R0</text></svg></div>
 <h3 id="s4-1">4.1 공통 규칙</h3>
 <ul>
 <li>무기당 슬롯 <strong>10개 고정</strong>. 슬롯 번호는 UI 표시 순서이자 데이터 정렬 키다.</li>
@@ -181,6 +184,7 @@ DPS 영향이 큰 투사체는 15단계마다 +1 · 상한 2로 더 조인다.</
 </section>
 <section><h2 id="s5">5. 무기 교체 시스템</h2>
 <p class="shot"><img src="assets/img/shot/weapon_swap.webp" alt="무기 선택 화면" width="1280" height="720" loading="lazy"></p>
+<div class="mock" data-screen="weapon_swap"><svg role="img" aria-label="무기 교체 화면 목업" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><use href="#mock-9"/></svg></div>
 <div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>선택 가능 무기</td><td>창 · 망치 · 도 · 대검 (4종) + 스킬트리로 연 분화 무기</td></tr><tr><td>색 조건</td><td><strong>없음</strong> — 어느 색이 높든 자유 선택</td></tr><tr><td>교체 비용</td><td>무료</td></tr><tr><td>강화 단계 처리</td><td>무기별 독립 보존. 교체해도 각 무기의 단계는 그대로</td></tr><tr><td>교체 가능 시점</td><td>로비에서만. 런 중 교체 불가</td></tr><tr><td>동시 장착 수</td><td>1종</td></tr><tr><td>분화한 뒤의 선택지</td><td><strong>기본 무기와 분화 무기 모두 고를 수 있다</strong></td></tr></tbody></table></div>
 <div class="rule"><span class="label">교체 시 재계산 순서</span>
 <p>① <code>equipped_weapon_id</code> 변경 → ② 새 무기의 <code>upgrade_level</code> 로드 → ③ 새 무기 효과 10종의 활성 판정(현재 BGOR 기준) →
@@ -245,6 +249,7 @@ save_data.equipped_weapon_id = "spear_staff"</pre>
 분화 무기의 <code>upgrade_level</code>은 스킬트리 초기화 때 <strong>지우지 않는다.</strong> 어느 분화가 현재 선택되어 있는지는 스킬트리 세이브가 관리하며, 대장장이는 잠긴 분화의 행을 강화·장착 대상에서 제외만 한다. 분화 무기 id 명명 규칙 <span class="status status-review">[검토필요]</span></div></section>
 <section><h2 id="s7">7. UI / UX</h2>
 <p class="shot"><img src="assets/img/shot/dialogue_blacksmith.webp" alt="대장장이 대화 화면" width="1280" height="720" loading="lazy"></p>
+<div class="mock" data-screen="dialogue_blacksmith"><svg role="img" aria-label="도란드 대화 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0f1116"/><text x="646" y="38" font-size="18" fill="#9aa0ac" text-anchor="middle">과묵한 대장장이</text><text x="646" y="92" font-size="32" fill="#e8e8ea" text-anchor="middle" font-weight="700">도란드</text><path d="M556 66l-14 14l14 14M736 66l14 14l-14 14" fill="none" stroke="#e8e8ea" stroke-width="4"/><rect x="780" y="60" width="440" height="640" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="1000.0" y="380.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">NPC 초상</text><path d="M254 522H770V704H280L254 680Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/><text x="282" y="560" font-size="22" fill="#e8e8ea" font-weight="700">도란드</text><text x="282" y="598" font-size="19" fill="#e8e8ea">쇠붙이 만지러 왔나?</text><path d="M502 682h26l-13 14Z" fill="#e8e8ea"/><text x="540" y="695" font-size="17" fill="#9aa0ac">다음 대사</text></svg></div>
 <h3 id="s7-1">7.1 화면 전환</h3>
 <p>강화와 교체는 서로 독립된 동선이므로 흐름도도 둘로 나눈다.</p>
 <h4 id="h-흐름-A-강화">흐름 A — 강화</h4>
@@ -331,7 +336,7 @@ flowchart TD
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
 <h4 id="h-목업-2-강화-화면-기본-상태">목업 2 — 강화 화면 (기본 상태)</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="566" fill="#14161c"/>
+<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><g id="mock-2"><rect width="960" height="566" fill="#14161c"/>
 <text x="24" y="30" fill="#e8e8ea" font-size="16" font-weight="700">무기 강화</text>
 <rect x="740" y="12" width="200" height="34" rx="8" fill="#1b1d24" stroke="#3a3f4d"/>
 <circle cx="762" cy="29" r="7" fill="#d9a13b"/>
@@ -419,7 +424,7 @@ flowchart TD
 <text x="384" y="524" fill="#6b6f7a">10 · 마력 전도</text>
 <text x="712" y="524" fill="#4a4e59" text-anchor="end">+3.0</text>
 <text x="908" y="524" fill="#cf8f3c" text-anchor="end">G 60 · B 90 필요</text>
-</g></svg></div>
+</g></g></svg></div>
 <p class="mock-cap">좌측은 결정(단계·확률·비용), 우측은 결과(효과 10종). 비활성 슬롯도 숨기지 않고 회색으로 남기며 부족한 색과 현재 수치를 함께 표시한다 — 3.1의 "투자가 잠겨 있다"는 손해를 전달하는 장치다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
 <div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="566" fill="#14161c"/>
@@ -765,7 +770,7 @@ flowchart TD
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
 <h4 id="h-목업-9-무기-교체-화면">목업 9 — 무기 교체 화면</h4><p class="ref">이 목업은 분화하기 전의 모습이다. 분화한 계열의 카드에는 5.1의 「기본 / 분화」 전환 단추가 붙는다.</p>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="440" fill="#14161c"/>
+<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><g id="mock-9"><rect width="960" height="440" fill="#14161c"/>
 <text x="24" y="30" fill="#e8e8ea" font-size="16" font-weight="700">무기 교체</text>
 <text x="936" y="30" fill="#6b6f7a" font-size="12" text-anchor="end">색 조건 없음 · 교체 비용 없음</text>
 <rect x="24" y="52" width="210" height="256" rx="12" fill="#1b1d24" stroke="#3a3f4d" stroke-width="1"/>
@@ -818,7 +823,7 @@ flowchart TD
 <text x="44" y="350" fill="#d9a13b" font-size="13" font-weight="700">강화 단계는 무기별로 따로 보존됩니다</text>
 <text x="44" y="374" fill="#9aa0ac" font-size="13">교체해도 각 무기의 단계는 사라지지 않지만, 새 무기에는 그 무기의 단계가 적용됩니다.</text>
 <text x="44" y="398" fill="#9aa0ac" font-size="13">선택 무기로 교체 시 적용 단계: +12 → +0</text>
-</svg></div>
+</g></svg></div>
 <p class="mock-cap">각 카드에 보존된 단계를 상시 표시해 독립 보존 규칙을 화면으로 학습시킨다. 분화 무기 표시는 5.1을 따른다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
 <div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="440" fill="#14161c"/>
@@ -970,7 +975,8 @@ datatable은 수식 없는 평면 표라 CSV로 그대로 나간다. 두 파일�
 </section>
 <section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
-<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.7.0</td><td>정리</td><td>절 번호</td><td>3장이 비어 있음</td><td>4~12장을 3~11장으로 당김. 링크와 참조 갱신</td><td>아래 이력은 당시 번호</td></tr>
+<div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody><tr><td>v1.8.0</td><td>추가</td><td>화면 목업 (2.1 · 3 · 4 · 5 · 7장)</td><td>스크린샷만 있음</td><td>화면별 UI 목업</td><td>—</td></tr>
+<tr><td>v1.7.0</td><td>정리</td><td>절 번호</td><td>3장이 비어 있음</td><td>4~12장을 3~11장으로 당김. 링크와 참조 갱신</td><td>아래 이력은 당시 번호</td></tr>
 <tr><td>v1.6.1</td><td>정리</td><td>문구 (0장 · 8장)</td><td>이력 · 근거 서술</td><td>규칙만 남김</td><td>—</td></tr>
 <tr><td>v1.6.0</td><td>확정</td><td>무기 강화 기본 비용 (4장)</td><td>제안값</td><td>320소울</td><td>—</td></tr>
 <tr><td>v1.6.0</td><td>확정</td><td>스태미너 회복 효과 3칸 (5장)</td><td>사용 안 함</td><td>창 4 · 도 10은 회복 간격 감소, 망치 10은 적중 시 1칸 회복</td><td>수치는 임의</td></tr>
