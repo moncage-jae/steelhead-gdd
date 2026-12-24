@@ -1,4 +1,4 @@
-# main 브랜치에 올리면 검사한 뒤 GitHub Pages로 배포한다
+# main 브랜치에 올리면 엑셀 값을 기획서에 채우고, 검사한 뒤 GitHub Pages로 배포한다
 name: 기획서 배포
 
 on:
@@ -17,10 +17,22 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
-      - name: 링크와 그림 검사
-        run: python3 tools/build.py --check
+      - name: 엑셀 값 채우기와 검사
+        run: python3 tools/build.py
+      # 바뀐 기획서를 저장소에도 남긴다. 그사이 main이 앞서갔다면 뒤이은 실행이 다시 채우므로 건너뛴다
+      - name: 바뀐 기획서 저장
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git add site
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "엑셀 값을 기획서에 반영"
+          git push origin HEAD:main || echo "::warning::저장소에 반영하지 못했습니다. 다음 실행에서 다시 반영합니다"
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
