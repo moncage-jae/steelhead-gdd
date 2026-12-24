@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 스킬 기획서 v1.6.1</title>
+<title>버킷헤드 스킬 기획서 v1.6.2</title>
 <meta name="description" content="무기마다 하나씩 가지는 고유 능력 &quot;스킬&quot;의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 전투 기획서를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html" aria-current=page>스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.6.1</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
-<div class="doc-meta"><span class="version">v1.6.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.6.2</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
+<div class="doc-meta"><span class="version">v1.6.2</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -46,9 +46,9 @@
         <div class="intent">
           <span class="label">기획 의도</span>
           <ul>
-            <li><strong>무기마다 손에 쥐는 순간 다른 한 수.</strong> 콤보 체인은 무기마다 리듬이 다르지만 역할은 모두 "때린다"이다. 스킬은 무기별로 성격이 완전히 다른 한 가지 행동(원거리 · 자기 강화 · 반격 · 돌파)을 준다</li>
-            <li><strong>게이지 대신 쿨타임.</strong> 쿨타임 4초로 방 하나(약 20초)에서 여러 번 쓰게 해, 아껴 두는 기술이 아니라 전투 리듬의 일부로 만든다</li>
-            <li><strong>성장 축이 갈라진다.</strong> 대장장이는 스킬의 <strong>수치</strong>를, 스킬트리는 스킬에 <strong>추가 효과</strong>를 준다 — 무기 강화와 같은 역할 분담(대장장이 = 수치, 스킬트리 = 형태)</li>
+            <li><strong>무기마다 서로 다른 행동을 하나씩 준다.</strong> 콤보 체인은 무기마다 리듬이 다르지만 역할은 모두 "때린다"이다. 스킬은 무기별로 성격이 완전히 다른 한 가지 행동(원거리 · 자기 강화 · 반격 · 돌파)을 준다</li>
+            <li><strong>게이지 대신 쿨타임.</strong> 쿨타임 4초로 방 하나(약 20초)에서 여러 번 쓰게 해, 아껴 두지 않고 전투 중에 자주 쓰게 한다</li>
+            <li><strong>성장 수단의 역할이 다르다.</strong> 대장장이는 스킬의 <strong>수치</strong>를, 스킬트리는 스킬에 <strong>추가 효과</strong>를 준다 — 무기 강화와 같은 역할 분담(대장장이 = 수치, 스킬트리 = 형태)</li>
           </ul>
         </div>
         <div class="table-wrapper">
@@ -172,7 +172,7 @@ stateDiagram-v2
         <ul>
           <li>쿨마다 쓰면 초당 75 추가 — 1랩 DPS 200의 37.5%</li>
           <li>창은 타당 50~100이라 방어 30에서 DPS가 200에서 100으로 줄어든다. 투사체는 한 방이 300이라 방어 30 적에게도 270이 들어간다(초당 67.5). <strong>창에게 독 외의 두 번째 방어 대응 수단</strong>이 생긴다</li>
-          <li>독 중첩까지 얹으면 고방어 적 상대가 너무 쉬워질 수 있어, 투사체는 독을 걸지 않는다</li>
+          <li>독 중첩까지 더하면 고방어 적 상대가 너무 쉬워질 수 있어, 투사체는 독을 걸지 않는다</li>
         </ul>
         <h4 id="h-세부-창">세부 규칙</h4>
         <ul>
@@ -221,7 +221,7 @@ flowchart LR
           </table>
         </div>
 
-        <h3 id="s4-3">4.3 주의 — 다른 시스템과 부딪히는 곳</h3>
+        <h3 id="s4-3">4.3 다른 시스템과 충돌하는 상황의 처리</h3>
         <div class="rule"><strong></strong>버서커 중 닭 돌진. 닭 돌진의 피해는 310이다. 버서커 중 체력이 가득(500)이면 한 번은 버티고 두 번째에 쓰러진다. 받는 피해 감소는 주지 않는다.<span class="status status-review"></span></div>
         <div class="rule">쿨타임이 사용 시점부터 4초라 버서커는 거의 항상 켜 둘 수 있고, 껐다 켜기를 반복해도 된다. 종료 회복은 <strong>버서커 중 입힌 피해</strong>에서만 나오므로, 때리지 않고 껐다 켜는 것으로는 아무것도 얻지 못한다. 반복 사용은 허용한다.</div>
         <div class="note">
@@ -312,7 +312,7 @@ flowchart LR
         <h2 id="s7">7. 스킬 4종 비교</h2>
         <p>공격력 200 · 치명타 · BGOR 보정 제외, 쿨타임(4초)마다 쓴다고 가정한 단일 대상 기준이다. 일반 공격 DPS는 <a class="xref" href="combat.html#s8-1">전투 기획서 8.1</a>.</p>
         <div class="table-wrapper"><table><thead><tr><th>무기 · 스킬</th><th>1회 피해 (방어 0)</th><th>초당 추가 (방어 0)</th><th>1회 피해 (방어 30)</th><th>초당 추가 (방어 30)</th><th>일반 공격 DPS (방어 0 / 30)</th></tr></thead><tbody><tr><td>창 · 투사체</td><td>300</td><td>75</td><td>270</td><td>67.5</td><td>200 / 100</td></tr><tr><td>대검 · 버서커</td><td>—</td><td>+60 (피해 +30%)</td><td>—</td><td>+52</td><td>200 / 175</td></tr><tr><td>망치 · 패링 (성공 시)</td><td>400</td><td>100</td><td>370</td><td>92.5</td><td>200 / 169</td></tr><tr><td>도 · 대쉬 (탭)</td><td>200</td><td>50</td><td>170</td><td>42.5</td><td>200 / 122</td></tr><tr><td>도 · 대쉬 (1초 홀드)</td><td>500</td><td>125</td><td>470</td><td>117.5</td><td>200 / 122</td></tr></tbody></table></div>
-        <p>스킬은 한 번에 크게 들어가 평면 방어의 손해가 작다. 현재 게임에서 가장 단단한 적(방어 30)을 기준으로 계산했다. 창은 일반 공격 100에 투사체 67.5가 더해져 스킬 비중이 가장 크다. 이것이 의도한 "방어를 뚫는 색별 답"(<a class="xref" href="combat.html#s1-2">전투 기획서 1.2</a>)에 맞는지 플레이 테스트로 본다. <span class="status status-review">[검토필요]</span></p>
+        <p>스킬은 한 번에 크게 들어가 평면 방어의 손해가 작다. 현재 게임에서 가장 단단한 적(방어 30)을 기준으로 계산했다. 창은 일반 공격 100에 투사체 67.5가 더해져 스킬 비중이 가장 크다. 이것이 의도한 "색마다 다른 방어력 대응 방법"(<a class="xref" href="combat.html#s1-2">전투 기획서 1.2</a>)에 맞는지 플레이 테스트로 본다. <span class="status status-review">[검토필요]</span></p>
         <p class="ref">버서커의 초당 추가는 유지율 100% 기준이다(4.3). 패링은 실패하면 0이다. 도 대쉬는 다수 타격이라 적이 많을수록 커진다.</p>
       </section>
 
@@ -441,9 +441,9 @@ flowchart LR
         <p class="ref"><span class="arb">임의</span>가 붙은 값은 제안값이며 플레이 테스트 후 조정한다.</p>
 <h3 id="s12-2">12.2 스킬별 상세 규칙</h3>
 <h4 id="h-스태프-마력-폭발">스태프 — 마력 폭발</h4><ul><li>피해 ×1.5 버프는 적을 맞혔는지와 관계없이 <strong>시전 즉시</strong> 켜진다.</li><li>"원거리" 효과는 기본 마력탄(차지 포함) · 착탄 폭발 · 6방향 마력탄 · 마력 폭발에 모두 적용한다.</li></ul><h4 id="h-봉-대시-3회-타격">봉 — 대시 3회 타격</h4><ul><li>돌진 시간 0.3초 · 타격 간격 0.1초 · 판정 세로 1.5칸 <span class="arb">임의</span></li><li>돌진하는 동안 적 투사체를 지운다. 「이연격」을 찍으면 2회까지 충전하고 연달아 쓸 수 있다.</li></ul><h4 id="h-롱소드-받아치기">롱소드 — 받아치기</h4><ul><li>막는 공격: <strong>근접 · 돌진 · 투사체</strong>. 독 · 장판 같은 지속 피해는 막지 못한다.</li><li>한 번 성공하면 판정이 끝날 때까지 뒤따르는 공격도 모두 무시한다. "패링 성공 시" 효과는 시전 1회에 1번만 발동한다.</li><li>반격은 <strong>막은 적</strong>을 때리고 1칸 밀어낸다. 투사체를 막으면 쏜 적에게 멀리서 빈틈 표식을 남긴다.</li><li>기절은 「반격」 노드를 찍어야 생긴다. 기본 상태에서는 표식만 남긴다.</li><li>선딜 0.05초 — 망치 패링과 같다 <span class="arb">임의</span></li></ul><h4 id="h-발톱-일섬과-유일섬">발톱 — 일섬과 유일섬</h4><ul><li>최대 홀드 4.0초, 홀드 중 이동 불가, 맞아도 끊기지 않음, 공중에서는 수평 돌진.</li><li>「끝까지 당기기」는 피해만 3.0까지 늘리고 거리는 6칸 그대로다. 「달려들기」는 최소 · 최대 거리 모두 +0.3칸.</li><li><strong>유일섬</strong>은 돌진하지 않고 <strong>방 안의 모든 적</strong>을 친다. 홀드 배율은 그대로 적용한다. 계수 1.8 → 홀드 3.6 <span class="arb">임의</span></li><li>분신은 본체 피해의 0.6배이고 침묵 · 광기 충전 · 출혈을 모두 적용한다. 일반 일섬에서만 생긴다.</li><li>「목 긋기」의 침묵 시간은 1.5초다 <span class="arb">임의</span><span class="status status-review"></span></li></ul><h4 id="h-에고소드-포식의-단계">에고소드 — 포식의 단계</h4><div class="table-wrapper"><table><thead><tr><th>단계</th><th>살점</th><th>계수</th><th>범위</th><th>모션 (선딜 / 판정 / 후딜)</th><th>처치 회복</th></tr></thead><tbody><tr><td>포식</td><td>0~49</td><td>2.0</td><td>전방 2.5칸</td><td>0.35 / 0.15 / 0.40초 <span class="arb">임의</span></td><td>—</td></tr><tr><td>포식2</td><td>50~99</td><td><strong>2.4</strong> <span class="status status-review">[검토필요]</span></td><td>전방 2.5칸</td><td>포식과 같음</td><td>적당 5</td></tr><tr><td>포식3</td><td>100~149</td><td>0.8 + 0.8 + 1.6 = 3.2 <span class="arb">임의</span></td><td>원형 반경 3칸 <span class="arb">임의</span></td><td>0.40 / 0.60 / 0.50초, 0.2초 간격 3타 <span class="arb">임의</span></td><td>적당 10</td></tr><tr><td>글러트니</td><td>150 이상 (최종 노드)</td><td>4.0 <span class="arb">임의</span></td><td>원형 반경 4칸 <span class="arb">임의</span></td><td>0.60 / 0.20 / 0.60초 <span class="arb">임의</span></td><td>—</td></tr></tbody></table></div><ul><li>포식3은 앞 두 타보다 마지막 타가 강하다. 1 · 2단계는 같은 모션, 3단계만 따로 만든다.</li><li>글러트니는 살점 150을 유지하는 동안 포식을 완전히 대신하고 쿨마다 쓸 수 있다.</li><li>글러트니 버프 8초: 공격 속도 +30% · 공격력 +30% · 흡혈 +5%p <span class="arb">임의</span>. 쿨이 4초라 살점을 지키면 항상 켜져 있다 <span class="status status-review">[검토필요]</span></li></ul><h4 id="h-너클-지면-폭발">너클 — 지면 폭발</h4><ul><li>선딜 0.30 / 판정 0.10 / 후딜 0.40초 · 넉백 0.5칸 <span class="arb">임의</span></li><li>적중하면 타박상도 1중첩 쌓는다.</li></ul><h4 id="h-모닝스타-내려찍기와-다발성-외상">모닝스타 — 내려찍기와 다발성 외상</h4><ul><li>내려찍기: 선딜 0.30초, 두 타 간격 0.35초, 후딜 0.40초, 넉백 0.8칸 <span class="arb">임의</span></li><li>「다발성 외상」 회전: 3초 동안 0.5초마다 1타(6타), 타당 1.0, 반경 2.5칸, 넉백 없음 <span class="arb">임의</span></li><li>회전 중에는 <strong>느리게 이동</strong>할 수 있고(평소의 40% <span class="arb">임의</span>) 대시로 바로 끊을 수 있다.</li></ul><h4 id="h-방패-패링">방패 — 패링</h4><ul><li>판정 규칙은 망치 패링과 같아 지속 피해도 막는다. 성공하면 5초 <span class="arb">임의</span> 동안 초당 체력 3을 회복한다.</li><li>반격 범위 반경 2칸 · 넉백 1칸 <span class="arb">임의</span></li></ul><h3 id="s12-3">12.3 패링 3종 비교</h3><div class="table-wrapper"><table><thead><tr><th></th><th>망치 패링</th><th>롱소드 받아치기</th><th>방패 패링</th></tr></thead><tbody><tr><td>쿨타임</td><td>4.0초</td><td>1.7초</td><td>4.0초, 성공 시 초기화</td></tr><tr><td>판정 / 실패 후딜</td><td>0.30 / 0.5초</td><td>0.25 / 0.4초</td><td>0.30 / 0.5초</td></tr><tr><td>지속 피해</td><td>막는다</td><td>막지 못한다</td><td>막는다</td></tr><tr><td>반격 대상</td><td>반경 3칸 전부</td><td>막은 적</td><td>반경 2칸 <span class="arb">임의</span></td></tr><tr><td>얻는 것</td><td>큰 범위 피해 2.0</td><td>빈틈 표식</td><td>체력 회복 버프</td></tr></tbody></table></div>
-        <h4 id="h-정체성-구분">정체성 구분</h4>
+        <h4 id="h-정체성-구분">패링 3종의 차이</h4>
         <ul>
-          <li><strong>롱소드 · 방패 · 망치 패링:</strong> 롱소드는 자주 받아쳐 표식을 쌓고, 방패는 연속으로 받아치며 회복하고, 망치는 한 번에 주변을 쓸어낸다 (12.3).</li>
+          <li><strong>롱소드 · 방패 · 망치 패링:</strong> 롱소드는 자주 받아쳐 표식을 쌓고, 방패는 연속으로 받아치며 회복하고, 망치는 한 번에 주변의 적을 모두 친다 (12.3).</li>
           <li><strong>발톱 일섬 vs 도 대쉬 vs 봉 대시 3회 타격:</strong> 도 대쉬는 무적 돌진, 일섬은 광기 게이지로 강화되는 돌진(무적 없음), 봉은 짧은 거리를 다단히트한다.</li>
           <li><strong>스태프 마력 폭발 vs 창 투사체:</strong> 스태프는 기본 공격이 원거리라, 스킬은 근접한 적을 밀어내는 자기 중심 폭발로 둔다.</li>
         </ul>
@@ -456,7 +456,9 @@ flowchart LR
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.6.1</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호</td><td>새 절 번호</td><td>—</td></tr>
+            <tbody><tr><td>v1.6.2</td><td>패치</td><td>제목 (4.3 · 12.3)</td><td>비유로 쓴 제목</td><td>다른 시스템과 충돌하는 상황의 처리 · 패링 3종의 차이</td><td>—</td></tr>
+<tr><td>v1.6.2</td><td>패치</td><td>본문 문장</td><td>비유로 쓴 표현</td><td>사실을 그대로 쓴 문장. 규칙과 수치는 그대로</td><td>—</td></tr>
+<tr><td>v1.6.1</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호</td><td>새 절 번호</td><td>—</td></tr>
 <tr><td>v1.6.0</td><td>추가</td><td>무기 분화 (9장)</td><td>빈 번호</td><td>갈래별 스킬 · 달라지는 규칙 · 스킬을 바꾸는 노드</td><td>—</td></tr>
 <tr><td>v1.5.0</td><td>변경</td><td>문서 구성</td><td>본문에 이력·근거 서술 혼재</td><td>규칙만 남기고 정리. 9장 비움</td><td>—</td></tr>
 <tr><td>v1.4.0</td><td>확정</td><td>분화 스킬 8종 상세 (12장)</td><td>요약 표만 있고 수치는 임의 초기값</td><td>요약 표 확정. 스킬별 상세 규칙 · 포식 단계표 · 패링 비교표 신설</td><td>임의 표시는 제안값</td></tr><tr><td>v1.4.0</td><td>수정</td><td>포식 쿨타임 (12장)</td><td>5.0초</td><td>4.0초로 통일</td><td>—</td></tr><tr><td>v1.4.0</td><td>수정</td><td>다타 스킬 판정 (2.4)</td><td>스킬 1회 = 효과 1번</td><td>타격마다 각각 판정</td><td>—</td></tr><tr><td>v1.4.0</td><td>수정</td><td>보스 규칙 (2.6 · 11장)</td><td>예외 없음</td><td>넉백 · 둔화 · 끌어모으기 면역</td><td>—</td></tr><tr><td>v1.4.0</td><td>추가</td><td>기본 스킬 세부 (4~6장)</td><td>버서커 전환 · 패링 반격 · 도 대쉬 시간 미정</td><td>버서커 전환 0.2초, 패링 반격 중 무적, 도 대쉬 0.7초 · 세로 3칸 · 후딜 없음</td><td>—</td></tr><tr><td>v1.4.0</td><td>정정</td><td>비교표 (7장) · 닭 돌진 (4.3)</td><td>방어 60 · 닭 공격력 510 기준</td><td>현재 게임 값(방어 30 · 닭 320)으로 다시 계산</td><td>현재 게임과 대조</td></tr>
