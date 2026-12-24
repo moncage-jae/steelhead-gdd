@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 전투 기획서 v2.20.1</title>
+<title>버킷헤드 전투 기획서 v2.21.0</title>
 <meta name="description" content="전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html" aria-current=page>전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.20.1</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
-<div class="doc-meta"><span class="version">v2.20.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>전투 기획서 <span class="ver">v2.21.0</span></h1><p class="lede">전투 데이터, 데미지 연산식, 스탯, 상태이상, 전투 상태, 무기 파라미터를 정의하는 데이터·밸런스 문서.</p>
+<div class="doc-meta"><span class="version">v2.21.0</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -70,7 +70,7 @@
 
         <h3 id="s1-3">1.3 챕터 난이도 배율</h3>
         <p>게임은 챕터 0(에스카톤 클리어까지)부터 챕터 4까지 5개 챕터다. 챕터 1~4는 <strong>초록 → 오렌지 → 파랑 → 레드</strong> 보스 순서다(콘텐츠 기획서 6장). 챕터 n의 적 스탯 = 기준 스탯 × 배율<sup>n</sup>.</p>
-        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.def|xr2">×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.def|xr2">×1.1</td><td>초록 보스</td></tr><tr><td>챕터 2</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.def|xr2">×1.21</td><td>오렌지 보스</td></tr><tr><td>챕터 3</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.def|xr2">×1.33</td><td>파랑 보스</td></tr><tr><td>챕터 4</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.def|xr2">×1.46</td><td>레드 보스(최종) <span class="status status-review">[검토필요]</span></td></tr></tbody></table></div>
+        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.def|xr2">×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.def|xr2">×1.1</td><td>초록 보스</td></tr><tr><td>챕터 2</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.def|xr2">×1.21</td><td>오렌지 보스</td></tr><tr><td>챕터 3</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.def|xr2">×1.33</td><td>파랑 보스</td></tr><tr><td>챕터 4</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.def|xr2">×1.46</td><td>레드 보스(최종)</td></tr></tbody></table></div>
         <ul>
           <li><strong>체력 · 공격력 <span data-x="p.chhp|x">×1.4</span></strong> (등비). 난이도는 이 두 값으로만 조절한다.</li>
           <li><strong>방어력 <span data-x="p.chdef|x">×1.1</span></strong>. 평면 차감 방어(2장)는 타격당 빠지므로 <span data-x="p.chhp">1.4</span>배씩 올리면 다타 무기의 피해가 <span data-x="p.floor|%">15%</span> 최소 보장까지 급격히 무너진다 (1.2).</li>
@@ -158,7 +158,7 @@ flowchart TD
         </div>
         <div class="rule">축복 변수는 기존 스탯을 덮어쓰지 않고 배율 · 가산 항으로만 더한다. 런 종료 시 0으로 되돌리면 모든 스탯이 원상 복구되어야 하며, 재계산은 증분 가감이 아니라 전체 재산출로 한다.</div>
         <p class="ref">10장 계산기는 축복 변수를 반영하지 않는다(기본 스탯 기준).</p>
-        <div class="rule"><strong>이동속도 전체 하한.</strong> 축복 PAIN · 둔화 · 공격 중 감속 등 모든 감속을 곱한 플레이어의 최종 이동속도는 기본 이동속도의 <strong>60%</strong> 아래로 내려가지 않는다. 변수 <code>move_speed_mult_total_floor = 0.6</code>. 축복 기여분 하한 <span data-x="c.move_speed_mult_floor|.2">−0.15</span>는 그대로 둔다. 임의값 <span class="status status-review">[검토필요]</span></div>
+        <div class="rule"><strong>이동속도 전체 하한.</strong> 축복 PAIN · 둔화 · 공격 중 감속 등 모든 감속을 곱한 플레이어의 최종 이동속도는 기본 이동속도의 <strong>60%</strong> 아래로 내려가지 않는다. 변수 <code>move_speed_mult_total_floor = 0.6</code>. 축복 기여분 하한 <span data-x="c.move_speed_mult_floor|.2">−0.15</span>는 그대로 둔다.</div>
         <p class="ref">대검 버서커 모드(6.6) 중에는 최대 체력이 절반이라, <code>player_dmg_mult_low_hp</code>는 현재 체력 250 이하에서만 켜진다. 버서커 자체를 "체력 절반 상태"로 보지 않는다.</p>
       </section>
 
@@ -238,7 +238,7 @@ flowchart TD
             </tbody>
           </table>
         </div>
-        <p class="ref">확장 대비 예: 공격 중 중복 공격(ATTACK 재입력 제한), 사망 후 이동(DEAD 입력 차단), 피격 중 대시(HIT→DASH 허용 여부)는 위 전환 규칙으로 통제한다. 궁극기 상태는 아직 정의되지 않았다 — 정의되면 스킬로 끊을 수 없는 상태로 등재한다 <span class="status status-tbd">[TBD]</span></p>
+        <p class="ref">확장 대비 예: 공격 중 중복 공격(ATTACK 재입력 제한), 사망 후 이동(DEAD 입력 차단), 피격 중 대시(HIT→DASH 허용 여부)는 위 전환 규칙으로 통제한다. 궁극기는 데모 이후에 정한다. 정하면 스킬로 끊을 수 없는 상태로 올린다</p>
 
         <h3 id="s6-1">6.1 HIT — 넉백과 경직</h3>
 <ul class="pics"><li><img src="assets/img/anim/player_hurt.gif" alt="플레이어 피격" width="187" height="170" loading="lazy"><span>플레이어 피격</span></li><li><img src="assets/img/anim/stump_hurt.gif" alt="나무 피격" width="130" height="150" loading="lazy"><span>나무 피격</span></li><li><img src="assets/img/anim/doggo_hurt.gif" alt="개 피격" width="168" height="150" loading="lazy"><span>개 피격</span></li><li><img src="assets/img/anim/batty_hurt.gif" alt="박쥐 피격" width="154" height="150" loading="lazy"><span>박쥐 피격</span></li></ul>
@@ -455,7 +455,7 @@ stateDiagram-v2
         <ol>
           <li><strong>모션 길이 불변.</strong> 선딜 + 판정 + 후딜 = 모션 길이(6.3). 체인 1주기 길이·초당 타수·DPS는 바뀌지 않는다.</li>
           <li><strong>판정 시점.</strong> 히트박스는 판정 시작에 생성한다. N타 모션의 k번째 타(0부터) 발생 시각 = <code>선딜 + k × (판정 ÷ N)</code>. 넉백은 마지막 타에서 1회.</li>
-          <li><strong>이동 캔슬.</strong> 이동 캔슬 시각(<code>선딜 + 판정 + 지연</code>) 이후, 방향키가 <strong>눌려 있는 상태</strong>면 그 즉시 후딜을 끊고 MOVE로 전환한다. 선딜·판정 중에 눌러 둔 방향키도 버리지 않고, 캔슬 시각이 되는 순간 이어서 움직인다. 점프도 같은 규칙을 따른다. <span class="status status-review">[검토필요]</span></li>
+          <li><strong>이동 캔슬.</strong> 이동 캔슬 시각(<code>선딜 + 판정 + 지연</code>) 이후, 방향키가 <strong>눌려 있는 상태</strong>면 그 즉시 후딜을 끊고 MOVE로 전환한다. 선딜·판정 중에 눌러 둔 방향키도 버리지 않고, 캔슬 시각이 되는 순간 이어서 움직인다. 점프도 같은 규칙을 따른다.</li>
           <li><strong>공격 우선.</strong> 이동 캔슬 시각에 저장된 공격 입력(선입력)이 있으면 이동 캔슬하지 않고 모션을 끝까지 재생한 뒤 다음 타로 잇는다. 방향키를 누른 채 공격을 연타해도 체인이 순서대로 나간다.</li>
           <li><strong>공격 재시작 잠금.</strong> 판정이 시작된 뒤 이동·대시로 캔슬하면, 다음 공격은 <strong>원래 모션 종료 예정 시점</strong>이 지나야 시작할 수 있다. 선딜 중 캔슬(데미지 0)에는 잠금이 없다.</li>
           <li><strong>콤보 유지.</strong> 이동 캔슬 · 스킬 캔슬은 콤보 인덱스를 초기화하지 않고, <strong>대시 캔슬은 공격1로 초기화한다.</strong> 이동 캔슬된 모션도 체인 순서를 소비한다. 1초 콤보 타이머의 기준점은 잠금 해제 시점과 같다 — 판정 이후 캔슬이면 원래 종료 예정 시점, 선딜 캔슬이면 캔슬한 순간.</li>
@@ -810,7 +810,9 @@ func cancel_motion(to):
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v2.20.1</td><td>추가</td><td>디버프로 세는 것 (5.3)</td><td>—</td><td>아이템 기준은 콘텐츠 9.5로 연결</td><td>—</td></tr>
+            <tbody><tr><td>v2.21.0</td><td>확정</td><td>챕터 4 배율 · 이동속도 하한 · 이동 캔슬 (1.3 · 3.1 · 6.5)</td><td>적힌 내용대로 확정</td><td>—</td></tr>
+<tr><td>v2.21.0</td><td>확정</td><td>궁극기 (6장)</td><td>데모 이후에 정함</td><td>—</td></tr>
+<tr><td>v2.20.1</td><td>추가</td><td>디버프로 세는 것 (5.3)</td><td>—</td><td>아이템 기준은 콘텐츠 9.5로 연결</td><td>—</td></tr>
 <tr><td>v2.20.0</td><td>변경</td><td>상점 가격 배율 (3장)</td><td>던전 상점 가격에 적용, 올림 → 반올림</td><td>—</td></tr>
 <tr><td>v2.20.0</td><td>정리</td><td>공격 범위 (2.4)</td><td>넓이 기준 확정 표시</td><td>—</td></tr>
 <tr><td>v2.19.0</td><td>추가</td><td>엑셀 연동 (1~4장 · 6.3 · 6.5 · 7.1 · 8 · 8.1 · 10장)</td><td><code>전투수치.xlsx</code>에서 읽어 표 · 구간 막대 · 계산기를 채움</td><td>값은 그대로</td></tr>

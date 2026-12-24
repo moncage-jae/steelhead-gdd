@@ -255,10 +255,6 @@
     ["bubble_tail1.png", "말풍선 꼬리", "적용 완료"],
     ["bubble_tail2.png", "말풍선 꼬리", "제작 완료 · 미적용"]
   ]},
-  {"path": "assets/sprite/character/npc/dungeon_merchant", "name": "던전 상인", "files": [
-    ["dungeon_merchant.png", "게임 내 모습", "미제작"],
-    ["portrait.png", "대화 초상", "미제작"]
-  ]},
   {"path": "assets/sprite/character/npc/dungeon_resident", "name": "미궁 주민 (의뢰 NPC)", "files": [
     ["dungeon_resident.png", "게임 내 모습", "미제작"],
     ["portrait.png", "대화 초상", "미제작"]

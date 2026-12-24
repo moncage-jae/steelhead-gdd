@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 스킬 기획서 v1.7.1</title>
+<title>버킷헤드 스킬 기획서 v1.7.2</title>
 <meta name="description" content="무기마다 하나씩 가지는 고유 능력 &quot;스킬&quot;의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 전투 기획서를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html" aria-current=page>스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.7.1</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
-<div class="doc-meta"><span class="version">v1.7.1</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>스킬 기획서 <span class="ver">v1.7.2</span></h1><p class="lede">무기마다 하나씩 가지는 고유 능력 "스킬"의 공통 규칙과 기본 무기 4종 · 분화 무기 8종의 스킬을 정의한다. 데미지 연산과 전투 상태는 <a class="xref" href="combat.html">전투 기획서</a>를 따르며, 이 문서가 스킬 규칙과 수치의 정본이다. 스킬 12종은 구현 대기다.</p>
+<div class="doc-meta"><span class="version">v1.7.2</span><span class="doc-date">2026-12-24</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -85,7 +85,7 @@ stateDiagram-v2
     SKILL --> IDLE : 스킬 종료
     SKILL --> DEAD : 체력 0
         </div>
-        <p class="ref">궁극기 상태는 <a class="xref" href="combat.html#s6">전투 기획서 6장</a> 상태 표에 아직 없다. 궁극기가 정의되면 "스킬로 끊을 수 없는 상태"로 함께 등재한다 <span class="status status-tbd">[TBD]</span></p>
+        <p class="ref">궁극기 상태는 <a class="xref" href="combat.html#s6">전투 기획서 6장</a> 상태 표에 없다. 궁극기는 데모 이후에 정하고, 정하면 "스킬로 끊을 수 없는 상태"로 올린다</p>
         <div class="note">
           <span class="label">확인 — 피격 경직을 끊는다</span>
           <p>HIT 상태도 끊으므로 스킬은 쿨타임마다 한 번 쓸 수 있는 <strong>경직 탈출 수단</strong>이 된다. 특히 도 대쉬(무적 돌진)와 망치 패링은 맞는 도중 바로 반격으로 넘어간다. 의도한 강도인지 플레이 테스트로 확인한다. <span class="status status-review">[검토필요]</span></p>
@@ -393,7 +393,7 @@ flowchart LR
         <h3 id="s10-2">10.2 이후 단계</h3>
         <ul>
           <li>대장장이 스킬 강화 항목 · 스킬트리 스킬 추가 효과 노드</li>
-          <li>궁극기 정의 (스킬로 끊을 수 없는 상태)</li>
+          <li>궁극기 정의 (데모 이후)</li>
         </ul>
       </section>
 
@@ -456,7 +456,8 @@ flowchart LR
         <div class="table-wrapper">
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
-            <tbody><tr><td>v1.7.1</td><td>정리</td><td>포식2 계수 (12.2)</td><td>검토필요</td><td>2.4 확정</td><td>—</td></tr>
+            <tbody><tr><td>v1.7.2</td><td>확정</td><td>궁극기 (2.1 · 10.2)</td><td>TBD</td><td>데모 이후에 정함</td><td>—</td></tr>
+<tr><td>v1.7.1</td><td>정리</td><td>포식2 계수 (12.2)</td><td>검토필요</td><td>2.4 확정</td><td>—</td></tr>
 <tr><td>v1.7.0</td><td>추가</td><td>엑셀 연동 (7장)</td><td>일반 공격 DPS를 직접 기입</td><td><code>전투수치.xlsx</code>에서 계산한 값으로 채움</td><td>값은 그대로</td></tr>
 <tr><td>v1.6.2</td><td>패치</td><td>제목 (4.3 · 12.3)</td><td>비유로 쓴 제목</td><td>다른 시스템과 충돌하는 상황의 처리 · 패링 3종의 차이</td><td>—</td></tr>
 <tr><td>v1.6.2</td><td>패치</td><td>본문 문장</td><td>비유로 쓴 표현</td><td>사실을 그대로 쓴 문장. 규칙과 수치는 그대로</td><td>—</td></tr>
