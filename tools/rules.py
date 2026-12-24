@@ -7,7 +7,7 @@ import json
 import math
 import re
 
-from economy import economy, grid
+from economy import color_flow, economy, grid
 from sheets import SheetError, comma, escape, percent, plain, read_sheet, round_half, show, table
 
 BIG = 10_000_000
@@ -306,6 +306,7 @@ def weapon_effects(path, known):
         v[f'need.{slot}.sub'] = '—' if n['sub'] == '—' else f'서브{n["sub"][-1]} {plain(n["need"])}'
         for weapon, (main, a, b) in colors.items():
             v[f'need.{slot}.{weapon}'] = f'{main} {plain(n["main"])}' + ('' if n['sub'] == '—' else f' + {a if n["sub"][-1] == "A" else b} {plain(n["need"])}')
+    v['_needs'] = needs
     v['_rows'] = places
     return v
 
@@ -457,12 +458,12 @@ def blessing(path, known):
               key + 'need': f'<code>{escape(t["need"])}</code>' if t['need'] else '—', key + 'note': fill(t['note']) if t['note'] else '—'}
 
     v['eco.trials'] = grid(['시련', '난이도', '조정 전', '조정 전 부하', '지금', '지금 부하', '난이도 기준', '판정'], changes)
-    v |= economy_after_blessing(known, reward, steps, effects)
+    v |= economy_after_blessing(known, reward, steps, effects) | color_flow(known, reward, cap)
 
     for key, t in table(path, '화면 문구', {'text_id': 'id', '화면': 'screen', '문구': 'text', '위치': 'where'}).items():
         places[f'ui.{key}'] = f'"화면 문구" 시트의 {key}'
         v |= {f'ui.{key}.{k}': escape(t[k]) for k in ('screen', 'text', 'where')}
-    v['_data'] = {**known['_data'], 'tiers': {k: [t[k] for t in steps] for k in ('gift', 'pain')}}
+    v['_data'] = {**known['_data'], 'eco': {**known['_data']['eco'], 'color': v['_color']}, 'tiers': {k: [t[k] for t in steps] for k in ('gift', 'pain')}}
     v['_rows'] = places
     return v
 

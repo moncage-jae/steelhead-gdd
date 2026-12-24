@@ -50,7 +50,7 @@
         if (side) { ctx.moveTo(at, a.top); ctx.lineTo(at, a.bottom); } else { ctx.moveTo(a.left, at); ctx.lineTo(a.right, at); }
         ctx.stroke();
         ctx.textAlign = side ? l.align || 'left' : 'left';
-        ctx.fillText(l.text, side ? at + (l.align === 'right' ? -5 : 5) : a.left + 6, side ? a.top - 7 : at - 6);
+        ctx.fillText(l.text, side ? at + (l.align === 'right' ? -5 : 5) : l.out ? a.right + 6 : a.left + 6, side ? a.top - 7 : l.out ? at + 5 : at - 6);
       });
       ctx.restore();
     },
@@ -73,7 +73,7 @@
 
     const bar = (label, data, color, more) => ({ label, data, backgroundColor: color, borderColor: c('--surface'), borderWidth: 1, borderRadius: 4, maxBarThickness: 34, ...more });
     const line = (label, data, color, more) => ({ type: 'line', label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 4.5, pointHoverRadius: 6, pointBorderColor: c('--surface'), pointBorderWidth: 2, clip: false, ...more });
-    const add = (id, labels, datasets, { side, legend, tip, value = won, title, max, min, stacked, list, padding } = {}) => {
+    const add = (id, labels, datasets, { side, legend, tip, value = won, title, max, min, stacked, list, padding, heading } = {}) => {
       const canvas = document.getElementById(id);
       if (!canvas) return;
       const amount = { beginAtZero: true, max, min, stacked, title: { display: !!title, text: title }, border: { display: false }, grid: { color: c('--line-soft') }, ticks: { maxTicksLimit: 6, callback: (v) => value(v) } };
@@ -86,7 +86,7 @@
           plugins: {
             legend: { display: !!legend, position: 'bottom', labels: { boxWidth: 12, boxHeight: 12 } },
             marks: { color: c('--text'), font: bold }, limits: { list, color: c('--muted'), text: c('--text'), font: bold },
-            tooltip: { callbacks: { label: tip || ((p) => `${p.dataset.label} ${value(side ? p.parsed.x : p.parsed.y)}`) } },
+            tooltip: { callbacks: { ...(heading && { title: heading }), label: tip || ((p) => `${p.dataset.label} ${value(side ? p.parsed.x : p.parsed.y)}`) } },
           },
           scales: side ? { x: amount, y: names } : { x: names, y: amount },
         },
@@ -130,6 +130,15 @@
       bar('운이 좋은 10% ~ 나쁜 10%', E.stages.map((s) => [s.low, Math.max(s.high, s.low + 40)]), A),
       line('기댓값', E.stages.map((s) => s.forge), B, { showLine: false, pointStyle: 'rectRot', pointRadius: 7, mark: (i) => (narrow ? '' : won(E.stages[i].forge)), markAlign: 'left', markX: 22, markY: 4, order: -1 }),
     ], { legend: true, title: '소울', padding: { right: 30 }, tip: (p) => (Array.isArray(p.raw) ? `범위 ${won(E.stages[p.dataIndex].low)} ~ ${won(E.stages[p.dataIndex].high)}` : `기댓값 ${won(p.raw)}`) });
+
+    // 6장: 색 수치
+    const K = E.color, points = CHAPTERS.flatMap((n) => [n + ' 찍기 전', '찍은 뒤']);
+    const ways = [['최상 시련 + 주색 의뢰', C, [2, 3]], ['시련 + 주색 의뢰', A, []], ['시련 + 아무 의뢰', B, [6, 4]]];
+    add('ecoColorFlow', points.map((n, i) => (i % 2 ? '' : narrow ? n.replace(/챕터 (\d).*/, '$1') : n.replace(' 찍기 전', ''))), ways.map(([n, color, dash]) => line(n, K.flows[n], color, { borderDash: dash })), {
+      legend: true, title: '주색 보유량', max: 120, list: K.edges.map((v) => ({ value: v, text: '조건 ' + v, out: true })), padding: { right: 62 },
+      heading: (list) => points[list[0].dataIndex].replace('찍은 뒤', CHAPTERS[list[0].dataIndex >> 1] + ' 찍은 뒤'),
+    });
+    add('ecoColorLit', K.heads.map((n) => (narrow ? n.replace('챕터 ', '').replace(' 뒤', '') : n)), Object.keys(K.lit).map((n, k) => bar(n, K.lit[n], [B, A, C][k], { mark: (i) => K.lit[n][i] })), { legend: true, title: '켜지는 칸', max: 10 });
 
     // 7장: 난이도
     const clear = (late) => CHAPTERS.map((_, n) => E.second * E.step ** Math.min(n, late));
