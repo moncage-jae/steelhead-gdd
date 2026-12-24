@@ -53,19 +53,19 @@
         </div>
 
         <h3 id="s1-2">1.2 방어 설계와 색 밸런스</h3>
-        <p>평면 차감 방어는 타격당 차감되므로, 같은 총 데미지라도 다타 무기가 방어 높은 적에게 더 손해를 본다. 보정 없이 두면 "고방어 적 앞에서는 무조건 레드"가 되어 4색 다양성이 깨진다. 그래서 각 색에 방어를 뚫는 서로 다른 답을 준다.</p>
+        <p>평면 차감 방어는 타격당 차감되므로, 같은 총 데미지라도 다타 무기가 방어 높은 적에게 더 손해를 본다. 보정 없이 두면 "고방어 적 앞에서는 무조건 레드"가 되어 4색 다양성이 깨진다. 그래서 색마다 방어력에 대응하는 방법을 다르게 준다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>색 / 무기</th><th>공격 패턴</th><th>방어 대응</th></tr></thead>
             <tbody>
-              <tr><td>레드 / 대검</td><td>느린 단타·고데미지</td><td>큰 한 방이 평면 방어를 자연 관통</td></tr>
+              <tr><td>레드 / 대검</td><td>느린 단타·고데미지</td><td>한 타의 피해가 커서 방어력으로 깎이는 비율이 작다</td></tr>
               <tr><td>파랑 / 창</td><td>다타</td><td>독(방어 무시)으로 우회 — 다타로 중첩을 빠르게 쌓음</td></tr>
               <tr><td>초록 / 망치</td><td>범위·맞딜</td><td>방어무시 부여 효과 + 본인 방어·체력으로 생존</td></tr>
-              <tr><td>오렌지 / 도</td><td>연속공격</td><td><span data-x="p.floor|%">15%</span> 최소 보장이 잔타를 받쳐주고, 크리 버스트로 보완</td></tr>
+              <tr><td>오렌지 / 도</td><td>연속공격</td><td>작은 타격은 <span data-x="p.floor|%">15%</span> 최소 보장을 받고, 치명타로 보완</td></tr>
             </tbody>
           </table>
         </div>
-        <p>즉 최소 보장(<span data-x="p.floor|%">15%</span>)과 방어 무시 채널(독·방어무시)이 색 밸런스를 지키는 두 레버다. 이 값들을 잘못 잡으면 색 다양성이 무너지므로 밸런스의 최우선 감시 대상이다.</p>
+        <p>즉 최소 보장(<span data-x="p.floor|%">15%</span>)과 방어력 무시 수단(독·방어무시)이 색 밸런스를 유지하는 두 가지 조절 수단이다. 이 값들을 잘못 잡으면 색 다양성이 무너지므로 밸런스의 최우선 감시 대상이다.</p>
         <p class="ref">스킬(6.6)은 한 번에 크게 들어가 평면 방어의 손해가 작아, 창 · 도에게 방어 대응 수단이 하나 더 생긴다 (<a class="xref" href="skill.html#s7">스킬 기획서 7장</a>).</p>
 
         <h3 id="s1-3">1.3 챕터 난이도 배율</h3>
@@ -82,7 +82,7 @@
       <!-- ════════ 2. 데미지 연산식 ════════ -->
       <section>
         <h2 id="s2">2. 데미지 연산식</h2>
-        <h3 id="s2-1">2.1 1타 연산 골격</h3>
+        <h3 id="s2-1">2.1 1타 계산 순서</h3>
         <pre>① 기본값    = 공격력 × (무기·스킬 계수)
 ② BGOR 보정 = 기본값 × (1 + 해당 색 수치 × <span data-x="p.bgor">0.001</span>)
 ③ 방어차감  = max( 보정값 − 방어력,  보정값 × <span data-x="p.floor">0.15</span> )   ← 방어무시면 방어력 = 0
@@ -102,7 +102,7 @@ flowchart TD
         <h3 id="s2-2">2.2 BGOR 보정</h3>
         <p>데미지에 BGOR 수치에 따른 보정을 곱한다. 보정 계수는 <strong>해당 색 수치의 <span data-x="p.bgor|%">0.1%</span></strong>다.</p>
         <div class="rule">BGOR 보정 = 1 + (해당 색 수치 × <span data-x="p.bgor">0.001</span>). 예: 색 수치 100이면 <span data-x="p.bgor100|x">×1.1</span> (데미지 +10%).</div>
-        <p>"해당 색"은 사용 중인 무기의 대응 색 수치다(예: 창이면 파랑 수치). 능동적으로 조절하는 색 수치가 전투력에 반영되되, 계수를 작게(<span data-x="p.bgor|%">0.1%</span>) 두어 데미지가 BGOR 하나로 지배되지 않게 한다.</p>
+        <p>"해당 색"은 사용 중인 무기의 대응 색 수치다(예: 창이면 파랑 수치). 능동적으로 조절하는 색 수치가 전투력에 반영되되, 계수를 작게(<span data-x="p.bgor|%">0.1%</span>) 두어 데미지가 BGOR 하나로 정해지지 않게 한다.</p>
 <h3 id="s2-3">2.3 총 연산식</h3>
         <pre>최종 데미지 =
   max( 공격력 × 계수 × (1 + 색수치 × <span data-x="p.bgor">0.001</span>) − 방어력,
@@ -110,7 +110,7 @@ flowchart TD
   × (치명타 시 <span data-x="p.critx">1.5</span>)
 
 독 피해(별도) = 현재 중첩수 × 중첩당 독 피해   (방어·치명타 무시)</pre>
-        <p class="ref">축복이 적용 중이면 위 결과에 축복 배율 항이 얹힌다(플레이어 저체력 피해 배율 · 적 피해 배율). 적용 위치는 3.1 표를 따른다. 축복이 없으면 모든 항이 0이라 위 식과 같다.</p>
+        <p class="ref">축복이 적용 중이면 위 결과에 축복 배율을 곱한다(플레이어 저체력 피해 배율 · 적 피해 배율). 적용 위치는 3.1 표를 따른다. 축복이 없으면 모든 항이 0이라 위 식과 같다.</p>
       <h3 id="s2-4">2.4 증가 · 감소 효과의 계산 순서</h3>
 <p>스킬트리 · 대장간 · 축복 · 버서커가 주는 증가 효과를 어디에 어떻게 곱하는지 정한다. 이 절이 모든 문서의 공통 기준이다.</p>
 <div class="table-wrapper"><table><thead><tr><th>효과</th><th>계산</th><th>적용 위치</th></tr></thead><tbody><tr><td>같은 종류의 +%</td><td>출처와 관계없이 <strong>모두 더한 뒤 한 번 곱한다</strong>. 예: 스킬트리 +10% · 대장간 +5% · 버서커 +30% = ×1.45</td><td>—</td></tr><tr><td>공격력 +%</td><td>기본 공격력 <span data-x="p.atk">200</span>에 곱한다. "창 공격력 +%"처럼 무기를 지정한 것과 일반 "공격력 +%"는 같은 합에 넣는다</td><td>① 기본값</td></tr><tr><td>피해 +% · 주는 피해 +% · 모든 피해 +%</td><td>② 단계에 곱한다. "모든 피해"는 독 · 출혈의 틱 피해에도 적용한다</td><td>② BGOR 보정과 같은 단계</td></tr><tr><td>받는 피해 −%</td><td>방어력을 뺀 뒤 남은 피해에 곱한다</td><td>③ 뒤</td></tr><tr><td>치명타 확률 · 흡혈 +N%</td><td>%p로 더한다. 예: 5% + 1% = 6%</td><td>④ · ⑤</td></tr><tr><td>치명타 피해 +N%</td><td>기본 배율에 곱한다. 예: 1.5 × 1.04 = 1.56</td><td>④</td></tr><tr><td>공격 속도 +N%</td><td>선딜 · 판정 · 후딜을 같은 비율로 줄인다. <strong>실제 길이 = 기본 길이 ÷ (1 + 합)</strong>, 상한 없음. 콤보 유지 1초는 줄지 않는다<span class="status status-review"></span></td><td>6.5 모션 길이</td></tr><tr><td>공격 범위 · 크기 +N%</td><td>넓이 기준이다. 가로 · 세로는 각각 √(1+N%)배. 판정 위치(오프셋)도 함께 이동한다 <span class="status status-review">[검토필요]</span></td><td>판정 상자</td></tr><tr><td>넉백 +N칸 · +N%</td><td><strong>(기본 + 더하는 칸) × (1 + %)</strong>. 기본 넉백이 0인 모션 · 스킬 · 투사체에도 적용한다</td><td>7.1</td></tr><tr><td>회복 +N%</td><td>"회복 · 모든 회복 · 모든 체력 회복 효과"는 같은 스탯 하나다. 초당 재생 · 흡혈 · 처치 회복 · 스킬 회복 · 회복 아이템 전부에 적용한다. "체력 N% 회복"은 최대 체력 기준</td><td>⑤</td></tr><tr><td>초당 체력 재생</td><td>"초당 체력 회복"과 같은 스탯이다. 스킬트리 노드 값은 정수로 통일한다</td><td>3장 player_hp_regen</td></tr></tbody></table></div>
@@ -156,7 +156,7 @@ flowchart TD
             </tbody>
           </table>
         </div>
-        <div class="rule">축복 변수는 기존 스탯을 덮어쓰지 않고 배율 · 가산 항으로만 얹는다. 런 종료 시 0으로 되돌리면 모든 스탯이 원상 복구되어야 하며, 재계산은 증분 가감이 아니라 전체 재산출로 한다.</div>
+        <div class="rule">축복 변수는 기존 스탯을 덮어쓰지 않고 배율 · 가산 항으로만 더한다. 런 종료 시 0으로 되돌리면 모든 스탯이 원상 복구되어야 하며, 재계산은 증분 가감이 아니라 전체 재산출로 한다.</div>
         <p class="ref">10장 계산기는 축복 변수를 반영하지 않는다(기본 스탯 기준).</p>
         <div class="rule"><strong>이동속도 전체 하한.</strong> 축복 PAIN · 둔화 · 공격 중 감속 등 모든 감속을 곱한 플레이어의 최종 이동속도는 기본 이동속도의 <strong>60%</strong> 아래로 내려가지 않는다. 변수 <code>move_speed_mult_total_floor = 0.6</code>. 축복 기여분 하한 <span data-x="c.move_speed_mult_floor|.2">−0.15</span>는 그대로 둔다. 임의값 <span class="status status-review">[검토필요]</span></div>
         <p class="ref">대검 버서커 모드(6.6) 중에는 최대 체력이 절반이라, <code>player_dmg_mult_low_hp</code>는 현재 체력 250 이하에서만 켜진다. 버서커 자체를 "체력 절반 상태"로 보지 않는다.</p>
@@ -178,8 +178,8 @@ flowchart TD
           <li>회복불가 상태면 봉쇄</li>
           <li>대검 버서커 모드 중에는 독 · 장판 · 폭발을 포함한 <strong>모든 피해</strong>에서 흡혈한다 (6.6)</li>
         </ul>
-        <h3 id="s4-3">4.3 독 (방어 무시 채널)</h3>
-        <p>독은 방어를 무시하는 별도 지속 피해 채널이다. 파랑의 다타와 결합해 방어 우회 빌드를 만든다.</p>
+        <h3 id="s4-3">4.3 독 (방어력 무시 피해)</h3>
+        <p>독은 방어력을 무시하고 따로 계산하는 지속 피해다. 파랑의 다타와 결합해 방어 우회 빌드를 만든다.</p>
         <pre>부여   : 독 효과 타격마다 +1중첩,  최대 <span data-x="p.stacks">10</span>중첩
 갱신   : 타격 시 지속시간 초기화 (마지막 부여 기준)
 틱 피해: 매 틱 = 현재 중첩수 × 중첩당 독 피해   (방어 무시)
@@ -196,8 +196,8 @@ flowchart TD
           <table>
             <thead><tr><th>상태이상</th><th>정의</th><th>연산 관계</th></tr></thead>
             <tbody>
-              <tr><td>독</td><td>주기마다 고정 피해 (최대 <span data-x="p.stacks">10</span>중첩)</td><td>방어 무시 채널, 별도 누적</td></tr>
-              <tr><td>출혈</td><td>매초 2 피해, 5초 지속, 최대 6중첩. 중첩당 초당 피해 +1 (6중첩이면 매초 7). 다시 걸리면 <strong>전체 중첩의 5초를 초기화</strong>하고, 첫 피해는 <strong>1초 뒤</strong>에 들어간다</td><td>독과 같은 별도 채널, 방어 미적용. 축복 VEYRA의 지속 배율도 받는다</td></tr>
+              <tr><td>독</td><td>주기마다 고정 피해 (최대 <span data-x="p.stacks">10</span>중첩)</td><td>방어력 무시, 따로 계산</td></tr>
+              <tr><td>출혈</td><td>매초 2 피해, 5초 지속, 최대 6중첩. 중첩당 초당 피해 +1 (6중첩이면 매초 7). 다시 걸리면 <strong>전체 중첩의 5초를 초기화</strong>하고, 첫 피해는 <strong>1초 뒤</strong>에 들어간다</td><td>독처럼 따로 계산, 방어력 미적용. 축복 VEYRA의 지속 배율도 받는다</td></tr>
               <tr><td>기절</td><td>행동(이동+공격) 불가. 노드에 시간이 없으면 <strong>1초</strong></td><td>일반 공격만 끊는다. 이미 시작한 특수 패턴(폭발 · 웅크리기 등)은 이어진다</td></tr>
               <tr><td>속박</td><td>이동 불가, 공격은 가능</td><td>돌진처럼 몸이 움직이는 공격은 쓸 수 없다</td></tr>
               <tr><td>방어무시</td><td>방어력 0 취급</td><td>연산 ③에서 방어력 = 0. 에고소드 글러트니의 "방어력을 0으로"도 이 상태다</td></tr>
@@ -273,12 +273,12 @@ flowchart TD
         <div class="rule">콤보 인덱스를 초기화하는 조건은 1초 타임아웃과 대시 시작 둘뿐이다.</div>
 
 <div class="note">
-          <span class="label">체인 이음매 공백</span>
+          <span class="label">체인이 끝난 뒤의 공백</span>
           <p>체인 마지막 모션에서는 선입력이 없으므로, 종료 후 입력까지 사람 반응 시간(약 0.2초)만큼 공백이 생긴다. 이 공백을 포함한 실측 초당 타수는 아래 표보다 4~7% 낮아지며, 4종에 고르게 적용되므로 상대 밸런스는 유지된다. 계산기는 공백을 제외한 이론값을 사용한다. <span class="status status-review">[검토필요]</span></p>
         </div>
 
         <h4 id="h-체인-1주기-요약">체인 1주기 요약</h4>
-        <p><strong>한 무기 안에서도 모션마다 피해가 다르다.</strong> 선딜 · 후딜이 길고 타수가 적은 모션일수록 한 타가 아프다.</p>
+        <p><strong>한 무기 안에서도 모션마다 피해가 다르다.</strong> 선딜 · 후딜이 길고 타수가 적은 모션일수록 한 타의 피해가 크다.</p>
         <div class="rule">타당 계수 = <strong>DPS 배율 × 모션 길이(초) ÷ 타수</strong>. 1랩 DPS 배율은 기본 무기 1.0, 분화 무기 1.4다. 공격력 <span data-x="p.atk">200</span>이면 방어 0에서 기본 무기 4종은 DPS <span data-x="dps.대검.0|r0">200</span>, 분화 무기 8종은 DPS <span data-x="dps.방패.0|r0">280</span>이다.</div>
         <div class="table-wrapper">
           <table>
@@ -291,7 +291,7 @@ flowchart TD
             </tbody>
           </table>
         </div>
-        <div class="rule">콤보 유지 1초가 "체인 중간에 끊고 효율 좋은 모션만 반복"하는 전략을 봉쇄한다. 끊으려면 1초를 대기해야 하므로, 대기 손실이 모션 효율 이득보다 크다. 예: 망치 공격1만 반복하면 <span data-x="mo.망치.공격1.len">0.5</span>초 모션 + 1초 대기 = 0.67타/초로, 체인 완주(<span data-x="wp.망치.rate|.2">1.02</span>타/초)보다 불리하다. 대시하면 콤보가 공격1로 돌아가므로 대시 캔슬로 원하는 모션에 먼저 닿는 길도 없다.</div>
+        <div class="rule">콤보 유지 1초가 "체인 중간에 끊고 효율 좋은 모션만 반복"하는 전략을 막는다. 끊으려면 1초를 대기해야 하므로, 대기 손실이 모션 효율 이득보다 크다. 예: 망치 공격1만 반복하면 <span data-x="mo.망치.공격1.len">0.5</span>초 모션 + 1초 대기 = 0.67타/초로, 체인 완주(<span data-x="wp.망치.rate|.2">1.02</span>타/초)보다 불리하다. 대시하면 콤보가 공격1로 돌아가므로 대시 캔슬로 원하는 모션에 먼저 닿는 길도 없다.</div>
 
         <h4 id="h-창-콤보-체인-공격1-공격1-공격2-반복">🔵 창 — 콤보 체인: 공격1 → 공격1 → 공격2 (반복)</h4>
 <ul class="pics"><li><img src="assets/img/art/weapon_spear.webp" alt="창" width="110" height="260" loading="lazy"><span>창</span></li><li><img src="assets/img/anim/player_atk_spear.gif" alt="창 콤보" width="520" height="182" loading="lazy"><span>창 콤보</span></li></ul>
@@ -333,7 +333,7 @@ flowchart TD
         </div>
         <div class="intent">
           <span class="label">망치 밸런스 방침</span>
-          <p>망치는 초당 타수가 <span data-x="wp.망치.rate|.2">1.02</span>로 창의 약 1/3이다. 이 격차를 <strong>타수 상향으로 메우지 않고</strong>, 타당 데미지로 1랩 DPS를 다른 무기와 맞춘다. 가벼운 공격1(<span data-x="mo.망치.공격1.dmg|r0">100</span>)과 무거운 공격2 · 3(<span data-x="mo.망치.공격2.dmg|r0">220</span>)의 차이가 체인 안의 강약을 만든다.</p>
+          <p>망치는 초당 타수가 <span data-x="wp.망치.rate|.2">1.02</span>로 창의 약 1/3이다. 이 차이를 <strong>타수 상향으로 줄이지 않고</strong>, 타당 데미지로 1랩 DPS를 다른 무기와 맞춘다. 가벼운 공격1(<span data-x="mo.망치.공격1.dmg|r0">100</span>)과 무거운 공격2 · 3(<span data-x="mo.망치.공격2.dmg|r0">220</span>)의 차이가 체인 안의 강약을 만든다.</p>
           <ul>
             <li><strong>타당 데미지</strong>: 평균 계수 <span data-x="wp.망치.coef|r4">0.98</span> (평균 <span data-x="wp.망치.dmg|r0">196</span>, 창의 약 3.3배). 공격1 <span data-x="mo.망치.공격1.dmg|r0">100</span> · 공격2 <span data-x="mo.망치.공격2.dmg|r0">220</span> · 공격3 <span data-x="mo.망치.공격3.dmg|r0">220</span></li>
             <li><strong>범위:</strong> 공격3은 전방·후방 동시 판정 — 다수전 이점</li>
@@ -342,13 +342,13 @@ flowchart TD
         </div>
         <div class="note">
           <span class="label">평면 차감 방어와의 관계</span>
-          <p>타당 데미지가 크면 평면 차감 방어를 뺄셈으로 관통하므로, 망치는 고방어 적에게 자연히 유리하다. 반대로 창·도는 타당 데미지가 작아 방어가 커지면 <span data-x="p.floor|%">15%</span> 최소 보장 바닥에 눌린다. 이 손실은 창의 독(방어 무시)과 도의 치명타가 메우는 것이 설계 의도이며(1.2), 망치 계수를 더 올리면 그 구조가 무너진다.</p>
+          <p>타당 데미지가 크면 방어력으로 깎이는 비율이 작으므로, 망치는 고방어 적에게 자연히 유리하다. 반대로 창·도는 타당 데미지가 작아 방어가 커지면 <span data-x="p.floor|%">15%</span> 최소 보장만 들어간다. 이 손실은 창의 독(방어 무시)과 도의 치명타로 보완하는 것이 설계 의도이며(1.2), 망치 계수를 더 올리면 이 관계가 깨진다.</p>
           <p>방어가 있는 적에게 망치가 도를 크게 앞선다(8.1).  범위·기절·넉백까지 더하면 망치가 우세해질 수 있으므로 플레이 테스트로 확인한다. <span class="status status-review">[검토필요]</span></p>
         </div>
 
         <h4 id="h-대검-콤보-체인-공격1-공격2-공격3-반복">🔴 대검 — 콤보 체인: 공격1 → 공격2 → 공격3 (반복)</h4>
 <ul class="pics"><li><img src="assets/img/art/weapon_greatsword.webp" alt="대검" width="117" height="260" loading="lazy"><span>대검</span></li><li><img src="assets/img/anim/player_atk_greatsword.gif" alt="대검 콤보" width="349" height="230" loading="lazy"><span>대검 콤보</span></li></ul>
-        <p>4종 중 가장 느린 체인(<span data-x="wp.대검.rate|.2">0.83</span>타/초)으로, 타당 데미지를 가장 크게(평균 계수 <span data-x="wp.대검.coef|r4">1.2</span> · 타당 <span data-x="wp.대검.dmg|r0">240</span>) 잡아 평면 차감 방어를 관통하는 레드 정체성을 만든다. 마무리인 공격3은 한 타 <span data-x="mo.대검.공격3.dmg|r0">300</span>이다.</p>
+        <p>4종 중 가장 느린 체인(<span data-x="wp.대검.rate|.2">0.83</span>타/초)으로, 타당 데미지를 가장 크게(평균 계수 <span data-x="wp.대검.coef|r4">1.2</span> · 타당 <span data-x="wp.대검.dmg|r0">240</span>) 잡아 방어력의 영향을 적게 받는 레드의 특징을 만든다. 마무리인 공격3은 한 타 <span data-x="mo.대검.공격3.dmg|r0">300</span>이다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>모션</th><th>스크립트</th><th>길이</th><th>타수</th><th>판정 범위</th><th>설명</th></tr></thead>
@@ -360,7 +360,7 @@ flowchart TD
           </table>
         </div>
         <div class="rule">스킬은 모션 계수와 별개로 <strong>공격력 × 스킬 계수</strong>로 계산한다(2.1).</div>
-        <p><strong>공격3의 공중 시전.</strong> 지상에서는 <span data-x="mo.대검.공격3.step">1</span>칸 전진하는 회전 강타지만, 공중에서 입력하면 지상으로 내리꽂는 동작으로 바뀐다. 데미지·판정은 지상 공격3과 동일하게 취급한다. 착지 지점 판정 범위·낙하 속도는 기존 구현값을 따른다.</p>
+        <p><strong>공격3의 공중 시전.</strong> 지상에서는 <span data-x="mo.대검.공격3.step">1</span>칸 전진하는 회전 강타지만, 공중에서 입력하면 지상으로 내려찍는 동작으로 바뀐다. 데미지·판정은 지상 공격3과 동일하게 취급한다. 착지 지점 판정 범위·낙하 속도는 기존 구현값을 따른다.</p>
 
 <h4 id="h-분화-무기-8종-콤보와-모션-v2-15-0-신규">분화 무기 8종 — 콤보와 모션</h4>
 <p>시간 · 타수 · 넉백 · 전진은 <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>전투수치.xlsx</code></a>의 「모션」 시트에서 읽는다. 계수는 위 식에 분화 무기의 1랩 배율을 넣은 값이다.</p>
@@ -504,7 +504,7 @@ stateDiagram-v2
           </table>
         </div>
         <p class="ref">단위는 모두 초, 시각은 모션 시작 기준. 이동 캔슬 지연은 무게감 차등 — 창·도 0초, 망치·대검 0.1초. 스킬의 모션 · 구간 값은 <a class="xref" href="skill.html">스킬 기획서</a>가 정한다.</p>
-        <p class="ref">구간 배분 원칙: 가벼운 무기(창·도)는 선딜을 0.15~0.25초로 짧게 잡아 누르는 즉시 나가는 느낌을, 무거운 무기(망치·대검)는 선딜과 후딜을 길게 잡아 "휘두르면 책임진다"는 무게를 준다. 망치는 모션 분해(들기·대기·돌기 등)가 이미 선딜에 해당한다.</p>
+        <p class="ref">구간 배분 원칙: 가벼운 무기(창·도)는 선딜을 0.15~0.25초로 짧게 잡아 누르는 즉시 나가는 느낌을, 무거운 무기(망치·대검)는 선딜과 후딜을 길게 잡아 휘두른 뒤 바로 움직이지 못하는 무거운 느낌을 준다. 망치는 모션 분해(들기·대기·돌기 등)가 이미 선딜에 해당한다.</p>
 
 <h4 id="h-DPS-불변-검증">DPS 불변 검증</h4>
         <p>공격 재시작 잠금 때문에, 판정이 들어간 모션은 캔슬하든 안 하든 다음 공격까지 최소 <strong>모션 길이</strong>만큼 걸린다. 따라서 체인 1주기 길이와 초당 타수(6.3)는 그대로이고, 8.1 DPS 표와 무기 계수도 바꿀 필요가 없다.</p>
@@ -569,7 +569,7 @@ func cancel_motion(to):
         <h3 id="s6-6-2">6.6 스킬</h3>
         <div class="intent">
           <span class="label">기획 의도</span>
-          <p>무기마다 고유 능력 하나를 준다. 쿨타임만 쓰게 해, 아껴 두는 기술이 아니라 전투 리듬의 일부로 만든다. 규칙과 수치의 정본은 <strong><a class="xref" href="skill.html">스킬 기획서</a></strong>이며, 이 절은 전투 시스템과 맞물리는 부분만 요약한다.</p>
+          <p>무기마다 고유 능력 하나를 준다. 쿨타임만 쓰게 해, 아껴 두지 않고 전투 중에 자주 쓰게 한다. 규칙과 수치의 정본은 <strong><a class="xref" href="skill.html">스킬 기획서</a></strong>이며, 이 절은 전투 시스템과 관련된 부분만 요약한다.</p>
         </div>
         <div class="table-wrapper">
           <table>
@@ -622,7 +622,7 @@ func cancel_motion(to):
         </div>
 
         <h3 id="s7-1">7.1 모션별 파라미터</h3>
-        <p><strong>넉백·전진 거리는 무기 단위가 아니라 모션 단위</strong>로 정의한다. 단위는 <strong>타일 1칸</strong>이며, 무기 효과는 여기에 배수·가산으로 얹힌다.</p>
+        <p><strong>넉백·전진 거리는 무기 단위가 아니라 모션 단위</strong>로 정의한다. 단위는 <strong>타일 1칸</strong>이며, 무기 효과는 여기에 배수·가산으로 적용한다.</p>
         <div class="table-wrapper">
           <table>
             <thead><tr><th>무기</th><th>모션</th><th>넉백(칸)</th><th>전진(칸)</th><th>비고</th></tr></thead>
@@ -670,17 +670,17 @@ func cancel_motion(to):
         <h3 id="s8-1">8.1 콤보 체인 기준 무기별 DPS</h3>
         <p>6.3 체인과 모션별 계수(공격력 <span data-x="p.atk">200</span> 기준)로 계산한 단일 대상 DPS다. 치명타 · BGOR 보정은 뺐다. 방어력은 현재 게임의 몬스터 값(<span data-x="mon.defs">0 · 10 · 15 · 30</span>)을 쓴다. 방어 30까지는 어느 모션도 <span data-x="p.floor|%">15%</span> 최소 보장에 걸리지 않아, 체인 전체 DPS가 그대로 나온다.</p>
         <div class="table-wrapper"><table><thead><tr><th>적 방어력</th><th>창</th><th>도</th><th>망치</th><th>대검</th><th>창 + 독</th></tr></thead><tbody data-x="dps.base"><tr><td>0 (박쥐 · 소라게 · 램프)</td><td>200</td><td>200</td><td>200</td><td>200</td><td>300</td></tr><tr><td>10 (개)</td><td>167</td><td>174</td><td>190</td><td>192</td><td>267</td></tr><tr><td>15 (닭)</td><td>150</td><td>161</td><td>185</td><td>188</td><td>250</td></tr><tr><td>30 (나무 · 돌벌레 · 에스카톤)</td><td>100</td><td>122</td><td>169</td><td>175</td><td>200</td></tr><tr><td>44 (챕터 4의 방어 30 적)</td><td>57</td><td>91</td><td>155</td><td>163</td><td>157</td></tr></tbody></table></div><h4 id="h-분화-무기-1랩-배율-1-4">분화 무기 (1랩 배율 1.4)</h4><div class="table-wrapper"><table><thead><tr><th>적 방어력</th><th>스태프</th><th>봉</th><th>롱소드</th><th>발톱</th><th>에고소드</th><th>너클</th><th>모닝스타</th><th>방패</th></tr></thead><tbody data-x="dps.branch"><tr><td>0 (박쥐 · 소라게 · 램프)</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td><td>280</td></tr><tr><td>10 (개)</td><td>263</td><td>247</td><td>262</td><td>230</td><td>267</td><td>245</td><td>269</td><td>266</td></tr><tr><td>15 (닭)</td><td>255</td><td>230</td><td>253</td><td>205</td><td>260</td><td>228</td><td>264</td><td>259</td></tr><tr><td>30 (나무 · 돌벌레 · 에스카톤)</td><td>230</td><td>180</td><td>225</td><td>130</td><td>240</td><td>175</td><td>248</td><td>239</td></tr><tr><td>44 (챕터 4의 방어 30 적)</td><td>207</td><td>133</td><td>200</td><td>60</td><td>221</td><td>126</td><td>232</td><td>219</td></tr></tbody></table></div>
-        <p>방어 0에서는 4종이 모두 <span data-x="dps.대검.0|r0">200</span>으로 같고, 방어가 붙으면 평균 타당 데미지 순서(<span data-x="dps.order">대검 240 &gt; 망치 196 &gt; 도 77 &gt; 창 60</span>)대로 벌어진다. 방어 <span data-x="mon.maxdef">30</span>에서 창은 절반(<span data-x="dps.창.top|r0">100</span>)까지 떨어지지만 독을 얹으면 <span data-x="dps.창독.top|r0">200</span>으로 가장 높다. 도는 <span data-x="dps.도.top|r0">122</span>로 치명타가 보완한다.</p>
+        <p>방어 0에서는 4종이 모두 <span data-x="dps.대검.0|r0">200</span>으로 같고, 방어가 붙으면 평균 타당 데미지 순서(<span data-x="dps.order">대검 240 &gt; 망치 196 &gt; 도 77 &gt; 창 60</span>)대로 벌어진다. 방어 <span data-x="mon.maxdef">30</span>에서 창은 절반(<span data-x="dps.창.top|r0">100</span>)까지 떨어지지만 독을 더하면 <span data-x="dps.창독.top|r0">200</span>으로 가장 높다. 도는 <span data-x="dps.도.top|r0">122</span>로 치명타가 보완한다.</p>
         <p class="ref">이 표는 일반 공격만 계산한다. 쿨타임마다 스킬을 쓰면 더해지는 피해는 <a class="xref" href="skill.html#s7">스킬 기획서 7장</a> — 예: 방어 30에서 창 투사체 초당 +67.5, 도 대쉬 초당 +42.5~117.5.</p>
         <div class="note">
           <span class="label">감시 지점 — 1랩 DPS 동일화의 부작용</span>
-          <p><strong>도의 역할 변화.</strong> 방어 30에서 도(<span data-x="dps.도.top|r0">122</span>)는 망치(<span data-x="dps.망치.top|r0">169</span>) · 대검(<span data-x="dps.대검.top|r0">175</span>)의 약 70%다. 치명타가 이 격차를 메우는지 확인이 필요하다. <span class="status status-review">[검토필요]</span></p>
+          <p><strong>도의 역할 변화.</strong> 방어 30에서 도(<span data-x="dps.도.top|r0">122</span>)는 망치(<span data-x="dps.망치.top|r0">169</span>) · 대검(<span data-x="dps.대검.top|r0">175</span>)의 약 70%다. 치명타가 이 차이를 보완하는지 확인이 필요하다. <span class="status status-review">[검토필요]</span></p>
           <p><strong>램프 한 방 처치.</strong> 램프 체력은 <span data-x="mon.램프.hp">75</span>다. 창 공격1(<span data-x="mo.창.공격1.dmg|r0">50</span>) · 도 공격3(타당 <span data-x="mo.도.공격3.dmg|r0">47</span>)이 한 타로 잡지 못하고, 나머지 모션은 한 타에 잡는다.</p>
           <p><strong>보스.</strong> 에스카톤은 방어력 <span data-x="mon.에스카톤.def">30</span> · 체력 <span data-x="mon.에스카톤.hp">42000</span>이다. 네 무기 모두 최소 보장에 걸리지 않는다.</p>
         </div>
         <div class="note">
           <span class="label">감시 지점</span>
-          <p>방어 40 이상에서 창 공격1과 도 공격3이 <span data-x="p.floor|%">15%</span> 바닥에 눌려 DPS가 고정된다. 몬스터 방어력 분포가 40 이상으로 몰리면 창·도가 독·치명타 없이는 성립하지 않는다. 몬스터 방어력 설계 시 <strong>잡몹 대다수를 방어 40 이하</strong>에 두고, 40 이상은 "우회 수단을 요구하는 특수 적"으로 취급한다.</p>
+          <p>방어 40 이상에서 창 공격1과 도 공격3이 <span data-x="p.floor|%">15%</span> 최소 보장만 받아 DPS가 고정된다. 몬스터 방어력 분포가 40 이상으로 몰리면 창·도가 독·치명타 없이는 성립하지 않는다. 몬스터 방어력 설계 시 <strong>잡몹 대다수를 방어 40 이하</strong>에 두고, 40 이상은 "우회 수단을 요구하는 특수 적"으로 취급한다.</p>
         </div>
       </section>
 
@@ -812,6 +812,8 @@ func cancel_motion(to):
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>변경 내용</th><th>비고</th></tr></thead>
             <tbody><tr><td>v2.19.0</td><td>추가</td><td>엑셀 연동 (1~4장 · 6.3 · 6.5 · 7.1 · 8 · 8.1 · 10장)</td><td><code>전투수치.xlsx</code>에서 읽어 표 · 구간 막대 · 계산기를 채움</td><td>값은 그대로</td></tr>
 <tr><td>v2.19.0</td><td>정정</td><td>분화 무기 평균 계수 (6.3)</td><td>모닝스타 1.29 → 1.295, 방패 1.01 → 1.015</td><td>반올림하지 않은 값으로 표기</td></tr>
+<tr><td>v2.18.1</td><td>패치</td><td>제목 (2.1 · 4.3)</td><td>비유로 쓴 제목</td><td>1타 계산 순서 · 독 (방어력 무시 피해)</td></tr>
+<tr><td>v2.18.1</td><td>패치</td><td>본문 문장</td><td>비유로 쓴 표현</td><td>사실을 그대로 쓴 문장. 규칙과 수치는 그대로</td></tr>
 <tr><td>v2.18.0</td><td>추가</td><td>화면 목업 (6.7)</td><td>전투 중 화면 표시 목업</td><td>아이콘 모양은 [TBD]</td></tr>
 <tr><td>v2.17.2</td><td>정리</td><td>다른 문서 참조</td><td>옛 절 번호를 새 절 번호로 바꿈</td><td>—</td></tr>
 <tr><td>v2.17.1</td><td>정리</td><td>문구</td><td>이력 · 근거 서술을 빼고 규칙만 남김</td><td>—</td></tr>
