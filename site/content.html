@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 콘텐츠 기획서 v1.24.0</title>
+<title>버킷헤드 콘텐츠 기획서 v1.25.0</title>
 <meta name="description" content="BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html" aria-current=page>콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.24.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
-<div class="doc-meta"><span class="version">v1.24.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.25.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
+<div class="doc-meta"><span class="version">v1.25.0</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -228,7 +228,7 @@ flowchart TD
         <p>이번 런에만 남는 색 수치다. 영구 색 수치와 따로 저장하고, 무기 효과의 조건과 피해를 계산할 때만 더한다. 스킬트리에 색을 써서 약해진 플레이어도 런 안에서 효과를 다시 켤 수 있다.</p>
 <div class="table-wrapper"><table><thead><tr><th>얻는 방법</th><th>양</th><th>값</th><th>남는 기간</th></tr></thead><tbody>
 <tr><td><strong>물감</strong>: 던전 상점의 아이템 4종 (<a class="xref" href="#s9-2">9.2</a>)</td><td>물감 색 <span data-x="eco.paint|+">+10</span> <span class="arb">임의</span></td><td><span data-x="eco.paintgold">150</span>골드 <span class="arb">임의</span></td><td>런이 끝날 때까지</td></tr>
-<tr><td><strong>염색공</strong>: 챕터 시작방의 NPC</td><td>고른 색 하나 <span data-x="eco.color.dye|+">+40</span> <span class="arb">임의</span></td><td>챕터 0부터 차례로 <span data-x="eco.color.fees">250 / 500 / 750 / 1,000 / 1,250</span>소울 <span class="arb">임의</span></td><td>그 챕터의 보스를 잡을 때까지 <span class="arb">임의</span></td></tr>
+<tr><td><strong>염색공</strong>: 챕터 시작방의 NPC</td><td>고른 색 하나 <span data-x="eco.color.dye|+">+40</span> <span class="arb">임의</span></td><td>챕터 0부터 차례로 <span data-x="eco.color.fees">200 / 550 / 1,050 / 1,750 / 2,750</span>소울 <span class="arb">임의</span></td><td>그 챕터의 보스를 잡을 때까지 <span class="arb">임의</span></td></tr>
 </tbody></table></div>
 <div class="table-wrapper"><table><thead><tr><th>대상</th><th>규칙</th></tr></thead><tbody>
 <tr><td>판정 값</td><td>색마다 영구 + 물감 + 염색공. <span data-x="c.color_cap">100</span>을 넘는 양은 세지 않는다</td></tr>
@@ -468,7 +468,7 @@ stateDiagram-v2
         </div>
 
 <h3 id="s5-7">5.7 몹별 스탯</h3>
-        <p>현재 게임에 들어 있는 챕터 0 기준 값이며 <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>전투수치.xlsx</code></a>의 「몬스터」 시트에서 읽는다. 챕터 배율은 12.7을 따른다.</p><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>공격력</th><th>방어력</th><th>공격 주기</th><th>골드</th><th>소울</th></tr></thead><tbody><tr><td>나무</td><td data-x="mon.나무.hp">480</td><td data-x="mon.나무.atk">120</td><td data-x="mon.나무.def">30</td><td data-x="mon.나무.cycle">2초</td><td data-x="mon.나무.gold">15</td><td data-x="mon.나무.soul">4</td></tr><tr><td>개</td><td data-x="mon.개.hp">200</td><td data-x="mon.개.atk">75</td><td data-x="mon.개.def">10</td><td data-x="mon.개.cycle">1초</td><td data-x="mon.개.gold">10</td><td data-x="mon.개.soul">3</td></tr><tr><td>박쥐</td><td data-x="mon.박쥐.hp">120</td><td data-x="mon.박쥐.atk">75</td><td data-x="mon.박쥐.def">0</td><td data-x="mon.박쥐.cycle">2.5초</td><td data-x="mon.박쥐.gold">10</td><td data-x="mon.박쥐.soul">3</td></tr><tr><td>돌벌레</td><td data-x="mon.돌벌레.hp">300</td><td data-x="mon.돌벌레.atk">120</td><td data-x="mon.돌벌레.def">30</td><td data-x="mon.돌벌레.cycle">1.5초</td><td data-x="mon.돌벌레.gold">20</td><td data-x="mon.돌벌레.soul">6</td></tr><tr><td>닭</td><td data-x="mon.닭.hp">500</td><td data-x="mon.닭.atk">320</td><td data-x="mon.닭.def">15</td><td data-x="mon.닭.cycle">2.5초</td><td data-x="mon.닭.gold">18</td><td data-x="mon.닭.soul">6</td></tr><tr><td>소라게</td><td data-x="mon.소라게.hp">1000</td><td data-x="mon.소라게.atk">없음</td><td data-x="mon.소라게.def">0</td><td data-x="mon.소라게.cycle">—</td><td data-x="mon.소라게.gold">16</td><td data-x="mon.소라게.soul">4</td></tr><tr><td>램프</td><td data-x="mon.램프.hp">75</td><td data-x="mon.램프.atk">505</td><td data-x="mon.램프.def">0</td><td>접촉 1회</td><td data-x="mon.램프.gold">10</td><td data-x="mon.램프.soul">3</td></tr><tr><td>에스카톤</td><td data-x="mon.에스카톤.hp">42000</td><td data-x="mon.에스카톤.atk">300</td><td data-x="mon.에스카톤.def">30</td><td data-x="mon.에스카톤.cycle">1.2초</td><td data-x="mon.에스카톤.gold">200</td><td data-x="mon.에스카톤.soul">160</td></tr></tbody></table></div>
+        <p>현재 게임에 들어 있는 챕터 0 기준 값이며 <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>전투수치.xlsx</code></a>의 「몬스터」 시트에서 읽는다. 챕터 배율은 12.7을 따르며, 골드는 모든 챕터에서 같다.</p><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>공격력</th><th>방어력</th><th>공격 주기</th><th>골드</th><th>소울</th></tr></thead><tbody><tr><td>나무</td><td data-x="mon.나무.hp">480</td><td data-x="mon.나무.atk">120</td><td data-x="mon.나무.def">30</td><td data-x="mon.나무.cycle">2초</td><td data-x="mon.나무.gold">15</td><td data-x="mon.나무.soul">4</td></tr><tr><td>개</td><td data-x="mon.개.hp">200</td><td data-x="mon.개.atk">75</td><td data-x="mon.개.def">10</td><td data-x="mon.개.cycle">1초</td><td data-x="mon.개.gold">10</td><td data-x="mon.개.soul">3</td></tr><tr><td>박쥐</td><td data-x="mon.박쥐.hp">120</td><td data-x="mon.박쥐.atk">75</td><td data-x="mon.박쥐.def">0</td><td data-x="mon.박쥐.cycle">2.5초</td><td data-x="mon.박쥐.gold">10</td><td data-x="mon.박쥐.soul">3</td></tr><tr><td>돌벌레</td><td data-x="mon.돌벌레.hp">300</td><td data-x="mon.돌벌레.atk">120</td><td data-x="mon.돌벌레.def">30</td><td data-x="mon.돌벌레.cycle">1.5초</td><td data-x="mon.돌벌레.gold">20</td><td data-x="mon.돌벌레.soul">6</td></tr><tr><td>닭</td><td data-x="mon.닭.hp">500</td><td data-x="mon.닭.atk">320</td><td data-x="mon.닭.def">15</td><td data-x="mon.닭.cycle">2.5초</td><td data-x="mon.닭.gold">18</td><td data-x="mon.닭.soul">6</td></tr><tr><td>소라게</td><td data-x="mon.소라게.hp">1000</td><td data-x="mon.소라게.atk">없음</td><td data-x="mon.소라게.def">0</td><td data-x="mon.소라게.cycle">—</td><td data-x="mon.소라게.gold">16</td><td data-x="mon.소라게.soul">4</td></tr><tr><td>램프</td><td data-x="mon.램프.hp">75</td><td data-x="mon.램프.atk">505</td><td data-x="mon.램프.def">0</td><td>접촉 1회</td><td data-x="mon.램프.gold">10</td><td data-x="mon.램프.soul">3</td></tr><tr><td>에스카톤</td><td data-x="mon.에스카톤.hp">42000</td><td data-x="mon.에스카톤.atk">300</td><td data-x="mon.에스카톤.def">30</td><td data-x="mon.에스카톤.cycle">1.2초</td><td data-x="mon.에스카톤.gold">200</td><td data-x="mon.에스카톤.soul">160</td></tr></tbody></table></div>
 
         <h3 id="s5-8">5.8 몹 배치와 방 구조 연결</h3>
         <p>몹 배치는 12.4의 몹 배치 템플릿과 직접 연결된다. 방 하나의 목표 플레이타임이 평균 20초라는 점(12.2)을 기준으로, 방마다 배치할 몹의 수와 난이도를 설계한다. 배치는 <strong>몹 체력에 비례한 난이도 점수</strong>로 잰다.</p>
@@ -1213,8 +1213,9 @@ flowchart TD
         <p>게임은 에스카톤을 클리어하기까지의 <strong>챕터 0</strong>을 시작으로 <strong>총 5개 챕터</strong>(0~4)로 이루어진다. 챕터 1~4는 보스 순서(초록 → 오렌지 → 파랑 → 레드)와 같다. 챕터마다 난이도가 <strong><span data-x="p.chhp">1.4</span>배씩</strong> 오른다 (등비).</p>
         <div class="rule">규칙: 난이도는 <strong>적의 체력과 공격력</strong>으로만 조절한다. 투사체 개수와 몹 배치는 난이도 변수로 쓰지 않는다. 방어력은 <span data-x="p.chhp">1.4</span>배가 아니라 <strong><span data-x="p.chdef">1.1</span>배</strong>씩 올린다 — 평면 차감 방어는 차례로 올리면 난이도가 기하급수로 뛸 수 있다 (<a class="xref" href="combat.html#s1-2">전투 기획서 1.2</a>).</div>
         <figure class="chart-wrapper"><figcaption>챕터별 적 능력치 배율 (챕터 0 = 1)</figcaption><div class="chart-box"><canvas id="chapterChart" role="img" aria-label="챕터 0에서 4까지 적 체력과 공격력, 방어력 배율이 오르는 그래프. 값은 아래 표와 같다"></canvas></div></figure>
-        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.def|xr2">×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.def|xr2">×1.1</td><td>—</td></tr><tr><td>챕터 2</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.def|xr2">×1.21</td><td>—</td></tr><tr><td>챕터 3</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.def|xr2">×1.33</td><td>파랑</td></tr><tr><td>챕터 4</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.def|xr2">×1.46</td><td>레드 (최종).</td></tr></tbody></table></div>
-        <p class="ref">수치 정본은 <a class="xref" href="combat.html#s1-3">전투 기획서 1.3</a>. 플레이어 쪽 성장 곡선은 8.10. 챕터별 보스는 6.1. 성장과 맞춰 본 난이도는 <a class="xref" href="economy.html#s7">경제 기획서 7장</a>.</p>
+        <div class="table-wrapper"><table><thead><tr><th>챕터</th><th>적 체력</th><th>적 공격력</th><th>적 방어력</th><th>소울 드롭</th><th>비고</th></tr></thead><tbody><tr><td>챕터 0</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.hp|xr2">×1</td><td data-x="ch.0.def|xr2">×1</td><td data-x="eco.drop.0|xr2">×1</td><td>에스카톤 클리어까지</td></tr><tr><td>챕터 1</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.hp|xr2">×1.4</td><td data-x="ch.1.def|xr2">×1.1</td><td data-x="eco.drop.1|xr2">×1.4</td><td>—</td></tr><tr><td>챕터 2</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.hp|xr2">×1.96</td><td data-x="ch.2.def|xr2">×1.21</td><td data-x="eco.drop.2|xr2">×1.96</td><td>—</td></tr><tr><td>챕터 3</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.hp|xr2">×2.74</td><td data-x="ch.3.def|xr2">×1.33</td><td data-x="eco.drop.3|xr2">×2.74</td><td>파랑</td></tr><tr><td>챕터 4</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.hp|xr2">×3.84</td><td data-x="ch.4.def|xr2">×1.46</td><td data-x="eco.drop.4|xr2">×3.84</td><td>레드 (최종).</td></tr></tbody></table></div>
+        <p>소울 드롭은 적 체력과 같은 배율로 올린다 <span class="arb">임의</span>. 모든 챕터가 같은 소울을 주면 쉬운 챕터 0만 되풀이하는 것이 가장 빠른 성장 방법이 되기 때문이다. 계산은 <a class="xref" href="economy.html#s3-4">경제 3.4</a>에 있다.</p>
+        <p class="ref">적 능력치의 정본은 <a class="xref" href="combat.html#s1-3">전투 기획서 1.3</a>. 플레이어 쪽 성장 곡선은 8.10. 챕터별 보스는 6.1. 성장과 맞춰 본 난이도는 <a class="xref" href="economy.html#s7">경제 기획서 7장</a>.</p>
       </section>
 
       <!-- ════════ 15. 재화 ════════ -->
@@ -1282,7 +1283,7 @@ flowchart TD
 
         <h3 id="s13-4">13.4 미정 항목</h3>
         <div class="table-wrapper"><table><thead><tr><th>항목</th><th>현재 기준</th><th>정할 것</th><th>상태</th></tr></thead><tbody>
-          <tr><td>소울 드롭량</td><td>5.7의 소울 값. 계산은 <a class="xref" href="economy.html#s3-2">경제 기획서 3.2</a></td><td>플레이 후 몬스터 · 보스별 드롭량 조정</td><td><span class="status status-review">[검토필요]</span></td></tr>
+          <tr><td>소울 드롭량</td><td>5.7의 소울 값 × 12.7의 소울 배율. 계산은 <a class="xref" href="economy.html#s3-2">경제 기획서 3.2</a></td><td>플레이 후 몬스터 · 보스별 드롭량 조정</td><td><span class="status status-review">[검토필요]</span></td></tr>
         </tbody></table></div>
       </section>
 
@@ -1316,6 +1317,7 @@ flowchart TD
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
             <tbody>
+<tr><td>v1.25.0</td><td>변경</td><td>챕터별 소울 드롭 (5.7 · 12.7 · 13.4)</td><td>모든 챕터가 같음</td><td>챕터마다 ×1.4. 골드는 같음</td><td>경제 기획서 3.4</td></tr>
 <tr><td>v1.24.0</td><td>추가</td><td>임시 색 수치 (3.5 · 9.2 · 9.3 · 11장 · 12.5 · 13장)</td><td>—</td><td>물감 아이템 4종(골드)과 염색공 NPC(소울). 태그 「색」과 효과 temp_color_add 추가</td><td>경제 기획서 6.8</td></tr>
 <tr><td>v1.23.0</td><td>추가</td><td>경제 기획서 연결 (0.2 · 8.10 · 9.2 · 13장)</td><td>—</td><td>수입과 소모의 정본을 경제 기획서로 지정</td><td>—</td></tr>
 <tr><td>v1.23.0</td><td>변경</td><td>소울 드롭 (5.7)</td><td>나무 3 · 개 2 · 박쥐 2 · 돌벌레 4 · 닭 4 · 소라게 3 · 램프 2 · 에스카톤 50</td><td>4 · 3 · 3 · 6 · 6 · 4 · 3 · 160</td><td>챕터 하나에 약 560소울</td></tr>

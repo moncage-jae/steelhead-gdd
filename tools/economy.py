@@ -182,9 +182,12 @@ def economy(path, known):
     def clock(chapter, growth, on_map=1.0, on_boss=1.0):
         slow = chhp ** chapter / step ** growth
         return (walk + fight * slow) * on_map + boss_min * slow * on_boss
+    growth = b('챕터별 소울 배율')
+    drops = [soul * growth ** n for n in range(5)]  # 챕터 하나를 깼을 때의 소울
     types = table(path, '플레이 유형', {'유형': 'name', '맵 진행': ('map', 0.01, 1), '보스전 진행': ('boss', 0, 1), '설명': 'note'})
     for t in types.values():
-        t['soul'] = [soul * n + soul_map * t['map'] + (mon[BOSS]['soul'] if t['boss'] == 1 else 0) for n in range(5)]
+        t['flat'] = [soul * n + soul_map * t['map'] + (mon[BOSS]['soul'] if t['boss'] == 1 else 0) for n in range(5)]  # 배율이 없을 때
+        t['soul'] = [sum(drops[:n]) + growth ** n * t['flat'][0] for n in range(5)]
         t['runs'] = [s['cost'] / got for s, got in zip(stages, t['soul'])]
         t['once'] = [sum(clock(k, n) for k in range(n)) + clock(n, n, t['map'], t['boss']) for n in range(5)]
         t['time'] = [r * m for r, m in zip(t['runs'], t['once'])]
@@ -210,7 +213,20 @@ def economy(path, known):
           'eco.resetrate': b('초기화 소울') / first['soul'][0]}
     v['eco.runmax'], v['eco.runmin'] = max(normal['runs'][1:]), min(normal['runs'][1:])
     end = sum(cost / rate for cost, rate in steps[int(stages[-1]['level']):])
-    v['eco.end'], v['eco.endruns'] = end, end / (soul * 5)
+    v['eco.end'], v['eco.endruns'] = end, end / sum(drops)
+    # 챕터 0만 되풀이할 때와 막힌 챕터까지 갈 때의 분당 소울
+    farm = [soul / clock(0, n) for n in range(5)]
+    deep = [got / once for got, once in zip(normal['soul'], normal['once'])]
+    flat = [got / once for got, once in zip(normal['flat'], normal['once'])]
+    v['eco.farm'] = grid(['막힌 챕터', '챕터 0 한 번', '챕터 0만 반복', '막힌 챕터까지 진행', '차이', '챕터마다 같은 소울이면'], [
+        [s['name'], minutes(clock(0, n)), f'분당 {comma(farm[n])}', f'<strong>분당 {comma(deep[n])}</strong>', show(deep[n] / farm[n] - 1, '+%r0'), f'분당 {comma(flat[n])} <small>{show(flat[n] / farm[n] - 1, "+%r0")}</small>']
+        for n, s in enumerate(stages)])
+    v['eco.drops'] = grid(['챕터', '소울 배율', '일반 몹 (개 · 나무 · 돌벌레)', '보스', '챕터 하나의 소울', '막힌 판의 소울'], [
+        [s['name'], show(growth ** n, 'x.2'), ' · '.join(one(mon[m]['soul'] * growth ** n) for m in ('개', '나무', '돌벌레')), comma(mon[BOSS]['soul'] * growth ** n), comma(drops[n]), comma(normal['soul'][n])]
+        for n, s in enumerate(stages)])
+    v |= {f'eco.drop.{n}': growth ** n for n in range(5)}
+    v['eco.dropstep'], v['eco.farmflat'], v['eco.farmnow'] = growth, 1 - flat[4] / farm[4], deep[4] / farm[4] - 1
+    v['eco.colorfarm'], v['eco.colordeep'] = clock(0, 4), normal['once'][4]
     node, node_cost = b('소울 노드 합계'), b('소울 노드 비용')
     v['eco.node.table'] = grid(['산 시점', '한 판에 더 버는 소울', '본전까지 걸리는 판 수', '그 뒤 남은 판 수', '판단'], [
         [s['name'], comma(normal['soul'][n] * node), one(node_cost / (normal['soul'][n] * node)), one(sum(normal['runs'][n:])),
@@ -294,11 +310,11 @@ def economy(path, known):
          r['kind'] if r['kind'] != '임의' else '<span class="arb">임의</span>', escape(r['note'])] for r in base.values()])
     income = known['_income']
     v['eco.cross'] = grid(['값', '이 문서의 계산', '쓰는 곳', '그 문서의 값', '대조'], [
-        ['챕터 하나의 소울', comma(soul), '<a class="xref" href="blacksmith.html#s3-3">대장장이 3.3</a>', comma(income), verdict(abs(income / soul - 1) <= 0.02, '일치', '차이 있음')],
+        ['챕터 0의 소울', comma(soul), '<a class="xref" href="blacksmith.html#s3-3">대장장이 3.3</a>', comma(income), verdict(abs(income / soul - 1) <= 0.02, '일치', '차이 있음')],
         ['전투방 난이도 점수', comma(points), '<a class="xref" href="content.html#s5-8">콘텐츠 5.8</a>', '15~25', verdict(15 <= points <= 25, '일치', '차이 있음')],
         ['성장 지점의 배율', show(step, 'x'), '<a class="xref" href="content.html#s12-7">콘텐츠 12.7</a>', show(chhp, 'x'), verdict(step == chhp, '일치', '차이 있음')]])
     v['_eco'] = {'old': old, 'soul': normal['runs'], 'stages': stages, 'quest': b('의뢰 색 수치'),
-                 'common': b('공통 노드 색 비용'), 'star': b('별 노드 색 조건'), 'paint': paint['color'], 'dye': b('염색공 색 수치'), 'fee': b('염색공 소울'),
+                 'common': b('공통 노드 색 비용'), 'star': b('별 노드 색 조건'), 'paint': paint['color'], 'dye': b('염색공 색 수치'), 'fee': [round_half(got * b('염색공 소울 비율') / 50) * 50 for got in normal['soul']],
                  'income': normal['soul'], 'chapter': soul}
     v['_data'] = {**known['_data'], 'eco': {
         'mobs': {n: {'soul': mon[n]['soul'], 'old': old['소울'][n], 'hp': mon[n]['hp'], 'kills': kills.get(n, 1), 'gold': mon[n]['gold']} for n in mon},
@@ -307,6 +323,7 @@ def economy(path, known):
         'stages': [{'name': s['name'], 'goal': s['goal'], 'tree': s['tree'], 'forge': s['forge'], 'low': s['luck'][0], 'high': s['luck'][1], 'from': s['from'], 'to': s['level']} for s in stages],
         'types': {k: {'soul': t['soul'], 'runs': t['runs'], 'time': t['time'], 'once': t['once']} for k, t in types.items()},
         'harm': {n: [[damage(n, k, r) for k in range(5)] for r in (chhp, other)] for n in order},
+        'farm': farm, 'deep': deep, 'flat': flat,
         'cases': [[name, s] for name, s, _ in cases]}}
     v['_rows'] = {}
     return v
@@ -349,7 +366,7 @@ def color_flow(known, reward, cap):
     flows = {name: walk(gain) for name, gain in ways}
     base = [after for _, after in flows[ways[2][0]]]
     v = {'eco.color.total': total, 'eco.color.gain': low + quest, 'eco.color.runs': sum(runs), 'eco.color.costmin': min(costs), 'eco.color.costmax': max(costs),
-         'eco.color.spare': cap - max(n['main'] for n in needs.values()), 'eco.color.back': max(costs) / (low + quest), 'eco.color.dye': dye, 'eco.color.fee': fee,
+         'eco.color.spare': cap - max(n['main'] for n in needs.values()), 'eco.color.back': max(costs) / (low + quest), 'eco.color.dye': dye, 
          'eco.color.low': min(base), 'eco.color.high': max(base), 'eco.color.common': eco['common'], 'eco.star': eco['star'],
          'eco.color.ring': 4 * (eco['common'] + eco['star']), 'eco.color.ringruns': 4 * (eco['common'] + eco['star']) / (low + quest),
          'eco.color.any': ways[1][1], 'eco.color.capruns': cap / (low + quest)}
@@ -371,11 +388,11 @@ def color_flow(known, reward, cap):
     v['eco.color.now'], v['eco.color.then'], v['eco.color.mid'] = max(plans['영구 색만']), max(plans['물감 + 염색공']), max(plans['물감'])
     v['eco.color.topnow'] = max(lit(needs, after) for _, after in flows[ways[3][0]])
     v['eco.color.dyer'] = grid(['챕터', '값', '막힌 판에 버는 소울', '한 판 소울에서의 비율', '매판 이용하면 필요한 판 수'], [
-        [name, f'{comma(fee * (n + 1))}소울', comma(got), show(fee * (n + 1) / got, '%r0'), f'{one(runs[n])} → {one(stages[n]["cost"] / (got - fee * (n + 1)))}']
+        [name, f'{comma(fee[n])}소울', comma(got), show(fee[n] / got, '%r0'), f'{one(runs[n])} → {one(stages[n]["cost"] / (got - fee[n]))}']
         for n, (name, got) in enumerate(zip(names, eco['income']))])
-    v['eco.color.fees'] = ' / '.join(comma(fee * (n + 1)) for n in range(len(names)))
-    v['eco.color.feelow'], v['eco.color.feehigh'] = (f(fee * (n + 1) / got for n, got in enumerate(eco['income'])) for f in (min, max))
-    v['eco.color.feeall'] = sum(fee * (n + 1) for n in range(len(names)))
-    v['_color'] = {'flows': {name: [max(0, x) for pair in flows[name] for x in pair] for name in flows}, 'lit': plans, 'fees': [fee * (n + 1) for n in range(len(names))], 'income': eco['income'],
+    v['eco.color.fees'] = ' / '.join(comma(fee[n]) for n in range(len(names)))
+    v['eco.color.feelow'], v['eco.color.feehigh'] = (f(fee[n] / got for n, got in enumerate(eco['income'])) for f in (min, max))
+    v['eco.color.feeall'] = sum(fee)
+    v['_color'] = {'flows': {name: [max(0, x) for pair in flows[name] for x in pair] for name in flows}, 'lit': plans, 'fees': fee, 'income': eco['income'],
                    'edges': sorted({n['main'] for n in needs.values()} - {0}), 'cap': cap}
     return v

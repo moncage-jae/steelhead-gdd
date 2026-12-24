@@ -105,6 +105,10 @@
       line('한 판의 소울', normal.soul, A, { mark: (i) => (i === 4 ? '수입 ' + won(normal.soul[4]) : i ? '' : won(normal.soul[0])), markAlign: 'right', markX: 12, markY: -12 }),
     ], { legend: true, title: '소울', padding: { left: 6, right: 24 } });
 
+    add('ecoFarm', CHAPTERS, [['막힌 챕터까지 진행', E.deep, A, []], ['챕터 0만 반복', E.farm, B, [6, 4]], ['챕터마다 같은 소울이면', E.flat, C, [2, 3]]].map(([n, data, color, dash], k) => line(n, data, color, {
+      borderDash: dash, mark: (i) => (i === 4 ? won(data[4]) : ''), markAlign: 'left', markX: 10, markY: 5,
+    })), { legend: true, title: '분당 소울', padding: { right: 34 } });
+
     // 4장: 골드
     add('ecoBaskets', E.baskets.map((b) => b[0]), [bar('합계', E.baskets.map((b) => b[1]), B, { mark: (i) => (narrow ? '' : won(E.baskets[i][1])) })], {
       side: true, title: '골드', max: 2000, list: [{ value: E.goldMap, text: narrow ? won(E.goldMap) : `챕터 0: ${won(E.goldMap)}`, align: 'right' }, { value: E.gold, text: narrow ? won(E.gold) : `챕터 1부터: ${won(E.gold)}` }],
