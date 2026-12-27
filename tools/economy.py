@@ -4,6 +4,7 @@
 """
 import math
 
+from growth import growth
 from sheets import SheetError, comma, escape, percent, round_half, show, table
 
 BOSS = '에스카톤'
@@ -65,7 +66,7 @@ def economy(path, known):
         if base[name]['value'] <= 0:
             raise SheetError(f'"기준값" 시트의 {name}은(는) 0보다 커야 합니다')
         return base[name]['value']
-    rooms, second, map_min, points, step = b('전투방 수'), b('방 클리어 시간'), b('맵 시간'), b('방 난이도 점수'), b('성장 지점 배율')
+    rooms, second, map_min, points, step = b('전투방 수'), b('방 클리어 시간'), b('맵 시간'), b('방 난이도 점수'), b('핵심 지점 배율')
     atk, hp, defense, floor, chhp = (known['p.' + k] for k in ('atk', 'hp', 'def', 'floor', 'chhp'))
 
     # 1. 방 구성에서 평균 몹
@@ -159,16 +160,16 @@ def economy(path, known):
     v['eco.walletold'] = (old['공급']['런당 골드'] - mon[BOSS]['gold'] + old['공급']['런당 골드'] * 4) / whole_old
 
     # 4. 소울 비용
-    stages = list(table(path, '성장 비용', {'챕터': 'name', '다음 성장 지점': 'goal', '스킬트리 소울': ('tree', 0, BIG), '프리즘': ('prism', 0, 1000),
-                                          '주색 색 수치': ('color', 0, 1000), '강화 단계': ('level', 1, 30)}).values())
+    stages = list(table(path, '성장 비용', {'챕터': 'name', '다음 핵심 지점': 'goal', '스킬트리 소울': ('tree', 0, BIG), '프리즘': ('prism', 0, 1000),
+                                          '주색 색 수치': ('color', 0, 1000), '강화 단계': ('level', 1, 30), '강화 시작': ('from', 0, 29)}).values())
     if len(stages) != 5:
         raise SheetError('"성장 비용" 시트는 챕터 0~4의 다섯 줄이어야 합니다')
-    steps, before = known['_steps'], 0
+    steps = known['_steps']
     for s in stages:
-        s['steps'] = steps[before:int(s['level'])]
+        s['steps'] = steps[int(s['from']):int(s['level'])]
         s['forge'] = sum(cost / rate for cost, rate in s['steps'])
         s['luck'] = upgrade_luck(s['steps'])
-        s['cost'], s['from'], before = s['tree'] + s['forge'], before, int(s['level'])
+        s['cost'] = s['tree'] + s['forge']
 
     # 5. 플레이 유형별 판 수와 시간. 앞 챕터는 매번 처음부터 다시 돈다
     fight = rooms * second / 60  # 맵 시간 가운데 전투에 쓰는 시간(분)
@@ -196,7 +197,7 @@ def economy(path, known):
     normal, limit = types['보통'], b('판 수 상한')
     v['eco.types'] = grid(['유형', '막힌 챕터에서 한 판', '첫 챕터 소울', '총 판 수', '총 플레이 시간'], [
         [t['name'], escape(t['note']), comma(t['soul'][0]), one(sum(t['runs'])), minutes(sum(t['time']))] for t in types.values()])
-    v['eco.stages'] = grid(['챕터', '다음 성장 지점', '스킬트리', '무기 강화', '합계', '막힌 판의 소울', '필요한 판 수', '한 판 시간', f'{comma(limit)}판 규칙'], [
+    v['eco.stages'] = grid(['챕터', '다음 핵심 지점', '스킬트리', '무기 강화', '합계', '막힌 판의 소울', '필요한 판 수', '한 판 시간', f'{comma(limit)}판 규칙'], [
         [s['name'], escape(s['goal']), comma(s['tree']), f'{comma(s["forge"])} <small>+{comma(s["from"])} → +{comma(s["level"])}</small>', f'<strong>{comma(s["cost"])}</strong>',
          comma(normal['soul'][n]), f'<strong>{one(normal["runs"][n])}</strong>', minutes(normal['once'][n]), verdict(normal['runs'][n] <= limit)] for n, s in enumerate(stages)])
     v['eco.runs'] = grid(['챕터'] + [f'{t} 판 수' for t in types] + [f'{t} 시간' for t in types], [
@@ -247,7 +248,7 @@ def economy(path, known):
     # 7. 난이도. 압력 = 적 배율 ÷ 플레이어 배율
     def pressure(chapter, growth):
         return chhp ** chapter / step ** growth
-    v['eco.heat'] = grid(['성장 지점'] + [f'챕터 {n}' for n in range(5)], [
+    v['eco.heat'] = grid(['핵심 지점'] + [f'챕터 {n}' for n in range(5)], [
         [name] + [heat(math.log(pressure(n, g)), show(pressure(n, g), 'x.2'), 0, math.log(chhp ** 4)) for n in range(5)]
         for g, name in enumerate(('시작', '분화', '1차 핵심', '2차 핵심', '3차 핵심', '최종'))])
     v['eco.clear'] = grid(['챕터', '제때 성장', '한 지점 늦음', '성장 없음'], [
@@ -267,7 +268,7 @@ def economy(path, known):
         [name] + [heat(damage(name, n), f'{show(damage(name, n), "%r0")} <small>{math.ceil(1 / damage(name, n) - 1e-9)}타</small>', 0, 1.2) for n in range(5)] for name in order])
     v |= {'eco.tophp': top_hp, 'eco.topdef': top_def,
           'eco.hpgrow': b('체력 성장'), 'eco.defgrow': b('방어 성장'), 'eco.atkgrow': chhp ** 4}
-    v['eco.bosstime'] = grid(['보스전 가동률', '챕터 보스와 같은 성장 지점', '한 지점 늦음'], [
+    v['eco.bosstime'] = grid(['보스전 가동률', '챕터 보스와 같은 핵심 지점', '한 지점 늦음'], [
         [show(u, '%'), minutes_text(mon[BOSS]['hp'] / (boss_dps * u)), minutes_text(mon[BOSS]['hp'] * step / (boss_dps * u))] for u in (0.3, need, 0.7, 1.0)])
 
     parts = list(table(path, '방 예산', {'구간': 'name', '첫 방': ('first', 1, 100), '마지막 방': ('last', 1, 100), '점수': ('score', 0, 1000), '설명': 'note'}).values())
@@ -310,7 +311,9 @@ def economy(path, known):
     v['eco.cross'] = grid(['값', '이 문서의 계산', '쓰는 곳', '그 문서의 값', '대조'], [
         ['챕터 0의 소울', comma(soul), '<a class="xref" href="blacksmith.html#s3-3">대장장이 3.3</a>', comma(income), verdict(abs(income / soul - 1) <= 0.02, '일치', '차이 있음')],
         ['전투방 난이도 점수', comma(points), '<a class="xref" href="content.html#s5-8">콘텐츠 5.8</a>', '15~25', verdict(15 <= points <= 25, '일치', '차이 있음')],
-        ['성장 지점의 배율', show(step, 'x'), '<a class="xref" href="content.html#s12-7">콘텐츠 12.7</a>', show(chhp, 'x'), verdict(step == chhp, '일치', '차이 있음')]])
+        ['핵심 지점의 배율', show(step, 'x'), '<a class="xref" href="content.html#s12-7">콘텐츠 12.7</a>', show(chhp, 'x'), verdict(step == chhp, '일치', '차이 있음')]])
+    v['_grow'] = {'income': {k: t['soul'] for k, t in types.items()}, 'short': soul_map * sum(plan[:int(b('보장 전투방'))]) / sum(plan), 'rooms': b('보장 전투방'),
+                  'every': int(b('일찍 쓰러지는 간격')), 'stages': stages, 'steps': steps, 'first': b('프리즘 첫 처치'), 'old': old['스킬트리']}
     v['_eco'] = {'old': old, 'soul': normal['runs'], 'stages': stages, 'quest': b('의뢰 색 수치'),
                  'common': b('공통 노드 색 비용'), 'star': b('별 노드 색 조건'), 'paint': paint['color'], 'dye': b('염색공 색 수치'), 'fee': [round_half(got * b('염색공 소울 비율') / 50) * 50 for got in normal['soul']],
                  'income': normal['soul'], 'chapter': soul}
@@ -373,7 +376,7 @@ def color_flow(known, reward, cap):
         short, waste = total - sum(runs) * gain, sum(runs) * gain - total - flows[name][-1][1]
         rows.append([name, show(gain, '+'), one(total / gain) + '판', f'<strong>{comma(short)} 모자람</strong>' if short > 0 else f'{comma(flows[name][-1][1])} 남음' + (f' <small>상한을 넘어 버린 양 {comma(waste)}</small>' if waste > 0.5 else ''),
                      ' / '.join(comma(max(0, after)) if after >= 0 else '부족' for _, after in flows[name])])
-    v['eco.color.ways'] = grid(['얻는 방법', '한 판에 얻는 주색', f'{comma(total)}을 모으는 판 수', f'{round_half(sum(runs)):.0f}판 뒤', '챕터마다 노드를 찍고 남는 양'], rows)
+    v['eco.color.ways'] = grid(['얻는 방법', '한 판에 얻는 주색', f'주색 {comma(total)}까지의 판 수', f'{round_half(sum(runs)):.0f}판 뒤', '챕터마다 노드를 찍고 남는 양'], rows)
 
     # 챕터 n의 보스 앞. 앞 챕터까지 노드를 찍고 들어와, 상점마다 물감을 하나씩 샀다고 본다
     held = [low + quest] + base[:-1]
@@ -391,6 +394,15 @@ def color_flow(known, reward, cap):
     v['eco.color.fees'] = ' / '.join(comma(fee[n]) for n in range(len(names)))
     v['eco.color.feelow'], v['eco.color.feehigh'] = (f(fee[n] / got for n, got in enumerate(eco['income'])) for f in (min, max))
     v['eco.color.feeall'] = sum(fee)
-    v['_color'] = {'flows': {name: [max(0, x) for pair in flows[name] for x in pair] for name in flows}, 'lit': plans, 'fees': fee, 'income': eco['income'],
+    # 핵심 노드를 찍은 뒤 주색을 가장 높은 요구치까지, 서브 색 하나를 가장 낮은 요구치까지 채우는 판 수
+    top_main, low_sub = max(n['main'] for n in needs.values()), min(n['need'] for n in needs.values() if n['need'])
+    more = [(top_main - after + low_sub) / (low + quest) for after in base]
+    cells = sum(n['main'] <= top_main and (n['sub'] == '—' or n['sub'] == '서브 A' and n['need'] <= low_sub) for n in needs.values())
+    v['eco.full'] = grid(['챕터', '핵심 지점', '핵심 지점까지', '찍은 뒤 주색', '색을 채우는 판', '색까지 갖춘 판 수'], [
+        [names[n], escape(stages[n]['goal']), f'{one(runs[n])}판', comma(base[n]), f'+{one(more[n])}판', f'<strong>{one(runs[n] + more[n])}판</strong>'] for n in range(len(names))])
+    v |= {'eco.full.main': top_main, 'eco.full.sub': low_sub, 'eco.full.cells': cells, 'eco.full.low': min(r + m for r, m in zip(runs, more)), 'eco.full.high': max(r + m for r, m in zip(runs, more))}
+    grown, chart = growth(known, low + quest, cap, grid, one, comma)
+    v |= grown
+    v['_color'] = {'full': more, 'grow': chart, 'flows': {name: [max(0, x) for pair in flows[name] for x in pair] for name in flows}, 'lit': plans, 'fees': fee, 'income': eco['income'],
                    'edges': sorted({n['main'] for n in needs.values()} - {0}), 'cap': cap}
     return v

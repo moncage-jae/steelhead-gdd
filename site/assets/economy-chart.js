@@ -101,7 +101,7 @@
     });
     const cost = E.stages.map((s) => s.tree + s.forge), normal = E.types['보통'];
     add('ecoGap', CHAPTERS, [
-      line('다음 성장 지점의 비용', cost, B, { mark: (i) => (i === 4 ? '비용 ' + won(cost[4]) : i ? '' : won(cost[0])), markAlign: 'right', markX: 12, markY: -12 }),
+      line('다음 핵심 지점의 비용', cost, B, { mark: (i) => (i === 4 ? '비용 ' + won(cost[4]) : i ? '' : won(cost[0])), markAlign: 'right', markX: 12, markY: -12 }),
       line('한 판의 소울', normal.soul, A, { mark: (i) => (i === 4 ? '수입 ' + won(normal.soul[4]) : i ? '' : won(normal.soul[0])), markAlign: 'right', markX: 12, markY: -12 }),
     ], { legend: true, title: '소울', padding: { left: 6, right: 24 } });
 
@@ -130,6 +130,15 @@
     add('ecoTime', CHAPTERS, TYPES.map((t, k) => line(t, hours(t), colors[k], { borderDash: k === 0 ? [6, 4] : k === 2 ? [2, 3] : [] })), {
       legend: true, title: '시간', value: (v) => String(Math.round(v * 10) / 10),
     });
+    const full = E.color.full, grow = E.color.grow;
+    add('ecoFull', CHAPTERS, [
+      bar('핵심 지점까지', E.types['보통'].runs, A),
+      bar('색을 채우는 판', full, B, { mark: (i) => one(E.types['보통'].runs[i] + full[i]) }),
+    ], { stacked: true, legend: true, title: '판', value: (v) => String(Math.round(v * 10) / 10), list: [{ value: E.limit, text: '' }] });
+    add('ecoGrow', grow.main.map((_, i) => (i === 0 || (i + 1) % 5 === 0 ? `${i + 1}판` : '')), [
+      bar('본선 노드', grow.main, A, { maxBarThickness: 16 }),
+      bar('공통 노드', grow.side, B, { maxBarThickness: 16 }),
+    ], { stacked: true, legend: true, title: '노드 수', heading: (list) => `${list[0].dataIndex + 1}판째`, value: (v) => (Number.isInteger(v) ? String(v) : '') });
     add('ecoLuck', E.stages.map((s) => (narrow ? `~+${s.to}` : `+${s.from} → +${s.to}`)), [
       bar('운이 좋은 10% ~ 나쁜 10%', E.stages.map((s) => [s.low, Math.max(s.high, s.low + 40)]), A),
       line('기댓값', E.stages.map((s) => s.forge), B, { showLine: false, pointStyle: 'rectRot', pointRadius: 7, mark: (i) => (narrow ? '' : won(E.stages[i].forge)), markAlign: 'left', markX: 22, markY: 4, order: -1 }),
