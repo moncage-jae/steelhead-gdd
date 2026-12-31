@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 콘텐츠 기획서 v1.28.0</title>
+<title>버킷헤드 콘텐츠 기획서 v1.28.1</title>
 <meta name="description" content="BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html" aria-current=page>콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.28.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
-<div class="doc-meta"><span class="version">v1.28.0</span><span class="doc-date">2026-12-31</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.28.1</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
+<div class="doc-meta"><span class="version">v1.28.1</span><span class="doc-date">2026-12-31</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -468,7 +468,7 @@ stateDiagram-v2
         </div>
 
 <h3 id="s5-7">5.7 몹별 스탯</h3>
-        <p>현재 게임에 들어 있는 챕터 0 기준 값이며 <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>전투수치.xlsx</code></a>의 「몬스터」 시트에서 읽는다. 챕터 배율은 12.7을 따르며, 골드는 모든 챕터에서 같다.</p><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>공격력</th><th>방어력</th><th>공격 주기</th><th>골드</th><th>소울</th></tr></thead><tbody><tr><td>나무</td><td data-x="mon.나무.hp">480</td><td data-x="mon.나무.atk">120</td><td data-x="mon.나무.def">30</td><td data-x="mon.나무.cycle">2초</td><td data-x="mon.나무.gold">15</td><td data-x="mon.나무.soul">4</td></tr><tr><td>개</td><td data-x="mon.개.hp">200</td><td data-x="mon.개.atk">75</td><td data-x="mon.개.def">10</td><td data-x="mon.개.cycle">1초</td><td data-x="mon.개.gold">10</td><td data-x="mon.개.soul">3</td></tr><tr><td>박쥐</td><td data-x="mon.박쥐.hp">120</td><td data-x="mon.박쥐.atk">75</td><td data-x="mon.박쥐.def">0</td><td data-x="mon.박쥐.cycle">2.5초</td><td data-x="mon.박쥐.gold">10</td><td data-x="mon.박쥐.soul">3</td></tr><tr><td>돌벌레</td><td data-x="mon.돌벌레.hp">300</td><td data-x="mon.돌벌레.atk">120</td><td data-x="mon.돌벌레.def">30</td><td data-x="mon.돌벌레.cycle">1.5초</td><td data-x="mon.돌벌레.gold">20</td><td data-x="mon.돌벌레.soul">6</td></tr><tr><td>닭</td><td data-x="mon.닭.hp">500</td><td data-x="mon.닭.atk">320</td><td data-x="mon.닭.def">15</td><td data-x="mon.닭.cycle">2.5초</td><td data-x="mon.닭.gold">18</td><td data-x="mon.닭.soul">6</td></tr><tr><td>소라게</td><td data-x="mon.소라게.hp">1000</td><td data-x="mon.소라게.atk">없음</td><td data-x="mon.소라게.def">0</td><td data-x="mon.소라게.cycle">—</td><td data-x="mon.소라게.gold">16</td><td data-x="mon.소라게.soul">4</td></tr><tr><td>램프</td><td data-x="mon.램프.hp">75</td><td data-x="mon.램프.atk">505</td><td data-x="mon.램프.def">0</td><td>접촉 1회</td><td data-x="mon.램프.gold">10</td><td data-x="mon.램프.soul">3</td></tr><tr><td>에스카톤</td><td data-x="mon.에스카톤.hp">42000</td><td data-x="mon.에스카톤.atk">300</td><td data-x="mon.에스카톤.def">30</td><td data-x="mon.에스카톤.cycle">1.2초</td><td data-x="mon.에스카톤.gold">200</td><td data-x="mon.에스카톤.soul">160</td></tr></tbody></table></div>
+        <p>현재 게임에 들어 있는 챕터 0 기준 값이며 <a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>전투수치.xlsx</code></a>의 「몬스터」 시트에서 읽는다. 챕터 배율은 12.7을 따르며, 골드는 모든 챕터에서 같다.</p><div class="table-wrapper"><table><thead><tr><th>몬스터</th><th>체력</th><th>공격력</th><th>방어력</th><th>공격 주기</th><th>골드</th><th>소울</th></tr></thead><tbody><tr><td>나무</td><td data-x="mon.나무.hp">480</td><td data-x="mon.나무.atk">120</td><td data-x="mon.나무.def">30</td><td data-x="mon.나무.cycle">2초</td><td data-x="mon.나무.gold">15</td><td data-x="mon.나무.soul">4</td></tr><tr><td>개</td><td data-x="mon.개.hp">200</td><td data-x="mon.개.atk">75</td><td data-x="mon.개.def">10</td><td data-x="mon.개.cycle">1초</td><td data-x="mon.개.gold">10</td><td data-x="mon.개.soul">3</td></tr><tr><td>박쥐</td><td data-x="mon.박쥐.hp">120</td><td data-x="mon.박쥐.atk">75</td><td data-x="mon.박쥐.def">0</td><td data-x="mon.박쥐.cycle">2.5초</td><td data-x="mon.박쥐.gold">10</td><td data-x="mon.박쥐.soul">3</td></tr><tr><td>돌벌레</td><td data-x="mon.돌벌레.hp">300</td><td data-x="mon.돌벌레.atk">120</td><td data-x="mon.돌벌레.def">30</td><td data-x="mon.돌벌레.cycle">1.5초</td><td data-x="mon.돌벌레.gold">20</td><td data-x="mon.돌벌레.soul">6</td></tr><tr><td>닭</td><td data-x="mon.닭.hp">500</td><td data-x="mon.닭.atk">320</td><td data-x="mon.닭.def">15</td><td data-x="mon.닭.cycle">2.5초</td><td data-x="mon.닭.gold">18</td><td data-x="mon.닭.soul">6</td></tr><tr><td>소라게</td><td data-x="mon.소라게.hp">1000</td><td data-x="mon.소라게.atk">없음</td><td data-x="mon.소라게.def">0</td><td data-x="mon.소라게.cycle">—</td><td data-x="mon.소라게.gold">16</td><td data-x="mon.소라게.soul">4</td></tr><tr><td>램프</td><td data-x="mon.램프.hp">75</td><td data-x="mon.램프.atk">505</td><td data-x="mon.램프.def">0</td><td>접촉 1회</td><td data-x="mon.램프.gold">10</td><td data-x="mon.램프.soul">3</td></tr><tr><td>에스카톤</td><td data-x="mon.에스카톤.hp">21000</td><td data-x="mon.에스카톤.atk">300</td><td data-x="mon.에스카톤.def">30</td><td data-x="mon.에스카톤.cycle">1.2초</td><td data-x="mon.에스카톤.gold">200</td><td data-x="mon.에스카톤.soul">160</td></tr></tbody></table></div>
 
         <h3 id="s5-8">5.8 몹 배치와 방 구조 연결</h3>
         <p>몹 배치는 12.4의 몹 배치 템플릿과 직접 연결된다. 방 하나의 목표 플레이타임이 평균 20초라는 점(12.2)을 기준으로, 방마다 배치할 몹의 수와 난이도를 설계한다. 배치는 <strong>몹 체력에 비례한 난이도 점수</strong>로 잰다.</p>
@@ -1375,6 +1375,7 @@ flowchart TD
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
             <tbody>
+<tr><td>v1.28.1</td><td>확정</td><td>에스카톤 체력 (5.7)</td><td>42,000</td><td>21,000</td><td>현재 게임 값</td></tr>
 <tr><td>v1.28.0</td><td>추가</td><td>에스카톤 방 (6.3 · 14.2)</td><td>—</td><td>방 배치, 명도 기준, 공중 발판 규칙. 그레이박싱 화면</td><td>게임에는 미적용</td></tr>
 <tr><td>v1.27.0</td><td>변경</td><td>노드 정보 상자 (8)</td><td>이름 · 단계 · 소속 · 효과 · COST</td><td>이름 · 효과 · 비용</td><td>필수 정보만 남김</td></tr>
 <tr><td>v1.27.0</td><td>추가</td><td>분화 선택 창 (8.3)</td><td>—</td><td>카드 2장에 그림 · 이름 · 특징 한 줄 · 비용이 적힌 TAKE 버튼</td><td>—</td></tr>
