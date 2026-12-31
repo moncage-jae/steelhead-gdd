@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 대장장이 기획서 v1.13.1</title>
+<title>버킷헤드 대장장이 기획서 v1.14.0</title>
 <meta name="description" content="로비 대장장이 NPC가 제공하는 두 서비스 — 무기 강화와 무기 교체 — 의 데이터 테이블 기반 명세.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html">콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html" aria-current=page>대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.13.1</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
+<main id="main"><header class="doc-head"><h1>대장장이 기획서 <span class="ver">v1.14.0</span></h1><p class="lede">로비 대장장이 NPC가 제공하는 두 서비스 — <strong>무기 강화</strong>와 <strong>무기 교체</strong> — 의 데이터 테이블 기반 명세.
       수치는 엑셀에서 읽는다(9.4).</p>
-<div class="doc-meta"><span class="version">v1.13.1</span><span class="doc-date">2026-12-25</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
+<div class="doc-meta"><span class="version">v1.14.0</span><span class="doc-date">2026-12-31</span><span class="doc-author">재현 (DNB)</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <section><h2 id="s0">0. 문서 개요</h2>
 <h3 id="s0-1">0.1 정본 관계</h3>
@@ -26,7 +26,7 @@
 <p>강화는 <strong>무기 공격력 계수를 수정하지 않는다.</strong> 계수(평균 계수 창 <span data-x="wp.창.coef|r4">0.3</span> / 망치 <span data-x="wp.망치.coef|r4">0.98</span> / 도 <span data-x="wp.도.coef|r4">0.3857</span> / 대검 <span data-x="wp.대검.coef|r4">1.2</span>, 모션별 값은 <a class="xref" href="combat.html#s6-3">전투 기획서 6.3</a>)는 <code>전투수치.xlsx</code>가 정본이며,
 강화가 이 값을 바꾸면 <a class="xref" href="combat.html#s8-1">전투 기획서 §8.1</a>의 무기별 DPS 표가 전부 무효화된다. 강화는 <strong>효과 10종의 수치</strong>만 올린다.</p></div>
 <h3 id="s0-2">0.2 설계 결정 요약</h3>
-<div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>강화 단위</td><td>무기 단위 +0~+30. 단계 상승 시 활성 효과 10종이 함께 상승</td></tr><tr><td>실패 처리</td><td>단계 유지, 재화만 소모</td></tr><tr><td>무기 교체</td><td>무기별 강화 단계 독립 보존</td></tr><tr><td>확률 곡선 구간</td><td>1~5 / 6~10 / 11~17 / 18~20 4구간 점진적 과부하</td></tr><tr><td>비용 기준</td><td>1단계 <span data-x="up.base">320</span>소울, 증가율 <span data-x="up.growth">1.02</span> (<span data-x="up.min">320</span>~<span data-x="up.max">570</span>소울). +5까지 약 <span data-x="up.runs5">3</span>런</td></tr><tr><td>판정 연출</td><td>3초 · 클릭·키 입력으로 스킵</td></tr><tr><td>로컬라이즈</td><td>별도 키 체계를 두지 않고 테이블에 표시 문자열을 직접 기입</td></tr><tr><td>소모 재화</td><td><strong>소울</strong>. 골드는 사용하지 않는다</td></tr><tr><td>분화 무기</td><td>기본 무기와 별개의 무기로 취급. 강화 단계를 분화끼리 공유하지 않는다</td></tr><tr><td>분화 시작 단계</td><td>+0. 기본 무기의 강화 단계는 분화로 넘어가지 않는다</td></tr><tr><td>스킬트리 초기화 후 단계</td><td>이전 분화의 강화 단계는 보존·저장. 같은 분화를 다시 고르면 저장된 단계로 복원</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>강화 단위</td><td>무기 단위 +0~+30. 단계 상승 시 활성 효과 10종이 함께 상승</td></tr><tr><td>실패 처리</td><td>단계 유지, 재화만 소모</td></tr><tr><td>무기 교체</td><td>무기별 강화 단계 독립 보존</td></tr><tr><td>확률 곡선 구간</td><td>1~5 / 6~10 / 11~17 / 18~20 4구간 점진적 과부하</td></tr><tr><td>비용 기준</td><td>1단계 <span data-x="up.base">320</span>소울, 증가율 <span data-x="up.growth">1.02</span> (<span data-x="up.min">320</span>~<span data-x="up.max">570</span>소울). +5까지 약 <span data-x="up.runs5">3</span>런</td></tr><tr><td>판정 연출</td><td>강화 창 안에서 모루를 3번 내려친다. 약 1.35초. 스킵은 없다</td></tr><tr><td>로컬라이즈</td><td>별도 키 체계를 두지 않고 테이블에 표시 문자열을 직접 기입</td></tr><tr><td>소모 재화</td><td><strong>소울</strong>. 골드는 사용하지 않는다</td></tr><tr><td>분화 무기</td><td>기본 무기와 별개의 무기로 취급. 강화 단계를 분화끼리 공유하지 않는다</td></tr><tr><td>분화 시작 단계</td><td>+0. 기본 무기의 강화 단계는 분화로 넘어가지 않는다</td></tr><tr><td>스킬트리 초기화 후 단계</td><td>이전 분화의 강화 단계는 보존·저장. 같은 분화를 다시 고르면 저장된 단계로 복원</td></tr></tbody></table></div>
 <h3 id="s0-3">0.3 표기 규칙</h3>
 <ul>
 <li><span class="arb">임의</span> — 이 문서에서 정한 제안값.</li>
@@ -66,7 +66,7 @@
 <p class="shot"><img src="assets/img/shot/blacksmith_room.webp" alt="대장장이방 화면" width="1280" height="720" loading="lazy"></p>
 <div class="mock" data-screen="blacksmith_room"><svg role="img" aria-label="대장장이방 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="522" width="1280" height="198" rx="0" fill="#1b1d24"/><path d="M0 522H1280" fill="none" stroke="#6b6f7a" stroke-width="3"/><rect x="32" y="28" width="76" height="64" rx="10" fill="#23262f" stroke="#6b6f7a" stroke-width="1.5"/><text x="70" y="66" font-size="17" fill="#9aa0ac" text-anchor="middle">얼굴</text><path d="M36 88L64 116L36 144L8 116Z" fill="#23262f" stroke="#6b6f7a" stroke-width="2"/><path d="M112 88L140 116L112 144L84 116Z" fill="#23262f" stroke="#6b6f7a" stroke-width="2"/><text x="36" y="122" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">Q</text><text x="112" y="122" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">K</text><text x="36" y="168" font-size="17" fill="#9aa0ac" text-anchor="middle">궁극기</text><text x="112" y="168" font-size="17" fill="#9aa0ac" text-anchor="middle">스킬</text><path d="M156 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M186 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M216 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M246 38h22l-6 16h-22Z" fill="#19BBFC"/><path d="M276 38h22l-6 16h-22Z" fill="#19BBFC"/><text x="320" y="53" font-size="17" fill="#9aa0ac">스태미너 5칸</text><rect x="144" y="62" width="250" height="16" rx="2" fill="#c23b45"/><text x="406" y="77" font-size="17" fill="#9aa0ac">체력</text><circle cx="1168" cy="46" r="8" fill="#d9a13b"/><text x="1186" y="52" font-size="18" fill="#e8e8ea" font-weight="700">320</text><text x="1148" y="52" font-size="17" fill="#9aa0ac" text-anchor="end">골드</text><path d="M1168 65L1177 74L1168 83L1159 74Z" fill="#2b8fe0"/><text x="1186" y="80" font-size="18" fill="#e8e8ea" font-weight="700">1240</text><text x="1148" y="80" font-size="17" fill="#9aa0ac" text-anchor="end">소울</text><path d="M1168 94L1176 102L1168 110L1160 102Z" fill="#19BBFC"/><text x="1168" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">60</text><path d="M1196 94L1204 102L1196 110L1188 102Z" fill="#8DFC19"/><text x="1196" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">30</text><path d="M1224 94L1232 102L1224 110L1216 102Z" fill="#FCA119"/><text x="1224" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">20</text><path d="M1252 94L1260 102L1252 110L1244 102Z" fill="#FC1933"/><text x="1252" y="130" font-size="17" fill="#e8e8ea" text-anchor="middle">45</text><text x="1148" y="108" font-size="17" fill="#9aa0ac" text-anchor="end">BGOR</text><rect x="350.0" y="322" width="140" height="200" rx="8" fill="#23262f" stroke="#6b6f7a" stroke-width="1.5"/><text x="420" y="428.0" font-size="17" fill="#e8e8ea" text-anchor="middle">대장장이</text><text x="306" y="480" font-size="40" fill="#e8e8ea" text-anchor="middle" font-weight="700">F</text><text x="306" y="508" font-size="17" fill="#9aa0ac" text-anchor="middle">대화하기</text><rect x="480.0" y="460" width="72" height="62" rx="8" fill="#23262f" stroke="#19BBFC" stroke-width="1.5"/><text x="516" y="497.0" font-size="17" fill="#e8e8ea" text-anchor="middle">주인공</text><rect x="580" y="170" width="210" height="350" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="685.0" y="345.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">화로</text><rect x="850" y="40" width="190" height="370" rx="6" fill="#1b1d24" stroke="#4a505f" stroke-width="1.5" stroke-dasharray="6 6"/><text x="945.0" y="225.0" font-size="20" fill="#9aa0ac" text-anchor="middle" font-weight="700">제련 설비</text></svg></div>
 <ul class="pics"><li><img src="assets/img/anim/npc_blacksmith.gif" alt="대장장이" width="184" height="220" loading="lazy"><span>대장장이</span></li><li><img src="assets/img/anim/forge.gif" alt="화로" width="138" height="200" loading="lazy"><span>화로</span></li><li><img src="assets/img/anim/anvil.gif" alt="모루" width="163" height="160" loading="lazy"><span>모루</span></li></ul>
-<div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>NPC 위치</td><td>로비 → 대장장이방</td></tr><tr><td>제공 서비스</td><td>무기 강화 · 무기 교체 (2종)</td></tr><tr><td>접근 가능 시점</td><td>런 시작 전 로비에서만. 던전 내 등장 없음</td></tr><tr><td>성장 지속성</td><td>영구 (런을 넘어 유지, 세이브 대상)</td></tr><tr><td>소모 재화</td><td>소울만. 골드는 사용하지 않음</td></tr><tr><td>강화 대상</td><td>기본 무기 4종 + 분화 무기. 분화 무기는 별도 단계를 가진다</td></tr><tr><td>판정 연출</td><td>3초 · 화면 클릭 또는 키 입력으로 스킵</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>NPC 위치</td><td>로비 → 대장장이방</td></tr><tr><td>제공 서비스</td><td>무기 강화 · 무기 교체 (2종)</td></tr><tr><td>접근 가능 시점</td><td>런 시작 전 로비에서만. 던전 내 등장 없음</td></tr><tr><td>성장 지속성</td><td>영구 (런을 넘어 유지, 세이브 대상)</td></tr><tr><td>소모 재화</td><td>소울만. 골드는 사용하지 않음</td></tr><tr><td>강화 대상</td><td>기본 무기 4종 + 분화 무기. 분화 무기는 별도 단계를 가진다</td></tr><tr><td>판정 연출</td><td>강화 창 안에서 모루를 3번 내려친다. 약 1.35초. 스킵은 없다</td></tr></tbody></table></div>
 <div class="note"><span class="label">로비 전용인 이유</span>
 <p>골드는 런 안에서만 쓰고 소울은 로비에서 쓰도록 재화를 분리했다(콘텐츠 13장). 대장장이는 소울을 쓰는 로비 시설이므로 런 시작 전에만 이용한다.
 로비 왕복이 곧 성장 사이클이 된다는 뜻이므로 로비 진입 동선이 짧아야 한다.</p></div>
@@ -83,7 +83,7 @@
 </ul></section>
 <section><h2 id="s3">3. 무기 강화 시스템</h2>
 <p class="shot"><img src="assets/img/shot/weapon_upgrade.webp" alt="무기 강화 화면" width="1280" height="720" loading="lazy"></p>
-<div class="mock" data-screen="weapon_upgrade"><svg role="img" aria-label="무기 강화 화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><use href="#mock-2"/></svg></div>
+<div class="mock" data-screen="weapon_upgrade"><svg role="img" aria-label="무기 강화 화면 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><use href="#mock-2"/></svg></div>
 <h3 id="s3-1">3.1 강화 단위 구조</h3>
 <div class="rule"><span class="label">핵심 구조</span>
 <p>무기마다 정수 강화 단계 <code>upgrade_level</code>(0~30)를 1개 가진다. 이 값이 오르면 <strong>그 무기의 효과 10종 전부</strong>의 실효 수치가 함께 오른다.
@@ -99,13 +99,13 @@ UI가 이 손해를 명확히 보여줘야 한다(§7.2 목업 8).</p></div>
 <p>분기 조건은 §7.1 화면 전환도에서 다루고, 여기서는 <strong>순서</strong>만 규정한다. 순서를 지켜야 무료 강화 같은 오류를 막을 수 있다.</p>
 <div class="mermaid">
 flowchart LR
-    A["소울 차감"] --> B["난수 굴림 1회<br/>결과 확정"]
-    B --> C["연출 재생 3초<br/>스킵 가능"]
+    A["소울 차감"] --> B["난수 굴림 1회, 결과 확정"]
+    B --> C["모루 3회 타격, 약 1.35초"]
     C --> D["단계 반영"]
     D --> E["세이브 기록"]
-    E --> F["결과 팝업"]
+    E --> F["같은 창에 결과 표시"]
 </div>
-<div class="table-wrapper"><table><thead><tr><th>순서</th><th>규칙</th><th>이유</th></tr></thead><tbody><tr><td>1. 소울 차감</td><td>판정 <strong>전</strong>에 차감</td><td>판정 후 차감하면 연출 중 이탈로 무료 강화가 가능해진다</td></tr><tr><td>2. 난수 굴림</td><td>차감 직후 <strong>즉시 1회</strong>. 결과를 변수에 보관</td><td>연출 종료 시점에 굴리면 이탈 타이밍 조작이 가능하다</td></tr><tr><td>3. 연출</td><td>3초. 클릭·키로 스킵 가능하나 결과는 바뀌지 않음</td><td>애니메이션 제작 여유 확보 + 반복 강화 템포 유지</td></tr><tr><td>4. 세이브</td><td>성공·실패 <strong>모두</strong> 기록</td><td>실패도 소울 차감이라는 상태 변화다</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>순서</th><th>규칙</th><th>이유</th></tr></thead><tbody><tr><td>1. 소울 차감</td><td>판정 <strong>전</strong>에 차감</td><td>판정 후 차감하면 연출 중 이탈로 무료 강화가 가능해진다</td></tr><tr><td>2. 난수 굴림</td><td>차감 직후 <strong>즉시 1회</strong>. 결과를 변수에 보관</td><td>연출 종료 시점에 굴리면 이탈 타이밍 조작이 가능하다</td></tr><tr><td>3. 연출</td><td>모루를 3번 내려친다. 약 1.35초(<a href="#s7-2">7.2</a> 목업 3)</td><td>스킵 없이도 반복 강화가 늘어지지 않는 길이</td></tr><tr><td>4. 세이브</td><td>성공·실패 <strong>모두</strong> 기록</td><td>실패도 소울 차감이라는 상태 변화다</td></tr></tbody></table></div>
 <h3 id="s3-3">3.3 런당 재화 수급</h3>
 <p>비용은 <strong>+5까지 약 <span data-x="up.runs5">3</span>런</strong>이 걸리도록 맞췄다. 챕터 0을 깨는 런의 소울은 약 <strong data-x="up.income">560</strong>으로 본다. 계산은 <a class="xref" href="economy.html#s3-2">경제 기획서 3.2</a>에 있다. 소울은 사망해도 잃지 않는다.</p>
 <p class="ref">번 소울을 모두 이 강화에 썼을 때의 추정이다. 스킬트리에도 나눠 썼을 때의 판 수는 <a class="xref" href="economy.html#s5-1">경제 기획서 5.1</a>에 있다. 실제 런의 소울을 재서 맞춘다 <span class="status status-review">[검토필요]</span></p>
@@ -137,7 +137,8 @@ DPS 영향이 큰 투사체는 15단계마다 +1 · 상한 2로 더 제한한다
 </section>
 <section><h2 id="s4">4. 무기 효과 슬롯과 색 게이팅</h2>
 <p class="shot"><img src="assets/img/shot/skill_preview.webp" alt="무기 효과 미리보기 화면" width="1280" height="720" loading="lazy"></p>
-<div class="mock" data-screen="skill_preview"><svg role="img" aria-label="무기 효과 미리보기 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0f1116"/><path d="M46 24l-14 14l14 14M34 38h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><rect x="272" y="104" width="736" height="512" rx="4" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/><path d="M300 92H560L574 114L560 136H300L286 114Z" fill="#14161c" stroke="#bdbdbd" stroke-width="1.5"/><text x="430" y="122" font-size="22" fill="#e8e8ea" text-anchor="middle" font-weight="700">스킬 미리보기</text><rect x="286" y="160" width="390" height="442" rx="4" fill="#14161c" stroke="#4a505f" stroke-width="1.5"/><rect x="690" y="160" width="304" height="442" rx="4" fill="#14161c" stroke="#4a505f" stroke-width="1.5"/><path d="M350 214H441" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 214V324" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 184L380 214L350 244L320 214Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="350" y="220" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">1</text><path d="M441 184L471 214L441 244L411 214Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="441" y="220" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">2</text><path d="M350 324H532" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 324V434" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 294L380 324L350 354L320 324Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="350" y="330" font-size="18" fill="#e8e8ea" text-anchor="middle" font-weight="700">3</text><path d="M441 294L471 324L441 354L411 324Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="441" y="330" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">4</text><path d="M532 294L562 324L532 354L502 324Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="532" y="330" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">5</text><path d="M350 434H623" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 434V544" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 404L380 434L350 464L320 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="350" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">6</text><path d="M441 404L471 434L441 464L411 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="441" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">7</text><path d="M532 404L562 434L532 464L502 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="532" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">8</text><path d="M623 404L653 434L623 464L593 434Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="623" y="440" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">9</text><path d="M350 544H350" fill="none" stroke="#4a505f" stroke-width="2"/><path d="M350 514L380 544L350 574L320 544Z" fill="#1b1d24" stroke="#4a505f" stroke-width="2"/><text x="350" y="550" font-size="18" fill="#6b6f7a" text-anchor="middle" font-weight="700">10</text><rect x="312" y="176" width="76" height="76" rx="4" fill="none" stroke="#d9a13b" stroke-width="3"/><path d="M842 184L882 224L842 264L802 224Z" fill="#2d3140" stroke="#e8e8ea" stroke-width="2"/><text x="842" y="231" font-size="24" fill="#e8e8ea" text-anchor="middle" font-weight="700">1</text><text x="842" y="308" font-size="26" fill="#e8e8ea" text-anchor="middle" font-weight="700">무게 중심</text><text x="842" y="338" font-size="18" fill="#4caf7d" text-anchor="middle">+0.19칸 → +0.20칸</text><text x="842" y="366" font-size="17" fill="#9aa0ac" text-anchor="middle">모든 모션의 넉백이 증가한다</text><text x="842" y="546" font-size="18" fill="#9aa0ac" text-anchor="middle">해금 조건</text><rect x="714" y="556" width="256" height="34" rx="2" fill="#23262f" stroke="#6b6f7a" stroke-width="1.5"/><text x="842" y="580" font-size="20" fill="#e8e8ea" text-anchor="middle" font-weight="700">R0</text></svg></div>
+<div class="mock" data-screen="skill_preview"><svg role="img" aria-label="스킬 미리보기 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#0c0d10"/><path d="M46 24l-14 14l14 14M34 38h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><path d="M330 100H916L950 134V620H364L330 586Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/><image href="assets/img/art/effect_hammer_1.webp" x="404" y="144" width="72" height="72"/><rect x="396" y="136" width="88" height="88" rx="4" fill="none" stroke="#ffe066" stroke-width="3"/><image href="assets/img/art/effect_hammer_2.webp" x="504" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_3.webp" x="604" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_4.webp" x="704" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_5.webp" x="804" y="144" width="72" height="72" opacity=".3"/><image href="assets/img/art/effect_hammer_6.webp" x="404" y="244" width="72" height="72"/><image href="assets/img/art/effect_hammer_7.webp" x="504" y="244" width="72" height="72"/><image href="assets/img/art/effect_hammer_8.webp" x="604" y="244" width="72" height="72" opacity=".3"/><image href="assets/img/art/effect_hammer_9.webp" x="704" y="244" width="72" height="72" opacity=".3"/><image href="assets/img/art/effect_hammer_10.webp" x="804" y="244" width="72" height="72" opacity=".3"/><text x="640" y="402" fill="#e8e8ea" font-size="30" font-weight="700" text-anchor="middle" data-x="fx.망치.1.name">무거운 머리</text><text x="640" y="448" fill="#ffb02e" font-size="24" font-weight="700" text-anchor="middle"><tspan data-x="fx.망치.1.12">+8.9%</tspan> → <tspan data-x="fx.망치.1.13">+9.1%</tspan></text><text x="640" y="488" fill="#9aa0ac" font-size="19" font-weight="400" text-anchor="middle" data-x="fx.망치.1.text">공격 판정 범위가 넓어진다</text></svg></div>
+<p class="mock-cap">창 하나에 효과 그림 10개와 고른 효과의 이름, 현재 값과 다음 단계 값, 설명만 둔다. 그림은 슬롯 번호 순서로 놓는다. 색이 모자라 꺼진 효과를 고른 모습은 <a href="#s7-2">7.2</a>의 목업 8에 있다.</p>
 <h3 id="s4-1">4.1 공통 규칙</h3>
 <ul>
 <li>무기당 슬롯 <strong>10개 고정</strong>. 슬롯 번호는 UI 표시 순서이자 데이터 정렬 키다.</li>
@@ -186,7 +187,7 @@ DPS 영향이 큰 투사체는 15단계마다 +1 · 상한 2로 더 제한한다
 <section><h2 id="s5">5. 무기 교체 시스템</h2>
 <p class="shot"><img src="assets/img/shot/weapon_swap.webp" alt="무기 선택 화면" width="1280" height="720" loading="lazy"></p>
 <div class="mock" data-screen="weapon_swap"><svg role="img" aria-label="무기 교체 화면 목업" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><use href="#mock-9"/></svg></div>
-<div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>선택 가능 무기</td><td>창 · 망치 · 도 · 대검 (4종) + 스킬트리로 연 분화 무기</td></tr><tr><td>색 조건</td><td><strong>없음</strong> — 어느 색이 높든 자유 선택</td></tr><tr><td>교체 비용</td><td>무료</td></tr><tr><td>강화 단계 처리</td><td>무기별 독립 보존. 교체해도 각 무기의 단계는 그대로</td></tr><tr><td>교체 가능 시점</td><td>로비에서만. 런 중 교체 불가</td></tr><tr><td>동시 장착 수</td><td>1종</td></tr><tr><td>분화한 뒤의 선택지</td><td><strong>기본 무기와 분화 무기 모두 고를 수 있다</strong></td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>선택 가능 무기</td><td>창 · 망치 · 도 · 대검 (4종) + 스킬트리로 연 분화 무기</td></tr><tr><td>색 조건</td><td><strong>없음</strong> — 어느 색이 높든 자유 선택</td></tr><tr><td>교체 비용</td><td>무료</td></tr><tr><td>강화 단계 처리</td><td>무기별 독립 보존. 교체해도 각 무기의 단계는 그대로</td></tr><tr><td>교체 가능 시점</td><td>로비에서만. 런 중 교체 불가</td></tr><tr><td>교체 확인</td><td>묻지 않고 바로 적용. 단계가 보존되고 언제든 되돌릴 수 있다</td></tr><tr><td>동시 장착 수</td><td>1종</td></tr><tr><td>분화한 뒤의 선택지</td><td><strong>기본 무기와 분화 무기 모두 고를 수 있다</strong></td></tr></tbody></table></div>
 <div class="rule"><span class="label">교체 시 재계산 순서</span>
 <p>① <code>equipped_weapon_id</code> 변경 → ② 새 무기의 <code>upgrade_level</code> 로드 → ③ 새 무기 효과 10종의 활성 판정(현재 BGOR 기준) →
 ④ 실효값 산출 → ⑤ 이전 무기 효과 전부 해제. 해제를 마지막에 두어 스탯이 0으로 떨어지는 1프레임이 생기지 않게 한다.</p></div>
@@ -258,33 +259,23 @@ save_data.equipped_weapon_id = "spear_staff"</pre>
 flowchart TD
     L["로비 · 대장장이방"] --> D["서비스 선택 대화"]
     D --> U["강화 화면"]
-    U --> C1{"단계 30 미만"}
-    C1 -->|"아니오"| P1["최대 단계 안내 팝업"]
-    C1 -->|"예"| C2{"소울 충분"}
-    C2 -->|"아니오"| P2["소울 부족 안내 팝업"]
-    C2 -->|"예"| J["판정 연출 3초"]
+    U --> C{"단계 30 미만이고 소울 충분"}
+    C -->|"아니오"| OFF["강화 버튼 꺼짐 또는 숨김"]
+    C -->|"예"| J["모루 3회 타격"]
     J --> R{"판정 결과"}
-    R -->|"성공"| RS["결과 팝업 · 성공"]
-    R -->|"실패"| RF["결과 팝업 · 실패"]
-    P1 --> BACK["강화 화면 복귀"]
-    P2 --> BACK
-    RS --> BACK
-    RF --> BACK
-    BACK --> U
+    R -->|"성공"| RS["같은 창에 성공 표시"]
+    R -->|"실패"| RF["같은 창에 실패 표시"]
+    RS --> U
+    RF --> U
 </div>
 <h4 id="h-흐름-B-교체">흐름 B — 교체</h4>
 <div class="mermaid">
 flowchart TD
     D2["서비스 선택 대화"] --> S["교체 화면"]
-    S --> Q{"대상 단계가 현재보다 낮은가"}
-    Q -->|"아니오"| AP["교체 적용 · 효과 재계산"]
-    Q -->|"예"| CF["하향 확인 팝업"]
-    CF -->|"교체 진행"| AP
-    CF -->|"취소"| BACK2["교체 화면 복귀"]
-    AP --> BACK2
-    BACK2 --> S
+    S --> AP["교체 적용 · 효과 재계산"]
+    AP --> S
 </div>
-<div class="rule">전환 규칙: ESC는 항상 한 단계 뒤로만 간다(강화 → 대화 → 로비). 판정 연출 중에는 ESC를 포함한 모든 입력을 잠그고, 클릭·키 입력은 스킵으로만 해석한다.</div>
+<div class="rule">전환 규칙: ESC는 항상 한 단계 뒤로만 간다(강화 → 대화 → 로비). 판정 연출 중에는 ESC를 포함한 모든 입력을 잠근다.</div>
 <h3 id="s7-2">7.2 UX 상황별 목업</h3>
 <p>강화 버튼 입력을 기점으로 표시될 수 있는 모든 화면을 포함한다. 각 목업은 <strong>원본</strong>과 <strong>미러(칼럼 매핑 버전)</strong> 한 쌍으로 제공한다.</p>
 <div class="info-box"><strong>미러 버전 읽는 법</strong> — 대괄호로 감싼 것은 데이터 테이블 컬럼 또는 런타임 값이고, 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.
@@ -336,439 +327,180 @@ flowchart TD
 <text x="756" y="185" fill="#6b6f7a" font-size="12">ESC</text>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-2-강화-화면-기본-상태">목업 2 — 강화 화면 (기본 상태)</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><g id="mock-2"><rect width="960" height="566" fill="#14161c"/>
-<text x="24" y="30" fill="#e8e8ea" font-size="16" font-weight="700">무기 강화</text>
-<rect x="740" y="12" width="200" height="34" rx="8" fill="#1b1d24" stroke="#3a3f4d"/>
-<circle cx="762" cy="29" r="7" fill="#d9a13b"/>
-<text x="776" y="34" fill="#e8e8ea" font-size="14">보유 소울</text>
-<text x="928" y="34" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end" data-x="mock.have">2,150</text>
-<rect x="24" y="60" width="290" height="186" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<rect x="44" y="80" width="72" height="72" rx="8" fill="#23262f" stroke="#4caf7d"/>
-<text x="80" y="122" fill="#4caf7d" font-size="12" text-anchor="middle">망치</text>
-<text x="132" y="100" fill="#e8e8ea" font-size="17" font-weight="700">망치</text>
-<rect x="132" y="110" width="76" height="20" rx="4" fill="#1e3a2c" stroke="#4caf7d"/>
-<text x="170" y="125" fill="#4caf7d" font-size="12" text-anchor="middle">초록 G</text>
-<text x="132" y="148" fill="#9aa0ac" font-size="13">공격력 계수 <tspan data-x="wp.망치.coef|r4">0.98</tspan> (고정)</text>
-<line x1="44" y1="166" x2="294" y2="166" stroke="#3a3f4d"/>
-<text x="44" y="192" fill="#9aa0ac" font-size="13">현재 강화 단계</text>
-<text x="294" y="194" fill="#d9a13b" font-size="26" font-weight="700" text-anchor="end">+12</text>
-<rect x="44" y="208" width="250" height="8" rx="4" fill="#23262f"/>
-<rect x="44" y="208" width="100" height="8" rx="4" fill="#d9a13b"/>
-<text x="44" y="234" fill="#6b6f7a" font-size="12">12 / 30</text>
-<rect x="24" y="258" width="290" height="284" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="44" y="286" fill="#9aa0ac" font-size="13">다음 단계</text>
-<text x="58" y="330" fill="#e8e8ea" font-size="24" font-weight="700">+12</text>
-<path d="M120 322 L152 322 M144 316 L152 322 L144 328" stroke="#d9a13b" stroke-width="2" fill="none"/>
-<text x="294" y="330" fill="#4caf7d" font-size="24" font-weight="700" text-anchor="end">+13</text>
-<line x1="44" y1="348" x2="294" y2="348" stroke="#3a3f4d"/>
-<text x="44" y="376" fill="#9aa0ac" font-size="13">성공 확률</text>
-<text x="294" y="376" fill="#e8e8ea" font-size="15" font-weight="700" text-anchor="end" data-x="up.rate13">68%</text>
-<text x="44" y="404" fill="#9aa0ac" font-size="13">소모 소울</text>
-<text x="294" y="404" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end" data-x="up.cost13">405</text>
-<rect x="44" y="420" width="250" height="30" rx="6" fill="#23262f"/>
-<text x="56" y="440" fill="#9aa0ac" font-size="12">실패해도 단계는 내려가지 않습니다</text>
-<rect x="44" y="474" width="250" height="46" rx="8" fill="#d9a13b"/>
-<text x="169" y="503" fill="#14161c" font-size="16" font-weight="700" text-anchor="middle">강화하기</text>
-<rect x="332" y="60" width="604" height="482" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="352" y="88" fill="#e8e8ea" font-size="14" font-weight="700">무기 효과 10</text>
-<text x="916" y="88" fill="#6b6f7a" font-size="12" text-anchor="end">활성 7 / 10</text>
-<text x="352" y="110" fill="#6b6f7a" font-size="12">색 요구를 충족한 효과만 발동합니다. 강화 단계는 10개 전부에 적용됩니다.</text>
-<g font-size="13">
-<rect x="352" y="122" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="141" r="5" fill="#4caf7d"/>
-<text x="384" y="146" fill="#e8e8ea">1 · 무거운 머리</text>
-<text x="712" y="146" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.1.12">+8.9%</text>
-<text x="908" y="146" fill="#4caf7d" text-anchor="end">G 0</text>
-<rect x="352" y="164" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="183" r="5" fill="#4caf7d"/>
-<text x="384" y="188" fill="#e8e8ea">2 · 지반 균열</text>
-<text x="712" y="188" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.2.12">+0.15칸</text>
-<text x="908" y="188" fill="#4caf7d" text-anchor="end">G 0</text>
-<rect x="352" y="206" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="225" r="5" fill="#4caf7d"/>
-<text x="384" y="230" fill="#e8e8ea">3 · 강철 살갗</text>
-<text x="712" y="230" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.3.12">+4.4</text>
-<text x="908" y="230" fill="#4caf7d" text-anchor="end">G 30</text>
-<rect x="352" y="248" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="267" r="5" fill="#4caf7d"/>
-<text x="384" y="272" fill="#e8e8ea">4 · 재생하는 이끼</text>
-<text x="712" y="272" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.4.12">+1.5</text>
-<text x="908" y="272" fill="#4caf7d" text-anchor="end">G 60</text>
-<rect x="352" y="290" width="564" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="368" cy="309" r="5" fill="#4a4e59"/>
-<text x="384" y="314" fill="#6b6f7a">5 · 대지의 축복</text>
-<text x="712" y="314" fill="#4a4e59" text-anchor="end" data-x="fx.망치.5.12">+5.9%</text>
-<text x="908" y="314" fill="#cf8f3c" text-anchor="end">G 90 필요 (현재 64)</text>
-<rect x="352" y="332" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="351" r="5" fill="#4caf7d"/>
-<text x="384" y="356" fill="#e8e8ea">6 · 여진</text>
-<text x="712" y="356" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.6.12">+11.8</text>
-<text x="908" y="356" fill="#4caf7d" text-anchor="end">G 60 · R 30</text>
-<rect x="352" y="374" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="393" r="5" fill="#4caf7d"/>
-<text x="384" y="398" fill="#e8e8ea">7 · 피의 망치</text>
-<text x="712" y="398" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.7.12">+1.5%</text>
-<text x="908" y="398" fill="#4caf7d" text-anchor="end">G 30 · R 60</text>
-<rect x="352" y="416" width="564" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="368" cy="435" r="5" fill="#4a4e59"/>
-<text x="384" y="440" fill="#6b6f7a">8 · 파쇄</text>
-<text x="712" y="440" fill="#4a4e59" text-anchor="end" data-x="fx.망치.8.12">−25.6%</text>
-<text x="908" y="440" fill="#cf8f3c" text-anchor="end">G 60 · R 90 필요</text>
-<rect x="352" y="458" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="477" r="5" fill="#4caf7d"/>
-<text x="384" y="482" fill="#e8e8ea">9 · 진동 파문</text>
-<text x="712" y="482" fill="#9aa0ac" text-anchor="end" data-x="fx.망치.9.12">+1</text>
-<text x="908" y="482" fill="#4caf7d" text-anchor="end">G 30 · B 60</text>
-<rect x="352" y="500" width="564" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="368" cy="519" r="5" fill="#4a4e59"/>
-<text x="384" y="524" fill="#6b6f7a">10 · 마력 전도</text>
-<text x="712" y="524" fill="#4a4e59" text-anchor="end" data-x="fx.망치.10.12">66.6%</text>
-<text x="908" y="524" fill="#cf8f3c" text-anchor="end">G 60 · B 90 필요</text>
-</g></g></svg></div>
-<p class="mock-cap">좌측은 결정(단계·확률·비용), 우측은 결과(효과 10종). 비활성 슬롯도 숨기지 않고 회색으로 남기며 부족한 색과 현재 수치를 함께 표시한다 — 3.1의 "투자한 효과를 쓰지 못한다"는 손해를 알리기 위해서다.</p>
-<div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 566" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="566" fill="#14161c"/>
-<text x="24" y="30" fill="#e8e8ea" font-size="16" font-weight="700">무기 강화</text>
-<rect x="740" y="12" width="200" height="34" rx="8" fill="#1b1d24" stroke="#3a3f4d"/>
-<circle cx="762" cy="29" r="7" fill="#d9a13b"/>
-<text x="776" y="34" fill="#e8e8ea" font-size="14">보유 소울</text>
-<text x="928" y="34" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end">[player_soul]</text>
-<rect x="24" y="60" width="290" height="186" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<rect x="44" y="80" width="72" height="72" rx="8" fill="#23262f" stroke="#4caf7d"/>
-<text x="80" y="122" fill="#4caf7d" font-size="12" text-anchor="middle">[icon]</text>
-<text x="132" y="100" fill="#e8e8ea" font-size="17" font-weight="700">[weapon_name]</text>
-<rect x="132" y="110" width="76" height="20" rx="4" fill="#1e3a2c" stroke="#4caf7d"/>
-<text x="170" y="125" fill="#4caf7d" font-size="12" text-anchor="middle">[color]</text>
-<text x="132" y="148" fill="#9aa0ac" font-size="13">공격력 계수 [atk_coef] (고정)</text>
-<line x1="44" y1="166" x2="294" y2="166" stroke="#3a3f4d"/>
-<text x="44" y="192" fill="#9aa0ac" font-size="13">현재 강화 단계</text>
-<text x="294" y="194" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end">+[upgrade_level]</text>
-<rect x="44" y="208" width="250" height="8" rx="4" fill="#23262f"/>
-<rect x="44" y="208" width="100" height="8" rx="4" fill="#d9a13b"/>
-<text x="44" y="234" fill="#6b6f7a" font-size="12">[upgrade_level] / [max_level]</text>
-<rect x="24" y="258" width="290" height="284" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="44" y="286" fill="#9aa0ac" font-size="13">다음 단계</text>
-<text x="44" y="330" fill="#e8e8ea" font-size="12" font-weight="700">+[upgrade_level]</text>
-<path d="M176 322 L208 322 M200 316 L208 322 L200 328" stroke="#d9a13b" stroke-width="2" fill="none"/>
-<text x="294" y="330" fill="#4caf7d" font-size="12" font-weight="700" text-anchor="end">+[next_level]</text>
-<line x1="44" y1="348" x2="294" y2="348" stroke="#3a3f4d"/>
-<text x="44" y="376" fill="#9aa0ac" font-size="13">성공 확률</text>
-<text x="294" y="376" fill="#e8e8ea" font-size="15" font-weight="700" text-anchor="end">[success_rate]</text>
-<text x="44" y="404" fill="#9aa0ac" font-size="13">소모 소울</text>
-<text x="294" y="404" fill="#d9a13b" font-size="15" font-weight="700" text-anchor="end">[soul_cost]</text>
-<rect x="44" y="420" width="250" height="30" rx="6" fill="#23262f"/>
-<text x="56" y="440" fill="#9aa0ac" font-size="12">실패해도 단계는 내려가지 않습니다</text>
-<rect x="44" y="474" width="250" height="46" rx="8" fill="#d9a13b"/>
-<text x="169" y="503" fill="#14161c" font-size="16" font-weight="700" text-anchor="middle">강화하기</text>
-<rect x="332" y="60" width="604" height="482" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="352" y="88" fill="#e8e8ea" font-size="14" font-weight="700">무기 효과 10</text>
-<text x="916" y="88" fill="#6b6f7a" font-size="12" text-anchor="end">활성 [active_count] / 10</text>
-<text x="352" y="110" fill="#6b6f7a" font-size="12">색 요구를 충족한 효과만 발동합니다. 강화 단계는 10개 전부에 적용됩니다.</text>
-<g font-size="13">
-<rect x="352" y="122" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="141" r="5" fill="#4caf7d"/>
-<text x="384" y="146" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="146" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="146" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="164" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="183" r="5" fill="#4caf7d"/>
-<text x="384" y="188" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="188" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="188" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="206" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="225" r="5" fill="#4caf7d"/>
-<text x="384" y="230" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="230" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="230" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="248" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="267" r="5" fill="#4caf7d"/>
-<text x="384" y="272" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="272" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="272" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="290" width="564" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="368" cy="309" r="5" fill="#4a4e59"/>
-<text x="384" y="314" fill="#6b6f7a">[slot] · [effect_name]</text>
-<text x="712" y="314" fill="#4a4e59" text-anchor="end">[eff_value]</text>
-<text x="908" y="314" fill="#cf8f3c" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="332" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="351" r="5" fill="#4caf7d"/>
-<text x="384" y="356" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="356" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="356" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="374" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="393" r="5" fill="#4caf7d"/>
-<text x="384" y="398" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="398" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="398" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="416" width="564" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="368" cy="435" r="5" fill="#4a4e59"/>
-<text x="384" y="440" fill="#6b6f7a">[slot] · [effect_name]</text>
-<text x="712" y="440" fill="#4a4e59" text-anchor="end">[eff_value]</text>
-<text x="908" y="440" fill="#cf8f3c" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="458" width="564" height="38" rx="6" fill="#1e2530" stroke="#4caf7d"/>
-<circle cx="368" cy="477" r="5" fill="#4caf7d"/>
-<text x="384" y="482" fill="#e8e8ea">[slot] · [effect_name]</text>
-<text x="712" y="482" fill="#9aa0ac" text-anchor="end">[eff_value]</text>
-<text x="908" y="482" fill="#4caf7d" text-anchor="end">[req_main / req_sub]</text>
-<rect x="352" y="500" width="564" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="368" cy="519" r="5" fill="#4a4e59"/>
-<text x="384" y="524" fill="#6b6f7a">[slot] · [effect_name]</text>
-<text x="712" y="524" fill="#4a4e59" text-anchor="end">[eff_value]</text>
-<text x="908" y="524" fill="#cf8f3c" text-anchor="end">[req_main / req_sub]</text>
-</g></svg></div>
-<p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-3-판정-연출-3초">목업 3 — 판정 연출 (3초)</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="260" fill="#14161c"/>
-<rect x="24" y="24" width="912" height="212" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="480" y="62" fill="#d9a13b" font-size="18" font-weight="700" text-anchor="middle">담금질 중</text>
-<rect x="406" y="86" width="28" height="28" rx="4" fill="#23262f" stroke="#d9a13b"/>
-<text x="420" y="105" fill="#d9a13b" font-size="14" text-anchor="middle">1</text>
-<rect x="466" y="86" width="28" height="28" rx="4" fill="#23262f" stroke="#d9a13b"/>
-<text x="480" y="105" fill="#d9a13b" font-size="14" text-anchor="middle">2</text>
-<rect x="526" y="86" width="28" height="28" rx="4" fill="#23262f" stroke="#4a4e59"/>
-<text x="540" y="105" fill="#4a4e59" font-size="14" text-anchor="middle">3</text>
-<text x="480" y="140" fill="#9aa0ac" font-size="13" text-anchor="middle">망치질 3회 · 총 3초</text>
-<rect x="240" y="156" width="480" height="10" rx="5" fill="#23262f"/>
-<rect x="240" y="156" width="300" height="10" rx="5" fill="#d9a13b"/>
-<text x="240" y="190" fill="#6b6f7a" font-size="12">소울은 이미 차감되었습니다 — <tspan data-x="up.cost13">405</tspan></text>
-<text x="720" y="190" fill="#6b6f7a" font-size="12" text-anchor="end">판정 결과는 이미 결정되어 있습니다</text>
-<rect x="360" y="204" width="240" height="24" rx="12" fill="#23262f" stroke="#3a3f4d"/>
-<text x="480" y="221" fill="#9aa0ac" font-size="12" text-anchor="middle">화면 클릭 · 아무 키 → 연출 스킵</text>
+<h4 id="h-목업-2-강화-화면">목업 2 — 강화 화면</h4>
+<div class="mock"><svg role="img" aria-label="강화 화면 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><g id="mock-2"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M868 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end" data-x="mock.have">2,150</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_weapon_hammer.webp" x="419" y="78" width="121" height="202"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">망치</text>
+<text x="460" y="362" fill="#9aa0ac" font-size="30" font-weight="700" text-anchor="end">+12</text>
+<path d="M472 347l8 8l-8 8" fill="none" stroke="#9aa0ac" stroke-width="3"/>
+<text x="490" y="367" fill="#ffb02e" font-size="44" font-weight="800" text-anchor="start">+13</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" text-anchor="middle">성공 <tspan data-x="up.rate13">68%</tspan></text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#ffe066" stroke-width="2"/><text x="446" y="443" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start" data-x="up.cost13">405</text></g>
 </svg></div>
-<p class="mock-cap">판정 결과는 소울 차감 직후 이미 결정되어 있고 연출은 그것을 재생할 뿐이다. 애니메이션 제작 여유를 위해 3초로 두되, 클릭·키 입력으로 즉시 스킵해 반복 강화 템포를 지킨다.</p>
+<p class="mock-cap">무기, 단계 변화, 성공 확률, 비용만 둔다. 효과 10종의 현재 값과 다음 단계 값은 교체 화면의 「스킬 미리보기」에서 본다(<a href="#s4">4장</a>). 보유 소울은 오른쪽 위에 둔다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="260" fill="#14161c"/>
-<rect x="24" y="24" width="912" height="212" rx="12" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="480" y="62" fill="#d9a13b" font-size="18" font-weight="700" text-anchor="middle">담금질 중</text>
-<rect x="406" y="86" width="28" height="28" rx="4" fill="#23262f" stroke="#d9a13b"/>
-<text x="420" y="105" fill="#d9a13b" font-size="14" text-anchor="middle">1</text>
-<rect x="466" y="86" width="28" height="28" rx="4" fill="#23262f" stroke="#d9a13b"/>
-<text x="480" y="105" fill="#d9a13b" font-size="14" text-anchor="middle">2</text>
-<rect x="526" y="86" width="28" height="28" rx="4" fill="#23262f" stroke="#4a4e59"/>
-<text x="540" y="105" fill="#4a4e59" font-size="14" text-anchor="middle">3</text>
-<text x="480" y="140" fill="#9aa0ac" font-size="13" text-anchor="middle">망치질 3회 · 총 3초</text>
-<rect x="240" y="156" width="480" height="10" rx="5" fill="#23262f"/>
-<rect x="240" y="156" width="300" height="10" rx="5" fill="#d9a13b"/>
-<text x="240" y="190" fill="#6b6f7a" font-size="12">소울은 이미 차감되었습니다 — [soul_cost]</text>
-<text x="720" y="190" fill="#6b6f7a" font-size="12" text-anchor="end">판정 결과는 이미 결정되어 있습니다</text>
-<rect x="360" y="204" width="240" height="24" rx="12" fill="#23262f" stroke="#3a3f4d"/>
-<text x="480" y="221" fill="#9aa0ac" font-size="12" text-anchor="middle">화면 클릭 · 아무 키 → 연출 스킵</text>
+<div class="mock"><svg role="img" aria-label="강화 화면 목업 (칼럼 매핑)" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M812 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">[player_soul]</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<rect x="410" y="78" width="140" height="202" rx="6" fill="none" stroke="#4a505f" stroke-dasharray="6 6"/><text x="480" y="184" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[무기 그림]</text>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">[weapon_name]</text>
+<text x="456" y="362" fill="#9aa0ac" font-size="17" font-weight="700" text-anchor="end">[level]</text>
+<path d="M468 347l8 8l-8 8" fill="none" stroke="#9aa0ac" stroke-width="3"/>
+<text x="486" y="362" fill="#ffb02e" font-size="20" font-weight="800" text-anchor="start">[level+1]</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" font-weight="400" text-anchor="middle">성공 [success_rate]</text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#ffe066" stroke-width="2"/><text x="446" y="443" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start">[soul_cost]</text>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-4-결과-팝업-성공">목업 4 — 결과 팝업 · 성공</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="300" fill="#14161c"/>
-<rect width="960" height="300" fill="#4caf7d" opacity="0.07"/>
-<rect x="120" y="20" width="720" height="260" rx="14" fill="#1b1d24" stroke="#4caf7d" stroke-width="2"/>
-<text x="480" y="60" fill="#4caf7d" font-size="20" font-weight="700" text-anchor="middle">강화 성공</text>
-<text x="420" y="112" fill="#6b6f7a" font-size="28" font-weight="700" text-anchor="end">+12</text>
-<path d="M436 104 L482 104 M472 97 L482 104 L472 111" stroke="#4caf7d" stroke-width="3" fill="none"/>
-<text x="500" y="116" fill="#4caf7d" font-size="36" font-weight="700">+13</text>
-<line x1="150" y1="140" x2="810" y2="140" stroke="#3a3f4d"/>
-<text x="150" y="166" fill="#9aa0ac" font-size="13">활성 효과 변동</text>
-<text x="810" y="166" fill="#6b6f7a" font-size="12" text-anchor="end">잔여 소울 1,745</text>
-<g font-size="13">
-<text x="150" y="196" fill="#e8e8ea">무거운 머리</text>
-<text x="380" y="196" fill="#6b6f7a" text-anchor="end" data-x="fx.망치.1.12">+8.9%</text>
-<text x="394" y="196" fill="#4caf7d">→ <tspan data-x="fx.망치.1.13">+9.1%</tspan></text>
-<text x="500" y="196" fill="#e8e8ea">강철 살갗</text>
-<text x="730" y="196" fill="#6b6f7a" text-anchor="end" data-x="fx.망치.3.12">+4.4</text>
-<text x="744" y="196" fill="#4caf7d">→ <tspan data-x="fx.망치.3.13">+4.6</tspan></text>
-<text x="150" y="222" fill="#e8e8ea">여진</text>
-<text x="380" y="222" fill="#6b6f7a" text-anchor="end" data-x="fx.망치.6.12">+11.8</text>
-<text x="394" y="222" fill="#4caf7d">→ <tspan data-x="fx.망치.6.13">+12.2</tspan></text>
-<text x="500" y="222" fill="#e8e8ea">진동 파문</text>
-<text x="730" y="222" fill="#6b6f7a" text-anchor="end" data-x="fx.망치.9.12">+1</text>
-<text x="744" y="222" fill="#4caf7d">→ <tspan data-x="fx.망치.9.13">+1</tspan></text>
-</g>
-<rect x="640" y="238" width="170" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="725" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (<tspan data-x="up.cost14">415</tspan>)</text>
-<text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
+<h4 id="h-목업-3-판정-연출">목업 3 — 판정 연출</h4>
+<div class="mock"><svg role="img" aria-label="판정 연출 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M868 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">1,745</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_strike.webp" x="311" y="56" width="339" height="240"/><path d="M620 54L653 87V54Z" fill="#0c0d10"/><path d="M308 54H620L653 87V486H341L308 453Z" fill="none" stroke="#6b6f7a" stroke-width="1.5"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">망치</text>
+<text x="460" y="362" fill="#9aa0ac" font-size="30" font-weight="700" text-anchor="end">+12</text>
+<path d="M472 347l8 8l-8 8" fill="none" stroke="#9aa0ac" stroke-width="3"/>
+<text x="490" y="367" fill="#ffb02e" font-size="44" font-weight="800" text-anchor="start">+13</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" text-anchor="middle">성공 <tspan data-x="up.rate13">68%</tspan></text>
+<g opacity=".45"><rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#4a505f" stroke-width="2"/><text x="446" y="443" fill="#9aa0ac" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start" data-x="up.cost13">405</text></g>
 </svg></div>
-<p class="mock-cap">변동 없는 항목(정수 내림·계단 구간)도 숨기지 않고 그대로 표시한다. 숨기면 "성공했는데 왜 안 오르나"를 버그로 오해한다. 재시도 버튼을 팝업 안에 두어 연속 강화 동선을 짧게 만든다.</p>
+<p class="mock-cap">무기 그림 자리에 모루가 나온다. 창의 크기와 글자 위치는 바뀌지 않는다. 진행 바, 단계 표시, 안내 문구는 두지 않는다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="300" fill="#14161c"/>
-<rect width="960" height="300" fill="#4caf7d" opacity="0.07"/>
-<rect x="120" y="20" width="720" height="260" rx="14" fill="#1b1d24" stroke="#4caf7d" stroke-width="2"/>
-<text x="480" y="60" fill="#4caf7d" font-size="20" font-weight="700" text-anchor="middle">강화 성공</text>
-<text x="420" y="112" fill="#6b6f7a" font-size="15" font-weight="700" text-anchor="end">+[prev_level]</text>
-<path d="M436 104 L482 104 M472 97 L482 104 L472 111" stroke="#4caf7d" stroke-width="3" fill="none"/>
-<text x="500" y="116" fill="#4caf7d" font-size="17" font-weight="700">+[upgrade_level]</text>
-<line x1="150" y1="140" x2="810" y2="140" stroke="#3a3f4d"/>
-<text x="150" y="166" fill="#9aa0ac" font-size="13">활성 효과 변동</text>
-<text x="810" y="166" fill="#6b6f7a" font-size="12" text-anchor="end">잔여 소울 [player_soul]</text>
-<g font-size="13">
-<text x="150" y="196" fill="#e8e8ea">[effect_name]</text>
-<text x="380" y="196" fill="#6b6f7a" text-anchor="end">[eff_value_before]</text>
-<text x="394" y="196" fill="#4caf7d">→ [eff_value]</text>
-<text x="500" y="196" fill="#e8e8ea">[effect_name]</text>
-<text x="730" y="196" fill="#6b6f7a" text-anchor="end">[eff_value_before]</text>
-<text x="744" y="196" fill="#4caf7d">→ [eff_value]</text>
-<text x="150" y="222" fill="#e8e8ea">[effect_name]</text>
-<text x="380" y="222" fill="#6b6f7a" text-anchor="end">[eff_value_before]</text>
-<text x="394" y="222" fill="#4caf7d">→ [eff_value]</text>
-<text x="500" y="222" fill="#e8e8ea">[effect_name]</text>
-<text x="730" y="222" fill="#6b6f7a" text-anchor="end">[eff_value_before]</text>
-<text x="744" y="222" fill="#4caf7d">→ [eff_value]</text>
-</g>
-<rect x="640" y="238" width="170" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="725" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 ([soul_cost])</text>
-<text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
+<div class="mock"><svg role="img" aria-label="판정 연출 목업 (칼럼 매핑)" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M812 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">[player_soul]</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_strike.webp" x="311" y="56" width="339" height="240"/><path d="M620 54L653 87V54Z" fill="#0c0d10"/><path d="M308 54H620L653 87V486H341L308 453Z" fill="none" stroke="#6b6f7a" stroke-width="1.5"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">[weapon_name]</text>
+<text x="456" y="362" fill="#9aa0ac" font-size="17" font-weight="700" text-anchor="end">[level]</text>
+<path d="M468 347l8 8l-8 8" fill="none" stroke="#9aa0ac" stroke-width="3"/>
+<text x="486" y="362" fill="#ffb02e" font-size="20" font-weight="800" text-anchor="start">[level+1]</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" font-weight="400" text-anchor="middle">성공 [success_rate]</text>
+<g opacity=".45"><rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#4a505f" stroke-width="2"/><text x="446" y="443" fill="#9aa0ac" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start">[soul_cost]</text></g>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-5-결과-팝업-실패">목업 5 — 결과 팝업 · 실패</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="300" fill="#14161c"/>
-<rect x="120" y="20" width="720" height="260" rx="14" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/>
-<text x="480" y="60" fill="#9aa0ac" font-size="20" font-weight="700" text-anchor="middle">강화 실패</text>
-<text x="480" y="118" fill="#e8e8ea" font-size="36" font-weight="700" text-anchor="middle">+12</text>
-<text x="480" y="144" fill="#6b6f7a" font-size="13" text-anchor="middle">단계 유지</text>
-<line x1="150" y1="164" x2="810" y2="164" stroke="#3a3f4d"/>
-<g font-size="14">
-<text x="150" y="194" fill="#9aa0ac">소모 소울</text>
-<text x="400" y="194" fill="#cf6a4e" text-anchor="end">− <tspan data-x="up.cost13">405</tspan></text>
-<text x="150" y="220" fill="#9aa0ac">잔여 소울</text>
-<text x="400" y="220" fill="#d9a13b" text-anchor="end">1,745</text>
-<text x="470" y="194" fill="#9aa0ac">효과 변동</text>
-<text x="700" y="194" fill="#6b6f7a" text-anchor="end">없음</text>
-<text x="470" y="220" fill="#9aa0ac">다음 시도 확률</text>
-<text x="700" y="220" fill="#e8e8ea" text-anchor="end"><tspan data-x="up.rate13">68%</tspan> (동일)</text>
-</g>
-<rect x="600" y="238" width="210" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="705" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 (<tspan data-x="up.cost13">405</tspan>)</text>
-<text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
+<div class="table-wrapper"><table><thead><tr><th>타격</th><th>망치</th><th>빛</th><th>소리</th><th>시간</th></tr></thead><tbody><tr><td>1 · 2번째</td><td>모루를 내려친다</td><td>없음</td><td>쇠를 치는 소리</td><td>각 0.45초</td></tr><tr><td>3번째 · 성공</td><td>더 오래 들고 있다가 내려친다</td><td>불꽃과 금색 빛</td><td>맑게 울리는 쇳소리</td><td>0.43초 뒤 타격</td></tr><tr><td>3번째 · 실패</td><td>더 오래 들고 있다가 내려친다</td><td>없음</td><td>깨지는 소리</td><td>0.43초 뒤 타격</td></tr></tbody></table></div>
+<p class="ref">버튼을 누르고 3번째 타격까지 약 1.35초다. 이어서 결과를 약 1.2초 보여 준다. 시간은 모두 <span class="arb">임의</span>다.</p>
+<ul class="pics"><li><img src="assets/img/anim/upgrade_success.gif" alt="모루를 세 번 내려치고 세 번째에 빛나는 강화 성공 연출" width="340" height="241" loading="lazy"><span>성공</span></li><li><img src="assets/img/anim/upgrade_fail.gif" alt="모루를 빛 없이 세 번 내려치는 강화 실패 연출" width="340" height="241" loading="lazy"><span>실패</span></li></ul>
+<h4 id="h-목업-4-강화-성공">목업 4 — 강화 성공</h4>
+<div class="mock"><svg role="img" aria-label="강화 성공 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M868 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">1,745</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_strike_success.webp" x="311" y="56" width="339" height="240"/><path d="M620 54L653 87V54Z" fill="#0c0d10"/><path d="M308 54H620L653 87V486H341L308 453Z" fill="none" stroke="#6b6f7a" stroke-width="1.5"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">망치</text>
+<text x="480" y="367" fill="#ffb02e" font-size="46" font-weight="800" text-anchor="middle">+13</text>
+<text x="480" y="398" fill="#ffb02e" font-size="17" font-weight="400" text-anchor="middle">강화 성공</text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#ffe066" stroke-width="2"/><text x="446" y="443" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start" data-x="up.cost14">415</text>
 </svg></div>
-<p class="mock-cap">실패 화면의 목적은 손실 범위를 즉시 확정해 주는 것이다. "단계 유지 · 효과 변동 없음 · 확률 동일"을 명시하고 재시도 버튼을 바로 붙여, 플레이어가 실패를 소울을 쓴 일로만 받아들이게 한다. 파괴 연출은 사용하지 않는다.</p>
+<p class="mock-cap">별도 팝업을 띄우지 않고 같은 창에 결과를 보여 준다. 약 1.2초 뒤 무기 그림과 다음 단계의 확률로 돌아간다. 그 전에 강화 버튼을 눌러 바로 이어서 강화할 수 있다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="300" fill="#14161c"/>
-<rect x="120" y="20" width="720" height="260" rx="14" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/>
-<text x="480" y="60" fill="#9aa0ac" font-size="20" font-weight="700" text-anchor="middle">강화 실패</text>
-<text x="480" y="118" fill="#e8e8ea" font-size="20" font-weight="700" text-anchor="middle">+[upgrade_level]</text>
-<text x="480" y="144" fill="#6b6f7a" font-size="13" text-anchor="middle">단계 유지</text>
-<line x1="150" y1="164" x2="810" y2="164" stroke="#3a3f4d"/>
-<g font-size="14">
-<text x="150" y="194" fill="#9aa0ac">소모 소울</text>
-<text x="400" y="194" fill="#cf6a4e" text-anchor="end">− [soul_cost]</text>
-<text x="150" y="220" fill="#9aa0ac">잔여 소울</text>
-<text x="400" y="220" fill="#d9a13b" text-anchor="end">[player_soul]</text>
-<text x="470" y="194" fill="#9aa0ac">효과 변동</text>
-<text x="700" y="194" fill="#6b6f7a" text-anchor="end">없음</text>
-<text x="470" y="220" fill="#9aa0ac">다음 시도 확률</text>
-<text x="700" y="220" fill="#e8e8ea" text-anchor="end">[success_rate] (동일)</text>
-</g>
-<rect x="600" y="238" width="210" height="30" rx="6" fill="#2d3140" stroke="#d9a13b"/>
-<text x="705" y="258" fill="#e8e8ea" font-size="12" text-anchor="middle">다시 강화 ([soul_cost])</text>
-<text x="150" y="258" fill="#6b6f7a" font-size="12">아무 키나 눌러 닫기</text>
+<div class="mock"><svg role="img" aria-label="강화 성공 목업 (칼럼 매핑)" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M812 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">[player_soul]</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_strike_success.webp" x="311" y="56" width="339" height="240"/><path d="M620 54L653 87V54Z" fill="#0c0d10"/><path d="M308 54H620L653 87V486H341L308 453Z" fill="none" stroke="#6b6f7a" stroke-width="1.5"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">[weapon_name]</text>
+<text x="480" y="367" fill="#ffb02e" font-size="24" font-weight="800" text-anchor="middle">[level+1]</text>
+<text x="480" y="398" fill="#ffb02e" font-size="17" font-weight="400" text-anchor="middle">강화 성공</text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#ffe066" stroke-width="2"/><text x="446" y="443" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start">[soul_cost]</text>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-6-소울-부족-안내-팝업">목업 6 — 소울 부족 안내 팝업</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 268" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="268" fill="#14161c"/>
-<rect x="24" y="14" width="912" height="30" rx="6" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="40" y="34" fill="#6b6f7a" font-size="12">강화 화면 (딤 처리 · 입력 잠금)</text>
-<rect x="230" y="58" width="500" height="176" rx="14" fill="#1b1d24" stroke="#cf6a4e" stroke-width="2"/>
-<text x="480" y="94" fill="#cf6a4e" font-size="17" font-weight="700" text-anchor="middle">소울이 부족합니다</text>
-<g font-size="13">
-<text x="262" y="128" fill="#9aa0ac">소모 소울</text>
-<text x="698" y="128" fill="#e8e8ea" text-anchor="end" data-x="up.cost13">405</text>
-<text x="262" y="152" fill="#9aa0ac">보유 소울</text>
-<text x="698" y="152" fill="#cf6a4e" text-anchor="end" data-x="mock.own">260</text>
-<text x="262" y="176" fill="#9aa0ac">부족액</text>
-<text x="698" y="176" fill="#cf8f3c" text-anchor="end" data-x="mock.short">145</text>
-</g>
-<rect x="360" y="192" width="240" height="30" rx="6" fill="#2d3140" stroke="#3a3f4d"/>
-<text x="480" y="212" fill="#e8e8ea" font-size="13" text-anchor="middle">확인</text>
-<text x="480" y="256" fill="#6b6f7a" font-size="12" text-anchor="middle">소울은 차감되지 않았습니다 · 판정도 실행되지 않았습니다</text>
+<h4 id="h-목업-5-강화-실패">목업 5 — 강화 실패</h4>
+<div class="mock"><svg role="img" aria-label="강화 실패 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M868 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">1,745</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_strike.webp" x="311" y="56" width="339" height="240"/><path d="M620 54L653 87V54Z" fill="#0c0d10"/><path d="M308 54H620L653 87V486H341L308 453Z" fill="none" stroke="#6b6f7a" stroke-width="1.5"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">망치</text>
+<text x="480" y="367" fill="#9aa0ac" font-size="46" font-weight="800" text-anchor="middle">+12</text>
+<text x="480" y="398" fill="#ff6b5e" font-size="17" font-weight="400" text-anchor="middle">강화 실패</text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#ffe066" stroke-width="2"/><text x="446" y="443" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start" data-x="up.cost13">405</text>
 </svg></div>
-<p class="mock-cap">차감도 판정도 일어나지 않았음을 하단에 명시한다. 부족액을 직접 보여줘 "몇 소울을 더 벌어야 하는가"를 계산해 주지 않아도 되게 한다.</p>
+<p class="mock-cap">단계 숫자가 그대로인 것으로 단계 유지를 알린다. 무기가 부서지는 그림은 쓰지 않는다. 돌아가는 시간과 이어서 강화하는 방법은 성공과 같다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 268" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="268" fill="#14161c"/>
-<rect x="24" y="14" width="912" height="30" rx="6" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="40" y="34" fill="#6b6f7a" font-size="12">강화 화면 (딤 처리 · 입력 잠금)</text>
-<rect x="230" y="58" width="500" height="176" rx="14" fill="#1b1d24" stroke="#cf6a4e" stroke-width="2"/>
-<text x="480" y="94" fill="#cf6a4e" font-size="17" font-weight="700" text-anchor="middle">소울이 부족합니다</text>
-<g font-size="13">
-<text x="262" y="128" fill="#9aa0ac">소모 소울</text>
-<text x="698" y="128" fill="#e8e8ea" text-anchor="end">[soul_cost]</text>
-<text x="262" y="152" fill="#9aa0ac">보유 소울</text>
-<text x="698" y="152" fill="#cf6a4e" text-anchor="end">[player_soul]</text>
-<text x="262" y="176" fill="#9aa0ac">부족액</text>
-<text x="698" y="176" fill="#cf8f3c" text-anchor="end">[soul_cost − player_soul]</text>
-</g>
-<rect x="360" y="192" width="240" height="30" rx="6" fill="#2d3140" stroke="#3a3f4d"/>
-<text x="480" y="212" fill="#e8e8ea" font-size="13" text-anchor="middle">확인</text>
-<text x="480" y="256" fill="#6b6f7a" font-size="12" text-anchor="middle">소울은 차감되지 않았습니다 · 판정도 실행되지 않았습니다</text>
+<div class="mock"><svg role="img" aria-label="강화 실패 목업 (칼럼 매핑)" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M812 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">[player_soul]</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_strike.webp" x="311" y="56" width="339" height="240"/><path d="M620 54L653 87V54Z" fill="#0c0d10"/><path d="M308 54H620L653 87V486H341L308 453Z" fill="none" stroke="#6b6f7a" stroke-width="1.5"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">[weapon_name]</text>
+<text x="480" y="367" fill="#9aa0ac" font-size="24" font-weight="800" text-anchor="middle">[level]</text>
+<text x="480" y="398" fill="#ff6b5e" font-size="17" font-weight="400" text-anchor="middle">강화 실패</text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#ffe066" stroke-width="2"/><text x="446" y="443" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ffb02e" font-size="18" font-weight="700" text-anchor="start">[soul_cost]</text>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-7-최대-단계-안내-팝업">목업 7 — 최대 단계 안내 팝업</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 268" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="268" fill="#14161c"/>
-<rect x="24" y="14" width="912" height="30" rx="6" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="40" y="34" fill="#6b6f7a" font-size="12">강화 화면 (딤 처리 · 입력 잠금)</text>
-<rect x="230" y="58" width="500" height="176" rx="14" fill="#1b1d24" stroke="#d9a13b" stroke-width="2"/>
-<text x="480" y="94" fill="#d9a13b" font-size="17" font-weight="700" text-anchor="middle">이미 최대 단계입니다</text>
-<text x="480" y="140" fill="#d9a13b" font-size="32" font-weight="700" text-anchor="middle">+30</text>
-<rect x="410" y="152" width="140" height="24" rx="12" fill="#3a2f16" stroke="#d9a13b"/>
-<text x="480" y="169" fill="#d9a13b" font-size="12" text-anchor="middle">MAX · 최대 강화</text>
-<rect x="360" y="192" width="240" height="30" rx="6" fill="#2d3140" stroke="#3a3f4d"/>
-<text x="480" y="212" fill="#e8e8ea" font-size="13" text-anchor="middle">확인</text>
-<text x="480" y="256" fill="#6b6f7a" font-size="12" text-anchor="middle">강화 버튼은 「강화 완료」로 고정되고 확률·비용 행은 숨겨집니다</text>
+<h4 id="h-목업-6-소울-부족">목업 6 — 소울 부족</h4>
+<div class="mock"><svg role="img" aria-label="소울 부족 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M868 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end" data-x="mock.own">260</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_weapon_hammer.webp" x="419" y="78" width="121" height="202"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">망치</text>
+<text x="460" y="362" fill="#9aa0ac" font-size="30" font-weight="700" text-anchor="end">+12</text>
+<path d="M472 347l8 8l-8 8" fill="none" stroke="#9aa0ac" stroke-width="3"/>
+<text x="490" y="367" fill="#ffb02e" font-size="44" font-weight="800" text-anchor="start">+13</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" text-anchor="middle">성공 <tspan data-x="up.rate13">68%</tspan></text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#4a505f" stroke-width="2"/><text x="446" y="443" fill="#9aa0ac" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ff6b5e" font-size="18" font-weight="700" text-anchor="start" data-x="up.cost13">405</text>
 </svg></div>
-<p class="mock-cap">단계가 30이면 확률·비용 행 자체를 숨기고 MAX 배지로 대체한다. 도달 후에도 버튼이 눌리는 상태로 남겨 두면 소울 차감 사고의 여지가 생긴다.</p>
+<p class="mock-cap">비용을 빨간색으로 바꾸고 버튼을 끈다. 안내 팝업은 띄우지 않는다. 부족한 양은 오른쪽 위의 보유 소울과 비용을 비교해 알 수 있다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 268" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="268" fill="#14161c"/>
-<rect x="24" y="14" width="912" height="30" rx="6" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="40" y="34" fill="#6b6f7a" font-size="12">강화 화면 (딤 처리 · 입력 잠금)</text>
-<rect x="230" y="58" width="500" height="176" rx="14" fill="#1b1d24" stroke="#d9a13b" stroke-width="2"/>
-<text x="480" y="94" fill="#d9a13b" font-size="17" font-weight="700" text-anchor="middle">이미 최대 단계입니다</text>
-<text x="480" y="140" fill="#d9a13b" font-size="20" font-weight="700" text-anchor="middle">+[max_level]</text>
-<rect x="410" y="152" width="140" height="24" rx="12" fill="#3a2f16" stroke="#d9a13b"/>
-<text x="480" y="169" fill="#d9a13b" font-size="12" text-anchor="middle">MAX · 최대 강화</text>
-<rect x="360" y="192" width="240" height="30" rx="6" fill="#2d3140" stroke="#3a3f4d"/>
-<text x="480" y="212" fill="#e8e8ea" font-size="13" text-anchor="middle">확인</text>
-<text x="480" y="256" fill="#6b6f7a" font-size="12" text-anchor="middle">강화 버튼은 「강화 완료」로 고정되고 확률·비용 행은 숨겨집니다</text>
+<div class="mock"><svg role="img" aria-label="소울 부족 목업 (칼럼 매핑)" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M812 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">[player_soul]</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<rect x="410" y="78" width="140" height="202" rx="6" fill="none" stroke="#4a505f" stroke-dasharray="6 6"/><text x="480" y="184" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[무기 그림]</text>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">[weapon_name]</text>
+<text x="456" y="362" fill="#9aa0ac" font-size="17" font-weight="700" text-anchor="end">[level]</text>
+<path d="M468 347l8 8l-8 8" fill="none" stroke="#9aa0ac" stroke-width="3"/>
+<text x="486" y="362" fill="#ffb02e" font-size="20" font-weight="800" text-anchor="start">[level+1]</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" font-weight="400" text-anchor="middle">성공 [success_rate]</text>
+<rect x="367" y="412" width="226" height="48" fill="#23262f" stroke="#4a505f" stroke-width="2"/><text x="446" y="443" fill="#9aa0ac" font-size="19" font-weight="700" text-anchor="end">강화</text><path d="M468 428l8 8l-8 8l-8 -8Z" fill="#3aa0e8"/><text x="484" y="443" fill="#ff6b5e" font-size="18" font-weight="700" text-anchor="start">[soul_cost]</text>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-8-효과-비활성-툴팁">목업 8 — 효과 비활성 툴팁</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="240" fill="#14161c"/>
-<rect x="24" y="20" width="500" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="44" cy="39" r="5" fill="#4a4e59"/>
-<text x="60" y="44" fill="#6b6f7a" font-size="13">8 · 파쇄</text>
-<text x="508" y="44" fill="#cf8f3c" font-size="12" text-anchor="end">R 90 필요</text>
-<path d="M60 58 L60 74" stroke="#cf8f3c" stroke-dasharray="3 3"/>
-<rect x="24" y="74" width="500" height="140" rx="10" fill="#23262f" stroke="#cf8f3c"/>
-<text x="44" y="100" fill="#e8e8ea" font-size="13">타격한 대상의 방어력을 3초간 감소시킨다</text>
-<text x="44" y="124" fill="#9aa0ac" font-size="13">현재 강화 단계 반영값 −8.9</text>
-<text x="44" y="150" fill="#cf8f3c" font-size="13">레드 90 필요 · 현재 61</text>
-<rect x="44" y="160" width="456" height="8" rx="4" fill="#191b21"/>
-<rect x="44" y="160" width="310" height="8" rx="4" fill="#cf4a4a"/>
-<text x="44" y="192" fill="#9aa0ac" font-size="12">강화 단계는 이미 적용되어 있습니다 · 색을 충족하면 즉시 발동합니다</text>
-<rect x="556" y="74" width="380" height="140" rx="10" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="576" y="100" fill="#9aa0ac" font-size="12">표시 조건</text>
-<text x="576" y="126" fill="#e8e8ea" font-size="13">슬롯 호버 시 툴팁 표시</text>
-<text x="576" y="150" fill="#e8e8ea" font-size="13">비활성 슬롯은 숨기지 않고 회색으로 유지</text>
-<text x="576" y="174" fill="#e8e8ea" font-size="13">부족한 색과 현재 수치를 함께 노출</text>
-<text x="576" y="198" fill="#6b6f7a" font-size="12">→ 「색 조합을 유지할 이유」를 만드는 지점</text>
+<h4 id="h-목업-7-최대-단계">목업 7 — 최대 단계</h4>
+<div class="mock"><svg role="img" aria-label="최대 단계 목업" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M868 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end" data-x="mock.have">2,150</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<image href="assets/img/art/upgrade_weapon_hammer.webp" x="419" y="78" width="121" height="202"/>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">망치</text>
+<text x="480" y="367" fill="#ffb02e" font-size="46" font-weight="800" text-anchor="middle">+30</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" font-weight="400" text-anchor="middle">최대 단계</text>
 </svg></div>
-<p class="mock-cap">"강화는 이미 되어 있고 색만 모자라다"를 명시하는 한 줄이 1.1의 강화와 색 빌드의 관계를 플레이어에게 알려 준다.</p>
+<p class="mock-cap">단계가 30이면 확률과 강화 버튼을 숨긴다. 누를 버튼이 없으므로 소울이 차감되지 않는다.</p>
 <div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="240" fill="#14161c"/>
-<rect x="24" y="20" width="500" height="38" rx="6" fill="#191b21" stroke="#3a3f4d"/>
-<circle cx="44" cy="39" r="5" fill="#4a4e59"/>
-<text x="60" y="44" fill="#6b6f7a" font-size="13">[slot] · [effect_name]</text>
-<text x="508" y="44" fill="#cf8f3c" font-size="12" text-anchor="end">[req_sub]</text>
-<path d="M60 58 L60 74" stroke="#cf8f3c" stroke-dasharray="3 3"/>
-<rect x="24" y="74" width="500" height="140" rx="10" fill="#23262f" stroke="#cf8f3c"/>
-<text x="44" y="100" fill="#e8e8ea" font-size="13">[description]</text>
-<text x="44" y="124" fill="#9aa0ac" font-size="13">현재 강화 단계 반영값 [eff_value]</text>
-<text x="44" y="150" fill="#cf8f3c" font-size="13">[req_sub_color · req_sub_value · 보유]</text>
-<rect x="44" y="160" width="456" height="8" rx="4" fill="#191b21"/>
-<rect x="44" y="160" width="310" height="8" rx="4" fill="#cf4a4a"/>
-<text x="44" y="192" fill="#9aa0ac" font-size="12">강화 단계는 이미 적용되어 있습니다 · 색을 충족하면 즉시 발동합니다</text>
-<rect x="556" y="74" width="380" height="140" rx="10" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="576" y="100" fill="#9aa0ac" font-size="12">표시 조건</text>
-<text x="576" y="126" fill="#e8e8ea" font-size="13">슬롯 호버 시 툴팁 표시</text>
-<text x="576" y="150" fill="#e8e8ea" font-size="13">비활성 슬롯은 숨기지 않고 회색으로 유지</text>
-<text x="576" y="174" fill="#e8e8ea" font-size="13">부족한 색과 현재 수치를 함께 노출</text>
-<text x="576" y="198" fill="#6b6f7a" font-size="12">→ 「색 조합을 유지할 이유」를 만드는 지점</text>
+<div class="mock"><svg role="img" aria-label="최대 단계 목업 (칼럼 매핑)" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="540" fill="#0c0d10"/>
+<path d="M22 22l-7 7l7 7M16 29h14a6 6 0 0 1 0 12h-6" fill="none" stroke="#e8e8ea" stroke-width="3"/>
+<path d="M812 24l9 9l-9 9l-9 -9Z" fill="#3aa0e8"/>
+<text x="928" y="39" fill="#e8e8ea" font-size="16" font-weight="700" text-anchor="end">[player_soul]</text>
+<path d="M308 54H620L653 87V486H341L308 453Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="1.5"/>
+<rect x="410" y="78" width="140" height="202" rx="6" fill="none" stroke="#4a505f" stroke-dasharray="6 6"/><text x="480" y="184" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[무기 그림]</text>
+<text x="480" y="320" fill="#e8e8ea" font-size="19" font-weight="700" text-anchor="middle">[weapon_name]</text>
+<text x="480" y="367" fill="#ffb02e" font-size="24" font-weight="800" text-anchor="middle">+[max_level]</text>
+<text x="480" y="398" fill="#e8e8ea" font-size="17" font-weight="400" text-anchor="middle">최대 단계</text>
 </svg></div>
+<p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
+<h4 id="h-목업-8-스킬-미리보기의-꺼진-효과">목업 8 — 스킬 미리보기의 꺼진 효과</h4>
+<div class="mock"><svg role="img" aria-label="꺼진 효과를 고른 스킬 미리보기 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#0c0d10"/><path d="M46 24l-14 14l14 14M34 38h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><path d="M330 100H916L950 134V620H364L330 586Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/><image href="assets/img/art/effect_hammer_1.webp" x="404" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_2.webp" x="504" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_3.webp" x="604" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_4.webp" x="704" y="144" width="72" height="72"/><image href="assets/img/art/effect_hammer_5.webp" x="804" y="144" width="72" height="72" opacity=".3"/><image href="assets/img/art/effect_hammer_6.webp" x="404" y="244" width="72" height="72"/><image href="assets/img/art/effect_hammer_7.webp" x="504" y="244" width="72" height="72"/><image href="assets/img/art/effect_hammer_8.webp" x="604" y="244" width="72" height="72" opacity=".3"/><rect x="596" y="236" width="88" height="88" rx="4" fill="none" stroke="#ffe066" stroke-width="3"/><image href="assets/img/art/effect_hammer_9.webp" x="704" y="244" width="72" height="72" opacity=".3"/><image href="assets/img/art/effect_hammer_10.webp" x="804" y="244" width="72" height="72" opacity=".3"/><text x="640" y="402" fill="#e8e8ea" font-size="30" font-weight="700" text-anchor="middle" data-x="fx.망치.8.name">파쇄</text><text x="640" y="448" fill="#9aa0ac" font-size="24" font-weight="700" text-anchor="middle"><tspan data-x="fx.망치.8.12">−25.6%</tspan> → <tspan data-x="fx.망치.8.13">−26.4%</tspan></text><text x="640" y="488" fill="#9aa0ac" font-size="19" font-weight="400" text-anchor="middle" data-x="fx.망치.8.text">타격한 대상의 방어력을 3초간 비율로 감소시킨다</text><text x="640" y="548" fill="#ff6b5e" font-size="21" font-weight="700" text-anchor="middle">R 90 필요 · 현재 61</text></svg></div>
+<p class="mock-cap">꺼진 효과의 그림은 흐리게 두고 숨기지 않는다. 고르면 모자란 색의 필요 수치와 현재 수치를 빨간색 한 줄로 보여 준다. 켜진 효과에는 이 줄이 없다. 단계 값은 꺼진 효과에도 현재 강화 단계로 표시한다. 별도 툴팁은 띄우지 않는다.</p>
+<div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
+<div class="mock"><svg role="img" aria-label="꺼진 효과를 고른 스킬 미리보기 목업 (칼럼 매핑)" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#0c0d10"/><path d="M46 24l-14 14l14 14M34 38h26" fill="none" stroke="#e8e8ea" stroke-width="4"/><path d="M330 100H916L950 134V620H364L330 586Z" fill="#1b1d24" stroke="#6b6f7a" stroke-width="2"/><path d="M440 146l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="440" y="185" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[1]</text><path d="M540 146l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="540" y="185" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[2]</text><path d="M640 146l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="640" y="185" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[3]</text><path d="M740 146l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="740" y="185" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[4]</text><path d="M840 146l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="840" y="185" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[5]</text><path d="M440 246l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="440" y="285" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[6]</text><path d="M540 246l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="540" y="285" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[7]</text><path d="M640 246l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="640" y="285" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[8]</text><rect x="596" y="236" width="88" height="88" rx="4" fill="none" stroke="#ffe066" stroke-width="3"/><path d="M740 246l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="740" y="285" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[9]</text><path d="M840 246l34 34l-34 34l-34 -34Z" fill="none" stroke="#4a505f" stroke-dasharray="5 4"/><text x="840" y="285" fill="#9aa0ac" font-size="14" font-weight="400" text-anchor="middle">[10]</text><text x="640" y="402" fill="#e8e8ea" font-size="30" font-weight="700" text-anchor="middle">[effect_name]</text><text x="640" y="448" fill="#9aa0ac" font-size="24" font-weight="700" text-anchor="middle">[현재 값] → [다음 단계 값]</text><text x="640" y="488" fill="#9aa0ac" font-size="19" font-weight="400" text-anchor="middle">[description]</text><text x="640" y="548" fill="#ff6b5e" font-size="21" font-weight="700" text-anchor="middle">[req_color] [req_value] 필요 · 현재 [보유 색 수치]</text></svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
 <h4 id="h-목업-9-무기-교체-화면">목업 9 — 무기 교체 화면</h4><p class="ref">이 목업은 분화하기 전의 모습이다. 분화한 계열의 카드에는 5.1의 「기본 / 분화」 전환 단추가 붙는다.</p>
 <div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><g id="mock-9"><rect width="960" height="440" fill="#14161c"/>
@@ -882,56 +614,16 @@ flowchart TD
 <text x="44" y="398" fill="#9aa0ac" font-size="13">선택 무기로 교체 시 적용 단계: [upgrade_level_now] → [upgrade_level_target]</text>
 </svg></div>
 <p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
-<h4 id="h-목업-10-교체-하향-확인-팝업">목업 10 — 교체 하향 확인 팝업</h4>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="250" fill="#14161c"/>
-<rect x="24" y="14" width="912" height="30" rx="6" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="40" y="34" fill="#6b6f7a" font-size="12">무기 교체 화면 (딤 처리 · 입력 잠금)</text>
-<rect x="200" y="58" width="560" height="176" rx="14" fill="#1b1d24" stroke="#cf8f3c" stroke-width="2"/>
-<text x="480" y="92" fill="#cf8f3c" font-size="16" font-weight="700" text-anchor="middle">강화 단계가 낮은 무기입니다</text>
-<g font-size="13">
-<text x="224" y="126" fill="#9aa0ac">현재 장착</text>
-<text x="540" y="126" fill="#e8e8ea" font-size="13" text-anchor="end">망치 +12</text>
-<text x="224" y="152" fill="#9aa0ac">교체 대상</text>
-<text x="540" y="152" fill="#cf8f3c" font-size="13" text-anchor="end">창 +0</text>
-<text x="558" y="126" fill="#6b6f7a" font-size="12">기존 무기의 단계는</text>
-<text x="558" y="152" fill="#6b6f7a" font-size="12">사라지지 않고 보존됩니다</text>
-</g>
-<rect x="240" y="184" width="220" height="34" rx="6" fill="#23262f" stroke="#3a3f4d"/>
-<text x="350" y="206" fill="#9aa0ac" font-size="13" text-anchor="middle">취소</text>
-<rect x="500" y="184" width="220" height="34" rx="6" fill="#2d3140" stroke="#cf8f3c"/>
-<text x="610" y="206" fill="#e8e8ea" font-size="13" text-anchor="middle">교체 진행</text>
-</svg></div>
-<p class="mock-cap">현재보다 낮은 단계의 무기를 고를 때만 띄운다. 상향 교체는 확인 없이 바로 적용하고, 하향일 때만 "기존 단계는 보존된다"를 함께 알려 준다.</p>
-<div class="mock-pair"><span class="mirror-tag">미러 · 칼럼 매핑 버전</span>
-<div class="mock"><svg role="img" aria-label="화면 목업" viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="960" height="250" fill="#14161c"/>
-<rect x="24" y="14" width="912" height="30" rx="6" fill="#1b1d24" stroke="#3a3f4d"/>
-<text x="40" y="34" fill="#6b6f7a" font-size="12">무기 교체 화면 (딤 처리 · 입력 잠금)</text>
-<rect x="150" y="58" width="660" height="176" rx="14" fill="#1b1d24" stroke="#cf8f3c" stroke-width="2"/>
-<text x="480" y="92" fill="#cf8f3c" font-size="16" font-weight="700" text-anchor="middle">강화 단계가 낮은 무기입니다</text>
-<g font-size="13">
-<text x="174" y="126" fill="#9aa0ac">현재 장착</text>
-<text x="540" y="126" fill="#e8e8ea" font-size="11" text-anchor="end">[weapon_name_now] +[upgrade_level_now]</text>
-<text x="174" y="152" fill="#9aa0ac">교체 대상</text>
-<text x="540" y="152" fill="#cf8f3c" font-size="11" text-anchor="end">[weapon_name_target] +[upgrade_level_target]</text>
-<text x="568" y="126" fill="#6b6f7a" font-size="12">기존 무기의 단계는</text>
-<text x="568" y="152" fill="#6b6f7a" font-size="12">사라지지 않고 보존됩니다</text>
-</g>
-<rect x="240" y="184" width="220" height="34" rx="6" fill="#23262f" stroke="#3a3f4d"/>
-<text x="350" y="206" fill="#9aa0ac" font-size="13" text-anchor="middle">취소</text>
-<rect x="500" y="184" width="220" height="34" rx="6" fill="#2d3140" stroke="#cf8f3c"/>
-<text x="610" y="206" fill="#e8e8ea" font-size="13" text-anchor="middle">교체 진행</text>
-</svg></div>
-<p class="mock-cap">동일 레이아웃에서 데이터가 들어가는 자리를 <code>[칼럼명]</code>으로 치환한 버전. 대괄호가 없는 문자열은 코드에 고정된 UI 텍스트다.</p></div>
 <h3 id="s7-3">7.3 상태별 UI 규칙</h3>
-<div class="table-wrapper"><table><thead><tr><th>상태</th><th>진입 조건</th><th>강화 버튼</th><th>피드백</th><th>목업</th></tr></thead><tbody><tr><td>기본</td><td>소울 ≥ 비용, 단계 &lt; 30</td><td>활성</td><td>확률 · 비용 상시 표시</td><td>2</td></tr><tr><td>판정 중</td><td>버튼 입력 후 3초</td><td>입력 잠금</td><td>망치질 3회 + 진행 바. 클릭·키는 스킵으로만 동작</td><td>3</td></tr><tr><td>성공</td><td>난수 &lt; success_rate</td><td>팝업으로 대체</td><td>초록 플래시, 단계 카운트업, 효과 델타 표시, 재시도 버튼</td><td>4</td></tr><tr><td>실패</td><td>난수 ≥ success_rate</td><td>팝업으로 대체</td><td>회색 톤, 단계 유지 명시, 확률 동일 명시, 재시도 버튼</td><td>5</td></tr><tr><td>소울 부족</td><td>소울 &lt; 비용</td><td>입력 시 팝업</td><td>부족액 표기 + "차감·판정 없음" 명시</td><td>6</td></tr><tr><td>최대 단계</td><td>단계 = 30</td><td>「강화 완료」 고정</td><td>MAX 배지, 확률·비용 행 숨김, 입력 시 안내 팝업</td><td>7</td></tr><tr><td>효과 비활성</td><td>색 요구 미충족</td><td>영향 없음</td><td>슬롯 회색, 부족 색·현재 수치·게이지, "색 충족 시 즉시 발동" 문구</td><td>8</td></tr><tr><td>교체 하향</td><td>대상 무기 단계 &lt; 현재 단계</td><td>—</td><td>확인 팝업 1회. 기존 단계 보존 명시</td><td>10</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>상태</th><th>진입 조건</th><th>강화 버튼</th><th>피드백</th><th>목업</th></tr></thead><tbody><tr><td>기본</td><td>소울 ≥ 비용, 단계 &lt; 30</td><td>활성</td><td>확률 · 비용 상시 표시</td><td>2</td></tr><tr><td>판정 중</td><td>버튼 입력 후 약 1.35초</td><td>꺼짐</td><td>무기 그림 자리에서 모루 3회 타격. 모든 입력 잠금</td><td>3</td></tr><tr><td>성공</td><td>난수 &lt; success_rate</td><td>활성. 다음 단계 비용 표시</td><td>3번째 타격에 금색 빛, 오른 단계, 「강화 성공」</td><td>4</td></tr><tr><td>실패</td><td>난수 ≥ success_rate</td><td>활성</td><td>3번째 타격에 빛 없이 깨지는 소리, 회색 단계, 「강화 실패」</td><td>5</td></tr><tr><td>소울 부족</td><td>소울 &lt; 비용</td><td>꺼짐</td><td>비용을 빨간색으로 표시</td><td>6</td></tr><tr><td>최대 단계</td><td>단계 = 30</td><td>숨김</td><td>+30과 「최대 단계」. 확률 숨김</td><td>7</td></tr><tr><td>효과 비활성</td><td>색 요구 미충족</td><td>영향 없음</td><td>슬롯 회색, 부족 색·현재 수치·게이지, "색 충족 시 즉시 발동" 문구</td><td>8</td></tr></tbody></table></div>
 <h3 id="s7-4">7.4 입력과 피드백</h3>
 <p class="ref">게임패드 매핑 초안은 <a class="xref" href="content.html#s2-4">콘텐츠 기획서 2.4</a>를 따른다 — UI에서 A 확인 · B 닫기 · 방향키/왼스틱 포커스 이동 · LB/RB 무기 탭 전환.</p>
-<div class="table-wrapper"><table><thead><tr><th>입력</th><th>키보드 · 마우스</th><th>비고</th></tr></thead><tbody><tr><td>NPC 상호작용</td><td>상호작용 키</td><td>기존 NPC 규칙 상속</td></tr><tr><td>서비스 선택</td><td>클릭 / 방향키 + Enter</td><td><code>blacksmith_service</code> 행 순서</td></tr><tr><td>강화 실행</td><td>강화 버튼 클릭 / Enter</td><td>홀드 반복 없음 — 1회씩만</td></tr><tr><td>연출 스킵</td><td>화면 클릭 / 아무 키</td><td>결과는 이미 확정되어 있어 스킵해도 변하지 않음</td></tr><tr><td>효과 상세</td><td>슬롯 호버</td><td>목업 8 툴팁</td></tr><tr><td>팝업 닫기</td><td>확인 버튼 클릭 / 아무 키</td><td>소울 부족 · 최대 단계 · 결과 팝업 공통</td></tr><tr><td>뒤로</td><td>ESC</td><td>판정 중 무효</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>입력</th><th>키보드 · 마우스</th><th>비고</th></tr></thead><tbody><tr><td>NPC 상호작용</td><td>상호작용 키</td><td>기존 NPC 규칙 상속</td></tr><tr><td>서비스 선택</td><td>클릭 / 방향키 + Enter</td><td><code>blacksmith_service</code> 행 순서</td></tr><tr><td>강화 실행</td><td>강화 버튼 클릭 / Enter</td><td>홀드 반복 없음 — 1회씩만</td></tr><tr><td>효과 상세</td><td>스킬 미리보기에서 효과 그림 클릭 / 방향키</td><td>목업 8</td></tr><tr><td>뒤로</td><td>ESC</td><td>판정 중 무효</td></tr></tbody></table></div>
 <div class="note"><span class="label">연속 강화 홀드를 막은 이유</span>
 <p>홀드 반복을 허용하면 소울이 순식간에 소진되어 실패 손실을 인지하지 못한 채 잔액이 사라진다. 소울은 대장장이 · 마법사 · 로비 상인이 함께 쓰는 재화라 손실이 다른 성장까지 막는다. 1회씩만 허용하되,
-결과 팝업 안에 재시도 버튼을 두고 연출을 스킵 가능하게 해 반복 강화 템포를 확보한다.</p></div></section>
+연출을 약 1.35초로 짧게 하고, 결과가 보이는 동안에도 강화 버튼을 누를 수 있게 해 반복 강화 템포를 확보한다.</p></div></section>
 <section><h2 id="s8">8. 예외 처리</h2>
-<div class="table-wrapper"><table><thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead><tbody><tr><td>판정 연출 중 화면 이탈 · 강제 종료</td><td>소울은 이미 차감된 상태로 유지. 재진입 시 결과 없음(실패 취급)</td><td>차감을 판정 전에 두는 규칙(§3.2)의 직접 결과. 무료 강화 시도 방지</td></tr><tr><td>연출 스킵 입력</td><td>결과를 즉시 표시. 판정 결과는 바뀌지 않음</td><td>난수를 차감 직후 1회만 굴리기 때문</td></tr><tr><td>강화 후 색 수치가 요구치 아래로 하락</td><td>효과는 즉시 비활성. <strong>단계는 유지</strong></td><td>단계와 활성은 서로 별개(§3.1). 색을 되찾으면 즉시 복구</td></tr><tr><td>세이브 기록 실패</td><td>소울 · 단계를 판정 전 상태로 롤백하고 경고 표시</td><td>소울만 사라지고 단계가 안 오른 상태가 가장 나쁜 결과</td></tr><tr><td>효과 시트에 슬롯 누락 (10행 미만)</td><td>누락 슬롯은 UI에 "미구현"으로 표시하고 연산에서 제외. 경고 로그</td><td>부분 데이터로도 실행 가능해야 함</td></tr><tr><td><code>upgrade_level</code>이 테이블 범위 초과 (세이브 손상)</td><td>30으로 클램프하고 로그 기록</td><td>—</td></tr><tr><td>미해금 무기가 <code>equipped_weapon_id</code>에 기록됨</td><td>그 분화의 기본 무기로 폴백</td><td>기본 무기 4종은 처음부터 열려 있어 분화 무기에서만 생긴다</td></tr><tr><td>잠긴 분화 무기가 <code>equipped_weapon_id</code>에 기록됨 (스킬트리 초기화 직후 등)</td><td>그 분화의 기본 무기로 폴백. 분화 무기의 단계는 삭제하지 않음</td><td>초기화 후 단계 보존 규칙(§5.1)</td></tr><tr><td>정수형 효과가 내림으로 0이 되는 구간</td><td>0으로 표시하되 슬롯은 활성 유지</td><td>"활성인데 효과가 0" 구간이 존재함을 UI가 숨기지 않는다</td></tr><tr><td><code>int_count</code> 효과가 상한에 도달한 이후 강화</td><td>해당 슬롯만 변동 없음. 결과 팝업에 값 그대로 표시</td><td>변동 없는 항목을 숨기면 성공을 버그로 오해한다</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead><tbody><tr><td>판정 연출 중 화면 이탈 · 강제 종료</td><td>소울은 이미 차감된 상태로 유지. 재진입 시 결과 없음(실패 취급)</td><td>차감을 판정 전에 두는 규칙(§3.2)의 직접 결과. 무료 강화 시도 방지</td></tr><tr><td>강화 후 색 수치가 요구치 아래로 하락</td><td>효과는 즉시 비활성. <strong>단계는 유지</strong></td><td>단계와 활성은 서로 별개(§3.1). 색을 되찾으면 즉시 복구</td></tr><tr><td>세이브 기록 실패</td><td>소울 · 단계를 판정 전 상태로 롤백하고 경고 표시</td><td>소울만 사라지고 단계가 안 오른 상태가 가장 나쁜 결과</td></tr><tr><td>효과 시트에 슬롯 누락 (10행 미만)</td><td>누락 슬롯은 UI에 "미구현"으로 표시하고 연산에서 제외. 경고 로그</td><td>부분 데이터로도 실행 가능해야 함</td></tr><tr><td><code>upgrade_level</code>이 테이블 범위 초과 (세이브 손상)</td><td>30으로 클램프하고 로그 기록</td><td>—</td></tr><tr><td>미해금 무기가 <code>equipped_weapon_id</code>에 기록됨</td><td>그 분화의 기본 무기로 폴백</td><td>기본 무기 4종은 처음부터 열려 있어 분화 무기에서만 생긴다</td></tr><tr><td>잠긴 분화 무기가 <code>equipped_weapon_id</code>에 기록됨 (스킬트리 초기화 직후 등)</td><td>그 분화의 기본 무기로 폴백. 분화 무기의 단계는 삭제하지 않음</td><td>초기화 후 단계 보존 규칙(§5.1)</td></tr><tr><td>정수형 효과가 내림으로 0이 되는 구간</td><td>0으로 표시하되 슬롯은 활성 유지</td><td>"활성인데 효과가 0" 구간이 존재함을 UI가 숨기지 않는다</td></tr><tr><td><code>int_count</code> 효과가 상한에 도달한 이후 강화</td><td>해당 슬롯만 변동 없음. 스킬 미리보기에 값 그대로 표시</td><td>변동 없는 항목을 숨기면 성공을 버그로 오해한다</td></tr></tbody></table></div>
 </section>
 <section><h2 id="s9">9. 구현 메모 (Godot)</h2>
 <h3 id="s9-1">9.1 데이터 로드</h3>
@@ -944,7 +636,7 @@ flowchart TD
 <h3 id="s9-2">9.2 난수</h3>
 <ul>
 <li><code>RandomNumberGenerator</code>를 강화 전용 인스턴스로 두고 <strong>시드를 세이브하지 않는다.</strong> 시드를 저장하면 세이브 백업·복원으로 결과를 재굴림할 수 있다.</li>
-<li>판정은 소울 차감 직후 <strong>즉시 1회</strong> 수행하고 결과를 변수에 보관한 뒤 연출을 재생한다. 연출 종료 시점에 굴리면 이탈·스킵 타이밍 조작이 가능하다.</li>
+<li>판정은 소울 차감 직후 <strong>즉시 1회</strong> 수행하고 결과를 변수에 보관한 뒤 연출을 재생한다. 연출 종료 시점에 굴리면 이탈 타이밍 조작이 가능하다.</li>
 </ul>
 <h3 id="s9-3">9.3 효과 적용 지점</h3>
 <ul>
@@ -956,7 +648,7 @@ flowchart TD
 <div class="table-wrapper"><table><thead><tr><th>파일</th><th>맡는 일</th></tr></thead><tbody><tr><td><a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>무기강화.xlsx</code></a></td><td>강화 비용, 성공 확률, 한 런에 버는 소울. 고쳐서 올리면 이 문서의 0.2 · 3.3~3.5 · 6.2 · 7.2 숫자와 3.5 그래프가 바뀐다</td></tr><tr><td><a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>무기효과.xlsx</code></a></td><td>무기 효과 40개의 이름 · 설명 · 기반값 · 단계당 증가, 슬롯별 색 요구. 3.6 예시와 4.2~4.6 표, 7.2 목업의 효과 수치가 바뀐다</td></tr><tr><td><a href="https://github.com/moncage-jae/steelhead-gdd/tree/main/data/sheets"><code>전투수치.xlsx</code></a></td><td>무기 계수와 몬스터 방어력. 0.1 · 4.4 · 6.4의 값이 바뀐다</td></tr><tr><td><code>blacksmith_datatable.xlsx</code></td><td>게임이 읽는 표. 수식 없이 값만 담아 CSV로 내보낸다</td></tr></tbody></table></div>
 </section>
 <section><h2 id="s10">10. 테스트 기준</h2>
-<div class="table-wrapper"><table><thead><tr><th>#</th><th>확인 항목</th><th>기대 결과</th></tr></thead><tbody><tr><td>1</td><td>+1~+5 강화 5회 연속</td><td>100% 성공. 1~5단계 <code>soul_cost</code> 합만큼 소울이 정확히 차감</td></tr><tr><td>2</td><td>실패 발생 시</td><td>단계 불변, 소울만 차감, 효과 수치 불변</td></tr><tr><td>3</td><td>소울 부족 상태에서 버튼 입력</td><td>차감·판정 모두 발생하지 않고 안내 팝업만 표시</td></tr><tr><td>4</td><td>+30 도달 후 추가 입력</td><td>차감·판정 없음, 최대 단계 안내 팝업</td></tr><tr><td>5</td><td>판정 연출 중 강제 종료 후 재실행</td><td>소울은 차감된 상태, 단계는 판정 전 값</td></tr><tr><td>6</td><td>판정 연출 중 스킵 입력 반복</td><td>결과 동일. 난수 재굴림 없음</td></tr><tr><td>7</td><td>색 수치가 요구치 아래로 하락</td><td>해당 효과만 비활성, 단계 유지, 스탯에서 즉시 제거</td></tr><tr><td>8</td><td>색 수치 재획득</td><td>효과 즉시 재활성, 강화 단계 반영된 수치로 복귀</td></tr><tr><td>9</td><td>무기 교체 후 재교체</td><td>양쪽 단계 모두 원래 값 유지</td></tr><tr><td>10</td><td>하향 교체 시 확인 팝업</td><td>취소 시 교체되지 않음. 진행 시 기존 무기 단계 보존</td></tr><tr><td>11</td><td><code>int_count</code> 효과 (step 10 · max 3)</td><td>+10/+20/+30에서만 증가, +30 이후 불변</td></tr><tr><td>12</td><td><code>atk_coef</code> 값이 강화로 변하는지</td><td><strong>변하지 않아야 함</strong> — 변하면 정본 보호 규칙 위반</td></tr><tr><td>13</td><td>세이브 후 재시작</td><td>기본 무기 · 분화 무기 단계와 장착 무기 모두 복원</td></tr><tr><td>14</td><td>CSV에서 효과 1행 삭제 후 실행</td><td>크래시 없음, 해당 슬롯 "미구현" 표시, 경고 로그</td></tr><tr><td>15</td><td>기본 무기 +12 상태에서 처음 분화</td><td>분화 무기 +0 시작, 기본 무기 +12 유지</td></tr><tr><td>16</td><td>분화 무기를 강화한 뒤 스킬트리 초기화</td><td>분화 무기 단계 보존. 장착 중이었다면 기본 무기로 폴백</td></tr><tr><td>17</td><td>초기화 후 같은 분화를 다시 선택</td><td>저장된 단계로 복원</td></tr><tr><td>18</td><td>잠긴 쪽 분화 무기에 강화 · 장착 시도</td><td>목록에 노출되지 않거나 비활성. 소울 차감 없음</td></tr></tbody></table></div>
+<div class="table-wrapper"><table><thead><tr><th>#</th><th>확인 항목</th><th>기대 결과</th></tr></thead><tbody><tr><td>1</td><td>+1~+5 강화 5회 연속</td><td>100% 성공. 1~5단계 <code>soul_cost</code> 합만큼 소울이 정확히 차감</td></tr><tr><td>2</td><td>실패 발생 시</td><td>단계 불변, 소울만 차감, 효과 수치 불변</td></tr><tr><td>3</td><td>소울 부족 상태에서 버튼 입력</td><td>버튼이 꺼져 있어 차감·판정 모두 발생하지 않음</td></tr><tr><td>4</td><td>+30 도달 후 추가 입력</td><td>강화 버튼이 없어 차감·판정 없음</td></tr><tr><td>5</td><td>판정 연출 중 강제 종료 후 재실행</td><td>소울은 차감된 상태, 단계는 판정 전 값</td></tr><tr><td>6</td><td>판정 연출 중 클릭·키 입력 반복</td><td>무시. 추가 차감과 난수 재굴림 없음</td></tr><tr><td>7</td><td>색 수치가 요구치 아래로 하락</td><td>해당 효과만 비활성, 단계 유지, 스탯에서 즉시 제거</td></tr><tr><td>8</td><td>색 수치 재획득</td><td>효과 즉시 재활성, 강화 단계 반영된 수치로 복귀</td></tr><tr><td>9</td><td>무기 교체 후 재교체</td><td>양쪽 단계 모두 원래 값 유지</td></tr><tr><td>10</td><td>단계가 더 낮은 무기로 교체</td><td>확인 없이 바로 교체. 기존 무기 단계 보존</td></tr><tr><td>11</td><td><code>int_count</code> 효과 (step 10 · max 3)</td><td>+10/+20/+30에서만 증가, +30 이후 불변</td></tr><tr><td>12</td><td><code>atk_coef</code> 값이 강화로 변하는지</td><td><strong>변하지 않아야 함</strong> — 변하면 정본 보호 규칙 위반</td></tr><tr><td>13</td><td>세이브 후 재시작</td><td>기본 무기 · 분화 무기 단계와 장착 무기 모두 복원</td></tr><tr><td>14</td><td>CSV에서 효과 1행 삭제 후 실행</td><td>크래시 없음, 해당 슬롯 "미구현" 표시, 경고 로그</td></tr><tr><td>15</td><td>기본 무기 +12 상태에서 처음 분화</td><td>분화 무기 +0 시작, 기본 무기 +12 유지</td></tr><tr><td>16</td><td>분화 무기를 강화한 뒤 스킬트리 초기화</td><td>분화 무기 단계 보존. 장착 중이었다면 기본 무기로 폴백</td></tr><tr><td>17</td><td>초기화 후 같은 분화를 다시 선택</td><td>저장된 단계로 복원</td></tr><tr><td>18</td><td>잠긴 쪽 분화 무기에 강화 · 장착 시도</td><td>목록에 노출되지 않거나 비활성. 소울 차감 없음</td></tr></tbody></table></div>
 </section>
 <section><h2 id="s11">11. 오픈 이슈</h2>
 <h3 id="s11-1">11.1 남은 항목</h3>
@@ -969,6 +661,10 @@ flowchart TD
 <section class="history"><h2 id="changes">변경 이력</h2>
 <details class="rules"><summary>버전별 변경 내용 보기</summary>
 <div class="table-wrapper"><table><thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>v1.14.0</td><td>변경</td><td>스킬 미리보기 (4 · 7.2)</td><td>제목판, 연결선, 큰 그림, 해금 조건 상자, 효과 비활성 툴팁</td><td>창 하나에 그림 10개, 이름, 값, 설명. 색이 모자랄 때만 필요 수치 한 줄</td><td>필수 정보만 남김</td></tr>
+<tr><td>v1.14.0</td><td>변경</td><td>강화 화면 (3 · 7.2 · 7.3)</td><td>실패 확률, 효과 10종, 확인 · 결과 · 소울 부족 · 최대 단계 팝업</td><td>무기, 단계, 성공 확률, 비용만 표시. 창 하나에서 결과까지 처리</td><td>필수 정보만 남김</td></tr>
+<tr><td>v1.14.0</td><td>변경</td><td>판정 연출 (3.2 · 7.2 · 8 · 10)</td><td>3초 · 진행 바 · 스킵</td><td>창 안에서 모루 3회 타격, 약 1.35초. 3번째에 빛나면 성공, 깨지는 소리가 나면 실패</td><td>—</td></tr>
+<tr><td>v1.14.0</td><td>삭제</td><td>교체 하향 확인 팝업 (5 · 7)</td><td>단계가 낮은 무기로 바꿀 때 확인</td><td>확인 없이 바로 교체. 목업 10 삭제</td><td>단계가 보존됨</td></tr>
 <tr><td>v1.13.1</td><td>변경</td><td>런당 소울 (3.3)</td><td>한 런</td><td>챕터 0을 깨는 런. 챕터가 오르면 더 번다</td><td>경제 기획서 3.3</td></tr>
 <tr><td>v1.13.0</td><td>변경</td><td>활성 판정 (4.1)</td><td>보유 색 수치</td><td>영구 색 수치 + 임시 색 수치</td><td>콘텐츠 3.5</td></tr>
 <tr><td>v1.12.0</td><td>변경</td><td>런당 소울의 근거 (3.3)</td><td>방당 몹 10마리 기준</td><td>난이도 점수 기준. 계산은 경제 기획서로 옮김</td><td>값 560은 그대로</td></tr>

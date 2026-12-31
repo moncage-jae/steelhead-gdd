@@ -1152,9 +1152,9 @@
     ["staff_skill.wav", "스킬 「마력 폭발」", "미제작"]
   ]},
   {"path": "assets/audio/ui/blacksmith", "name": "대장간", "files": [
-    ["upgrade_try.wav", "강화 시도", "미제작"],
-    ["upgrade_success.wav", "강화 성공", "미제작"],
-    ["upgrade_fail.wav", "강화 실패", "미제작"],
+    ["upgrade_try.wav", "강화 타격 (1 · 2번째)", "미제작"],
+    ["upgrade_success.wav", "강화 성공 (3번째 타격, 울리는 쇳소리)", "미제작"],
+    ["upgrade_fail.wav", "강화 실패 (3번째 타격, 깨지는 소리)", "미제작"],
     ["upgrade_slot_unlock.wav", "효과 칸 해금", "미제작"]
   ]},
   {"path": "assets/audio/ui/blessing", "name": "축복", "files": [

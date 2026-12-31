@@ -88,7 +88,6 @@ def weapon_upgrade(path, _):
         'up.runs5': plain(round_half(runs[5])), 'up.all4': comma(total[30] * 4), 'up.allruns4': comma(runs[30] * 4),
         # 목업: +12에서 +13으로 올리는 화면이라 13단계 값을 쓴다. 보유 소울은 비용에 맞춰 함께 움직인다
         'mock.have': comma(costs[13] + 1745), 'mock.own': comma(max(costs[13] - 145, 0)),
-        'mock.short': comma(min(costs[13], 145)),
         'ex.rate12': plain(rates[12]), 'ex.cost12': plain(costs[12]),
     }
     for i, factor in enumerate(decay[1:], 1):
