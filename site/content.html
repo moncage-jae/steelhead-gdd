@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버킷헤드 콘텐츠 기획서 v1.27.0</title>
+<title>버킷헤드 콘텐츠 기획서 v1.28.0</title>
 <meta name="description" content="BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="topbar"><button class="icon-btn menu-btn" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="toc">☰</button><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>스틸헤드 기획서</a><nav class="docs-nav" aria-label="문서"><a href="content.html" aria-current=page>콘텐츠</a><a href="combat.html">전투</a><a href="skill.html">스킬</a><a href="blacksmith.html">대장장이</a><a href="blessing.html">축복</a><a href="economy.html">경제</a><a href="assets.html">에셋 리스트</a></nav><button class="search-btn" type="button" aria-haspopup="dialog"><span>검색</span><kbd>/</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="밝기 바꾸기"></button></header>
 <div class="layout"><nav id="toc" class="toc" aria-label="이 문서의 목차"></nav>
-<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.27.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
-<div class="doc-meta"><span class="version">v1.27.0</span><span class="doc-date">2026-12-31</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
+<main id="main"><header class="doc-head"><h1>콘텐츠 기획서 <span class="ver">v1.28.0</span></h1><p class="lede">BGOR 4색 시스템을 중심으로 하는 인디 로그라이크 「버킷헤드」의 콘텐츠 정의 문서. 각 시스템 항목은 기획 의도에서 시작한다.</p>
+<div class="doc-meta"><span class="version">v1.28.0</span><span class="doc-date">2026-12-31</span><span class="doc-author">재현</span><span class="doc-summary"></span></div>
 <div class="doc-tools"><a href="#changes">변경 이력</a></div></header>
 <!-- ════════ 0. 개요 ════════ -->
       <section>
@@ -533,6 +533,45 @@ stateDiagram-v2
 <div class="mock" data-screen="demo_ending"><svg role="img" aria-label="데모 엔딩 화면 목업" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif"><rect width="1280" height="720" fill="#14161c"/><rect x="0" y="0" width="1280" height="720" rx="0" fill="#0b0c10"/><text x="640" y="372" font-size="46" fill="#e8e8ea" text-anchor="middle" font-weight="700">플레이해 주셔서 감사합니다</text><text x="640" y="546" font-size="20" fill="#9aa0ac" text-anchor="middle">F 키를 누르면 로비로 돌아갑니다</text></svg></div>
         <p>보스방은 코드의 <strong>보스 아레나</strong>(아레나가 방을 가진다 — <code>docs/TDD/boss/adr/0002-arena-owns-the-room.md</code>)를 전용 타입으로 쓴다. 맵 마법사에서 격자에 보스를 놓으면 싸움터 테두리가 함께 잡힌다.</p>
         <p>최종 보스(레드)를 클리어하면 런이 끝난다. 데모에서는 에스카톤이 최종 보스를 대신하며, 클리어하면 플레이 감사 문구를 띄운 뒤 로비로 돌아간다.</p>
+        <h3 id="s6-3">6.3 에스카톤 방</h3>
+<p class="shot"><img src="assets/img/shot/boss_room_eschaton.webp" alt="에스카톤 방 그레이박싱 화면. 가운데 문 앞에 에스카톤, 좌우에 공중 발판" width="1280" height="720" loading="lazy"></p>
+        <p>평평한 바닥 위에 공중 발판 2개를 좌우 대칭으로 둔다. 배경은 가운데의 큰 문을 중심으로 좌우 대칭이다. 화면은 배치와 명도를 정한 그레이박싱이다. 1칸은 200px이다.</p>
+<h4 id="h-에스카톤-방-배치">배치</h4>
+<div class="table-wrapper"><table><thead><tr><th>요소</th><th>위치 (방 중심에서 좌우로)</th><th>크기</th><th>역할</th></tr></thead><tbody>
+<tr><td>바닥</td><td>방 전체</td><td>평평함</td><td>기본 전투 공간</td></tr>
+<tr><td>공중 발판 2개</td><td>2~7칸, 윗면은 바닥에서 2칸 위 <span class="arb">임의</span></td><td>폭 5칸 <span class="arb">임의</span></td><td>위로 피하는 자리</td></tr>
+<tr><td>가운데 문</td><td>중심</td><td>안쪽 폭 5.5칸, 높이 7칸 <span class="arb">임의</span></td><td>에스카톤 뒤에 가장 어두운 면을 두어 윤곽을 드러낸다. 안쪽 폭이 에스카톤의 폭(약 3칸)보다 넓다</td></tr>
+<tr><td>기둥</td><td>문 좌우로 반복</td><td>화면 위까지</td><td>먼 벽을 나눈다</td></tr>
+<tr><td>석상 2개</td><td>약 8칸</td><td>높이 4.3칸 <span class="arb">임의</span></td><td>방의 양쪽 끝을 표시한다</td></tr>
+<tr><td>발판을 매단 줄</td><td>발판마다 2줄</td><td>발판에서 화면 위까지</td><td>발판이 공중에 매달린 구조임을 보여준다</td></tr>
+</tbody></table></div>
+<h4 id="h-에스카톤-방-명도">명도 기준</h4>
+        <p>명도는 0(검정)~100(흰색)이다. 조작과 판정에 쓰는 것은 밝게, 배경은 어둡게 둔다. 배경은 모두 에스카톤의 가장 어두운 면보다 어둡다.</p>
+<div class="table-wrapper"><table><thead><tr><th>구분</th><th>요소</th><th>명도</th><th>밝기</th></tr></thead><tbody>
+<tr><td>UI</td><td>HUD 글자</td><td>100</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(255,255,255)"></span></td></tr>
+<tr><td>지형</td><td>바닥 윗면</td><td>91</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(229,229,229)"></span></td></tr>
+<tr><td>캐릭터</td><td>플레이어 몸</td><td>64</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(155,155,155)"></span></td></tr>
+<tr><td>지형</td><td>공중 발판 윗면</td><td>47</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(111,111,111)"></span></td></tr>
+<tr><td>캐릭터</td><td>에스카톤</td><td>25~45</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(59,59,59)"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(106,106,106)"></span></td></tr>
+<tr><td>배경</td><td>발판을 매단 줄</td><td>22</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(53,53,53)"></span></td></tr>
+<tr><td>배경</td><td>먼 벽</td><td>17</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(42,42,42)"></span></td></tr>
+<tr><td>배경</td><td>문틀</td><td>13</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(34,34,34)"></span></td></tr>
+<tr><td>배경</td><td>기둥</td><td>10</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(27,27,27)"></span></td></tr>
+<tr><td>배경</td><td>석상</td><td>8</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(24,24,24)"></span></td></tr>
+<tr><td>배경</td><td>문 안쪽</td><td>3</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(11,11,11)"></span></td></tr>
+<tr><td>지형</td><td>바닥과 공중 발판의 몸체</td><td>0</td><td><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;margin-right:4px;vertical-align:middle;border:1px solid var(--line);background:rgb(0,0,0)"></span></td></tr>
+</tbody></table></div>
+        <p>바닥과 공중 발판은 <strong>윗면만 밝게</strong> 칠하고 몸체는 검게 둔다. 밝은 윗면이 밟을 수 있는 자리를 뜻한다. 공중 발판의 윗면은 바닥 윗면보다 어둡다.</p>
+<h4 id="h-에스카톤-방-발판">공중 발판 규칙</h4>
+<div class="table-wrapper"><table><thead><tr><th>상황</th><th>동작</th></tr></thead><tbody>
+<tr><td>올라가기</td><td>바닥에서 한 번 점프하면 닿는다. 아래에서 위로 통과한다</td></tr>
+<tr><td>내려가기</td><td>S 또는 ↓를 누르면 발판을 통과해 내려간다</td></tr>
+<tr><td>에스카톤의 도약</td><td>착지 지점 3곳(방 중심, 좌우 약 9칸)과 겹치지 않는다</td></tr>
+<tr><td>망치울림의 착지 충격</td><td>발판 위에서는 맞지 않는다</td></tr>
+<tr><td>조각된 단죄(광선)</td><td>광선은 1.21초 이어진다. 2단 점프로 광선보다 높이 머무는 시간은 바닥에서 0.67초, 발판에서 1.23초다. 발판에서 때를 맞춰 뛰면 피할 수 있다</td></tr>
+<tr><td>그 밖의 패턴 (솟구치는 지면, 모래 분출, 조적공의 규율, 낙석, 끌과 정)</td><td>발판 위에 가만히 서 있으면 바닥에서처럼 맞는다</td></tr>
+<tr><td>3단계 암전</td><td>발판의 충돌이 꺼진다. 바닥에서만 싸운다</td></tr>
+</tbody></table></div>
       </section>
             <!-- ════════ 8. 축복 ════════ -->
       <section>
@@ -1320,6 +1359,7 @@ flowchart TD
           <li>색 수치에 따라 등장하는 몹의 종류나 난이도 바꾸기 — 데모 이후</li>
           <li>성장 곡선 — 런당 소울 수입을 실측해 예상값(<a class="xref" href="economy.html#s9-3">경제 9.3</a>)과 대조 (8.10)</li>
           <li><strong>임시값 검증</strong> — 8.8에서 <span class="arb">임의</span>로 표시한 노드 수치</li>
+          <li><strong>게임에 옮길 보스방</strong> — 에스카톤 방의 배경과 공중 발판 (<a class="xref" href="#s6-3">6.3</a>)</li>
           <li><strong>코드에 옮길 전투 규칙</strong> — 모션별 피해 계수와 분화 1.4배(<a class="xref" href="combat.html#s6-3">전투 6.3</a>), 공격 속도 공식 길이 ÷ (1 + 합)(<a class="xref" href="combat.html#s2-4">전투 2.4</a>), 둔화의 공격 · 돌진 감속, 보스에게 기절 적용(<a class="xref" href="combat.html#s5-1">전투 5.1</a>)</li>
         </ul>
         <h3 id="s14-3">14.3 필요 에셋 요청 목록</h3>
@@ -1335,6 +1375,7 @@ flowchart TD
           <table>
             <thead><tr><th>버전</th><th>구분</th><th>항목</th><th>기존 내용</th><th>변경 내용</th><th>비고</th></tr></thead>
             <tbody>
+<tr><td>v1.28.0</td><td>추가</td><td>에스카톤 방 (6.3 · 14.2)</td><td>—</td><td>방 배치, 명도 기준, 공중 발판 규칙. 그레이박싱 화면</td><td>게임에는 미적용</td></tr>
 <tr><td>v1.27.0</td><td>변경</td><td>노드 정보 상자 (8)</td><td>이름 · 단계 · 소속 · 효과 · COST</td><td>이름 · 효과 · 비용</td><td>필수 정보만 남김</td></tr>
 <tr><td>v1.27.0</td><td>추가</td><td>분화 선택 창 (8.3)</td><td>—</td><td>카드 2장에 그림 · 이름 · 특징 한 줄 · 비용이 적힌 TAKE 버튼</td><td>—</td></tr>
 <tr><td>v1.27.0</td><td>추가</td><td>초기화 확인 창 (8.6)</td><td>—</td><td>질문 · 환급 안내 한 줄 · CANCEL · 비용이 적힌 RESET 버튼</td><td>—</td></tr>

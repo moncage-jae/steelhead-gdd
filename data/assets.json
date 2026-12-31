@@ -54,6 +54,14 @@
     ["structure_b_light2_off.png", "구조물 B 불빛", "제작 완료 · 미적용"],
     ["structure_b_light2_on.png", "구조물 B 불빛", "제작 완료 · 미적용"]
   ]},
+  {"path": "assets/sprite/background/eschaton", "name": "에스카톤 방", "files": [
+    ["eschaton_wall.png", "먼 벽", "미제작"],
+    ["eschaton_pillar.png", "기둥", "미제작"],
+    ["eschaton_gate.png", "가운데 문", "미제작"],
+    ["eschaton_statue.png", "석상", "미제작"],
+    ["eschaton_platform.png", "공중 발판. 윗면만 밝게", "미제작"],
+    ["eschaton_hanger.png", "발판을 매단 줄", "미제작"]
+  ]},
   {"path": "assets/sprite/background/ground", "name": "지형 · 발판", "files": [
     ["ceiling1.png", "천장", "적용 완료"],
     ["ceiling2.png", "천장", "적용 완료"],
